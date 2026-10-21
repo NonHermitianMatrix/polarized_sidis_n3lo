@@ -1,0 +1,25 @@
+# kb/stages.md — stage ledger (durable; live status is in progress.md)
+
+Status values: `planned`, `contract` (contract written), `running`, `accepted`, `failed`,
+`superseded`. Design of each stage: PLAN.md §5. Full contract and artifact ledger: the
+owning README on Hoffman2.
+
+| Stage | Block | Owner | Status | Result (Hoffman2 path) | Accepted | Consumers |
+|---|---|---|---|---|---|---|
+| s01_import_reference | F | common | planned | — | — | s04, s07 |
+| s02_toolchain | F | common | planned | — | — | all |
+| s03_process_inventory | F | common | planned | — | — | s04–s16, Q |
+| s04_conventions | F | common | planned | — | — | s07–s16 |
+| s05_rr_rv_families | R | common | planned | — | — | s06, s12, s13 |
+| s06_master_function_class | R | common | planned | — | — | s12, s13 |
+| s07_lower_orders_larin | L | channels | planned | — | — | s14, s15 |
+| s08_direct_qed_lo | L | channels | planned | — | — | s09, s15 |
+| s09_mixed_nlo | L | channels | planned | — | — | s14, s15 |
+| s10_amplitudes_n3 | N | common/channels | planned | — | — | s11–s13 |
+| s11_vv | N | channels | planned | — | — | s15 |
+| s12_rv | N | channels | planned | — | — | s15 |
+| s13_rr | N | channels | planned | — | — | s15 |
+| s14_collinear_n3 | N | common/channels | planned | — | — | s15 |
+| s15_assemble_n3 | N | channels | planned | — | — | s16 |
+| s16_final_fhats | N | channels | planned | — | — | Q, V |
+| Q1–Q3 | Q | common/channels | planned | — | — | V |

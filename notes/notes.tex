@@ -353,11 +353,19 @@ only in exactly four dimensions. In $D$ dimensions a prescription is needed. The
 reference used the BMHV scheme~\cite{hv72,bm77}. Many recent higher-order spin
 calculations use the closely related Larin scheme~\cite{larin1993}, which is
 faster in computer algebra. Either scheme needs a known finite correction to
-reach the standard $\overline{\rm MS}$ convention. The choice for $n=3$ is an
-open decision (Section~\ref{sec:decisions}).
+reach the standard $\overline{\rm MS}$ convention.
+
+This project uses the Larin scheme for all new work. Results computed in different
+schemes must never be added together, because their finite parts differ by
+scheme-dependent terms. The lower orders enter the third-order calculation through
+the subtraction of collinear infinities, so they are recomputed in the Larin scheme.
+As a safeguard, the recomputed lower-order results, converted to the final
+convention, must agree exactly with the reference results, converted in the same
+way, before any third-order piece uses them.
 
 %======================================================================
 \section{The working method}
+\label{sec:method}
 %======================================================================
 
 \subsection{The agent loop}
@@ -392,6 +400,15 @@ a failed result is never passed downstream.}
 \label{fig:loop}
 \end{figure}
 
+The agent's working memory is limited, so it keeps an organized set of small
+files that act as its long-term memory: the binding rules, the plan, a one-screen
+summary of the current state, and a knowledge base with one file per topic
+(conventions, accepted results and their checksums, decisions, tools, cluster
+facts, literature, lessons learned). At the start of a session the agent reads the
+rules, the current-state summary and the index of the knowledge base, and then
+only the files the next stage needs. New knowledge is written into these files at
+the end of every stage, so nothing has to be rediscovered.
+
 Two rules keep the physics honest. First, the agent never does algebra by hand:
 every physics result comes from a tool run and is checked by the program.
 Second, when a convention or step is ambiguous, the agent asks the user.
@@ -408,9 +425,11 @@ available on the cluster. The notes are typeset with tectonic.
 
 \subsection{Where things live}
 
-Calculations run on the UCLA Hoffman2 cluster in the folder
-\texttt{\textasciitilde/polarized\_sidis\_n3lo}. A light copy lives on the local
-machine, and the repository is published on GitHub. Each channel has its own
+All code, results and these notes live in the project folder on the UCLA
+Hoffman2 cluster (\texttt{\textasciitilde/polarized\_sidis\_n3lo}) and in the
+project's GitHub repository. The local machine keeps only the notes, the rules and the
+agent's workflow and memory files. Calculation tools are installed in the
+project's own space on the cluster. Each channel has its own
 folder; shared steps are in \texttt{common/}. Scripts are numbered
 \texttt{s01\_name}, \texttt{s02\_name}, \ldots, and each writes its output to
 \texttt{s01\_result}, \texttt{s02\_result}, \ldots
@@ -432,7 +451,7 @@ are before the expensive amplitude work begins. Cheap new pieces at $n\le2$
 \begin{tikzpicture}[node distance=5mm and 5mm,font=\small]
 \node[stage,fill=done!15] (F) {Block F\\foundations};
 \node[stage,fill=hard!15,right=of F] (R) {Block R\\feasibility of\\RR/RV masters};
-\node[stage,fill=new!15,right=of R] (L) {Block L\\new $n\le2$ pieces,\\higher $\eps$ depth};
+\node[stage,fill=new!15,right=of R] (L) {Block L\\$n\le2$ in Larin,\\new $n\le2$ pieces};
 \node[stage,fill=hard!15,below=of L] (N) {Block N\\$n=3$: VV, RV, RR,\\collinear, assembly};
 \node[stage,fill=new!15,left=of N] (Q) {Block Q\\lepton-side QED};
 \node[stage,fill=gray!15,left=of Q] (V) {Block V\\validation,\\notes};
@@ -453,8 +472,9 @@ leptons in the final state.
 them with Kira, and find their differential equations. The outcome decides the
 cost of the project, and the plan is re-estimated afterwards.
 \item[Block L (cheap new pieces).] Photon-recoil LO $(0,1)$, mixed and pure QED
-at $n=2$ on the hadronic side, and the $n\le2$ results to higher powers of $\eps$,
-which the $n=3$ collinear subtraction needs.
+at $n=2$ on the hadronic side, and the $n\le2$ QCD results recomputed in the
+Larin scheme and to higher powers of $\eps$, which the $n=3$ subtractions need.
+The recomputed results must reproduce the reference.
 \item[Block N ($n=3$).] Amplitudes for all coupling tags; double virtual,
 real--virtual and double real pieces; collinear counterterms; assembly with pole
 cancellation; final symbolic F hats.
@@ -485,7 +505,7 @@ redrawn whenever a stage is accepted.
 \legend{accepted, to do}
 \end{axis}
 \end{tikzpicture}
-\caption{Stage progress per block (as of 21 October 2026).}
+\caption{Stage progress per block (as of 22 October 2026).}
 \label{fig:status}
 \end{figure}
 
@@ -500,17 +520,27 @@ we inherit. The user fixed the scope: all coupling orders $\as^a\aem^b$ with
 $a+b\le3$, and the full $4\times4$ spin matrix with 9 photon components. No
 physics stage has started yet.
 
-\subsection{Open decisions}
+\paragraph{22 October 2026 --- decisions and workflow.}
+The user confirmed the scope and chose the Larin scheme, with the condition that it
+must not conflict with the earlier results; the plan now recomputes the lower
+orders in that scheme and checks them against the reference
+(Section~\ref{sec:gamma5}). The project was isolated from other projects: tools
+will be installed afresh in its own space instead of reusing the earlier
+installations. The agent's workflow, its memory files, and the split between the
+local machine and the cluster were set up (Section~\ref{sec:method}). The calculation starts when
+the user gives the signal.
+
+\subsection{Decisions}
 \label{sec:decisions}
 
 \begin{description}
 \item[D1, QED scope.] Our reading: every coupling order with $1\le a+b\le3$,
 hadronic and lepton side, including electron--quark boxes, and including
 photon-initiated or photon-tagged channels if the process inventory produces
-them. Awaiting confirmation.
-\item[D2, $\gamma_5$ scheme.] Recommended: Larin scheme at $n=3$, with a check
-that reproduces the BMHV reference at $n\le2$ after conversion. Awaiting
-confirmation.
+them. Confirmed by the user.
+\item[D2, $\gamma_5$ scheme.] Larin scheme for all new work, chosen by the user.
+The $n\le2$ results are recomputed in this scheme and must reproduce the BMHV
+reference after both are converted to the final convention.
 \end{description}
 
 %======================================================================

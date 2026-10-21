@@ -1,46 +1,40 @@
-# progress.md — live status (only status record; rule R19)
+# progress.md — live status (only live status record; rule R19)
 
-## 2026-10-21 — Workspace setup and plan
+At session start read **only the Current state block**. The log below is newest first;
+read an entry only when the current state points to it.
 
-**Requested.** Set up the workspace (local, Hoffman2, GitHub), a `notes/` folder with
-LaTeX research notes and PDF, a `rules.md` with all user rules, an RSI-style agent
-workflow, and a plan for polarized SIDIS through `α_s^3` and `α_em^3`.
+## Current state (keep ≤ 25 lines; rewrite, do not append)
 
-**Actions.**
-- Inspected the empty local folder; it sits inside the AI_Assisted_SIDIS git repo.
-- Hoffman2: key login works (`~/.ssh/hoffman2_key`); created
-  `~/polarized_sidis_n3lo/` and `/u/scratch/r/rushil/polarized_sidis_n3lo_work/`.
-  Home quota 49.3/60 GB used; scratch 1289/2000 GB used.
-- Found installed on Hoffman2 scratch: Kira 3.1, Fermat (Ferl7), SubTropica 1.2.10,
-  polymake (from the reference run, `/u/scratch/r/rushil/AI_Assisted_SIDIS/SIDIS_20260907/software/`).
-  Modules: mathematica/13.1, git/2.40.0, python/3.9.6.
-- Installed tectonic 0.17.0 in `~/polarized_sidis_n3lo/.tools/` (archive and binary
-  sha256 match the reference's pinned values).
-- GitHub: the local key `github_sidis_nlo` is a deploy key for the reference repo only;
-  `polarized_sidis_n3lo` is not reachable with it. Generated deploy key
-  `~/.ssh/polarized_sidis_n3lo_deploy` on Hoffman2 (host alias `github-pol-n3lo`).
-- Cloned the reference repo (commit `4b61b363`) to the session scratchpad and read the
-  polarized_SIDIS README and report outline: BMHV γ5, U/X/Y/H 4×4 response, 9 photon
-  components, distributions δ, [1/s23]_+, [ln(s23/B)/s23]_+, regular.
-- Web search: Gopen & Swan writing guide; NNLO polarized SIDIS (qT-integrated:
-  arXiv:2404.08597, 2404.09959); unpolarized SIDIS N3LO via qT subtraction
-  (arXiv:2603.29673, 2602.06364).
-- Wrote rules.md, PLAN.md, README.md, .gitignore, common/ and six channel folders.
+- **Updated:** 2026-10-22
+- **Phase:** workflow setup complete; waiting for the user's start signal (R30).
+- **Running jobs:** none.
+- **Next stage when started:** `common/s01_import_reference` (Block F), then s02, s03.
+- **Open questions to user:** none.
+- **Blockers:** none. Hoffman2 home quota is tight (~10 GB free; kb/cluster.md).
+- **Last accepted stage:** none.
 
-**Questions asked and answers (R8).**
-- QED scope → user: "all corrections"; the exchanged photon is not counted; all
-  diagrams with α_s and α_em to the relevant powers. Recorded as R1/D1:
-  all `α_s^a α_em^b`, `1 ≤ a+b ≤ 3`. Exact reading sent back for confirmation.
-- Spin scope → full 4×4 × 9 photon components (R2).
+## Log
 
-- Wrote notes/notes.tex (9 pages, 7 TikZ/pgfplots figures); built notes/notes.pdf on
-  Hoffman2 with tectonic (exit 0, no undefined references); figures checked visually and fixed.
-- Initialized the git repository on Hoffman2 (`~/polarized_sidis_n3lo`, branch `main`)
-  with the first commit. Push is blocked until the deploy key is added (D3).
-- Saved a memory note for session resume.
+### 2026-10-22 — Workflow set up for RSI operation
+**Requested.** QED reading confirmed; use Larin without conflicting with the NLO results;
+ignore the parent CLAUDE.md and everything outside the local folder; locally only notes,
+rules and agent-workflow files; code/results on Hoffman2 and the repo; organized local
+knowledge files for limited memory; set up the workflow, then wait for the start signal.
+**Actions.** Deploy key verified (push access). rules.md revised (R1, R9, R25 revised;
+R28 Larin consistency, R29 isolation, R30 start signal; Section F flags rules that came
+from the old CLAUDE.md). Wrote WORKFLOW.md (loop, contract template, cluster pattern,
+monitor, gates, sync, notes, self-improvement, anti-drift). PLAN.md v2 (scheme strategy,
+Larin recomputation stage s07 with gate L-G1, renumbered Block L). Created kb/ (index,
+stages, conventions, artifacts, channels, decisions, tools, cluster, literature, results,
+lessons). Added local CLAUDE.md bootstrap. Moved repo files (README, .gitignore, common/,
+channel folders) to Hoffman2 only. Notes updated and rebuilt; repo pushed.
+**Status.** Complete. **Next.** Wait for the start signal.
 
-**Status.** Setup complete except the GitHub push (waiting for the user to add the deploy key).
-No physics stage started.
-
-**Next user-authorized step.** Confirm D1 (QED reading) and D2 (γ5 scheme); add the
-deploy key to GitHub (D3). Then start Block F (common/s01_import_reference).
+### 2026-10-21 — Workspace setup and plan
+**Requested.** Set up local folder, Hoffman2 folder, repo, notes, rules, RSI workflow, plan.
+**Actions.** Hoffman2 folders created; tectonic 0.17.0 installed (sha256 verified); deploy
+key generated; reference repo read (BMHV, U/X/Y/H 4×4, 9 photon components); web search
+(writing guide, NNLO SIDIS literature); rules.md, PLAN.md v1, notes (9 pages, 7 figures)
+written and built; first commit on Hoffman2.
+**Questions.** QED scope (answer → D1); spin scope (full 4×4 × 9, D5).
+**Status.** Complete.

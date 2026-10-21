@@ -1,0 +1,12 @@
+# kb/decisions.md — user decisions and physics/method Q&A
+
+| ID | Date | Question | User answer / decision | Recorded in |
+|---|---|---|---|---|
+| D1 | 2026-10-21, confirmed 2026-10-22 | Which `O(α_em^3)` contributions? | "All corrections"; the exchanged (initial) photon is not counted; all diagrams with α_s and α_em to the relevant powers → all `α_s^a α_em^b`, `1 ≤ a+b ≤ 3`; hadronic side, lepton side, lepton–quark boxes; photon-initiated/-tagged routes if produced | rules R1 |
+| D2 | 2026-10-22 | γ5 scheme at `n = 3` | Larin, and it must not conflict with the previous NLO calculation when combined → recompute `n ≤ 2` in Larin, gate L-G1 against the reference | rules R28, PLAN §3 |
+| D3 | 2026-10-22 | GitHub access | User added the deploy key; push from Hoffman2 works | rules R11 |
+| D4 | 2026-10-21 | Storage on Hoffman2 | Home ~10 GB free of 60 GB; caches on scratch; Git LFS for large results | cluster.md |
+| D5 | 2026-10-21 | Spin content | Full 4×4 (U,X,Y,H) × 9 photon components | rules R2 |
+| D6 | 2026-10-22 | Authority and isolation | Parent CLAUDE.md is outdated, ignore it; ignore everything outside the local folder; locally only notes, rules and agent-workflow files; code/results on Hoffman2 and repo | rules R9, R29 |
+| D7 | 2026-10-22 | Start | Calculation starts only on the user's signal | rules R30 |
+| D8 | 2026-10-22 | Memory/tokens | Keep organized local knowledge files and read only what is relevant | kb/INDEX.md |
