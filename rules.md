@@ -70,6 +70,9 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
     in `/u/scratch/r/rushil/polarized_sidis_n3lo_work`.
   - *GitHub repo* receives the Hoffman2 folder (code, results, notes, workflow files),
     except caches and tools.
+  - Do not fill the local machine (user, 2026-10-21): no local builds, tool tests, downloads,
+    clones or draft code, even in the session scratchpad. Write code directly on Hoffman2;
+    keep the scratchpad empty except for momentary transfer files, deleted right after use.
   - The local workflow files and notes source are edited locally and copied to Hoffman2;
     the local copy is the master for them. Code and results are written and kept only on
     Hoffman2.
@@ -83,6 +86,10 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
 - **R32. Authorship.** (User, 2026-10-21.) Only the user appears as author on GitHub. Commits
   are authored and committed as `Rushil <rushilsaraswat@g.ucla.edu>` and carry **no**
   `Co-Authored-By` or other AI attribution lines.
+- **R33. Never interfere with the user's other work.** (User, 2026-10-21.) Stop or modify only
+  processes, jobs and files this project created, identified by their exact PID/job id/path.
+  Never use pattern-based `pkill`/`killall`/`qdel`, never touch other projects' jobs, sessions
+  or folders. One task at a time: finish it, then move to the next.
 - **R12. Folder layout.** One folder per partonic channel (`Hqq`, `Hqg`, ...) plus
   `common/` for shared stages. Scripts are named `sNN_<name>.<ext>` with a sequential
   two-digit stage number; each script writes its outputs into `sNN_result/`.
@@ -161,6 +168,7 @@ may strike any of them.
 | 2026-10-21 | R9 (revised) vs old R9 | Old R9 made the local folder a mirror of code and results. New R9: locally only rules, workflow files and notes; code and results only on Hoffman2 and in the repo. |
 | 2026-10-21 | R29 (new) vs R19–R27, R7, R8 | The parent CLAUDE.md is ignored. Rules that came from it are kept as own working rules (Section F) and reported to the user, who may strike them. |
 | 2026-10-21 | R32 (new) vs harness default attribution | The default added a `Co-Authored-By: Claude` trailer; the user wants only themselves as author. R32 wins. Existing commits keep the trailer until the user approves a history rewrite (force-push was blocked by the permission system). |
+| 2026-10-21 | R33 (new) | Added after a pattern-based `pkill` also killed SSH connections of the user's Collins session. |
 | 2026-10-21 | R25 (revised) | Local Wolfram Engine use removed (nothing runs locally). |
 | 2026-10-21 | R31 (new) vs R19 | kb/ files could duplicate status; resolved: progress.md stays the only live status, kb/ holds durable ledgers only. |
 | 2026-10-21 | R29 vs plan to reuse Kira/Fermat/SubTropica in another project's scratch folder | Tools are reinstalled in this project's own space. |

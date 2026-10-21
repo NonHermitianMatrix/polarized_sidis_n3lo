@@ -527,13 +527,87 @@ redrawn whenever a stage is accepted.
   xlabel={number of stages}, xmin=0, bar width=9pt,
   legend style={at={(0.98,0.05)},anchor=south east,font=\small},
   enlarge y limits=0.12]
-\addplot[fill=done!70] coordinates {(0,F) (0,R) (0,L) (0,N) (0,T) (0,Q) (0,V)};
-\addplot[fill=gray!30] coordinates {(4,F) (2,R) (3,L) (7,N) (5,T) (3,Q) (3,V)};
+\addplot[fill=done!70] coordinates {(3,F) (0,R) (0,L) (0,N) (0,T) (0,Q) (0,V)};
+\addplot[fill=gray!30] coordinates {(1,F) (2,R) (3,L) (7,N) (5,T) (3,Q) (3,V)};
 \legend{accepted, to do}
 \end{axis}
 \end{tikzpicture}
-\caption{Stage progress per block (as of 22 October 2026).}
+\caption{Stage progress per block (as of 21 October 2026).}
 \label{fig:status}
+\end{figure}
+
+\subsection{Block F: what has been established}
+\label{sec:blockF}
+
+\paragraph{The tools work and agree with each other (stage s02).}
+Every program was installed at a fixed, checksummed version in the project's own
+space on the cluster: FORM~5.0.2 for Dirac and colour algebra, QGRAF~3.6.10 for
+diagrams, Kira~3.1 with Fermat for integral reduction, FeynCalc~10.2.1, and
+SubTropica~1.2.16. Each tool passed its own small test. The most useful test
+compared two independent programs: FORM and FeynCalc computed the same trace of
+eight Dirac matrices in $D$ dimensions, and the two results agree exactly.
+
+\paragraph{The earlier calculation is pinned and intact (stage s01).}
+The reference repository was fixed at one exact version (commit
+\texttt{4b61b363}). Its 314 large result files (6.4\,GB) were downloaded and each
+was checked against the fingerprint (sha256 hash) stored with it. The final
+results of all six channels match the fingerprints the earlier calculation
+recorded when it produced them, and all six reload with their full structure: a
+$4\times4$ spin matrix for each of the 9 photon components. These are the results
+that the Larin-scheme recomputation must reproduce.
+
+\paragraph{Every process is listed (stage s03).}
+QGRAF generated every partonic process $e + i \to e + F$ that can contribute, for
+each coupling order $\as^a\aem^b$ with $a\le3$, $b\le3$. Each diagram carries tags
+that count its powers of $\as$ and $\aem$, and whether more than one photon touches
+the electron line (``lepton side'') or exactly one (``hadron side''). Pairing an
+amplitude with a conjugate amplitude gives one term of the cross section.
+Table~\ref{tab:s03} and Fig.~\ref{fig:s03} show the result. As a check, the
+lowest two QCD orders reproduce exactly the six channels of the earlier
+calculation. The inventory also finds six channels the earlier calculation did
+not need: a tagged antiquark of a different flavour ($H_{q\bar q'}$), an incoming
+photon from the proton ($H_{\gamma q}$, $H_{\gamma g}$, $H_{\gamma\gamma}$), and a
+tagged photon that turns into the hadron ($H_{q\gamma}$, $H_{g\gamma}$). The counts
+still include terms that vanish by colour or charge-conjugation symmetry; later
+stages remove those.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$(a,b)$ & $n$ & hadron-side terms & lepton-side terms & channels \\
+\midrule
+(1,2) & 1 & 4 & -- & 3 \\
+(0,3) & 1 & 4 & 9 & 4 \\
+(2,2) & 2 & 12 & -- & 7 \\
+(1,3) & 2 & 18 & 32 & 10 \\
+(3,2) & 3 & 28 & -- & 7 \\
+(2,3) & 3 & 56 & 95 & 11 \\
+(3,3) & 4 & 117 & 199 & 11 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-section terms found by QGRAF (stage s03), per coupling order. A
+term is one pair (amplitude, conjugate amplitude) with the same particles; it
+can contain many diagrams.}
+\label{tab:s03}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, width=0.8\textwidth, height=5.2cm, bar width=14pt,
+  symbolic x coords={c12,c03,c22,c13,c32,c23,c33}, xtick=data,
+  xticklabels={{(1,2)},{(0,3)},{(2,2)},{(1,3)},{(3,2)},{(2,3)},{(3,3)}},
+  ylabel={number of terms}, ymin=0, legend style={at={(0.02,0.98)},anchor=north west,font=\small}]
+\addplot[fill=new!70] coordinates {(c12,4) (c03,4) (c22,12) (c13,18) (c32,28) (c23,56) (c33,117)};
+\addplot[fill=hard!50] coordinates {(c12,0) (c03,9) (c22,0) (c13,32) (c32,0) (c23,95) (c33,199)};
+\legend{hadron side, lepton side}
+\end{axis}
+\end{tikzpicture}
+\caption{How the number of cross-section terms grows with the coupling order
+(stage s03). The lepton side, where more than one photon touches the electron,
+dominates the terms with an extra photon ($b=3$).}
+\label{fig:s03}
 \end{figure}
 
 \subsection{Log}
@@ -547,7 +621,7 @@ we inherit. The user fixed the scope: all coupling orders $\as^a\aem^b$ with
 $a+b\le3$, and the full $4\times4$ spin matrix with 9 photon components. No
 physics stage has started yet.
 
-\paragraph{22 October 2026 --- decisions and workflow.}
+\paragraph{21 October 2026 --- decisions and workflow.}
 The user confirmed the scope and chose the Larin scheme, with the condition that it
 must not conflict with the earlier results; the plan now recomputes the lower
 orders in that scheme and checks them against the reference
@@ -557,7 +631,13 @@ installations. The agent's workflow, its memory files, and the split between the
 local machine and the cluster were set up (Section~\ref{sec:method}). The calculation starts when
 the user gives the signal.
 
-\paragraph{22 October 2026 --- coupling scope revised.}
+\paragraph{21 October 2026 --- Block F, three stages accepted.}
+Stages s02 (tools), s01 (reference) and s03 (process inventory) passed their
+checks (Section~\ref{sec:blockF}). Running on the cluster needed several fixes, recorded in the
+project's lessons file: the cluster's job shell, its Python version, and how its
+shared file system caches new files.
+
+\paragraph{21 October 2026 --- coupling scope revised.}
 The user chose to count the exchanged photon in the power of $\aem$ and to go up
 to the third power in both couplings. This removed the terms with two or three
 extra photons and added the term $(3,3)$, which needs third-order-type integrals.

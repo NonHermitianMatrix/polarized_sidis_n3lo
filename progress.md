@@ -5,18 +5,26 @@ read an entry only when the current state points to it.
 
 ## Current state (keep ≤ 25 lines; rewrite, do not append)
 
-- **Updated:** 2026-10-21 11:01 PDT
-- **Phase:** STARTED. Block F.
-- **s01_import_reference:** reference clone (with LFS) running detached on login4
-  (`/u/scratch/r/rushil/polarized_sidis_n3lo_work/reference/clone.log`); local wait task b5i17s4bx.
-- **s02_toolchain:** sources fetched + hashed; build/test job **15235317** (4 slots, 2 h) queued;
-  monitor task bn0t97zxp (60 s poll, 100 min stall limit).
-- **Next:** s01 manifest/reload job after clone → s03_process_inventory after s02 passes.
+- **Updated:** 2026-10-21 14:10 PDT
+- **Access:** one ControlMaster connection via nx2 (safe form, WORKFLOW §4).
+- **Last accepted stage:** s02_toolchain (commit 4125997).
+- **s01_import_reference:** job **15237063** (qw; LFS pull + manifest + hash gates + reload;
+  scripts `common/s01_import_reference.{sh,py}`, `s01_reload.wls`); monitor bmmbny0x7.
+- **s03_process_inventory:** job **15237049** (qw, 8 slots); monitor bgcno3tzq.
+- Earlier jobs 15236630, 15236639 failed in < 1 s (stdin job scripts under csh) — fixed pattern.
+- **Next:** accept s01 and s03 → s04_conventions.
 - **Open questions to user:** none.
-- **Blockers:** slot quota 182/200 used by the account's other jobs.
-- **Last accepted stage:** none.
 
 ## Log
+
+### 2026-10-21 — access recovered; s02 accepted; s01/s03 running
+- Lockout: main address and nx1 blocked after many fresh logins; nx2 open. Switched to one
+  ControlMaster connection (Hoffman2 KB). A dropped master caused 3 failed password prompts →
+  all commands now carry key + BatchMode + ControlMaster=auto. Pattern pkill incident (R33).
+- s02 accepted on hard gates; scripts fixed (polymake gate and PolyLogTools load removed).
+- Job shell is csh → first LFS job died ("Illegal variable name"); resubmitted with -S /bin/bash.
+- s03 smoke: 374 QGRAF runs in 8 s; six reference channels found at (1,2),(2,2) hadron side;
+  extra channel Hqqbarprime (to compare with reference Hqqprime in s01).
 
 ### 2026-10-21 — Start; s01_import_reference begun
 - 11:00 s02 sources fetched (9 pinned, sha256 in common/s02_result/sources.sha256); build job 15235317

@@ -31,3 +31,37 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
   it with `setsid nohup … &`, and check processes on that same node. Never delete a directory a
   job may still be writing.
 - 2026-10-21 — Entries were dated one day ahead → take dates from `date`, never infer them.
+- 2026-10-21 — Batch job waited behind the account's own Collins arrays (173–182/200 slots used) →
+  per-user slot quota, not cluster load → **short stages/tests (≤ 8 cores, ≤ 2 h) via `qrsh`**
+  (Hoffman2 policy: interactive sessions start in seconds; 1-core sessions guaranteed); long
+  production via `qsub` with tight `h_rt`/`h_data` (over-requesting delays start and backfill).
+- 2026-10-21 — `math -script` ignores script arguments ($ScriptCommandLine empty) and `Print`
+  writes quoted strings → pass inputs via environment variables; print gate lines with
+  `WriteString["stdout", …]`.
+- 2026-10-21 — FORM 5.0.2 link failed (zstd wrapper needs zlib ≥ 1.2.9; system zlib older) →
+  configure `--without-zstd --without-flint`.
+- 2026-10-21 — SubTropica requires polymake; none on Hoffman2 or conda-forge → pinned
+  `docker://polymake/nightly@sha256:f6ca9ec8…` pulled with Apptainer.
+- 2026-10-21 — `pkill -f "ssh .*hoffman2"` killed SSH connections of the user's separate Collins
+  session (and possibly its remote `continue_grouped_finite.py`) → pattern kills hit other work →
+  **only kill exact PIDs/job ids this project started (R33)**; record PIDs/job ids at launch.
+- 2026-10-21 — SSH to all Hoffman2 login addresses began timing out at TCP connect → most likely a
+  firewall block of this machine's IP after many SSH logins (60 s polling loops, node hops,
+  retries, repeated hung sessions) → **plain one-shot SSH, one connection at a time, ≥ 5 min
+  polling (WORKFLOW §4)**. Also: `cd X && nohup … &` backgrounds the whole list and keeps the
+  session's stdout open → put `nohup` first or wrap the list in `bash -c`.
+- 2026-10-21 — Compiled QGRAF and drafted code in the local scratchpad → user: do not fill local
+  memory → **all builds/tests/drafts on Hoffman2 only (R9)**; scratchpad emptied.
+- 2026-10-21 — ControlMaster dropped; a bare `ssh -o ControlPath=…` fell back to password prompts (3
+  failed logins) → always pass `-i key -o BatchMode=yes -o ControlMaster=auto` with the ControlPath.
+- 2026-10-21 — `qsub -b y bash -lc "…$(…)…"` failed with "Illegal variable name" in 0.7 s → the Grid
+  Engine job shell is csh → `qsub -S /bin/bash` with the job script on stdin.
+- 2026-10-21 — `qsub -S /bin/bash` with the job script on stdin exited 1 in < 1 s (3 jobs wasted); a
+  relative `-o` without `-cwd` wrote to $HOME → **only `qsub -b y -cwd … bash -lc "bash /abs/script.sh"`
+  with absolute log path in an existing directory, no `$` in the command** (WORKFLOW §4).
+- 2026-10-21 — Job started 1 min after `sed -i` replaced its script: "No such file" on the compute
+  node (NFS directory-entry caching of the renamed file) → wait ≥ 2 min after replacing a script before
+  submitting, or edit in place.
+- 2026-10-21 — In batch jobs `module load python/3.9.6` did not take effect (system Python 3.6 ran) and the
+  3.9 binary cannot start without its module library path → **job scripts use `/usr/bin/python3` (3.6)
+  and 3.6-compatible code** (no `capture_output`); verify other module tools inside the job.

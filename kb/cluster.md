@@ -1,6 +1,9 @@
 # kb/cluster.md — Hoffman2 facts and job history
 
 ## Access and paths
+- **Current method (2026-10-21):** persistent ControlMaster via `nx2` on socket
+  `~/.ssh/cm-pol-n3lo.sock` (WORKFLOW §4). The main address and nx1 were locked out after too
+  many fresh logins; Hoffman2 KB 101967339 recommends multiplexing.
 - `ssh -i ~/.ssh/hoffman2_key -o BatchMode=yes rushil@hoffman2.idre.ucla.edu` (never the
   password). Login node hostname seen: `login1`. Scheduler: Grid Engine (`qsub`, `qstat`,
   `qquota`, `myquota`).
@@ -22,6 +25,12 @@
 
 ## Submission pattern
 See WORKFLOW.md §4 (`qsub -b y … bash -lc '…'`, markers, monitor).
+- Hoffman2 policy (Job-scheduling page, read 2026-10-21): 24 h max on shared queues; default h_rt
+  2 h; `highp` (14 d) only for node-contributing groups; interactive `qrsh` ≤ 8 cores/user,
+  starts in 5–10 min or immediately for 1 core; over-requesting time/memory delays start.
+- Fast path used: `qrsh -l h_rt=0:40:00,h_data=6G "bash -lc '…'"` from an ssh session (started
+  within seconds, 2026-10-21).
+- Apptainer: `module load apptainer/1.2.2` (also singularity 3.8.5).
 
 ## Sync
 - Local → Hoffman2 (workflow files, kb, notes source):

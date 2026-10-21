@@ -48,13 +48,28 @@ Consumers: <later stages that read the outputs>
 
 ## 4. Cluster operations (Hoffman2)
 
+- **Access discipline (after the 2026-10-21 lockout; Hoffman2 KB recommends ControlMaster).**
+  One persistent connection per session through `nx2`, on this project's own socket:
+  `ssh -fN -o ControlMaster=yes -o ControlPath=~/.ssh/cm-pol-n3lo.sock -o ControlPersist=10h
+  -o ServerAliveInterval=60 -i ~/.ssh/hoffman2_key rushil@nx2.hoffman2.idre.ucla.edu > /dev/null 2>&1 < /dev/null`
+  then every command uses the full safe form (never without key/BatchMode — a missing master
+  otherwise falls back to password prompts and failed logins):
+  `ssh -i ~/.ssh/hoffman2_key -o BatchMode=yes -o ControlMaster=auto -o ControlPath=~/.ssh/cm-pol-n3lo.sock
+  -o ControlPersist=10h rushil@nx2.hoffman2.idre.ucla.edu 'bash -s' <<'EOF' … EOF` (script on stdin: no quoting).
+  Batch jobs (only proven form): `qsub -b y -cwd -N sNN_x -j y -o <ABSOLUTE log path in an existing
+  dir> -l h_data=…,h_rt=… [-pe shared N] bash -lc "bash /abs/path/common/sNN_x.sh"` — no `$` in the
+  submitted command (job shell is csh); scripts from stdin and `-S` did not run (exit 1 in < 1 s).
+  Never open fresh logins in loops; batch checks into one command; monitors poll at most every
+  5 minutes; no hops between login nodes; no retry loops. Long or network work runs as a `qsub`
+  job (or a single `nohup bash -c '…' > log 2>&1 < /dev/null &` as the *only* command, so the
+  session can close). Never kill, alter or inspect other projects' processes (R33).
+
 - **Sizing.** Read `qquota | grep rushil` before each submission. Use `-pe shared 16`
   per task; arrays for independent pieces (channels, diagram-pair chunks, projections).
   Request realistic `h_rt` (≤ 24 h on shared nodes) and `h_data`. Never oversubscribe:
   15 workers on 16 slots.
-- **Submission without wrapper files (R27).** Submit the stage script directly:
-  `qsub -b y -cwd -N sNN_name -j y -o sNN_result/job.log -pe shared 16 -l h_data=5G,h_rt=12:00:00 bash -lc 'module load mathematica; math -noprompt -script sNN_name.wls'`.
-  Record the job id in progress.md.
+- **Submission without wrapper files (R27).** Submit the stage script directly with the batch-job
+  form above. Record the job id in progress.md.
 - **Progress markers.** Every script prints one-line markers to its log:
   `PROGRESS <k>/<N>`, `GATE <name> PASS|FAIL`, `DONE`, and lets errors reach the log.
 - **Monitor (R21).** At launch, start a local Monitor that every 60–300 s runs

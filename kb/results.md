@@ -10,4 +10,6 @@ source named (R7). Used for cost estimates and re-planning.
 ## This project
 | Date | Stage | Quantity | Value | Source file |
 |---|---|---|---|---|
-| — | — | — | — | none yet |
+| 2026-10-21 | s03 | QGRAF runs / non-empty amplitude classes / coupling terms | 842 / 285 / 574 | common/s03_result/checks.json |
+| 2026-10-21 | s03 | terms per (a,b) hadron+lepton side | (1,2) 4; (0,3) 4+9; (2,2) 12; (1,3) 18+32; (3,2) 28; (2,3) 56+95; (3,3) 117+199 | common/s03_result/summary.md |
+| 2026-10-21 | s01 | reference LFS objects fetched and sha256-verified | 314 objects, 6.38 GB; 8965 files | common/s01_result/checks.json |

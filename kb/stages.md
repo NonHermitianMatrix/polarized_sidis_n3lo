@@ -6,9 +6,9 @@ owning README on Hoffman2.
 
 | Stage | Block | Owner | Status | Result (Hoffman2 path) | Accepted | Consumers |
 |---|---|---|---|---|---|---|
-| s01_import_reference | F | common | running | — | — | s04, s07 |
-| s02_toolchain | F | common | running | — | — | all |
-| s03_process_inventory | F | common | planned | — | — | s04–s16, Q |
+| s01_import_reference | F | common | accepted | common/s01_result/ (manifest.json, checks.json) | 2026-10-21 | s04, s07 |
+| s02_toolchain | F | common | accepted | common/s02_result/summary.json | 2026-10-21 | all |
+| s03_process_inventory | F | common | accepted | common/s03_result/ (terms.json, channels.json) | 2026-10-21 | s04–s16, Q |
 | s04_conventions | F | common | planned | — | — | s07–s16 |
 | s05_rr_rv_families | R | common | planned | — | — | s06, s12, s13 |
 | s06_master_function_class | R | common | planned | — | — | s12, s13 |
