@@ -126,8 +126,8 @@ gets a contract (WORKFLOW.md §3) before coding.
 
 ### Block V — validation and documentation (alongside all blocks)
 - Abelian-limit and colour-factor checks between coupling tags.
-- Unpolarized `UU` checks against the literature (e.g. large-`q_T` ingredients of
-  arXiv:2603.29673, 2602.06364).
+- Numerical checks of `(3,0)` at finite `P_hT`: `UU` vs arXiv:2603.29673/2602.06364 and the
+  helicity entry (incoming H, outgoing U) vs arXiv:2609.13743 (polarized, O(α_s^3), numerical).
 - Small-`q_T` limit at each order vs the TMD-factorization prediction.
 - Notes after every stage (R15).
 

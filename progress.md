@@ -16,6 +16,11 @@ read an entry only when the current state points to it.
 
 ## Log
 
+### 2026-10-22 — Literature: arXiv:2609.13743
+**Requested.** User: up to which order does arXiv:2609.13743 compute? **Action.** Read the paper;
+recorded scope in kb/literature.md; added it as a Block V numerical check in PLAN.md.
+**Status.** Answered. D9 still open.
+
 ### 2026-10-22 — Scope question D9
 **Requested.** User: why are (3,3), (2,3), … not planned; wants their contributions in the final
 cross section. **Action.** Tool-computed bare coupling sizes `α_s^a α_em^b` (python; α_s = 0.1–0.3,
