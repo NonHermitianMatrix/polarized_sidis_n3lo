@@ -1,0 +1,110 @@
+{
+ "head": "4b61b3635f22ed62b51a89075c2873019c6ae421",
+ "n_files": 8965,
+ "lfs_pointers": [],
+ "n_pointers": 0,
+ "s15_hashes_checked": 200,
+ "s15_hash_mismatches": [],
+ "s15_intermediate_entries_not_gated": [
+  {
+   "path": "misc/s05_result/s05_result.wl",
+   "published": true,
+   "match": true
+  },
+  {
+   "path": "misc/s05_result/s05_checks.json",
+   "published": true,
+   "match": true
+  },
+  {
+   "path": "Hgg/s15_scheme_result/s15_checks.json",
+   "published": false,
+   "match": false
+  },
+  {
+   "path": "Hgg/s15_scheme_result/s15_result.wl",
+   "published": false,
+   "match": false
+  },
+  {
+   "path": "Hgq/s15_msbar_scheme_result/s15_result.wl",
+   "published": true,
+   "match": true
+  },
+  {
+   "path": "Hgq/s15_scheme_result/s15_checks.json",
+   "published": false,
+   "match": false
+  },
+  {
+   "path": "Hgq/s15_scheme_result/s15_result.wl",
+   "published": false,
+   "match": false
+  },
+  {
+   "path": "Hqg/s15_msbar_scheme_result/s15_result.wl",
+   "published": true,
+   "match": true
+  },
+  {
+   "path": "Hqg/s15_scheme_result/s15_checks.json",
+   "published": false,
+   "match": false
+  },
+  {
+   "path": "Hqg/s15_scheme_result/s15_result.wl",
+   "published": false,
+   "match": false
+  },
+  {
+   "path": "Hqq/s15_scheme_result/s15_result.wl",
+   "published": true,
+   "match": true
+  },
+  {
+   "path": "Hqq/s15_scheme_result/s15_checks.json",
+   "published": false,
+   "match": false
+  },
+  {
+   "path": "Hqq/s15_scheme_result/s15_result.wl",
+   "published": true,
+   "match": false
+  },
+  {
+   "path": "Hqqbar/s15_scheme_result/s15_result.wl",
+   "published": true,
+   "match": true
+  },
+  {
+   "path": "Hqqbar/s15_scheme_result/s15_checks.json",
+   "published": false,
+   "match": false
+  },
+  {
+   "path": "Hqqbar/s15_scheme_result/s15_result.wl",
+   "published": true,
+   "match": false
+  },
+  {
+   "path": "Hqqprime/s15_scheme_result/s15_result.wl",
+   "published": true,
+   "match": true
+  },
+  {
+   "path": "Hqqprime/s15_scheme_result/s15_checks.json",
+   "published": false,
+   "match": false
+  },
+  {
+   "path": "Hqqprime/s15_scheme_result/s15_result.wl",
+   "published": true,
+   "match": false
+  }
+ ],
+ "gates": {
+  "head_pinned": true,
+  "no_lfs_pointers": true,
+  "s15_hashes_match": true
+ }
+}

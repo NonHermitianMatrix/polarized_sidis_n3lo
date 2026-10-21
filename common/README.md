@@ -8,7 +8,7 @@ See [../PLAN.md](../PLAN.md) Section 5 for the stage map.
 
 | Stage | Contract | Result | Status |
 |---|---|---|---|
-| s01_import_reference | below | s01_result/ | running |
+| s01_import_reference | below | s01_result/ | accepted 2026-10-21 |
 | s02_toolchain | below | s02_result/ (summary.json) | accepted 2026-10-21 |
 | s03_process_inventory | below | s03_result/ | accepted 2026-10-21 |
 
@@ -43,3 +43,13 @@ Caveats: counts include diagrams/interferences that vanish by colour or Furry sy
 for photon-initiated/-tagged channels b counts partonic couplings only (the photon PDF/FF is an input).
 Outputs: amplitudes.json, terms.json (per term: a, b, initial, final, loops, side, ndiag, channels), channels.json,
 checks.json, summary.md. Consumers: s04 (bases for new external states), s05, s07-s16, Block T, Block Q.
+
+### s01_import_reference — result (accepted 2026-10-21, job 15237655)
+Reference checkout: /u/scratch/r/rushil/polarized_sidis_n3lo_work/reference/ref_sparse (sparse: polarized_SIDIS only),
+HEAD 4b61b363. LFS objects fetched by s01_lfs_fetch.py through the GitHub LFS batch API (git lfs pull hung on the
+partial clone): 314 objects, 6.38 GB, each verified against its sha256 oid. Manifest: s01_result/manifest.json
+(8965 files, sha256 + size). Gates: head_pinned, no_lfs_pointers, s15_hashes_match (200 published s15_result/ hashes
+from the s15_execution.json records; 19 intermediate entries such as s15_scheme_result/ are listed in checks.json and
+not gated, most are not published), reload_all (all six channels: keys present, NLOResponse 9x4x4) -> PASS.
+Caveat for consumers: Get[] of the s15 results prints Power::infy (1/0) messages; locate the affected entries
+(likely the separate t=-s boundary branch) before using them (s04/s07).
