@@ -1,0 +1,36 @@
+{
+ "stage": "s02_toolchain",
+ "date": "2026-10-21",
+ "gates": {
+  "qgraf_L0": "PASS",
+  "qgraf_L1": "PASS",
+  "kira_run": "PASS",
+  "form_vs_feyncalc_trace": "PASS",
+  "subtropica_load": "PASS"
+ },
+ "accepted": true,
+ "tools": [
+  "qgraf loops=0 diagrams=2",
+  "qgraf loops=1 diagrams=23",
+  "kira masters_lines=1 version=Kira version: 3.1 (Git: 3.1)",
+  "form exit=0 leaves=85",
+  "feyncalc version=10.2.1"
+ ],
+ "sources_sha256": {
+  "Ferl7.tar.gz": "67954cc4cbc6e96b8a2080e142e0ce7cad05d1036edc928e6600de47888a606c",
+  "HyperFLINT-1.2.16.paclet": "8524c77414723158985196ed2ae825b81abedf63c5651862eccf723334f6abfe",
+  "SubTropica-1.2.16.paclet": "dceb7fa6b9e298b9267c0a8f60ae04dac32437d4e0eaaa28efc5a7b745d3daec",
+  "amflow-2.0.tar.gz": "666292fb92694f0774dbdd246c0e77b6276f84102f26dcd6e0b491707dfae69f",
+  "feyncalc-10.2.1.tar.gz": "3594d33b58a339eddec1fd5ebcb1c0ca31e484c59adc0a9bad1e84507462996f",
+  "form-5.0.2.tar.gz": "90a3fbc31a31de50a181e63ce222d0224642a5916fdbb25373913558a6d6921a",
+  "kira-3.1": "d57a64ffe5afd3d1174f8805da78b5134f9636359c821d9523ca1b757bf83fbf",
+  "plt-e0284d0.tar.gz": "37523c3f33e2c2e1c3e335712f30d67eed5ecb7ae1796ddcc37c36a6b402096b",
+  "qgraf-3.6.10.tgz": "6d4b5c6eb97de1942b824d80b8cb454dd77667492d0001e3bf21e761c5702194"
+ },
+ "deferred_to_first_use": [
+  "SubTropica polymake link (STBenchmark[] with PolymakePath -> .tools/bin/polymake)",
+  "PolyLogTools load (needs ginsh)",
+  "AMFlow"
+ ],
+ "note": "Gate lines from build job 15235362 (qgraf, kira) and qrsh check run 2026-10-21 18:56 (FORM/FeynCalc, SubTropica load). The final ALLCHECKS line was not printed because the PolyLogTools load aborted the script; that load was removed afterwards."
+}

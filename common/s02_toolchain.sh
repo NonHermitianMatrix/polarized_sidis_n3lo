@@ -84,11 +84,17 @@ build() {
   m=$(find results -name masters -exec cat {} \; 2>/dev/null | grep -c . || true)
   echo "TOOL kira masters_lines=$m version=$(kira --version 2>&1 | head -1)" >> "$RES/check.log"
   cp kira.log "$RES/kira_test.log"
-  # FORM / FeynCalc / SubTropica / PolyLogTools / AMFlow
-  cd "$ROOT/common" && math -noprompt -script s02_toolchain_check.wls "$T" "$SRC" >> "$RES/check.log" 2>&1 || true
-  grep -E "^GATE|^TOOL" "$RES/check.log" || true
   rm -rf "$B"
-  if grep -q "^GATE .* FAIL" "$RES/check.log" || ! grep -q "^ALLCHECKS PASS" "$RES/check.log"; then echo "S02 FAILED"; exit 1; fi
+  check
+}
+
+check() {  # Wolfram-side checks; rerunnable alone: bash common/s02_toolchain.sh check
+  module load mathematica 2>/dev/null || true
+  export PATH=$T/bin:$T/form/bin:$PATH FERMATPATH=$T/Ferl7/fer64
+  export MATHEMATICA_USERBASE=$T/wolfram_userbase S02_TOOLS=$T S02_SRC=$SRC
+  cd "$ROOT/common" && math -noprompt -script s02_toolchain_check.wls > "$RES/check_wolfram.log" 2>&1 || true
+  cat "$RES/check.log" "$RES/check_wolfram.log" | grep -E "^GATE|^TOOL|^ALLCHECKS" || true
+  if cat "$RES/check.log" "$RES/check_wolfram.log" | grep -q "^GATE .* FAIL" || ! grep -q "^ALLCHECKS PASS" "$RES/check_wolfram.log"; then echo "S02 FAILED"; exit 1; fi
   echo "PROGRESS 5/5 checks done"; echo DONE
 }
 

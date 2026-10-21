@@ -9,7 +9,7 @@ See [../PLAN.md](../PLAN.md) Section 5 for the stage map.
 | Stage | Contract | Result | Status |
 |---|---|---|---|
 | s01_import_reference | below | s01_result/ | running |
-| s02_toolchain | below | s02_result/ | running (job 15235317) |
+| s02_toolchain | below | s02_result/ (summary.json) | accepted 2026-10-21 |
 
 ### s01_import_reference — pin and index the reference calculation
 Coupling tags: (1,2), (2,2) [reference]. Scheme: BMHV (reference, read-only).

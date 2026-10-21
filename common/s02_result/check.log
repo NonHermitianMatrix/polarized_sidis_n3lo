@@ -1,0 +1,41 @@
+TOOL qgraf loops=0 diagrams=2
+GATE qgraf_L0 PASS
+TOOL qgraf loops=1 diagrams=23
+GATE qgraf_L1 PASS
+GATE kira_run PASS
+TOOL kira masters_lines=1 version=Kira version: 3.1 (Git: 3.1)
+
+Rest::norest: Cannot take Rest of expression {} with length zero.
+
+Part::take: Cannot take positions 1 through 2 in Rest[{}].
+
+Set::shape: Lists {tdir, sdir} and Rest[{}][[1 ;; 2]] are not the same shape.
+
+RunProcess::invsys1: {FileNameJoin[{tdir, form, bin, form}], -q, t.frm} is not a valid command specification.
+
+StringReplace::strse: String or list of strings expected at position 1 in StringReplace[$Failed[StandardOutput], { ->  , \ -> }].
+
+
+StringCases::strse: String or list of strings expected at position 1 in StringCases[StringReplace[$Failed[StandardOutput], { ->  , \ -> }], T =~~Shortest[x__]~~; :> x].
+
+
+StringReplace::strse: String or list of strings expected at position 1 in StringReplace[StringReplace[$Failed[StandardOutput], { ->  , \ -> }], RegularExpression[([pqrs])\.([pqrs])] -> sp[$1,$2]].
+
+
+ToExpression::notstrbox: StringReplace[StringReplace[$Failed[StandardOutput], { ->  , \ -> }], RegularExpression[([pqrs])\.([pqrs])] -> sp[$1,$2]] is not a string or a box. ToExpression can only interpret strings or boxes as Wolfram Language input.
+
+"TOOL form exit="$Failed["ExitCode"]" leaves="1
+"TOOL feyncalc version=""10.2.1"
+"GATE ""form_vs_feyncalc_trace"" FAIL"
+"TOOL subtropica paclet=""FAILED"
+"GATE ""subtropica_load"" FAIL"
+"TOOL hyperflint paclet=""FAILED (optional)"
+"(****** PolyLogTools ""1.4"" ******)"
+"    Authors: Claude Duhr, Falko Dulat"
+"    Email: cduhr@uni-bonn.de"
+"    PolyLogTools uses the implementation of the PSLQ algorithm by P. Bertok (http://library.wolfram.com/infocenter/MathSource/4263/)"
+/bin/ginsh
+"TOOL polylogtools load="False
+"TOOL amflow files="True
+"TOOL mathematica version=""13.1.0 for Linux x86 (64-bit) (June 16, 2022)"
+"ALLCHECKS FAIL"

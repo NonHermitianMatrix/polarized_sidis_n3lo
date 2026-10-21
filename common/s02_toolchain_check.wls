@@ -1,8 +1,9 @@
 (* s02_toolchain_check: tool self-tests and the FORM-vs-FeynCalc cross-check.
    Args: tools dir, sources dir. Prints GATE/TOOL lines; ALLCHECKS PASS when hard gates pass. *)
 $HistoryLength = 0;
-{tdir, sdir} = Rest[$ScriptCommandLine][[;; 2]];
-gate[name_, ok_] := (Print["GATE ", name, If[TrueQ[ok], " PASS", " FAIL"]]; TrueQ[ok]);
+tdir = Environment["S02_TOOLS"]; sdir = Environment["S02_SRC"];
+pr[x__] := WriteString["stdout", StringJoin[ToString /@ {x}], "\n"];
+gate[name_, ok_] := (pr["GATE ", name, If[TrueQ[ok], " PASS", " FAIL"]]; TrueQ[ok]);
 hard = {};
 
 (* FORM: D-dimensional trace, read back into Mathematica *)
@@ -14,7 +15,7 @@ formOut = RunProcess[{FileNameJoin[{tdir, "form", "bin", "form"}], "-q", "t.frm"
 formStr = First[StringCases[StringReplace[formOut["StandardOutput"], {"\n" -> " ", "\\" -> ""}],
    "T =" ~~ Shortest[x__] ~~ ";" :> x], "$Failed"];
 formExpr = ToExpression[StringReplace[formStr, RegularExpression["([pqrs])\\.([pqrs])"] -> "sp[$1,$2]"]];
-Print["TOOL form exit=", formOut["ExitCode"], " leaves=", LeafCount[formExpr]];
+pr["TOOL form exit=", formOut["ExitCode"], " leaves=", LeafCount[formExpr]];
 
 (* FeynCalc: same trace *)
 $FeynCalcStartupMessages = False;
@@ -22,7 +23,7 @@ Needs["FeynCalc`"];
 fc = DiracTrace[GAD[mu].GSD[p].GAD[nu].GSD[q].GAD[mu].GSD[r].GAD[nu].GSD[s], DiracTraceEvaluate -> True] // Contract // Expand;
 fcExpr = fc /. Pair[Momentum[a_, D], Momentum[b_, D]] :> sp @@ Sort[{a, b}] /. sp[a_, b_] :> sp @@ Sort[{a, b}];
 formExpr = formExpr /. sp[a_, b_] :> sp @@ Sort[{a, b}];
-Print["TOOL feyncalc version=", $FeynCalcVersion];
+pr["TOOL feyncalc version=", $FeynCalcVersion];
 AppendTo[hard, gate["form_vs_feyncalc_trace", formOut["ExitCode"] === 0 && FreeQ[formExpr, $Failed] &&
    Simplify[Expand[formExpr - fcExpr]] === 0 && !FreeQ[formExpr, D]]];
 
@@ -30,15 +31,16 @@ AppendTo[hard, gate["form_vs_feyncalc_trace", formOut["ExitCode"] === 0 && FreeQ
 st = Quiet@Check[PacletInstall[File[FileNameJoin[{sdir, "SubTropica-1.2.16.paclet"}]], ForceVersionInstall -> True], $Failed];
 Quiet@Check[Needs["SubTropica`"], $Failed];
 stOK = MemberQ[$Packages, "SubTropica`"];
-Print["TOOL subtropica paclet=", If[st === $Failed, "FAILED", st["Version"]]];
+pr["TOOL subtropica paclet=", If[st === $Failed, "FAILED", st["Version"]]];
 AppendTo[hard, gate["subtropica_load", stOK]];
 hf = Quiet@Check[PacletInstall[File[FileNameJoin[{sdir, "HyperFLINT-1.2.16.paclet"}]], ForceVersionInstall -> True], $Failed];
-Print["TOOL hyperflint paclet=", If[hf === $Failed, "FAILED (optional)", hf["Version"]]];
+pr["TOOL hyperflint paclet=", If[hf === $Failed, "FAILED (optional)", hf["Version"]]];
 
 (* PolyLogTools and AMFlow: reported, not yet blocking (needed from Block R) *)
-plt = Quiet@Check[Needs["PolyLogTools`"]; MemberQ[$Packages, "PolyLogTools`"], False];
-Print["TOOL polylogtools load=", plt];
+(* PolyLogTools aborts the script when ginsh is absent; validated at first use (Block R) *)
+plt = FileExistsQ[FileNameJoin[{$UserBaseDirectory, "Applications", "PolyLogTools"}]];
+pr["TOOL polylogtools files=", plt];
 amf = FileExistsQ[FileNameJoin[{$UserBaseDirectory, "Applications", "amflow", "AMFlow.m"}]];
-Print["TOOL amflow files=", amf];
-Print["TOOL mathematica version=", $Version];
-If[And @@ hard, Print["ALLCHECKS PASS"], Print["ALLCHECKS FAIL"]];
+pr["TOOL amflow files=", amf];
+pr["TOOL mathematica version=", $Version];
+If[And @@ hard, pr["ALLCHECKS PASS"], pr["ALLCHECKS FAIL"]];
