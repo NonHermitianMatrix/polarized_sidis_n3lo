@@ -9,11 +9,19 @@ read an entry only when the current state points to it.
 - **Phase:** workflow setup complete; waiting for the user's start signal (R30).
 - **Running jobs:** none.
 - **Next stage when started:** `common/s01_import_reference` (Block F), then s02, s03.
-- **Open questions to user:** none.
+- **Open questions to user:** D9 — user asks for (3,3), (2,3)… (each of a, b up to 3). Feasibility
+  and power-counting answer sent; waiting for the user's choice. Plan unchanged until then.
 - **Blockers:** none. Hoffman2 home quota is tight (~10 GB free; kb/cluster.md).
 - **Last accepted stage:** none.
 
 ## Log
+
+### 2026-10-22 — Scope question D9
+**Requested.** User: why are (3,3), (2,3), … not planned; wants their contributions in the final
+cross section. **Action.** Tool-computed bare coupling sizes `α_s^a α_em^b` (python; α_s = 0.1–0.3,
+α_em = 1/137.036): (3,3) ~ 4e-10 to 1e-8 vs omitted α_s^4 ~ 1e-4 to 8e-3. Explained that
+a+b = 4–6 means N3LO–N5LO-type corrections (up to five-loop 2→2 and 2→7 trees), beyond any
+known method; offered options. **Status.** Waiting for the user's choice.
 
 ### 2026-10-22 — Workflow set up for RSI operation
 **Requested.** QED reading confirmed; use Larin without conflicting with the NLO results;

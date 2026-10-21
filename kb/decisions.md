@@ -10,3 +10,4 @@
 | D6 | 2026-10-22 | Authority and isolation | Parent CLAUDE.md is outdated, ignore it; ignore everything outside the local folder; locally only notes, rules and agent-workflow files; code/results on Hoffman2 and repo | rules R9, R29 |
 | D7 | 2026-10-22 | Start | Calculation starts only on the user's signal | rules R30 |
 | D8 | 2026-10-22 | Memory/tokens | Keep organized local knowledge files and read only what is relevant | kb/INDEX.md |
+| D9 | 2026-10-22 | User asks for all a ≤ 3 and b ≤ 3, incl. (3,3), (2,3), in the final cross section | Pending: feasibility/power-counting answer given (progress.md 2026-10-22); options offered | — |
