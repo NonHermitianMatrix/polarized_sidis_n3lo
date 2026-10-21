@@ -10,12 +10,13 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
 
 ## A. Project goal and scope
 
-- **R1. Goal.** Compute polarized large-transverse-momentum SIDIS through the third
-  combined order in the couplings: every contribution of order `α_s^a α_em^b` with
-  `1 ≤ a+b ≤ 3`. The two powers of `α_em` carried by the exchanged (initial) virtual photon
-  are **not** counted. All corrections and all diagrams for these powers are in scope:
-  hadronic-side QED, lepton-side QED, lepton–quark boxes, and photon-initiated or
-  photon-tagged channels if the process inventory produces them. (User, confirmed 2026-10-22.)
+- **R1. Goal.** (Revised 2026-10-22.) Compute polarized large-transverse-momentum SIDIS
+  for every cross-section term `α_s^a α_em^b` with `a ≤ 3` and `b ≤ 3`, where `b` **includes**
+  the two powers of `α_em` from the exchanged photon. The scope is therefore
+  (1,2), (2,2), (3,2), (0,3), (1,3), (2,3), (3,3) [(0,2) has no large-`q_T` term]. All
+  diagrams for these powers are in scope: hadronic-side QED, lepton-side QED, lepton–quark
+  boxes, and photon-initiated or photon-tagged channels if the process inventory produces
+  them. All these contributions enter the final cross section.
 - **R2. Spin content.** Keep the full 4×4 spin response of the reference (incoming
   U,X,Y,H × tagged outgoing U,X,Y,H) and all 9 photon components. (User, 2026-10-21.)
 - **R3. Symbolic results.** The final partonic F hats are exact symbolic expressions with
@@ -152,6 +153,7 @@ may strike any of them.
 | 2026-10-21 | R9 vs parent CLAUDE.md §3 | CLAUDE.md put task files in `scripts/`; the user put this project in `polarized_sidis_n3lo/`. User wins. |
 | 2026-10-21 | R5 vs old memory note "FeynArts banned" | The user allows any tool. R5 wins. |
 | 2026-10-22 | R1 | QED reading confirmed by the user; "awaiting confirmation" removed. |
+| 2026-10-22 | R1 (revised) vs old R1 | Old: `1 ≤ a+b ≤ 3` with the exchanged photon not counted. New (user): `a ≤ 3`, `b ≤ 3` with the exchange counted in `b`. Drops two/three-extra-photon terms; adds (3,3), which needs N3LO-type integrals (Block T). |
 | 2026-10-22 | R28 (new) vs R4 | Larin replaces BMHV for new work; R28 adds the no-mixing rules and the consistency gate against the reference. |
 | 2026-10-22 | R9 (revised) vs old R9 | Old R9 made the local folder a mirror of code and results. New R9: locally only rules, workflow files and notes; code and results only on Hoffman2 and in the repo. |
 | 2026-10-22 | R29 (new) vs R19–R27, R7, R8 | The parent CLAUDE.md is ignored. Rules that came from it are kept as own working rules (Section F) and reported to the user, who may strike them. |

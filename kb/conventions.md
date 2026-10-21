@@ -4,8 +4,10 @@ Every entry cites its source. `[inherited, verify in sNN]` = read from the refer
 documentation, not yet checked by a tool run in this project.
 
 ## Order counting
-- `n = a + b` for `α_s^a α_em^b`; the exchanged photon's `α_em^2` is not counted.
-  `n = 1, 2, 3` in scope. (decisions.md D1)
+- Cross-section terms `α_s^a α_em^b`; `b` **counts** the exchanged photon (Born exchange
+  = `α_em^2`). Scope `a ≤ 3`, `b ≤ 3` (decisions.md D9).
+- Difficulty level `n = a + b − 2` = couplings beyond the exchange (≈ loops + extra
+  emissions): n=1 (1,2),(0,3); n=2 (2,2),(1,3); n=3 (3,2),(2,3); n=4 (3,3).
 - Reference naming: "LO" = `O(α_s)`, "NLO" = `O(α_s^2)` at large `q_T`. (reference README)
 
 ## Channels and labels

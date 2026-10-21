@@ -21,5 +21,10 @@ owning README on Hoffman2.
 | s13_rr | N | channels | planned | — | — | s15 |
 | s14_collinear_n3 | N | common/channels | planned | — | — | s15 |
 | s15_assemble_n3 | N | channels | planned | — | — | s16 |
-| s16_final_fhats | N | channels | planned | — | — | Q, V |
+| s16_final_fhats_n3 | N | channels | planned | — | — | T, Q, V |
+| s17_families_n4 | T | common | planned | — | — | s18–s21 |
+| s18_amplitudes_n4 | T | common/channels | planned | — | — | s19 |
+| s19_integrate_n4 | T | channels | planned | — | — | s21 |
+| s20_collinear_n4 | T | common/channels | planned | — | — | s21 |
+| s21_assemble_n4 | T | channels | planned | — | — | Q3, V |
 | Q1–Q3 | Q | common/channels | planned | — | — | V |

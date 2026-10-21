@@ -159,14 +159,22 @@ entry UU is the familiar unpolarized result.
 
 Perturbation theory organizes the answer by powers of the couplings: the strong
 coupling $\as\approx0.1$--$0.3$ and the electromagnetic coupling
-$\aem\approx1/137$. The exchanged photon always contributes a factor $\aem^2$ to
-the rate; following the user's convention, we do \emph{not} count it. A large-$q_T$
-hadron needs at least one extra emission, so the first nonzero order is $n=1$.
-Every term of the rate then carries
+$\aem\approx1/137$. We count every coupling, including the two vertices of the
+exchanged photon, which together give a factor $\aem^2$. Every term of the rate
+then has the form
 \begin{equation}
-\aem^2\times \as^{a}\,\aem^{b}, \qquad n=a+b=1,2,3 .
+\as^{a}\,\aem^{b}, \qquad a\le3,\quad b\le3 .
 \end{equation}
-Table~\ref{tab:orders} and Fig.~\ref{fig:orders} show which pieces exist and which are new.
+Because the exchange alone gives $b=2$, the value $b=2$ means ``no extra
+photon'', and $b=3$ means ``one extra photon'', either emitted or inside a loop.
+A hadron at large $q_T$ needs at least one emission beyond the exchange, so the
+term $(a,b)=(0,2)$ does not contribute.
+
+A useful measure of difficulty is the number of couplings beyond the exchange,
+$n=a+b-2$. It counts loops plus extra emitted particles. Terms with the same $n$
+share the same kinds of integrals, because a photon and a gluon are both massless.
+Table~\ref{tab:orders} and Fig.~\ref{fig:orders} show which pieces exist and which
+are new.
 
 \begin{table}[h]
 \centering
@@ -174,16 +182,19 @@ Table~\ref{tab:orders} and Fig.~\ref{fig:orders} show which pieces exist and whi
 \toprule
 $n$ & $(a,b)$ & content & status \\
 \midrule
-1 & (1,0) & QCD leading order (gluon or quark recoil) & done in reference \\
-1 & (0,1) & photon recoil: $\gamma^* q \to q\,\gamma$ & new \\
-2 & (2,0) & QCD next-to-leading order & done in reference \\
-2 & (1,1), (0,2) & mixed QCD$\times$QED and pure QED & new \\
-3 & (3,0) & QCD next-to-next-to-leading order & new, hardest \\
-3 & (2,1), (1,2), (0,3) & mixed and pure QED at third order & new \\
+1 & (1,2) & QCD leading order (gluon or quark recoil) & reference; redo in Larin \\
+1 & (0,3) & photon recoil: $\gamma^* q \to q\,\gamma$ & new \\
+2 & (2,2) & QCD next-to-leading order & reference; redo in Larin \\
+2 & (1,3) & one gluon and one extra photon & new \\
+3 & (3,2) & QCD next-to-next-to-leading order & new, hard \\
+3 & (2,3) & two gluons and one extra photon & new, hard \\
+4 & (3,3) & three gluons and one extra photon & new, hardest \\
 \bottomrule
 \end{tabular}
-\caption{All coupling orders in the project. $a$ counts powers of $\as$ and
-$b$ counts powers of $\aem$ beyond the exchanged photon.}
+\caption{All coupling orders in the project. $a$ counts powers of $\as$; $b$
+counts powers of $\aem$, including the exchanged photon. ``Gluons'' and
+``photons'' here mean powers of the coupling, carried either by emitted particles
+or by loops.}
 \label{tab:orders}
 \end{table}
 
@@ -191,21 +202,26 @@ $b$ counts powers of $\aem$ beyond the exchanged photon.}
 \centering
 \begin{tikzpicture}[scale=1.25]
   \draw[->] (0,0) -- (4.2,0) node[right]{$a$ (powers of $\as$)};
-  \draw[->] (0,0) -- (0,4.2) node[above]{$b$ (powers of $\aem$)};
-  \foreach \i in {0,1,2,3} { \node[below] at (\i+0.5,0) {\i}; \node[left] at (0,\i+0.5) {\i}; }
-  \foreach \a/\b/\c in {1/0/done,2/0/done,0/1/new,1/1/new,0/2/new,3/0/hard,2/1/new,1/2/new,0/3/new}
+  \draw[->] (0,0) -- (0,2.4) node[above]{$b$ (powers of $\aem$)};
+  \foreach \i in {0,1,2,3} { \node[below] at (\i+0.5,0) {\i}; }
+  \node[left] at (0,0.5) {2}; \node[left] at (0,1.5) {3};
+  \fill[gray!20] (0.08,0.08) rectangle (0.92,0.92);
+  \node[font=\scriptsize,align=center] at (0.5,0.5) {no large\\$q_T$};
+  \foreach \a/\b/\c in {1/0/done,2/0/done,0/1/new,1/1/new,3/0/hard,2/1/hard,3/1/hard}
     { \fill[\c!70] (\a+0.08,\b+0.08) rectangle (\a+0.92,\b+0.92); }
-  \foreach \a/\b in {1/0,2/0,0/1,1/1,0/2,3/0,2/1,1/2,0/3}
+  \draw[line width=1.5pt,hard!60!black] (3.08,1.08) rectangle (3.92,1.92);
+  \foreach \a/\b in {1/0,2/0,0/1,1/1,3/0,2/1,3/1}
     { \pgfmathtruncatemacro{\n}{\a+\b} \node[white,font=\small\bfseries] at (\a+0.5,\b+0.5) {$n{=}\n$}; }
-  \begin{scope}[xshift=5.1cm,yshift=2.4cm,font=\small]
-    \fill[done!70] (0,1.0) rectangle (0.3,1.3); \node[right] at (0.35,1.15) {done (reference)};
+  \begin{scope}[xshift=5.1cm,yshift=0.4cm,font=\small]
+    \fill[done!70] (0,1.0) rectangle (0.3,1.3); \node[right] at (0.35,1.15) {in reference (redo in Larin)};
     \fill[new!70] (0,0.5) rectangle (0.3,0.8); \node[right] at (0.35,0.65) {new};
-    \fill[hard!70] (0,0.0) rectangle (0.3,0.3); \node[right] at (0.35,0.15) {new, hardest};
+    \fill[hard!70] (0,0.0) rectangle (0.3,0.3); \node[right] at (0.35,0.15) {new, hard (outlined: hardest)};
   \end{scope}
 \end{tikzpicture}
-\caption{The grid of coupling orders. Each filled square is one coupling order
-$\as^a\aem^b$ that must be computed for every channel, spin entry and photon
-component.}
+\caption{The grid of coupling orders $\as^a\aem^b$. The bottom row ($b=2$) has
+only the exchanged photon; the top row ($b=3$) has one extra photon. Each filled
+square must be computed for every channel, spin entry and photon component; $n$
+is the number of couplings beyond the exchange.}
 \label{fig:orders}
 \end{figure}
 
@@ -234,8 +250,11 @@ $\as^2$~\cite{bonino2024,goyal2024}; it sums over all $q_T$, so it does not give
 our large-$q_T$ coefficients. For unpolarized SIDIS, recent work reached even
 higher orders with a numerical subtraction method~\cite{gao2026,dong2026}; its
 large-$q_T$ ingredient can serve as a numerical check of our unpolarized (UU)
-entries. As far as we know, no symbolic polarized large-$q_T$ result at
-$n=3$ exists.
+entries. The same group recently computed the polarized large-$q_T$ term
+$(3,2)$ numerically~\cite{dong2026pol}, for longitudinal (helicity) spin only and
+for an unpolarized detected hadron. It provides a direct check of one spin entry
+of our $(3,2)$ result. As far as we know, no symbolic polarized large-$q_T$ result
+at $n=3$ exists, and no result of any kind at $(2,3)$ or $(3,3)$.
 
 %======================================================================
 \section{How the calculation works}
@@ -253,7 +272,10 @@ loops, or one loop on each side of the squared amplitude.
 \item \textbf{RR (double real).} Four final partons, no loops.
 \end{itemize}
 Only the tagged parton is measured. The other final partons are integrated
-over all their allowed momenta, the \emph{phase space}.
+over all their allowed momenta, the \emph{phase space}. The term $(3,3)$ has
+$n=4$ and therefore four kinds of pieces: three loops (VVV), two loops and one
+extra parton (RVV), one loop and two extra partons (RRV), and three extra
+partons (RRR).
 
 \begin{figure}[h]
 \centering
@@ -452,11 +474,12 @@ are before the expensive amplitude work begins. Cheap new pieces at $n\le2$
 \node[stage,fill=done!15] (F) {Block F\\foundations};
 \node[stage,fill=hard!15,right=of F] (R) {Block R\\feasibility of\\RR/RV masters};
 \node[stage,fill=new!15,right=of R] (L) {Block L\\$n\le2$ in Larin,\\new $n\le2$ pieces};
-\node[stage,fill=hard!15,below=of L] (N) {Block N\\$n=3$: VV, RV, RR,\\collinear, assembly};
-\node[stage,fill=new!15,left=of N] (Q) {Block Q\\lepton-side QED};
+\node[stage,fill=hard!15,right=of L] (N) {Block N\\$(3,2)$, $(2,3)$:\\VV, RV, RR};
+\node[stage,fill=hard!30,below=of N] (T) {Block T\\$(3,3)$: VVV, RVV,\\RRV, RRR};
+\node[stage,fill=new!15,left=of T] (Q) {Block Q\\lepton-side QED};
 \node[stage,fill=gray!15,left=of Q] (V) {Block V\\validation,\\notes};
 \draw[-Stealth] (F)--(R); \draw[-Stealth] (R)--(L); \draw[-Stealth] (L)--(N);
-\draw[-Stealth] (N)--(Q); \draw[-Stealth,dashed] (V)--(Q);
+\draw[-Stealth] (N)--(T); \draw[-Stealth] (T)--(Q); \draw[-Stealth,dashed] (V)--(Q);
 \end{tikzpicture}
 \caption{Stage blocks. Block V (validation and notes) runs alongside all others.
 The order can change if a block reveals a problem.}
@@ -471,15 +494,19 @@ leptons in the final state.
 \item[Block R (feasibility).] Define the RR and RV integral families, reduce
 them with Kira, and find their differential equations. The outcome decides the
 cost of the project, and the plan is re-estimated afterwards.
-\item[Block L (cheap new pieces).] Photon-recoil LO $(0,1)$, mixed and pure QED
-at $n=2$ on the hadronic side, and the $n\le2$ QCD results recomputed in the
+\item[Block L (cheap new pieces).] Photon recoil $(0,3)$, the mixed term $(1,3)$
+on the hadronic side, and the $n\le2$ QCD results recomputed in the
 Larin scheme and to higher powers of $\eps$, which the $n=3$ subtractions need.
 The recomputed results must reproduce the reference.
-\item[Block N ($n=3$).] Amplitudes for all coupling tags; double virtual,
-real--virtual and double real pieces; collinear counterterms; assembly with pole
-cancellation; final symbolic F hats.
-\item[Block Q (lepton side).] Electron radiation and electron--quark boxes, with
-lepton distribution and fragmentation functions~\cite{liu2021}.
+\item[Block N ($n=3$).] The terms $(3,2)$ and $(2,3)$ together: amplitudes for
+both coupling tags; double virtual, real--virtual and double real pieces;
+collinear counterterms; assembly with pole cancellation; final symbolic F hats.
+\item[Block T ($n=4$).] The term $(3,3)$. It needs integrals of the type met in
+third-order (N$^3$LO) calculations, so it starts with its own feasibility stage
+that measures their size before any production work.
+\item[Block Q (lepton side).] Electron radiation and electron--quark boxes for
+the $b=3$ terms, with lepton distribution and fragmentation
+functions~\cite{liu2021}.
 \item[Block V (validation).] Abelian checks between coupling orders, unpolarized
 checks against the literature, and the small-$q_T$ limit predicted by
 transverse-momentum-dependent factorization.
@@ -496,12 +523,12 @@ redrawn whenever a stage is accepted.
 \centering
 \begin{tikzpicture}
 \begin{axis}[xbar stacked, width=0.75\textwidth, height=5cm,
-  symbolic y coords={V,Q,N,L,R,F}, ytick=data,
+  symbolic y coords={V,Q,T,N,L,R,F}, ytick=data,
   xlabel={number of stages}, xmin=0, bar width=9pt,
   legend style={at={(0.98,0.05)},anchor=south east,font=\small},
   enlarge y limits=0.12]
-\addplot[fill=done!70] coordinates {(0,F) (0,R) (0,L) (0,N) (0,Q) (0,V)};
-\addplot[fill=gray!30] coordinates {(4,F) (2,R) (3,L) (7,N) (3,Q) (3,V)};
+\addplot[fill=done!70] coordinates {(0,F) (0,R) (0,L) (0,N) (0,T) (0,Q) (0,V)};
+\addplot[fill=gray!30] coordinates {(4,F) (2,R) (3,L) (7,N) (5,T) (3,Q) (3,V)};
 \legend{accepted, to do}
 \end{axis}
 \end{tikzpicture}
@@ -530,14 +557,21 @@ installations. The agent's workflow, its memory files, and the split between the
 local machine and the cluster were set up (Section~\ref{sec:method}). The calculation starts when
 the user gives the signal.
 
+\paragraph{22 October 2026 --- coupling scope revised.}
+The user chose to count the exchanged photon in the power of $\aem$ and to go up
+to the third power in both couplings. This removed the terms with two or three
+extra photons and added the term $(3,3)$, which needs third-order-type integrals.
+The plan gained Block T for it.
+
 \subsection{Decisions}
 \label{sec:decisions}
 
 \begin{description}
-\item[D1, QED scope.] Our reading: every coupling order with $1\le a+b\le3$,
-hadronic and lepton side, including electron--quark boxes, and including
-photon-initiated or photon-tagged channels if the process inventory produces
-them. Confirmed by the user.
+\item[D1/D9, coupling scope.] Every term $\as^a\aem^b$ with $a\le3$ and $b\le3$,
+where $b$ includes the exchanged photon; hadronic and lepton side, including
+electron--quark boxes, and photon-initiated or photon-tagged channels if the
+process inventory produces them. Chosen by the user (this replaces an earlier
+counting that left out the exchanged photon and required $a+b\le3$).
 \item[D2, $\gamma_5$ scheme.] Larin scheme for all new work, chosen by the user.
 The $n\le2$ results are recomputed in this scheme and must reproduce the BMHV
 reference after both are converted to the final convention.
@@ -584,6 +618,9 @@ scattering}, arXiv:2602.06364.
 \bibitem{dong2026} L.~Dong \emph{et al.}, \emph{Two-dimensional transverse-momentum
 subtraction and semi-inclusive deep-inelastic scattering at N$^3$LO in QCD},
 arXiv:2603.29673.
+\bibitem{dong2026pol} L.~Dong, S.~Fang, J.~Gao, H.~T.~Li, D.~Y.~Shao, B.~Zhou,
+Y.~J.~Zhu, \emph{Polarized semi-inclusive deep-inelastic scattering at
+$\mathcal{O}(\alpha_s^3)$ in QCD}, arXiv:2609.13743.
 \bibitem{anastasiou2002} C.~Anastasiou, K.~Melnikov, \emph{Higgs boson production
 at hadron colliders in NNLO QCD}, arXiv:hep-ph/0207004.
 \bibitem{chetyrkin1981} K.~G.~Chetyrkin, F.~V.~Tkachov, Nucl.\ Phys.\ B192 (1981) 159.

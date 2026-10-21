@@ -9,12 +9,17 @@ read an entry only when the current state points to it.
 - **Phase:** workflow setup complete; waiting for the user's start signal (R30).
 - **Running jobs:** none.
 - **Next stage when started:** `common/s01_import_reference` (Block F), then s02, s03.
-- **Open questions to user:** D9 — user asks for (3,3), (2,3)… (each of a, b up to 3). Feasibility
-  and power-counting answer sent; waiting for the user's choice. Plan unchanged until then.
+- **Open questions to user:** none. Scope (D9): `a ≤ 3, b ≤ 3`, exchange counted in `b`.
 - **Blockers:** none. Hoffman2 home quota is tight (~10 GB free; kb/cluster.md).
 - **Last accepted stage:** none.
 
 ## Log
+
+### 2026-10-22 — Scope D9 resolved
+**Requested.** Count the exchanged photon's vertices in the α_em power; compute both a and b up
+to 3. **Actions.** R1 revised (scope (1,2),(2,2),(3,2),(0,3),(1,3),(2,3),(3,3)); D9 resolved, D1
+superseded; kb/conventions.md counting; PLAN.md v3 (Block N = (3,2),(2,3); new Block T s17–s21
+for (3,3); Block Q at b = 3); kb/stages.md; notes updated. **Status.** Complete; waiting for start.
 
 ### 2026-10-22 — Literature: arXiv:2609.13743
 **Requested.** User: up to which order does arXiv:2609.13743 compute? **Action.** Read the paper;
