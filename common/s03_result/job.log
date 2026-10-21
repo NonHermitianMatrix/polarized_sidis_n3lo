@@ -1,0 +1,8 @@
+PROGRESS 0/842 qgraf amplitude counts
+PROGRESS 200/842
+PROGRESS 400/842
+PROGRESS 600/842
+PROGRESS 800/842
+GATE reference_channels PASS
+TOOL {"reference_channels_found": ["Hgg", "Hgq", "Hqg", "Hqq", "Hqqbar", "Hqqprime"], "reference_channels_missing": [], "extra_low_order_channels": ["Hqqbarprime"], "gate_reference_subset": true}
+DONE

@@ -107,7 +107,7 @@ def count(run):
                 f"true= vsum[ gs, {k}, {k} ] ;", f"true= vsum[ ge, {l}, {l} ] ;",
                 f"true= vsum[ lep, {lo}, {hi} ] ;", ""])
             open(os.path.join(d, "qgraf.dat"), "w").write(dat)
-            p = subprocess.run([QGRAF], cwd=d, capture_output=True, text=True)
+            p = subprocess.run([QGRAF], cwd=d, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
             outf = os.path.join(d, "out")
             if p.returncode != 0 or not os.path.exists(outf):
                 raise RuntimeError(f"qgraf failed for {run} {cls}: {p.stdout[-400:]}")

@@ -1,0 +1,13436 @@
+[
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "A",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   6
+  ],
+  "channels": [
+   "HAA"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   40
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   40,
+   16
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   1016
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   40,
+   288
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1016
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   288
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   280,
+   280
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   280,
+   96
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   96,
+   96
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   16
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   6
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   16
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   6
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   260
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   72
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   260
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   72
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   5854
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   1356
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   5854
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   1356
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   6
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   6
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   260
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   72
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   260
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   72
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   6
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   4
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   4
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   116
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   42
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   116
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   42
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   2896
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   828
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   2896
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   828
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   116,
+   116
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   116,
+   42
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   42,
+   42
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   30,
+   30
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   30,
+   16
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   30,
+   1100
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   30,
+   384
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1100
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   384
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   216,
+   216
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   216,
+   100
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   100,
+   100
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HAg"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   12
+  ],
+  "channels": [
+   "HAg"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   12,
+   12
+  ],
+  "channels": [
+   "HAg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "g",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   352
+  ],
+  "channels": [
+   "HAg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "g",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   156
+  ],
+  "channels": [
+   "HAg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "g",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   12,
+   352
+  ],
+  "channels": [
+   "HAg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "g",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   12,
+   156
+  ],
+  "channels": [
+   "HAg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   100,
+   100
+  ],
+  "channels": [
+   "HAg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   100,
+   64
+  ],
+  "channels": [
+   "HAg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   64,
+   64
+  ],
+  "channels": [
+   "HAg"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   40
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   40,
+   16
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   1016
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   40,
+   288
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1016
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   288
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   280,
+   280
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   280,
+   96
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   96,
+   96
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   16
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   6
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   16
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   6
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   260
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   72
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   260
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   72
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   5854
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   1356
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   5854
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   1356
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   6
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   6
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   260
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   72
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   260
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   72
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   20,
+   20
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   20,
+   8
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   8
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   20,
+   508
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   20,
+   144
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   508
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   144
+  ],
+  "channels": [
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   140,
+   140
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   140,
+   48
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   48
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   6
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   4
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   4
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   116
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   42
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   116
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   42
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   2896
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   828
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   2896
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   828
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   116,
+   116
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   116,
+   42
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   42,
+   42
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   30,
+   30
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   30,
+   16
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   30,
+   1100
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   30,
+   384
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1100
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   384
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   216,
+   216
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   216,
+   100
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "A",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   100,
+   100
+  ],
+  "channels": [
+   "HAg",
+   "HAq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   48
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   48
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   1432
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1432
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   48,
+   48
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   48,
+   1824
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   592
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   280,
+   280
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   280,
+   96
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   96,
+   96
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   280,
+   392
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   96,
+   392
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   16
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   10
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   21
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   456
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   174
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   414
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   14320
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   4236
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   21
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   10,
+   21
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   414
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   10,
+   414
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   21,
+   21
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   21,
+   456
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   21,
+   174
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   6
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   4
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   4
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   116
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   42
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   116
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   42
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   2896
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   828
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   2896
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   828
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   116,
+   116
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   116,
+   42
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   42,
+   42
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   8
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   116
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   58
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   192
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   5096
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   1776
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   116,
+   192
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   58,
+   192
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   30,
+   30
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   30,
+   16
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   30,
+   1100
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   30,
+   384
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1100
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   384
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   50,
+   50
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   50,
+   1052
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   50,
+   452
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   216,
+   216
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   216,
+   100
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "Q",
+   "Qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   100,
+   100
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HgA",
+   "Hgg"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   12
+  ],
+  "channels": [
+   "HgA",
+   "Hgg"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   12,
+   12
+  ],
+  "channels": [
+   "HgA",
+   "Hgg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "g",
+   "A"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   352
+  ],
+  "channels": [
+   "HgA",
+   "Hgg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "g",
+   "A"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   156
+  ],
+  "channels": [
+   "HgA",
+   "Hgg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "g",
+   "A"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   12,
+   352
+  ],
+  "channels": [
+   "HgA",
+   "Hgg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "g",
+   "A"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   12,
+   156
+  ],
+  "channels": [
+   "HgA",
+   "Hgg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   32,
+   32
+  ],
+  "channels": [
+   "Hgg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "g",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   32,
+   352
+  ],
+  "channels": [
+   "Hgg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "g",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   32,
+   164
+  ],
+  "channels": [
+   "Hgg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   100,
+   100
+  ],
+  "channels": [
+   "HgA",
+   "Hgg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   100,
+   64
+  ],
+  "channels": [
+   "HgA",
+   "Hgg"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   64,
+   64
+  ],
+  "channels": [
+   "HgA",
+   "Hgg"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   48
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   48
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   1432
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1432
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   48,
+   48
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   48,
+   1824
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   592
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   280,
+   280
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   280,
+   96
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   96,
+   96
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   280,
+   392
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   96,
+   392
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   16
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   10
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   21
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   456
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   174
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   414
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   14320
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   4236
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   21
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   10,
+   21
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   414
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   10,
+   414
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   21,
+   21
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   21,
+   456
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   21,
+   174
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   6
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   4
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   4
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   116
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   42
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   116
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   42
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   2896
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   828
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   2896
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   828
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   116,
+   116
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   116,
+   42
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   42,
+   42
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   20,
+   24
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   24
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   20,
+   716
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   716
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   24,
+   24
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   24,
+   912
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   24,
+   296
+  ],
+  "channels": [
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   140,
+   140
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   140,
+   48
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   48
+  ],
+  "channels": [
+   "HgA",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   140,
+   196
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   196
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   8
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   116
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   58
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   192
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   5096
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   1776
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   116,
+   192
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   58,
+   192
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   30,
+   30
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   30,
+   16
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   30,
+   1100
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   30,
+   384
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1100
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   384
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   50,
+   50
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   50,
+   1052
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   50,
+   452
+  ],
+  "channels": [
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   216,
+   216
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   216,
+   100
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "g",
+  "final": [
+   "q",
+   "qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   100,
+   100
+  ],
+  "channels": [
+   "HgA",
+   "Hgg",
+   "Hgq"
+  ]
+ },
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   6
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   6
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   260
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   72
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   260
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   72
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   5854
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   1356
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   5854
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   1356
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   6
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   6
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   260
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   72
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   260
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "A"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   72
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   168,
+   96
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   96
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   4
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   4
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   72
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   72
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   1712
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   1712
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   4
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   104
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   40
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   72
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   3000
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   862
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   104,
+   72
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   40,
+   72
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   20,
+   20
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   20,
+   8
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   8
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   20,
+   508
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   20,
+   144
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   508
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   144
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   20,
+   24
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   24
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   20,
+   716
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   716
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   24,
+   24
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   24,
+   912
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   24,
+   296
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   140,
+   140
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   140,
+   48
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   48
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   140,
+   196
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   196
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   16
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   10
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   21
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   456
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   174
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   414
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   14320
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   4236
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   21
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   10,
+   21
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   414
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   10,
+   414
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   21,
+   21
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   21,
+   456
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   21,
+   174
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   6
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   4
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   4
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   116
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   42
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   116
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   42
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   2896
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   828
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   2896
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   828
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   116,
+   116
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   116,
+   42
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   42,
+   42
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   8
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   116
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   58
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   192
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   5096
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   1776
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   116,
+   192
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   58,
+   192
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   30,
+   30
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   30,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   30,
+   1100
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   30,
+   384
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1100
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   384
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   50,
+   50
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   50,
+   1052
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   50,
+   452
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   216,
+   216
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   216,
+   100
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "g",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   100,
+   100
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   504,
+   288
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   144,
+   288
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   8
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   8
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   144
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   144
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   3424
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   3424
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   8
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   208
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   80
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   144
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   6000
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   1724
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   208,
+   144
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   80,
+   144
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   40
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   40,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   1016
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   40,
+   288
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1016
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   288
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   168,
+   96
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   96
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   48
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   48
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   1432
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1432
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   48,
+   48
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   48,
+   1824
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   592
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   280,
+   280
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   280,
+   96
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   96,
+   96
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   280,
+   392
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "q",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   96,
+   392
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   504,
+   288
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "q",
+   "qbar",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   144,
+   288
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   8
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   8
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   144
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   144
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   3424
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   3424
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   8
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   208
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   80
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   144
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   6000
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   1724
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   208,
+   144
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   80,
+   144
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   40
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   40,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   1016
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   40,
+   288
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1016
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   288
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   168,
+   96
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   96
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbar",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   48
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   48
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   40,
+   1432
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1432
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   48,
+   48
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   48,
+   1824
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   592
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   280,
+   280
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   280,
+   96
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   96,
+   96
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   280,
+   392
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "q",
+   "qbar",
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   96,
+   392
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbar"
+  ]
+ },
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 0,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   6
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   6
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   260
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   72
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   260
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   72
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   5854
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   1356
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   5854
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   1356
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   6
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   6
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   260
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   72
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   260
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "A"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   72
+  ],
+  "channels": [
+   "HqA",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   168,
+   96
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Q",
+   "Qbar",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   96
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   4
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   4
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   72
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   72
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   1712
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   1712
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   4
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   104
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   40
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   72
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   4,
+   3000
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   862
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   104,
+   72
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   40,
+   72
+  ],
+  "channels": [
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   20,
+   20
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   20,
+   8
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   8
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   20,
+   508
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   20,
+   144
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   508
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   144
+  ],
+  "channels": [
+   "HqA",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   20,
+   24
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   24
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   20,
+   716
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   716
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   24,
+   24
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   24,
+   912
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   24,
+   296
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   140,
+   140
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   140,
+   48
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   48
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   140,
+   196
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "Q",
+   "Qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   48,
+   196
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq",
+   "Hqqbarprime",
+   "Hqqprime"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   2
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   16
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   10
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   21
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   456
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   174
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   414
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   2,
+   14320
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   3,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   2,
+   4236
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   21
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   10,
+   21
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   16,
+   414
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   10,
+   414
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   21,
+   21
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   21,
+   456
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g"
+  ],
+  "loops": [
+   2,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   21,
+   174
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   6
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   4
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 1,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   4
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   116
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   42
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   116
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   42
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   6,
+   2896
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   6,
+   828
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   2896
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   4,
+   828
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   116,
+   116
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   116,
+   42
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   42,
+   42
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   8
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   116
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   58
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   192
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   8,
+   5096
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   2,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   8,
+   1776
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "hadron",
+  "ndiag": [
+   116,
+   192
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   1
+  ],
+  "side": "lepton",
+  "ndiag": [
+   58,
+   192
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   30,
+   30
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   30,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 2,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   16
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   30,
+   1100
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   30,
+   384
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   1100
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   16,
+   384
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 2,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   50,
+   50
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   50,
+   1052
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "g"
+  ],
+  "loops": [
+   1,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   50,
+   452
+  ],
+  "channels": [
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "hadron",
+  "ndiag": [
+   216,
+   216
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   216,
+   100
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ },
+ {
+  "a": 3,
+  "b": 3,
+  "initial": "qbar",
+  "final": [
+   "qbar",
+   "g",
+   "g",
+   "g",
+   "A"
+  ],
+  "loops": [
+   0,
+   0
+  ],
+  "side": "lepton",
+  "ndiag": [
+   100,
+   100
+  ],
+  "channels": [
+   "HqA",
+   "Hqg",
+   "Hqq"
+  ]
+ }
+]

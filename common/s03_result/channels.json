@@ -1,0 +1,342 @@
+{
+ "HAA": {
+  "(0,3)": [
+   "lepton:B"
+  ]
+ },
+ "HAg": {
+  "(3,3)": [
+   "hadron:RRR",
+   "hadron:RRV",
+   "hadron:RVV",
+   "hadron:VVV",
+   "lepton:RRR",
+   "lepton:RRV",
+   "lepton:RVV",
+   "lepton:VVV"
+  ],
+  "(1,3)": [
+   "hadron:R",
+   "lepton:R"
+  ],
+  "(2,3)": [
+   "hadron:RR",
+   "hadron:RV",
+   "hadron:VV",
+   "lepton:RR",
+   "lepton:RV",
+   "lepton:VV"
+  ]
+ },
+ "HAq": {
+  "(2,3)": [
+   "hadron:RR",
+   "hadron:RV",
+   "hadron:VV",
+   "lepton:RR",
+   "lepton:RV",
+   "lepton:VV"
+  ],
+  "(3,3)": [
+   "hadron:RRR",
+   "hadron:RRV",
+   "hadron:RVV",
+   "hadron:VVV",
+   "lepton:RRR",
+   "lepton:RRV",
+   "lepton:RVV",
+   "lepton:VVV"
+  ],
+  "(0,3)": [
+   "hadron:B",
+   "lepton:B"
+  ],
+  "(1,3)": [
+   "hadron:R",
+   "hadron:V",
+   "lepton:R",
+   "lepton:V"
+  ]
+ },
+ "HgA": {
+  "(3,3)": [
+   "hadron:RRR",
+   "hadron:RRV",
+   "hadron:RVV",
+   "hadron:VVV",
+   "lepton:RRR",
+   "lepton:RRV",
+   "lepton:RVV",
+   "lepton:VVV"
+  ],
+  "(1,3)": [
+   "hadron:R",
+   "lepton:R"
+  ],
+  "(2,3)": [
+   "hadron:RR",
+   "hadron:RV",
+   "hadron:VV",
+   "lepton:RR",
+   "lepton:RV",
+   "lepton:VV"
+  ]
+ },
+ "Hgg": {
+  "(3,3)": [
+   "hadron:RRR",
+   "hadron:RRV",
+   "hadron:RVV",
+   "hadron:VVV",
+   "lepton:RRR",
+   "lepton:RRV",
+   "lepton:RVV",
+   "lepton:VVV"
+  ],
+  "(2,2)": [
+   "hadron:R"
+  ],
+  "(2,3)": [
+   "hadron:RR",
+   "hadron:RV",
+   "hadron:VV",
+   "lepton:RR",
+   "lepton:RV",
+   "lepton:VV"
+  ],
+  "(3,2)": [
+   "hadron:RR",
+   "hadron:RV",
+   "hadron:VV"
+  ]
+ },
+ "Hgq": {
+  "(2,3)": [
+   "hadron:RR",
+   "hadron:RV",
+   "hadron:VV",
+   "lepton:RR",
+   "lepton:RV",
+   "lepton:VV"
+  ],
+  "(3,3)": [
+   "hadron:RRR",
+   "hadron:RRV",
+   "hadron:RVV",
+   "hadron:VVV",
+   "lepton:RRR",
+   "lepton:RRV",
+   "lepton:RVV",
+   "lepton:VVV"
+  ],
+  "(3,2)": [
+   "hadron:RR",
+   "hadron:RV",
+   "hadron:VV"
+  ],
+  "(1,2)": [
+   "hadron:B"
+  ],
+  "(1,3)": [
+   "hadron:R",
+   "hadron:V",
+   "lepton:R",
+   "lepton:V"
+  ],
+  "(2,2)": [
+   "hadron:R",
+   "hadron:V"
+  ]
+ },
+ "HqA": {
+  "(0,3)": [
+   "hadron:B",
+   "lepton:B"
+  ],
+  "(1,3)": [
+   "hadron:R",
+   "hadron:V",
+   "lepton:R",
+   "lepton:V"
+  ],
+  "(2,3)": [
+   "hadron:RR",
+   "hadron:RV",
+   "hadron:VV",
+   "lepton:RR",
+   "lepton:RV",
+   "lepton:VV"
+  ],
+  "(3,3)": [
+   "hadron:RRR",
+   "hadron:RRV",
+   "hadron:RVV",
+   "hadron:VVV",
+   "lepton:RRR",
+   "lepton:RRV",
+   "lepton:RVV",
+   "lepton:VVV"
+  ]
+ },
+ "Hqg": {
+  "(2,3)": [
+   "hadron:RR",
+   "hadron:RV",
+   "hadron:VV",
+   "lepton:RR",
+   "lepton:RV",
+   "lepton:VV"
+  ],
+  "(3,3)": [
+   "hadron:RRR",
+   "hadron:RRV",
+   "hadron:RVV",
+   "hadron:VVV",
+   "lepton:RRR",
+   "lepton:RRV",
+   "lepton:RVV",
+   "lepton:VVV"
+  ],
+  "(3,2)": [
+   "hadron:RR",
+   "hadron:RV",
+   "hadron:VV"
+  ],
+  "(1,2)": [
+   "hadron:B"
+  ],
+  "(1,3)": [
+   "hadron:R",
+   "hadron:V",
+   "lepton:R",
+   "lepton:V"
+  ],
+  "(2,2)": [
+   "hadron:R",
+   "hadron:V"
+  ]
+ },
+ "Hqq": {
+  "(0,3)": [
+   "hadron:B",
+   "lepton:B"
+  ],
+  "(1,3)": [
+   "hadron:R",
+   "hadron:V",
+   "lepton:R",
+   "lepton:V"
+  ],
+  "(2,3)": [
+   "hadron:RR",
+   "hadron:RV",
+   "hadron:VV",
+   "lepton:RR",
+   "lepton:RV",
+   "lepton:VV"
+  ],
+  "(3,3)": [
+   "hadron:RRR",
+   "hadron:RRV",
+   "hadron:RVV",
+   "hadron:VVV",
+   "lepton:RRR",
+   "lepton:RRV",
+   "lepton:RVV",
+   "lepton:VVV"
+  ],
+  "(2,2)": [
+   "hadron:R",
+   "hadron:V"
+  ],
+  "(3,2)": [
+   "hadron:RR",
+   "hadron:RV",
+   "hadron:VV"
+  ],
+  "(1,2)": [
+   "hadron:B"
+  ]
+ },
+ "Hqqbar": {
+  "(3,3)": [
+   "hadron:RRR",
+   "hadron:RRV",
+   "hadron:RVV",
+   "lepton:RRR",
+   "lepton:RRV",
+   "lepton:RVV"
+  ],
+  "(1,3)": [
+   "hadron:R",
+   "lepton:R"
+  ],
+  "(2,3)": [
+   "hadron:RR",
+   "hadron:RV",
+   "lepton:RR",
+   "lepton:RV"
+  ],
+  "(2,2)": [
+   "hadron:R"
+  ],
+  "(3,2)": [
+   "hadron:RR",
+   "hadron:RV"
+  ]
+ },
+ "Hqqbarprime": {
+  "(3,3)": [
+   "hadron:RRR",
+   "hadron:RRV",
+   "hadron:RVV",
+   "lepton:RRR",
+   "lepton:RRV",
+   "lepton:RVV"
+  ],
+  "(1,3)": [
+   "hadron:R",
+   "lepton:R"
+  ],
+  "(2,3)": [
+   "hadron:RR",
+   "hadron:RV",
+   "lepton:RR",
+   "lepton:RV"
+  ],
+  "(2,2)": [
+   "hadron:R"
+  ],
+  "(3,2)": [
+   "hadron:RR",
+   "hadron:RV"
+  ]
+ },
+ "Hqqprime": {
+  "(3,3)": [
+   "hadron:RRR",
+   "hadron:RRV",
+   "hadron:RVV",
+   "lepton:RRR",
+   "lepton:RRV",
+   "lepton:RVV"
+  ],
+  "(1,3)": [
+   "hadron:R",
+   "lepton:R"
+  ],
+  "(2,3)": [
+   "hadron:RR",
+   "hadron:RV",
+   "lepton:RR",
+   "lepton:RV"
+  ],
+  "(2,2)": [
+   "hadron:R"
+  ],
+  "(3,2)": [
+   "hadron:RR",
+   "hadron:RV"
+  ]
+ }
+}
