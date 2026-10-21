@@ -10,7 +10,7 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
 
 ## A. Project goal and scope
 
-- **R1. Goal.** (Revised 2026-10-22.) Compute polarized large-transverse-momentum SIDIS
+- **R1. Goal.** (Revised 2026-10-21.) Compute polarized large-transverse-momentum SIDIS
   for every cross-section term `α_s^a α_em^b` with `a ≤ 3` and `b ≤ 3`, where `b` **includes**
   the two powers of `α_em` from the exchanged photon. The scope is therefore
   (1,2), (2,2), (3,2), (0,3), (1,3), (2,3), (3,3) [(0,2) has no large-`q_T` term]. All
@@ -43,7 +43,7 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
 - **R8. Ask when the physics is unclear.** If a convention, routing, weight, scheme, or
   step is ambiguous in a way that can change a result, stop and ask the user. Record the
   question and answer in progress.md.
-- **R28. γ5 scheme: Larin, consistent with the NLO results.** (User, 2026-10-22.)
+- **R28. γ5 scheme: Larin, consistent with the NLO results.** (User, 2026-10-21.)
   All new work uses the Larin scheme. Pieces that are combined must never mix schemes:
   1. Every lower-order input that enters a higher-order assembly (lower-order
      coefficients kept to higher powers of ε, Born tensors in collinear counterterms,
@@ -60,7 +60,7 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
 
 ## C. Workspace, cluster, and repository
 
-- **R9. Locations.** (Revised 2026-10-22.)
+- **R9. Locations.** (Revised 2026-10-21.)
   - *Local folder* `/home/physics/projects/AI_Assisted_SIDIS/polarized_sidis_n3lo` holds
     only the rules, the agent-workflow files (`CLAUDE.md`, `WORKFLOW.md`, `PLAN.md`,
     `progress.md`), the knowledge base `kb/` (R31) and the notes (`notes/notes.tex`,
@@ -80,10 +80,13 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
 - **R11. GitHub.** `git@github.com:NonHermitianMatrix/polarized_sidis_n3lo.git`, pushed
   from Hoffman2 with the deploy key `~/.ssh/polarized_sidis_n3lo_deploy` (host alias
   `github-pol-n3lo`; use `module load git/2.40.0`). Never commit secrets, caches or tools.
+- **R32. Authorship.** (User, 2026-10-21.) Only the user appears as author on GitHub. Commits
+  are authored and committed as `Rushil <rushilsaraswat@g.ucla.edu>` and carry **no**
+  `Co-Authored-By` or other AI attribution lines.
 - **R12. Folder layout.** One folder per partonic channel (`Hqq`, `Hqg`, ...) plus
   `common/` for shared stages. Scripts are named `sNN_<name>.<ext>` with a sequential
   two-digit stage number; each script writes its outputs into `sNN_result/`.
-- **R29. Isolation.** (User, 2026-10-22.) Ignore everything outside this local folder,
+- **R29. Isolation.** (User, 2026-10-21.) Ignore everything outside this local folder,
   including the parent `CLAUDE.md` files (outdated) and memories or files from other
   projects. Exceptions: Hoffman2 and the GitHub repo of this project (R9, R11), the
   reference repo (R4), and the web (R6). On Hoffman2, do not use or depend on other
@@ -112,12 +115,12 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
 - **R18. No routine permission questions.** Carry out every step a task needs. Ask only
   physics/method questions (R8) or for account actions that cannot be done with configured
   access.
-- **R31. Knowledge base.** (User, 2026-10-22.) Context and memory are limited, so durable
+- **R31. Knowledge base.** (User, 2026-10-21.) Context and memory are limited, so durable
   knowledge is kept in small topic files under `kb/` (map: `kb/INDEX.md`). Read the index
   and only the files relevant to the task; record new knowledge there instead of
   re-deriving or re-discovering it. `progress.md` keeps a short "Current state" block at the
   top, which is the only part read routinely.
-- **R30. Start signal.** (User, 2026-10-22.) Calculation stages begin only when the user
+- **R30. Start signal.** (User, 2026-10-21.) Calculation stages begin only when the user
   says to start. Until then only workflow setup is done.
 
 ## F. Working rules adopted from the old setup
@@ -139,7 +142,7 @@ may strike any of them.
   it completely before working on that channel and keep it current.
 - **R24.** Review a stage's full code and input/output contract before submission; bind
   code and inputs by hash; a finished job is not an accepted result until its gates pass.
-- **R25.** (Revised 2026-10-22.) Wolfram runs only on Hoffman2 (`module load
+- **R25.** (Revised 2026-10-21.) Wolfram runs only on Hoffman2 (`module load
   mathematica`), with up to 8 parallel kernels for independent work.
 - **R26.** Delete disposable test caches after their test; never delete production,
   resume, or provenance caches.
@@ -152,11 +155,12 @@ may strike any of them.
 |---|---|---|
 | 2026-10-21 | R9 vs parent CLAUDE.md §3 | CLAUDE.md put task files in `scripts/`; the user put this project in `polarized_sidis_n3lo/`. User wins. |
 | 2026-10-21 | R5 vs old memory note "FeynArts banned" | The user allows any tool. R5 wins. |
-| 2026-10-22 | R1 | QED reading confirmed by the user; "awaiting confirmation" removed. |
-| 2026-10-22 | R1 (revised) vs old R1 | Old: `1 ≤ a+b ≤ 3` with the exchanged photon not counted. New (user): `a ≤ 3`, `b ≤ 3` with the exchange counted in `b`. Drops two/three-extra-photon terms; adds (3,3), which needs N3LO-type integrals (Block T). |
-| 2026-10-22 | R28 (new) vs R4 | Larin replaces BMHV for new work; R28 adds the no-mixing rules and the consistency gate against the reference. |
-| 2026-10-22 | R9 (revised) vs old R9 | Old R9 made the local folder a mirror of code and results. New R9: locally only rules, workflow files and notes; code and results only on Hoffman2 and in the repo. |
-| 2026-10-22 | R29 (new) vs R19–R27, R7, R8 | The parent CLAUDE.md is ignored. Rules that came from it are kept as own working rules (Section F) and reported to the user, who may strike them. |
-| 2026-10-22 | R25 (revised) | Local Wolfram Engine use removed (nothing runs locally). |
-| 2026-10-22 | R31 (new) vs R19 | kb/ files could duplicate status; resolved: progress.md stays the only live status, kb/ holds durable ledgers only. |
-| 2026-10-22 | R29 vs plan to reuse Kira/Fermat/SubTropica in another project's scratch folder | Tools are reinstalled in this project's own space. |
+| 2026-10-21 | R1 | QED reading confirmed by the user; "awaiting confirmation" removed. |
+| 2026-10-21 | R1 (revised) vs old R1 | Old: `1 ≤ a+b ≤ 3` with the exchanged photon not counted. New (user): `a ≤ 3`, `b ≤ 3` with the exchange counted in `b`. Drops two/three-extra-photon terms; adds (3,3), which needs N3LO-type integrals (Block T). |
+| 2026-10-21 | R28 (new) vs R4 | Larin replaces BMHV for new work; R28 adds the no-mixing rules and the consistency gate against the reference. |
+| 2026-10-21 | R9 (revised) vs old R9 | Old R9 made the local folder a mirror of code and results. New R9: locally only rules, workflow files and notes; code and results only on Hoffman2 and in the repo. |
+| 2026-10-21 | R29 (new) vs R19–R27, R7, R8 | The parent CLAUDE.md is ignored. Rules that came from it are kept as own working rules (Section F) and reported to the user, who may strike them. |
+| 2026-10-21 | R32 (new) vs harness default attribution | The default added a `Co-Authored-By: Claude` trailer; the user wants only themselves as author. R32 wins. Existing commits keep the trailer until the user approves a history rewrite (force-push was blocked by the permission system). |
+| 2026-10-21 | R25 (revised) | Local Wolfram Engine use removed (nothing runs locally). |
+| 2026-10-21 | R31 (new) vs R19 | kb/ files could duplicate status; resolved: progress.md stays the only live status, kb/ holds durable ledgers only. |
+| 2026-10-21 | R29 vs plan to reuse Kira/Fermat/SubTropica in another project's scratch folder | Tools are reinstalled in this project's own space. |

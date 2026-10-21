@@ -22,6 +22,12 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
   `module load git/2.40.0`.
 - 2026-10-21 — The first tectonic run downloads its bundle (~2 min) → expect the first
   notes build to be slow; later builds take seconds.
-- 2026-10-22 — A scripted multi-replacement edit aborted on one non-matching string after
+- 2026-10-21 — A scripted multi-replacement edit aborted on one non-matching string after
   the next command already ran on the old file → chain edit and build with `&&` and
   assert all replacements before writing.
+- 2026-10-21 — A detached clone looked dead and a cleanup deleted its files mid-write → the
+  hostname `hoffman2.idre.ucla.edu` round-robins between login1–4, so `ps` ran on a different
+  node than the job → **pin detached login-node work to `login4.hoffman2.idre.ucla.edu`**, start
+  it with `setsid nohup … &`, and check processes on that same node. Never delete a directory a
+  job may still be writing.
+- 2026-10-21 — Entries were dated one day ahead → take dates from `date`, never infer them.

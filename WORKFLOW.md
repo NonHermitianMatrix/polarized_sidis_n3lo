@@ -93,7 +93,8 @@ Consumers: <later stages that read the outputs>
 - Build notes on Hoffman2: `cd ~/polarized_sidis_n3lo/notes && ../.tools/tectonic -X compile notes.tex`;
   copy `notes.pdf` back to the local folder.
 - Commit and push from Hoffman2 after every accepted stage and every notes update:
-  message `sNN_<name>: <what was accepted>` plus the co-author line.
+  message `sNN_<name>: <what was accepted>`, author Rushil only, no co-author or AI
+  attribution lines (R32).
 
 ## 7. Notes update (after every stage or decision; R13–R15)
 

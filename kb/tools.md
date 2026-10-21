@@ -8,7 +8,11 @@
 | python | 3.9.6 (default module) | `module load python/3.9.6` | — | |
 | julia | 1.10.4 default (up to 1.11.5) | `module load julia` | — | |
 
-To install in `common/s02_toolchain`: QGRAF, FORM, Kira, FireFly, Fermat, LiteRed2, Libra,
-PolyLogTools, AMFlow, SubTropica/HyperInt, FeynCalc (+FeynHelpers), FIESTA/asy.
+Pinned in `common/s02_toolchain.sh` (sources + sha256 in `common/s02_result/sources.sha256`):
+kira 3.1 (static, hepforge), qgraf 3.6.10 (user `anonymous`), FORM 5.0.2, Fermat Ferl7, FeynCalc 10.2.1,
+SubTropica 1.2.16 + HyperFLINT, AMFlow 2.0, PolyLogTools e0284d0. Wolfram packages live in the
+project user base `.tools/wolfram_userbase` (set `MATHEMATICA_USERBASE`). Compilers: `module load
+gcc/12.5.0 gmp/6.2.1 mpfr/4.1.0 zlib/1.2.11`; Mathematica 14.0 also exists in /u/local/apps (no module).
+Still to install when needed (Block R): FireFly, LiteRed2, Libra, FIESTA/asy, HPL.
 Builds of Kira 3.1, Fermat, SubTropica 1.2.10 and polymake exist in another project's scratch
 folder; per R29 they are not used (their install recipes may be consulted only if needed).

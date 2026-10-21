@@ -5,35 +5,46 @@ read an entry only when the current state points to it.
 
 ## Current state (keep ≤ 25 lines; rewrite, do not append)
 
-- **Updated:** 2026-10-22
-- **Phase:** workflow setup complete; waiting for the user's start signal (R30).
-- **Running jobs:** none.
-- **Next stage when started:** `common/s01_import_reference` (Block F), then s02, s03.
-- **Open questions to user:** none. Scope (D9): `a ≤ 3, b ≤ 3`, exchange counted in `b`.
-- **Blockers:** none. Hoffman2 home quota is tight (~10 GB free; kb/cluster.md).
+- **Updated:** 2026-10-21 11:01 PDT
+- **Phase:** STARTED. Block F.
+- **s01_import_reference:** reference clone (with LFS) running detached on login4
+  (`/u/scratch/r/rushil/polarized_sidis_n3lo_work/reference/clone.log`); local wait task b5i17s4bx.
+- **s02_toolchain:** sources fetched + hashed; build/test job **15235317** (4 slots, 2 h) queued;
+  monitor task bn0t97zxp (60 s poll, 100 min stall limit).
+- **Next:** s01 manifest/reload job after clone → s03_process_inventory after s02 passes.
+- **Open questions to user:** none.
+- **Blockers:** slot quota 182/200 used by the account's other jobs.
 - **Last accepted stage:** none.
 
 ## Log
 
-### 2026-10-22 — Scope D9 resolved
+### 2026-10-21 — Start; s01_import_reference begun
+- 11:00 s02 sources fetched (9 pinned, sha256 in common/s02_result/sources.sha256); build job 15235317
+  submitted; monitor bn0t97zxp launched. First clone attempt lost (login-node round-robin; see
+  kb/lessons.md); clone relaunched detached on login4, wait task b5i17s4bx.
+**Requested.** Start; run until all results are done; monitors for long tasks; efficient code.
+**Actions.** Checked Hoffman2: git-lfs 2.10.0 (with git/2.40.0), reference repo public over HTTPS,
+slot quota 182/200 used by other jobs, home 49.4/60 GB, scratch 1289/2000 GB. Started reference clone.
+
+### 2026-10-21 — Scope D9 resolved
 **Requested.** Count the exchanged photon's vertices in the α_em power; compute both a and b up
 to 3. **Actions.** R1 revised (scope (1,2),(2,2),(3,2),(0,3),(1,3),(2,3),(3,3)); D9 resolved, D1
 superseded; kb/conventions.md counting; PLAN.md v3 (Block N = (3,2),(2,3); new Block T s17–s21
 for (3,3); Block Q at b = 3); kb/stages.md; notes updated. **Status.** Complete; waiting for start.
 
-### 2026-10-22 — Literature: arXiv:2609.13743
+### 2026-10-21 — Literature: arXiv:2609.13743
 **Requested.** User: up to which order does arXiv:2609.13743 compute? **Action.** Read the paper;
 recorded scope in kb/literature.md; added it as a Block V numerical check in PLAN.md.
 **Status.** Answered. D9 still open.
 
-### 2026-10-22 — Scope question D9
+### 2026-10-21 — Scope question D9
 **Requested.** User: why are (3,3), (2,3), … not planned; wants their contributions in the final
 cross section. **Action.** Tool-computed bare coupling sizes `α_s^a α_em^b` (python; α_s = 0.1–0.3,
 α_em = 1/137.036): (3,3) ~ 4e-10 to 1e-8 vs omitted α_s^4 ~ 1e-4 to 8e-3. Explained that
 a+b = 4–6 means N3LO–N5LO-type corrections (up to five-loop 2→2 and 2→7 trees), beyond any
 known method; offered options. **Status.** Waiting for the user's choice.
 
-### 2026-10-22 — Workflow set up for RSI operation
+### 2026-10-21 — Workflow set up for RSI operation
 **Requested.** QED reading confirmed; use Larin without conflicting with the NLO results;
 ignore the parent CLAUDE.md and everything outside the local folder; locally only notes,
 rules and agent-workflow files; code/results on Hoffman2 and the repo; organized local

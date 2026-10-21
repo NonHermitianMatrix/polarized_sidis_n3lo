@@ -1,6 +1,6 @@
 # PLAN.md — what to compute, in which order
 
-Living document (R17). Revised 2026-10-22 (v3). Changes are logged in §10.
+Living document (R17). Revised 2026-10-21 (v3). Changes are logged in §10.
 How the agent works is in WORKFLOW.md; binding rules are in rules.md.
 
 ## 1. Target
@@ -189,6 +189,6 @@ See kb/lessons.md. Stage status ledger: kb/stages.md.
 | Date | Change | Reason |
 |---|---|---|
 | 2026-10-21 | v1 created | Initial setup |
-| 2026-10-22 | v2: loop moved to WORKFLOW.md, lessons to lessons.md; §3 scheme strategy; Block L now recomputes `n ≤ 2` in Larin (s07) with gate L-G1; stages renumbered (s07–s09 in Block L); tools installed in project space | User chose Larin with NLO consistency (R28) and project isolation (R29) |
-| 2026-10-22 | v2.1: decisions log and stage ledger moved to kb/ | Organized local knowledge base (R31) |
-| 2026-10-22 | v3: counting with the exchange included; scope `a ≤ 3, b ≤ 3`; Block N covers (3,2), (2,3); pure-QED two/three-extra-photon terms removed; new Block T (s17–s21) for (3,3); Block Q follows b = 3 | User decision D9 |
+| 2026-10-21 | v2: loop moved to WORKFLOW.md, lessons to lessons.md; §3 scheme strategy; Block L now recomputes `n ≤ 2` in Larin (s07) with gate L-G1; stages renumbered (s07–s09 in Block L); tools installed in project space | User chose Larin with NLO consistency (R28) and project isolation (R29) |
+| 2026-10-21 | v2.1: decisions log and stage ledger moved to kb/ | Organized local knowledge base (R31) |
+| 2026-10-21 | v3: counting with the exchange included; scope `a ≤ 3, b ≤ 3`; Block N covers (3,2), (2,3); pure-QED two/three-extra-photon terms removed; new Block T (s17–s21) for (3,3); Block Q follows b = 3 | User decision D9 |
