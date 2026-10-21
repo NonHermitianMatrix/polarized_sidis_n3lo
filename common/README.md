@@ -11,6 +11,7 @@ See [../PLAN.md](../PLAN.md) Section 5 for the stage map.
 | s01_import_reference | below | s01_result/ | accepted 2026-10-21 |
 | s02_toolchain | below | s02_result/ (summary.json) | accepted 2026-10-21 |
 | s03_process_inventory | below | s03_result/ | accepted 2026-10-21 |
+| s04_conventions | below | s04_result/ | accepted 2026-10-21 |
 
 ### s01_import_reference — pin and index the reference calculation
 Coupling tags: (1,2), (2,2) [reference]. Scheme: BMHV (reference, read-only).
@@ -53,3 +54,15 @@ from the s15_execution.json records; 19 intermediate entries such as s15_scheme_
 not gated, most are not published), reload_all (all six channels: keys present, NLOResponse 9x4x4) -> PASS.
 Caveat for consumers: Get[] of the s15 results prints Power::infy (1/0) messages; locate the affected entries
 (likely the separate t=-s boundary branch) before using them (s04/s07).
+
+### s04_conventions — spin and photon bases in the Larin scheme (contract)
+Inputs: reference polarized_SIDIS/common/s02_result/s02_result.wl (sha256 in s01_result/manifest.json).
+Method: reuse the reference basis (U/X/Y/H Pauli insertions, quark/antiquark Dirac numerators, gluon Stokes tensors,
+9 Hermitian photon components); promote numerators to D dimensions with FeynCalc ChangeDimension; Larin scheme via
+FeynCalc FCSetDiracGammaScheme["Larin"]; real photons use the gluon polarization vectors; leptons use the U, H quark
+numerators. Gates: reference basis loads (4 labels, 9 photon components); Larin active; for each of the 8 quark and
+antiquark insertions the trace Tr[Gamma.gamma^mu.k.gamma^nu] in Larin equals the BMHV value at D = 4.
+Output: s04_result/s04_result.wl, s04_result/checks.json. Run: qrsh, Mathematica 13.1, FeynCalc 10.2.1.
+Consumers: s07 (Larin recomputation), s08-s10, Block Q.
+Result (accepted 2026-10-21): all 10 gates pass; every quark and antiquark insertion (U, X, Y, H) gives the same
+test traces in Larin and BMHV at D = 4 (two test strings, odd and even, so each insertion has a nonzero trace).
