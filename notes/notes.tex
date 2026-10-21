@@ -1,0 +1,582 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,decorations.markings,positioning,shapes.geometric,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{done}{RGB}{46,125,50}
+\definecolor{new}{RGB}{21,101,192}
+\definecolor{hard}{RGB}{198,40,40}
+
+\tikzset{
+  photon/.style={decorate,decoration={snake,amplitude=1.5pt,segment length=6pt}},
+  gluon/.style={decorate,decoration={coil,amplitude=2.5pt,segment length=4pt,aspect=0.8}},
+  fermion/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth}}}},
+  stage/.style={draw,rounded corners,align=center,minimum height=8mm,text width=27mm,font=\small},
+}
+
+\newcommand{\as}{\alpha_s}
+\newcommand{\aem}{\alpha_{\mathrm{em}}}
+\newcommand{\eps}{\varepsilon}
+
+\title{Polarized SIDIS at Large Transverse Momentum\\ through Third Order in $\as$ and $\aem$\\[4pt]
+\large Research notes}
+\author{Project \texttt{polarized\_sidis\_n3lo}}
+\date{Version of 21 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+These notes explain, in plain language, a calculation that is now starting. The
+calculation predicts how often an electron hitting a spinning proton produces a
+fast hadron that flies off sideways, and how that rate depends on the spins
+involved. Earlier work computed this to second order in the strong coupling. This
+project goes one order further, and it adds the corrections from the
+electromagnetic coupling in the same counting. The notes describe the physics, the
+method, the plan, and the current status. They are updated after every step.
+\end{abstract}
+
+\tableofcontents
+
+%======================================================================
+\section{What we want to compute, and why}
+%======================================================================
+
+\subsection{The experiment in one picture}
+
+An electron (or any charged lepton) hits a proton. The two exchange a
+\emph{virtual photon}, a short-lived particle of light that carries momentum
+from the electron to the proton (Fig.~\ref{fig:sidis}). The photon breaks the
+proton apart. Among the fragments, the experiment detects one hadron, for
+example a pion, and measures its momentum. Because only one hadron is measured
+and the rest is ignored, the process is called \emph{semi-inclusive deep-inelastic
+scattering}, or SIDIS.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0,thick]
+  \draw[fermion] (-3,1.6) -- (-1,1.0) node[pos=0,left]{$e(\ell)$};
+  \draw[fermion] (-1,1.0) -- (1.2,1.8) node[pos=1,right]{$e(\ell')$};
+  \draw[photon] (-1,1.0) -- (0,-0.2) node[midway,left]{$\gamma^*(q)$};
+  \draw[fermion,line width=2pt] (-3,-1.2) -- (-0.3,-0.5) node[pos=0,left]{$N(P,S)$};
+  \fill[gray!40] (0,-0.5) ellipse (0.55 and 0.4);
+  \draw (0,-0.5) ellipse (0.55 and 0.4);
+  \draw[fermion,line width=1.5pt] (0.5,-0.3) -- (2.6,0.3) node[right]{$h(P_h)$ (measured)};
+  \draw[dashed] (0.5,-0.6) -- (2.6,-1.0);
+  \draw[dashed] (0.45,-0.75) -- (2.4,-1.5) node[right]{$X$ (not measured)};
+\end{tikzpicture}
+\caption{SIDIS. The electron emits a virtual photon $\gamma^*$ of momentum $q$.
+The photon strikes the nucleon $N$ with momentum $P$ and spin $S$. One hadron
+$h$ is measured; everything else, $X$, is not.}
+\label{fig:sidis}
+\end{figure}
+
+Three numbers describe the collision. The \emph{photon virtuality}
+$Q^2=-q^2$ sets the resolution: a large $Q^2$ means the photon probes short
+distances. The \emph{Bjorken variable} $x=Q^2/(2P\cdot q)$ and the
+\emph{fragmentation variable} $z=P\cdot P_h/(P\cdot q)$ describe how momentum is
+shared. A fourth number, the \emph{transverse momentum} $q_T$ of the hadron
+relative to the photon direction, is the focus of this project.
+
+\subsection{Why large transverse momentum}
+
+A hadron can fly sideways for two different reasons. If $q_T$ is small, the
+sideways motion comes mostly from the quarks' own motion inside the proton. If
+$q_T$ is comparable to $Q$, the sideways motion must come from a hard kick: a
+quark inside the proton absorbs the photon and recoils against a radiated gluon
+(Fig.~\ref{fig:lo}). This hard kick can be calculated from first principles,
+using perturbation theory in the couplings. This project computes the
+\emph{large-$q_T$ region}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[thick,scale=0.95]
+  % diagram 1: gluon emitted from outgoing quark
+  \begin{scope}
+  \draw[photon] (-1.6,1.2) -- (0,0.5) node[pos=0,left]{$\gamma^*$};
+  \draw[fermion] (-1.6,-0.6) -- (0,0.5) node[pos=0,left]{$q$};
+  \draw[fermion] (0,0.5) -- (1.0,0.9);
+  \draw[fermion] (1.0,0.9) -- (2.2,1.3) node[right]{$q$};
+  \draw[gluon] (1.0,0.9) -- (2.2,0.0) node[right]{$g$};
+  \end{scope}
+  % diagram 2: gluon emitted from incoming quark
+  \begin{scope}[xshift=6cm]
+  \draw[photon] (-1.6,1.2) -- (0.3,0.8) node[pos=0,left]{$\gamma^*$};
+  \draw[fermion] (-1.6,-0.6) -- (-0.4,-0.3) node[pos=0,left]{$q$};
+  \draw[fermion] (-0.4,-0.3) -- (0.3,0.8);
+  \draw[fermion] (0.3,0.8) -- (2.0,1.2) node[right]{$q$};
+  \draw[gluon] (-0.4,-0.3) -- (2.0,-0.6) node[right]{$g$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two lowest-order diagrams for large $q_T$: the struck quark $q$
+absorbs the photon and a gluon $g$ carries away the balancing sideways momentum.
+Lines with arrows are quarks, the wavy line is the photon, the curly line is
+the gluon.}
+\label{fig:lo}
+\end{figure}
+
+\subsection{Factorization: separating what we can calculate}
+
+The full process mixes physics we can calculate with physics we cannot. QCD
+\emph{factorization} separates the two. The rate is written as a product (more
+exactly, a convolution) of three pieces:
+\begin{equation}
+d\sigma \;\sim\; \sum_{a,b}\; f_{a/N} \otimes \widehat{F}_{ab} \otimes D_{h/b}.
+\label{eq:fact}
+\end{equation}
+Here $f_{a/N}$ is a \emph{parton distribution function} (PDF): the probability
+to find parton $a$ (a quark, antiquark or gluon) inside the nucleon. $D_{h/b}$ is
+a \emph{fragmentation function} (FF): the probability that parton $b$ turns into
+the measured hadron $h$. Both are measured, not calculated. The middle piece
+$\widehat F_{ab}$, the \emph{partonic coefficient} or ``F hat'', describes the
+hard collision of the photon with parton $a$ producing parton $b$. It is
+calculable in perturbation theory, and it is the object this project computes.
+
+Each pair $(a,b)$ is called a \emph{channel}. We name channels $H_{ab}$: for
+example $H_{qg}$ means an incoming quark and a measured (``tagged'') gluon.
+
+\subsection{Spin: why each F hat is a matrix}
+
+Protons, quarks and gluons carry spin. A quark's spin can point along its
+motion (\emph{helicity}, label H), or across it in one of two directions
+(\emph{transverse} spin, labels X and Y). Together with the unpolarized case
+(label U), this gives four spin states. For gluons, X and Y describe linear
+polarization instead. The F hat must say how each spin state of the incoming
+parton is transferred to each spin state of the tagged parton. Hence it is a
+$4\times 4$ matrix, with outgoing spins as rows and incoming spins as columns
+(order U, X, Y, H). In addition, the virtual photon itself can be polarized in
+several ways; the reference calculation keeps 9 photon components. The full
+answer per channel is therefore a $9\times4\times4$ array of functions. The
+entry UU is the familiar unpolarized result.
+
+\subsection{Counting orders}
+
+Perturbation theory organizes the answer by powers of the couplings: the strong
+coupling $\as\approx0.1$--$0.3$ and the electromagnetic coupling
+$\aem\approx1/137$. The exchanged photon always contributes a factor $\aem^2$ to
+the rate; following the user's convention, we do \emph{not} count it. A large-$q_T$
+hadron needs at least one extra emission, so the first nonzero order is $n=1$.
+Every term of the rate then carries
+\begin{equation}
+\aem^2\times \as^{a}\,\aem^{b}, \qquad n=a+b=1,2,3 .
+\end{equation}
+Table~\ref{tab:orders} and Fig.~\ref{fig:orders} show which pieces exist and which are new.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{cclc}
+\toprule
+$n$ & $(a,b)$ & content & status \\
+\midrule
+1 & (1,0) & QCD leading order (gluon or quark recoil) & done in reference \\
+1 & (0,1) & photon recoil: $\gamma^* q \to q\,\gamma$ & new \\
+2 & (2,0) & QCD next-to-leading order & done in reference \\
+2 & (1,1), (0,2) & mixed QCD$\times$QED and pure QED & new \\
+3 & (3,0) & QCD next-to-next-to-leading order & new, hardest \\
+3 & (2,1), (1,2), (0,3) & mixed and pure QED at third order & new \\
+\bottomrule
+\end{tabular}
+\caption{All coupling orders in the project. $a$ counts powers of $\as$ and
+$b$ counts powers of $\aem$ beyond the exchanged photon.}
+\label{tab:orders}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.25]
+  \draw[->] (0,0) -- (4.2,0) node[right]{$a$ (powers of $\as$)};
+  \draw[->] (0,0) -- (0,4.2) node[above]{$b$ (powers of $\aem$)};
+  \foreach \i in {0,1,2,3} { \node[below] at (\i+0.5,0) {\i}; \node[left] at (0,\i+0.5) {\i}; }
+  \foreach \a/\b/\c in {1/0/done,2/0/done,0/1/new,1/1/new,0/2/new,3/0/hard,2/1/new,1/2/new,0/3/new}
+    { \fill[\c!70] (\a+0.08,\b+0.08) rectangle (\a+0.92,\b+0.92); }
+  \foreach \a/\b in {1/0,2/0,0/1,1/1,0/2,3/0,2/1,1/2,0/3}
+    { \pgfmathtruncatemacro{\n}{\a+\b} \node[white,font=\small\bfseries] at (\a+0.5,\b+0.5) {$n{=}\n$}; }
+  \begin{scope}[xshift=5.1cm,yshift=2.4cm,font=\small]
+    \fill[done!70] (0,1.0) rectangle (0.3,1.3); \node[right] at (0.35,1.15) {done (reference)};
+    \fill[new!70] (0,0.5) rectangle (0.3,0.8); \node[right] at (0.35,0.65) {new};
+    \fill[hard!70] (0,0.0) rectangle (0.3,0.3); \node[right] at (0.35,0.15) {new, hardest};
+  \end{scope}
+\end{tikzpicture}
+\caption{The grid of coupling orders. Each filled square is one coupling order
+$\as^a\aem^b$ that must be computed for every channel, spin entry and photon
+component.}
+\label{fig:orders}
+\end{figure}
+
+Electromagnetic (QED) corrections enter in two places. On the \emph{hadronic
+side}, quarks emit or exchange photons just as they emit or exchange gluons. On
+the \emph{lepton side}, the electron radiates photons, and photons or gluons can
+connect the electron line and a quark line in loops (``boxes''). The lepton side
+changes the factorization formula~\eqref{eq:fact}: the electron also needs its
+own distribution and fragmentation functions. These are handled in a separate
+block of the plan (Section~\ref{sec:plan}).
+
+%======================================================================
+\section{What already exists}
+%======================================================================
+
+The starting point is the user's earlier calculation~\cite{refrepo}. It
+computed all six QCD channels to $n=2$ (order $\as^2$) with full spin
+information, following the definitions of Ref.~\cite{wang2019}, which itself
+built on Ref.~\cite{daleo2004}. Its final F hats are exact symbolic expressions.
+They use the BMHV treatment of the Dirac matrix $\gamma_5$~\cite{hv72,bm77}, a
+technical choice explained in Section~\ref{sec:gamma5}.
+
+Two other lines of work are related but answer different questions. The
+$q_T$-\emph{integrated} polarized SIDIS cross section is known to order
+$\as^2$~\cite{bonino2024,goyal2024}; it sums over all $q_T$, so it does not give
+our large-$q_T$ coefficients. For unpolarized SIDIS, recent work reached even
+higher orders with a numerical subtraction method~\cite{gao2026,dong2026}; its
+large-$q_T$ ingredient can serve as a numerical check of our unpolarized (UU)
+entries. As far as we know, no symbolic polarized large-$q_T$ result at
+$n=3$ exists.
+
+%======================================================================
+\section{How the calculation works}
+%======================================================================
+
+\subsection{The three kinds of contributions at third order}
+
+At every order, the F hat is a sum of pieces that differ in how many particles
+are produced and how many \emph{loops} (closed paths of virtual particles) the
+diagrams contain. At $n=3$ there are three kinds (Fig.~\ref{fig:anatomy}):
+\begin{itemize}
+\item \textbf{VV (double virtual).} Only two final partons. The diagrams have two
+loops, or one loop on each side of the squared amplitude.
+\item \textbf{RV (real--virtual).} Three final partons and one loop.
+\item \textbf{RR (double real).} Four final partons, no loops.
+\end{itemize}
+Only the tagged parton is measured. The other final partons are integrated
+over all their allowed momenta, the \emph{phase space}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[thick,scale=0.85]
+\foreach \x/\lab/\nc/\txt in {0/VV/1/{2 loops},5/RV/2/{1 loop},10/RR/3/tree}{
+  \begin{scope}[xshift=\x cm]
+    \draw[line width=1.6pt] (-0.9,0.45) -- (0.9,0.45);
+    \draw (-0.9,0.0) -- (0.9,0.0);
+    \ifnum\nc>1 \draw (-0.9,-0.25) -- (0.9,-0.25); \fi
+    \ifnum\nc>2 \draw (-0.9,-0.5) -- (0.9,-0.5); \fi
+    \fill[gray!25] (-1.45,0) circle (0.8); \draw (-1.45,0) circle (0.8);
+    \fill[gray!25] (1.45,0) circle (0.8); \draw (1.45,0) circle (0.8);
+    \node[font=\scriptsize] at (-1.45,0) {\txt};
+    \draw[red,dashed] (0,-1.0) -- (0,0.8);
+    \node[font=\scriptsize,anchor=south] at (0,0.85) {tagged parton (thick)};
+    \node at (0,-1.4) {\lab};
+  \end{scope}}
+\end{tikzpicture}
+\caption{The three kinds of contributions at third order, drawn as an amplitude
+(left blob) times a conjugate amplitude (right blob). The red dashed line is the
+final state. The thick line is the tagged parton; the other lines are the
+unmeasured partons that are integrated over.}
+\label{fig:anatomy}
+\end{figure}
+
+\subsection{Infinities, and why they must cancel}
+
+Each piece alone is infinite. Loops of very energetic virtual particles give
+\emph{ultraviolet} infinities. Very soft emitted gluons and partons emitted
+exactly parallel to another parton give \emph{infrared} (soft and collinear)
+infinities. To handle them, the calculation is done in $D=4-2\eps$ space-time
+dimensions (\emph{dimensional regularization}); each infinity then appears as a
+pole $1/\eps^k$. At $n=3$, poles up to $1/\eps^4$ appear.
+
+The poles must cancel in the sum. Ultraviolet poles are removed by
+\emph{renormalization} of the couplings. Soft poles cancel between real and
+virtual pieces. Collinear poles that remain are absorbed into the PDFs and FFs
+(\emph{collinear factorization}); this requires the \emph{splitting functions},
+which describe how one parton turns into two parallel partons. Requiring every
+pole to cancel, separately for every spin entry, photon component and charge
+factor, is the strongest internal check of the calculation.
+
+\subsection{Reverse unitarity: treating phase space like loops}
+\label{sec:ru}
+
+Integrating over the phase space of unmeasured partons is hard. The method of
+\emph{reverse unitarity}~\cite{anastasiou2002} turns it into a problem we know
+how to solve. A final-state particle must have positive energy and satisfy
+$p^2=0$. This condition is written as a ``cut'' propagator, which behaves
+algebraically like an ordinary loop propagator. Phase-space integrals then look
+like loop integrals with some propagators cut. As a result, all the tools built
+for loop integrals apply to phase space too.
+
+In the reference calculation at $n=2$, the two unmeasured partons share the
+momentum $P_X=p+q-k_1$, where $k_1$ is the tagged parton, and
+$w=s_{23}=P_X^2$. At $n=3$ three unmeasured partons share $P_X$, so the RR
+integrals have three cut propagators, and the RV integrals have one loop and two
+cuts.
+
+\subsection{From many integrals to a few master integrals}
+
+A calculation at this order produces many thousands of different integrals.
+They are not independent. \emph{Integration-by-parts} (IBP)
+identities~\cite{chetyrkin1981,laporta2000} relate them, and a computer program
+(Kira~\cite{kira}) solves these relations. The result writes every integral as a
+combination of a small set of \emph{master integrals} with rational
+coefficients.
+
+The masters are then computed. The standard method writes a system of
+\emph{differential equations} in the kinematic variables, brings it to a simple
+``canonical'' form~\cite{henn2013}, and solves it order by order in $\eps$. The
+solutions are typically \emph{polylogarithms}, a well-understood family of
+functions that generalize the logarithm. Boundary values come from limits such
+as $w\to0$. High-precision numerical evaluation (AMFlow~\cite{amflow}) checks
+each master independently.
+
+\subsection{Endpoint distributions}
+
+Near $w=0$ the integrand behaves like $w^{-1-k\eps}$. This is where soft and
+collinear poles hide. Expanding in $\eps$ turns these powers into
+distributions: $\delta(w)$ and the \emph{plus distributions}
+$[\ln^k(w)/w]_+$, which are integrable because they subtract their value at
+$w=0$. The final F hat therefore has the form
+\begin{equation}
+\widehat F = c_\delta\,\delta(w) + \sum_{k} c_k \left[\frac{\ln^k w}{w}\right]_+
++ F_{\text{reg}}(w),
+\end{equation}
+with symbolic coefficients $c_\delta$, $c_k$ and a regular function
+$F_{\text{reg}}$. The reference uses $k\le1$ at $n=2$; higher $k$ is expected at
+$n=3$. The exact $k$-range is fixed by tool runs, not assumed.
+
+\subsection{The \texorpdfstring{$\gamma_5$}{gamma5} problem}
+\label{sec:gamma5}
+
+Spin-dependent calculations use the Dirac matrix $\gamma_5$, which is defined
+only in exactly four dimensions. In $D$ dimensions a prescription is needed. The
+reference used the BMHV scheme~\cite{hv72,bm77}. Many recent higher-order spin
+calculations use the closely related Larin scheme~\cite{larin1993}, which is
+faster in computer algebra. Either scheme needs a known finite correction to
+reach the standard $\overline{\rm MS}$ convention. The choice for $n=3$ is an
+open decision (Section~\ref{sec:decisions}).
+
+%======================================================================
+\section{The working method}
+%======================================================================
+
+\subsection{The agent loop}
+
+The calculation is run by an AI agent working as a disciplined, self-improving
+research assistant. Each stage goes through the same loop
+(Fig.~\ref{fig:loop}): read the rules and status; choose the next unblocked stage;
+write its contract (inputs, outputs, checks) before coding; implement; test on a
+small input; run on the Hoffman2 cluster with an automatic monitor; let the
+program check its own results; record the outcome; update these notes; and
+finally improve the workflow based on what went wrong. The last step is what
+makes the loop self-improving: recurring fixes become shared code or rules.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=4mm and 4mm,font=\small]
+\node[stage] (o) {Orient\\rules, status};
+\node[stage,right=of o] (s) {Select\\next stage};
+\node[stage,right=of s] (c) {Contract\\inputs, gates};
+\node[stage,right=of c] (i) {Implement\\+ small test};
+\node[stage,below=10mm of i] (r) {Run on\\Hoffman2};
+\node[stage,left=of r] (g) {Gates\\(tool checks)};
+\node[stage,left=of g] (rec) {Record, notes,\\push};
+\node[stage,left=of rec] (imp) {Improve\\workflow};
+\draw[-Stealth] (o)--(s); \draw[-Stealth] (s)--(c); \draw[-Stealth] (c)--(i);
+\draw[-Stealth] (i)--(r); \draw[-Stealth] (r)--(g); \draw[-Stealth] (g)--(rec);
+\draw[-Stealth] (rec)--(imp); \draw[-Stealth] (imp)--(o);
+\draw[-Stealth,hard] (g.north) -- node[right,font=\scriptsize]{gate fails} (c.south);
+\end{tikzpicture}
+\caption{The agent loop. A failed gate sends the stage back to its contract and implementation;
+a failed result is never passed downstream.}
+\label{fig:loop}
+\end{figure}
+
+Two rules keep the physics honest. First, the agent never does algebra by hand:
+every physics result comes from a tool run and is checked by the program.
+Second, when a convention or step is ambiguous, the agent asks the user.
+
+\subsection{Tools}
+
+Diagrams are generated by QGRAF~\cite{qgraf}, with gluons and photons in the same
+model so that every coupling order comes out of one generation. Dirac, colour
+and spin algebra runs in FORM~\cite{form}, with FeynCalc as a cross-check on small
+pieces. Kira reduces integrals to masters. Differential equations, analytic
+integration (SubTropica/HyperInt, as in the reference) and polylogarithm
+tools compute the masters; AMFlow checks them numerically. Mathematica is
+available on the cluster. The notes are typeset with tectonic.
+
+\subsection{Where things live}
+
+Calculations run on the UCLA Hoffman2 cluster in the folder
+\texttt{\textasciitilde/polarized\_sidis\_n3lo}. A light copy lives on the local
+machine, and the repository is published on GitHub. Each channel has its own
+folder; shared steps are in \texttt{common/}. Scripts are numbered
+\texttt{s01\_name}, \texttt{s02\_name}, \ldots, and each writes its output to
+\texttt{s01\_result}, \texttt{s02\_result}, \ldots
+
+%======================================================================
+\section{The plan}
+\label{sec:plan}
+%======================================================================
+
+The plan is a sequence of stage blocks (Fig.~\ref{fig:pipeline}). Its main idea
+is to attack the largest unknown first. The hardest and least certain part is
+computing the RR and RV master integrals at large $q_T$, which depend on four
+scales ($Q^2$, two momentum fractions, and $w$). Block R measures how hard they
+are before the expensive amplitude work begins. Cheap new pieces at $n\le2$
+(Block L) reuse the reference's integrals and give early, checkable results.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=5mm and 5mm,font=\small]
+\node[stage,fill=done!15] (F) {Block F\\foundations};
+\node[stage,fill=hard!15,right=of F] (R) {Block R\\feasibility of\\RR/RV masters};
+\node[stage,fill=new!15,right=of R] (L) {Block L\\new $n\le2$ pieces,\\higher $\eps$ depth};
+\node[stage,fill=hard!15,below=of L] (N) {Block N\\$n=3$: VV, RV, RR,\\collinear, assembly};
+\node[stage,fill=new!15,left=of N] (Q) {Block Q\\lepton-side QED};
+\node[stage,fill=gray!15,left=of Q] (V) {Block V\\validation,\\notes};
+\draw[-Stealth] (F)--(R); \draw[-Stealth] (R)--(L); \draw[-Stealth] (L)--(N);
+\draw[-Stealth] (N)--(Q); \draw[-Stealth,dashed] (V)--(Q);
+\end{tikzpicture}
+\caption{Stage blocks. Block V (validation and notes) runs alongside all others.
+The order can change if a block reveals a problem.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{description}
+\item[Block F (foundations).] Import the reference results with checksums;
+install and test the tools; let QGRAF list every partonic process and channel
+for all coupling orders; extend the spin and photon conventions to photons and
+leptons in the final state.
+\item[Block R (feasibility).] Define the RR and RV integral families, reduce
+them with Kira, and find their differential equations. The outcome decides the
+cost of the project, and the plan is re-estimated afterwards.
+\item[Block L (cheap new pieces).] Photon-recoil LO $(0,1)$, mixed and pure QED
+at $n=2$ on the hadronic side, and the $n\le2$ results to higher powers of $\eps$,
+which the $n=3$ collinear subtraction needs.
+\item[Block N ($n=3$).] Amplitudes for all coupling tags; double virtual,
+real--virtual and double real pieces; collinear counterterms; assembly with pole
+cancellation; final symbolic F hats.
+\item[Block Q (lepton side).] Electron radiation and electron--quark boxes, with
+lepton distribution and fragmentation functions~\cite{liu2021}.
+\item[Block V (validation).] Abelian checks between coupling orders, unpolarized
+checks against the literature, and the small-$q_T$ limit predicted by
+transverse-momentum-dependent factorization.
+\end{description}
+
+%======================================================================
+\section{Status}
+%======================================================================
+
+Figure~\ref{fig:status} shows how many stages of each block are complete. It is
+redrawn whenever a stage is accepted.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, width=0.75\textwidth, height=5cm,
+  symbolic y coords={V,Q,N,L,R,F}, ytick=data,
+  xlabel={number of stages}, xmin=0, bar width=9pt,
+  legend style={at={(0.98,0.05)},anchor=south east,font=\small},
+  enlarge y limits=0.12]
+\addplot[fill=done!70] coordinates {(0,F) (0,R) (0,L) (0,N) (0,Q) (0,V)};
+\addplot[fill=gray!30] coordinates {(4,F) (2,R) (3,L) (7,N) (3,Q) (3,V)};
+\legend{accepted, to do}
+\end{axis}
+\end{tikzpicture}
+\caption{Stage progress per block (as of 21 October 2026).}
+\label{fig:status}
+\end{figure}
+
+\subsection{Log}
+
+\paragraph{21 October 2026 --- workspace and plan.}
+The project folders were created locally and on Hoffman2. The integral tools
+from the reference run (Kira~3.1, Fermat, SubTropica~1.2.10) are installed on the
+cluster and will be reused; the LaTeX compiler for these notes was installed with
+a checked fingerprint. The reference repository was read to fix the conventions
+we inherit. The user fixed the scope: all coupling orders $\as^a\aem^b$ with
+$a+b\le3$, and the full $4\times4$ spin matrix with 9 photon components. No
+physics stage has started yet.
+
+\subsection{Open decisions}
+\label{sec:decisions}
+
+\begin{description}
+\item[D1, QED scope.] Our reading: every coupling order with $1\le a+b\le3$,
+hadronic and lepton side, including electron--quark boxes, and including
+photon-initiated or photon-tagged channels if the process inventory produces
+them. Awaiting confirmation.
+\item[D2, $\gamma_5$ scheme.] Recommended: Larin scheme at $n=3$, with a check
+that reproduces the BMHV reference at $n\le2$ after conversion. Awaiting
+confirmation.
+\end{description}
+
+%======================================================================
+\section*{Glossary}
+%======================================================================
+\begin{description}
+\item[Channel] A pair (incoming parton, tagged parton), e.g.\ $H_{qg}$.
+\item[Cut propagator] A delta function that puts a final-state particle on its
+mass shell, written so that it behaves like a loop propagator.
+\item[Dimensional regularization] Computing in $D=4-2\eps$ dimensions so that
+infinities appear as poles in $\eps$.
+\item[F hat] The partonic coefficient $\widehat F_{ab}$ in Eq.~\eqref{eq:fact}.
+\item[IBP] Integration-by-parts identities that relate integrals to each other.
+\item[Master integral] One of the few integrals to which all others are reduced.
+\item[PDF / FF] Parton distribution / fragmentation functions; measured
+probabilities that are combined with the F hats.
+\item[Plus distribution] $[g(w)]_+$: a regularized version of a function singular
+at $w=0$.
+\item[Tagged parton] The final parton that turns into the measured hadron.
+\end{description}
+
+\begin{thebibliography}{99}
+\bibitem{refrepo} R.~Saraswat, \emph{SIDIS through NLO: unpolarized and
+spin-resolved workflows}, \url{https://github.com/NonHermitianMatrix/SIDIS_dsigma_till_NLO}
+(commit \texttt{4b61b363}).
+\bibitem{wang2019} B.~Wang, J.~O.~Gonzalez-Hernandez, T.~C.~Rogers, N.~Sato,
+\emph{Large transverse momentum in semi-inclusive deeply inelastic scattering
+beyond lowest order}, arXiv:1903.01529.
+\bibitem{daleo2004} A.~Daleo, D.~de Florian, R.~Sassot, \emph{$O(\alpha_s^2)$ QCD
+corrections to the electroproduction of hadrons with high transverse momentum},
+arXiv:hep-ph/0411212.
+\bibitem{bonino2024} L.~Bonino, T.~Gehrmann, M.~L\"ochner, K.~Sch\"onwald,
+G.~Stagnitto, \emph{Polarized semi-inclusive deep-inelastic scattering at NNLO in
+QCD}, arXiv:2404.08597.
+\bibitem{goyal2024} S.~Goyal, R.~N.~Lee, S.-O.~Moch, V.~Pathak, N.~Rana,
+V.~Ravindran, \emph{Next-to-next-to-leading order QCD corrections to polarized
+semi-inclusive deep-inelastic scattering}, arXiv:2404.09959.
+\bibitem{gao2026} J.~Gao, H.~T.~Li, H.~X.~Zhu, Y.~J.~Zhu,
+\emph{Transverse-momentum subtraction for semi-inclusive deep-inelastic
+scattering}, arXiv:2602.06364.
+\bibitem{dong2026} L.~Dong \emph{et al.}, \emph{Two-dimensional transverse-momentum
+subtraction and semi-inclusive deep-inelastic scattering at N$^3$LO in QCD},
+arXiv:2603.29673.
+\bibitem{anastasiou2002} C.~Anastasiou, K.~Melnikov, \emph{Higgs boson production
+at hadron colliders in NNLO QCD}, arXiv:hep-ph/0207004.
+\bibitem{chetyrkin1981} K.~G.~Chetyrkin, F.~V.~Tkachov, Nucl.\ Phys.\ B192 (1981) 159.
+\bibitem{laporta2000} S.~Laporta, arXiv:hep-ph/0102033.
+\bibitem{kira} J.~Klappert, F.~Lange, P.~Maierh\"ofer, J.~Usovitsch,
+\emph{Integral reduction with Kira 2.0 and finite field methods},
+arXiv:2008.06494.
+\bibitem{henn2013} J.~M.~Henn, \emph{Multiloop integrals in dimensional
+regularization made simple}, arXiv:1304.1806.
+\bibitem{amflow} X.~Liu, Y.-Q.~Ma, \emph{AMFlow: a Mathematica package for Feynman
+integrals computation via auxiliary mass flow}, arXiv:2201.11669.
+\bibitem{hv72} G.~'t~Hooft, M.~Veltman, Nucl.\ Phys.\ B44 (1972) 189.
+\bibitem{bm77} P.~Breitenlohner, D.~Maison, Commun.\ Math.\ Phys.\ 52 (1977) 11.
+\bibitem{larin1993} S.~A.~Larin, \emph{The renormalization of the axial anomaly in
+dimensional regularization}, arXiv:hep-ph/9302240.
+\bibitem{qgraf} P.~Nogueira, J.\ Comput.\ Phys.\ 105 (1993) 279.
+\bibitem{form} J.~A.~M.~Vermaseren, \emph{New features of FORM},
+arXiv:math-ph/0010025.
+\bibitem{liu2021} T.~Liu, W.~Melnitchouk, J.-W.~Qiu, N.~Sato, \emph{Factorized
+approach to radiative corrections for inelastic lepton-hadron collisions},
+arXiv:2008.02895.
+\bibitem{gopen1990} G.~D.~Gopen, J.~A.~Swan, \emph{The science of scientific
+writing}, American Scientist 78 (1990) 550 (writing guide followed in these notes).
+\end{thebibliography}
+
+\end{document}

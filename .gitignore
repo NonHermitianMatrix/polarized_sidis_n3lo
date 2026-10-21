@@ -1,0 +1,12 @@
+.tools/
+*_work/
+*_cache/
+__pycache__/
+*.pyc
+*.mx
+*.log.previous*
+notes/*.aux
+notes/*.log
+notes/*.out
+notes/*.toc
+notes/tectonic_build.txt
