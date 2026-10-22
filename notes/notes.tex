@@ -982,7 +982,21 @@ to two extra propagator powers), the kinematic variables set to the primes
 1297, 1301, 1303 and nearby ones. Two first runs gave no basis because of how the
 program was called (the Kira command must be passed as a list, and Kira needs
 an existing, possibly empty, file of preferred masters); neither produced any
-physics output. \emph{Status: running.}
+physics output. In the run that followed, Kira crashed once, on one sector
+(267) of the search; that sector was therefore not examined by the program, and
+the check below covers it.
+
+The program returned a new set of 29 masters, now including integrals with a
+doubled propagator. With them the whole differential-equation calculation was
+repeated: derivatives of the new masters (368 integrals), their reduction, the
+matrices $A_s$, $A_t$, $A_w$, and every check of the previous paragraphs
+(scaling, mass-shell consistency, agreement with the point values,
+Eq.~\eqref{eq:integrability}). All checks pass. The new check also passes:
+every irreducible factor of every denominator of $A$ depends either on
+$\varepsilon$ alone or on $s,t,w$ alone. The matrices are also smaller: their
+total expression size is 135\,522 leaves against 239\,334 for the old basis. The
+letters are the same (the list contains one of them twice, with opposite signs).
+\emph{Next: Libra on the new matrices, running.}
 
 \subsection{Log}
 

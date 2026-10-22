@@ -7,6 +7,9 @@ gates = <||>; gate[n_, t_] := (gates[n] = TrueQ[t]; pr["GATE ", n, If[TrueQ[t], 
 r5 = "/u/home/r/rushil/polarized_sidis_n3lo/common/s05_result";
 out = "/u/home/r/rushil/polarized_sidis_n3lo/common/s06_result";
 kdir = "/u/scratch/r/rushil/polarized_sidis_n3lo_work/s05_kira/RR";
+(* DE_BASIS=ffb: d-factorizing basis from s06_factorized_basis.wls, reduced in its own Kira directory; outputs get "_ffb" *)
+ffb = Environment["DE_BASIS"] === "ffb"; sfx = If[ffb, "_ffb", ""];
+If[ffb, kdir = "/u/scratch/r/rushil/polarized_sidis_n3lo_work/s06_ffb"];
 $FeynCalcStartupMessages = False; $LoadAddOns = {"FeynHelpers"}; Needs["FeynCalc`"];
 fam = Get[FileNameJoin[{r5, "families.m"}]];
 kin = fam["Kinematics"];                                   (* {pq -> ..., qk -> ..., pk -> ...} from s05 *)
@@ -17,7 +20,7 @@ topoK = SelectFirst[fam["RR"][[5, 2]], ToString[#[[1]]] === name &] /. mcut -> 0
 topo0 = ReplacePart[topoK, 5 -> {}];                                              (* no kinematics: SPs free *)
 fid = topoK[[1]];
 mlist = GLI[fid, ToExpression["{" <> StringCases[First[StringSplit[#, "#"]], "[" ~~ x__ ~~ "]" :> x][[1]] <> "}"]] & /@
-   Select[ReadList[FileNameJoin[{fdir, "preferred_masters"}], String], StringContainsQ[#, "["] &];
+   Select[ReadList[FileNameJoin[{fdir, If[ffb, "preferred", "preferred_masters"]}], String], StringContainsQ[#, "["] &];
 pr["TOOL family=", name, " masters=", Length[mlist]];
 gate["master_list_complete", Length[mlist] === pick["masters"] && Length[mlist] > 0];
 vecs = {p, q, k1};
@@ -39,9 +42,9 @@ Switch[Environment["DE_STEP"],
   gate["derivatives_computed", FreeQ[derivs, FCLoopGLIDifferentiate] && Length[targets] > 0];
   pr["TOOL derivative targets=", Length[targets], " max r,s=", KiraGetRS[FCLoopFindSectors[targets], Max -> True]];
   KiraCreateIntegralFile[Total[targets], topoK, kdir, KiraIntegrals -> "DETargets"];
-  Put[<|"family" -> name, "masters" -> mlist, "derivs" -> derivs, "targets" -> targets|>, FileNameJoin[{out, "de_prepare.m"}]],
+  Put[<|"family" -> name, "masters" -> mlist, "derivs" -> derivs, "targets" -> targets|>, FileNameJoin[{out, "de_prepare" <> sfx <> ".m"}]],
  "assemble",
-  prep = Get[FileNameJoin[{out, "de_prepare.m"}]];
+  prep = Get[FileNameJoin[{out, "de_prepare" <> sfx <> ".m"}]];
   rules = KiraImportResults[fid, kdir, KiraIntegrals -> "DETargets"];   (* the function appends the family name *)
   ms = prep["masters"]; nm = Length[ms]; tg = prep["targets"];
   gate["all_targets_reduced", SubsetQ[Join[First /@ rules, ms], tg]];

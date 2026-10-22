@@ -7,6 +7,9 @@ gates = <||>; gate[n_, t_] := (gates[n] = TrueQ[t]; pr["GATE ", n, If[TrueQ[t], 
 r5 = "/u/home/r/rushil/polarized_sidis_n3lo/common/s05_result";
 out = "/u/home/r/rushil/polarized_sidis_n3lo/common/s06_result";
 kdir = "/u/scratch/r/rushil/polarized_sidis_n3lo_work/s05_kira/RR";
+(* DE_BASIS=ffb: d-factorizing basis from s06_factorized_basis.wls, reduced in its own Kira directory; outputs get "_ffb" *)
+ffb = Environment["DE_BASIS"] === "ffb"; sfx = If[ffb, "_ffb", ""];
+If[ffb, kdir = "/u/scratch/r/rushil/polarized_sidis_n3lo_work/s06_ffb"];
 $FeynCalcStartupMessages = False; $LoadAddOns = {"FeynHelpers"}; Needs["FeynCalc`"];
 fam = Get[FileNameJoin[{r5, "families.m"}]];
 kin = fam["Kinematics"];                                   (* {pq -> ..., qk -> ..., pk -> ...} from s05 *)
@@ -17,7 +20,7 @@ topoK = SelectFirst[fam["RR"][[5, 2]], ToString[#[[1]]] === name &] /. mcut -> 0
 topo0 = ReplacePart[topoK, 5 -> {}];                                              (* no kinematics: SPs free *)
 fid = topoK[[1]];
 mlist = GLI[fid, ToExpression["{" <> StringCases[First[StringSplit[#, "#"]], "[" ~~ x__ ~~ "]" :> x][[1]] <> "}"]] & /@
-   Select[ReadList[FileNameJoin[{fdir, "preferred_masters"}], String], StringContainsQ[#, "["] &];
+   Select[ReadList[FileNameJoin[{fdir, If[ffb, "preferred", "preferred_masters"]}], String], StringContainsQ[#, "["] &];
 pr["TOOL family=", name, " masters=", Length[mlist]];
 gate["master_list_complete", Length[mlist] === pick["masters"] && Length[mlist] > 0];
 vecs = {p, q, k1};
@@ -25,7 +28,7 @@ sps = {SPD[p, q], SPD[q, k1], SPD[p, k1]};
 kinFull = {SPD[p, p] -> 0, SPD[k1, k1] -> 0, SPD[q, q] -> -Q2, SPD[p, q] -> (pq /. kin), SPD[q, k1] -> (qk /. kin), SPD[p, k1] -> (pk /. kin)};
 kinFull = DeleteDuplicates@Join[kinFull, FCI[kinFull]];   (* rules must also match FeynCalc's internal Pair form *)
 
-prep = Get[FileNameJoin[{out, "de_prepare.m"}]];
+prep = Get[FileNameJoin[{out, "de_prepare" <> sfx <> ".m"}]];
 rules = KiraImportResults[fid, kdir, KiraIntegrals -> "DETargets"];
 ms = prep["masters"]; nm = Length[ms]; tg = prep["targets"];
 gate["master_list_complete_points", nm === 29];
@@ -72,10 +75,15 @@ If[Environment["DE_MODE"] === "matrix",
   gate["matrix_integrability_points", And @@ Flatten@Table[
       Together[(D[Amat[[a]], vars[[b]]] /. pt) - (D[Amat[[b]], vars[[a]]] /. pt) + (Amat[[a]] /. pt) . (Amat[[b]] /. pt) - (Amat[[b]] /. pt) . (Amat[[a]] /. pt)] === ConstantArray[0, {nm, nm}],
       {a, 3}, {b, a + 1, 3}, {pt, pts0}]];
+  (* every denominator factor of A must depend on ep alone or on s, t, w alone (d-factorizing basis) *)
+  denFacs = DeleteDuplicates@Flatten[FactorList[Denominator[#]][[All, 1]] & /@ Flatten[Amat]];
+  mixed = Select[denFacs, !FreeQ[#, ep] && !FreeQ[#, s | t | w] &];
+  pr["TOOL mixed ep-kinematic denominator factors: ", Length[mixed]];
+  gate["eps_factorized_denominators", mixed === {}];
   lettersA = Select[DeleteDuplicates@Flatten[FactorList[Denominator[#]][[All, 1]] & /@ Flatten[Amat]], !FreeQ[#, s | t | w] && FreeQ[#, ep] &];
   pr["TOOL letters of A (denominator factors free of ep) = ", Length[lettersA]];
-  Put[<|"family" -> name, "vars" -> vars, "Q2" -> 1, "masters" -> ms, "A" -> Amat, "letters" -> lettersA, "Gates" -> gates|>, FileNameJoin[{out, "de_matrix.m"}]];
-  Export[FileNameJoin[{out, "de_letters_matrix.txt"}], StringRiffle[ToString[InputForm[#]] & /@ lettersA, "\n"], "Text"];
+  Put[<|"family" -> name, "vars" -> vars, "Q2" -> 1, "masters" -> ms, "A" -> Amat, "letters" -> lettersA, "Gates" -> gates|>, FileNameJoin[{out, "de_matrix" <> sfx <> ".m"}]];
+  Export[FileNameJoin[{out, "de_letters_matrix" <> sfx <> ".txt"}], StringRiffle[ToString[InputForm[#]] & /@ lettersA, "\n"], "Text"];
   pr[If[And @@ Values[gates], "ALLCHECKS PASS", "ALLCHECKS FAIL"]]; pr["DONE de matrix"]; Exit[]];
 restL = Complement[Range[Length[lam]], sel4];
 shellOK = And @@ Flatten@Table[Module[{Rp = Table[Rent[o, i, k] /. pt, {o, 9}, {i, nm}, {k, nm}], lp = lam /. pt, cp = cred /. pt, Xp},
@@ -97,6 +105,6 @@ gate["integrability_points", integ];
 facs = DeleteDuplicates@Flatten[{FactorList[Denominator[Together[#]]][[All, 1]] & /@ Flatten[cT], FactorList[Denominator[#]][[All, 1]] & /@ Flatten[inv4]}];
 letters = Select[facs, !FreeQ[#, s | t | w] && FreeQ[#, ep] &];
 pr["TOOL candidate letters (superset) = ", Length[letters]];
-Put[<|"family" -> name, "letters" -> letters, "Gates" -> gates|>, FileNameJoin[{out, "de_points_result.m"}]];
-Export[FileNameJoin[{out, "de_letters_points.txt"}], StringRiffle[ToString[InputForm[#]] & /@ letters, "\n"], "Text"];
+Put[<|"family" -> name, "letters" -> letters, "Gates" -> gates|>, FileNameJoin[{out, "de_points_result" <> sfx <> ".m"}]];
+Export[FileNameJoin[{out, "de_letters_points" <> sfx <> ".txt"}], StringRiffle[ToString[InputForm[#]] & /@ letters, "\n"], "Text"];
 pr[If[And @@ Values[gates], "ALLCHECKS PASS", "ALLCHECKS FAIL"]]; pr["DONE de points"];

@@ -1,0 +1,1047 @@
+Get Denominators in Factorized Form 1.0
+by Johann Usovitsch
+Number of propagators detected: 9
+If it is a new run, remove the backup files resultsA.m and resultsB.m in the working directory. And resume the run.
+Get trivial Sectors
+rm: cannot remove 'tmp': No such file or directory
+rm: cannot remove 'results/': No such file or directory
+rm: cannot remove 'sectormappings': No such file or directory
+Check sector: 511
+*** Iteration step: 1 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=511}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 510
+*** Iteration step: 2 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=510}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 507
+*** Iteration step: 3 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=507}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 506
+*** Iteration step: 4 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=506}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 495
+*** Iteration step: 5 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=495}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 494
+*** Iteration step: 6 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=494}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 2
+DynamicModule[{gD`Private`texture = {{0.471412, 0.108766, 0.527016}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}}}, Graphics[{Polygon[{{0, 0}, {0, 1}, {50, 1}, {50, 0}}], GrayLevel[0.9], Dynamic[Polygon[{{gD`Private`oo, 0}, {gD`Private`oo, 1}, {50, 1}, {50, 0}}]]}, PlotRange -> {{0, 50}, {0, 1}}, PlotRangePadding -> 0, ImagePadding -> {{5, 5}, {18, 18}}, ImageSize -> {300, 70}, AspectRatio -> 0.1, Frame -> True, FrameTicks -> {{None, None}, {All, True}}], DynamicModuleValues :> {}]
+Number of master integrals:2
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=494}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 2
+Number of master integrals:2
+Number of relations to be tested: 106
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 1, 1, 0, 1, 1, 1, 2], (-5 + d)*(-4 + d)], safe[rr129[0, 1, 1, 1, 0, 1, 1, 1, 1], -4 + d]}
+***check master integrals***
+Length of preferred integrals: 2
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 494
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 491
+*** Iteration step: 7 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=491}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 490
+*** Iteration step: 8 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=490}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=490}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 111
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 0, 1, 0, 1, 1, 1, 1], -3 + d]}
+***check master integrals***
+Length of preferred integrals: 3
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 490
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 479
+*** Iteration step: 9 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=479}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 478
+*** Iteration step: 10 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=478}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 475
+*** Iteration step: 11 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=475}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 474
+*** Iteration step: 12 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=474}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 463
+*** Iteration step: 13 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=463}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 2
+Number of master integrals:2
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=463}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 2
+Number of master integrals:2
+Number of relations to be tested: 106
+new set of master integrals for the current sector is: {safe[rr129[1, 1, 1, 1, 0, 0, 1, 1, 2], 1297*(-5 + d)*(-4 + d)], safe[rr129[1, 1, 1, 1, 0, 0, 1, 1, 1], 1297*(-4 + d)]}
+***check master integrals***
+Length of preferred integrals: 5
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 463
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 462
+*** Iteration step: 14 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=462}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 459
+*** Iteration step: 15 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=459}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 458
+*** Iteration step: 16 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=458}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 447
+*** Iteration step: 17 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=447}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 446
+*** Iteration step: 18 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=446}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 2
+Number of master integrals:2
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=446}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 2
+Number of master integrals:2
+Number of relations to be tested: 106
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 1, 1, 1, 1, 0, 1, 2], 649*(-5 + d)*(-4 + d)], safe[rr129[0, 1, 1, 1, 1, 1, 0, 1, 1], -4 + d]}
+***check master integrals***
+Length of preferred integrals: 7
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 446
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 443
+*** Iteration step: 19 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=443}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 442
+*** Iteration step: 20 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=442}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=442}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 111
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 0, 1, 1, 1, 0, 1, 1], -3 + d]}
+***check master integrals***
+Length of preferred integrals: 8
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 442
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 431
+*** Iteration step: 21 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=431}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 430
+*** Iteration step: 22 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=430}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 427
+*** Iteration step: 23 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=427}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 426
+*** Iteration step: 24 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=426}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=426}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 104
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 0, 1, 0, 1, 0, 1, 1], 434*(-10 + 3*d)]}
+***check master integrals***
+Length of preferred integrals: 9
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 426
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 415
+*** Iteration step: 25 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=415}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 2
+Number of master integrals:2
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=415}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 2
+Number of master integrals:2
+Number of relations to be tested: 106
+new set of master integrals for the current sector is: {safe[rr129[1, 1, 1, 1, 1, 0, 0, 1, 2], 649*(-5 + d)*(-4 + d)], safe[rr129[1, 1, 1, 1, 1, 0, 0, 1, 1], -4 + d]}
+***check master integrals***
+Length of preferred integrals: 11
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 415
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 414
+*** Iteration step: 26 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=414}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 411
+*** Iteration step: 27 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=411}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 410
+*** Iteration step: 28 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=410}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 399
+*** Iteration step: 29 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=399}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 398
+*** Iteration step: 30 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=398}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=398}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 104
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 1, 1, 0, 0, 0, 1, 1], 108*(-10 + 3*d)]}
+***check master integrals***
+Length of preferred integrals: 12
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 398
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 395
+*** Iteration step: 31 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=395}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 394
+*** Iteration step: 32 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=394}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 383
+*** Iteration step: 33 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=383}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 382
+*** Iteration step: 34 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=382}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 379
+*** Iteration step: 35 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=379}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 2
+Number of master integrals:2
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=379}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 2
+Number of master integrals:2
+Number of relations to be tested: 106
+new set of master integrals for the current sector is: {safe[rr129[1, 1, 0, 1, 1, 2, 1, 0, 1], (-5 + d)*(-4 + d)], safe[rr129[1, 1, 0, 1, 1, 1, 1, 0, 1], -4 + d]}
+***check master integrals***
+Length of preferred integrals: 14
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 379
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 378
+*** Iteration step: 36 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=378}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=378}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 111
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 0, 1, 1, 1, 1, 0, 1], -3 + d]}
+***check master integrals***
+Length of preferred integrals: 15
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 378
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 367
+*** Iteration step: 37 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=367}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 366
+*** Iteration step: 38 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=366}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 363
+*** Iteration step: 39 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=363}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 362
+*** Iteration step: 40 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=362}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=362}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 104
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 0, 1, 0, 1, 1, 0, 1], 1]}
+***check master integrals***
+Length of preferred integrals: 16
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 362
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 351
+*** Iteration step: 41 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=351}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 350
+*** Iteration step: 42 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=350}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 347
+*** Iteration step: 43 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=347}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 346
+*** Iteration step: 44 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=346}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 335
+*** Iteration step: 45 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=335}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 334
+*** Iteration step: 46 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=334}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 331
+*** Iteration step: 47 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=331}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 330
+*** Iteration step: 48 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=330}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 319
+*** Iteration step: 49 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=319}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 318
+*** Iteration step: 50 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=318}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=318}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 111
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 1, 1, 1, 1, 0, 0, 1], -3 + d]}
+***check master integrals***
+Length of preferred integrals: 17
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 318
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 315
+*** Iteration step: 51 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=315}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=315}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 111
+new set of master integrals for the current sector is: {safe[rr129[1, 1, 0, 1, 1, 1, 0, 0, 1], 1]}
+***check master integrals***
+Length of preferred integrals: 18
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 315
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 314
+*** Iteration step: 52 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=314}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 5
+Number of master integrals:5
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=314}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 5
+Number of master integrals:5
+Number of relations to be tested: 100
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 0, 2, 1, 1, 0, 0, 1], 99792178201*(-3 + d)*(-10 + 3*d)], safe[rr129[0, 1, 0, 1, 2, 1, 0, 0, 1], 199584356402*(-3 + d)*(-10 + 3*d)], safe[rr129[0, 1, 0, 1, 1, 2, 0, 0, 1], 199584356402*(-3 + d)*(-10 + 3*d)], safe[rr129[0, 1, 0, 1, 1, 1, 0, 0, 2], 99792178201*(-3 + d)*(-10 + 3*d)], safe[rr129[0, 1, 0, 1, 1, 1, 0, 0, 1], 99792178201*(-3 + d)*(-10 + 3*d)]}
+***check master integrals***
+Length of preferred integrals: 23
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 314
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 303
+*** Iteration step: 53 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=303}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 302
+*** Iteration step: 54 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=302}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 299
+*** Iteration step: 55 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=299}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 298
+*** Iteration step: 56 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=298}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=298}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 89
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 0, 1, 0, 1, 0, 0, 1], -8 + 3*d]}
+***check master integrals***
+Length of preferred integrals: 24
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 298
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 287
+*** Iteration step: 57 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=287}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=287}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 111
+new set of master integrals for the current sector is: {safe[rr129[1, 1, 1, 1, 1, 0, 0, 0, 1], -3 + d]}
+***check master integrals***
+Length of preferred integrals: 25
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 287
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 286
+*** Iteration step: 58 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=286}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=286}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 104
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 1, 1, 1, 0, 0, 0, 1], 649*(-10 + 3*d)]}
+***check master integrals***
+Length of preferred integrals: 26
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 286
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 283
+*** Iteration step: 59 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=283}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=283}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 104
+new set of master integrals for the current sector is: {safe[rr129[1, 1, 0, 1, 1, 0, 0, 0, 1], 1]}
+***check master integrals***
+Length of preferred integrals: 27
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 283
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 282
+*** Iteration step: 60 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=282}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=282}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 89
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 0, 1, 1, 0, 0, 0, 1], -8 + 3*d]}
+***check master integrals***
+Length of preferred integrals: 28
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 282
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 271
+*** Iteration step: 61 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=271}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 270
+*** Iteration step: 62 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=270}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 267
+*** Iteration step: 63 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=267}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+mv: cannot stat 'results/rr129/kira_rr129.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 266
+*** Iteration step: 64 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=266}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=266}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rr129/kira_rr129.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 69
+new set of master integrals for the current sector is: {safe[rr129[0, 1, 0, 1, 0, 0, 0, 0, 1], 1]}
+***check master integrals***
+Length of preferred integrals: 29
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 266
+New Basis is written to the file preferred: {rr129[0, 1, 0, 1, 0, 0, 0, 0, 1], rr129[0, 1, 0, 1, 1, 0, 0, 0, 1], rr129[1, 1, 0, 1, 1, 0, 0, 0, 1], rr129[0, 1, 1, 1, 1, 0, 0, 0, 1], rr129[1, 1, 1, 1, 1, 0, 0, 0, 1], rr129[0, 1, 0, 1, 0, 1, 0, 0, 1], rr129[0, 1, 0, 2, 1, 1, 0, 0, 1], rr129[0, 1, 0, 1, 2, 1, 0, 0, 1], rr129[0, 1, 0, 1, 1, 2, 0, 0, 1], rr129[0, 1, 0, 1, 1, 1, 0, 0, 2], rr129[0, 1, 0, 1, 1, 1, 0, 0, 1], rr129[1, 1, 0, 1, 1, 1, 0, 0, 1], rr129[0, 1, 1, 1, 1, 1, 0, 0, 1], rr129[0, 1, 0, 1, 0, 1, 1, 0, 1], rr129[0, 1, 0, 1, 1, 1, 1, 0, 1], rr129[1, 1, 0, 1, 1, 2, 1, 0, 1], rr129[1, 1, 0, 1, 1, 1, 1, 0, 1], rr129[0, 1, 1, 1, 0, 0, 0, 1, 1], rr129[1, 1, 1, 1, 1, 0, 0, 1, 2], rr129[1, 1, 1, 1, 1, 0, 0, 1, 1], rr129[0, 1, 0, 1, 0, 1, 0, 1, 1], rr129[0, 1, 0, 1, 1, 1, 0, 1, 1], rr129[0, 1, 1, 1, 1, 1, 0, 1, 2], rr129[0, 1, 1, 1, 1, 1, 0, 1, 1], rr129[1, 1, 1, 1, 0, 0, 1, 1, 2], rr129[1, 1, 1, 1, 0, 0, 1, 1, 1], rr129[0, 1, 0, 1, 0, 1, 1, 1, 1], rr129[0, 1, 1, 1, 0, 1, 1, 1, 2], rr129[0, 1, 1, 1, 0, 1, 1, 1, 1]}
+If the list is empty, no replacements were needed
+TOOL preferred basis: 29 entries
+DONE ffb
