@@ -1069,9 +1069,32 @@ After the transformation the $\varepsilon^0$ part of all 15 blocks vanishes in
 all three variables, and the integrability condition still holds (checked at a
 rational point). The new matrix contains $\sqrt P$ in 129 entries; the
 remaining pure-$\varepsilon$ denominators are $\varepsilon$, $1+\varepsilon$ and
-$1+2\varepsilon$. \emph{Next:} the five two-master blocks (their $2\times2$
-equation at $\varepsilon=0$), the $\varepsilon^0$ couplings between sectors,
-and the constant rescalings in $\varepsilon$.
+$1+2\varepsilon$. 
+
+\paragraph{The two-master sectors, and why one variable at a time fails.}
+For each of the five two-master sectors Mathematica solved the equation at
+$\varepsilon=0$ along $s$. Each has one rational solution, e.g.\ for
+$\{28,29\}$ the vector $\big((1+s)t^2/(st+w)^2,\ t^2/(st+w)\big)$, and one
+solution that contains a logarithm such as $\log(1+s+t-w)$. A logarithm cannot be
+divided out by a rational or algebraic change of basis, so here the method above
+does not apply. What is needed is a rational change of basis together with a
+rescaling of one master by $\varepsilon$.
+
+Libra's balances construct such changes, but only along one variable at a
+time. Treating the sectors along $s$, then $t$, then $w$ brought two of them
+($\{19,20\}$ and $\{25,26\}$) to $\varepsilon$-form in all three variables, but not
+the others. Printing the matrices after each step showed why. A balance along
+$s$ connects two singular points, e.g.\ $s=-w/t$ and $s=-1-t+w$. It brings their
+difference into the other variables as a new denominator, here $2t-w$. Later
+steps produced $4+s$ and $w-1$ in the same way. None of these is a letter of the
+problem, and each step undid the $\varepsilon$-form already reached in another
+variable.
+
+The fitting tool is CANONICA~\cite{canonica}. It treats all variables at once
+and builds the change of basis only from the letters of the system, sector by
+sector. It requires rational equations, so the system is first written in the
+variables $y_1,y_2,y_3$ of RationalizeRoots, in which $P$ is a perfect square:
+$A_{y_j}=\sum_x A_x\,\partial x/\partial y_j$. \emph{Status: running.}
 
 \subsection{Log}
 
@@ -1209,6 +1232,8 @@ roots}, Comput.\ Phys.\ Commun.\ 253 (2020) 107197, arXiv:1910.13251.
 \bibitem{magnus2014} M.~Argeri, S.~Di~Vita, P.~Mastrolia, E.~Mirabella, J.~Schlenk,
 U.~Schubert, L.~Tancredi, \emph{Magnus and Dyson series for master integrals},
 JHEP 03 (2014) 082, arXiv:1401.2979.
+\bibitem{canonica} C.~Meyer, \emph{Algorithmic transformation of multi-loop master integrals to a
+canonical basis with CANONICA}, Comput.\ Phys.\ Commun.\ 222 (2018) 295, arXiv:1705.06252.
 \bibitem{gopen1990} G.~D.~Gopen, J.~A.~Swan, \emph{The science of scientific
 writing}, American Scientist 78 (1990) 550 (writing guide followed in these notes).
 \end{thebibliography}
