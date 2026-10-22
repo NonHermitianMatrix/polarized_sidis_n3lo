@@ -99,3 +99,14 @@ integrals across families with FeynCalc FCLoopFindIntegralMappings. Output: s06_
 counts. Gate: every master parsed; mapping run completes. Step 2 (after step 1): differential equations in
 (s, t, w) at Q2 = 1 for a representative top family with Kira/LiteRed-type derivatives, canonical-form attempt
 (Libra or INITIAL), alphabet. The plan is re-estimated after s06 (PLAN Block R).
+
+s06 step 2b result (2026-10-22): differential equations for RR family rr129 (29 masters). Method: operators
+O_ab = v_a.d/dv_b (v in p, q, k1) applied with FeynCalc FCLoopGLIDifferentiate (vector derivative + Contract);
+loop-momentum numerators mapped back onto the family (FCLoopFromGLI -> FCLoopFindTopologies(PreferredTopologies)
+-> FCLoopApplyTopologyMappings); 382 targets reduced by Kira 3.1 + FireFly onto the 29 masters (seeds r=10, s=2);
+only mass-shell-preserving operator combinations used (null space of the p^2, k1^2 columns, 7 combinations, rank 4).
+Gates (s06_de_points.wls, exact rational points): master list complete, Euler scaling, shell system consistent,
+integrability (all pairs, 2 points) -> PASS. Candidate letters at Q2 = 1 (superset: denominator factors of the
+reduction coefficients and of the solved system): s06_result/de_letters_points.txt (14 polynomials).
+Discarded attempts recorded in kb/lessons.md: scalar-product derivatives, unsubstituted Pair kinematics,
+shadowed loop variable t, off-shell operators.
