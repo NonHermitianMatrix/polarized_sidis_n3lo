@@ -996,7 +996,82 @@ every irreducible factor of every denominator of $A$ depends either on
 $\varepsilon$ alone or on $s,t,w$ alone. The matrices are also smaller: their
 total expression size is 135\,522 leaves against 239\,334 for the old basis. The
 letters are the same (the list contains one of them twice, with opposite signs).
-\emph{Next: Libra on the new matrices, running.}
+
+
+\paragraph{Libra on the new basis.}
+In the new basis every denominator is linear in $s$ and in $t$, so Libra's
+balancing can work along $s$ without any change of variables. The system splits
+into 20 diagonal blocks, one for each sector that carries masters: sixteen
+blocks with one master, one with five and five with two. Along $s$, Libra
+brought 18 of the 20 blocks to $\varepsilon$-form. Its factor-out step needs a
+generic value of $\varepsilon$; at $\varepsilon=-1$ it failed on the two-master
+blocks and at $\varepsilon=1/3$ it succeeded. A wider search for balances
+(single eigenvectors instead of whole eigenspaces) also brought block
+$\{28,29\}$ to $\varepsilon$-form. The five-master block resisted every variant,
+and of the 18 blocks reduced along $s$ only 6 were also in $\varepsilon$-form
+along $t$ and $w$.
+
+\paragraph{What the equations look like.}
+At this point I stopped trying variants and printed the matrices themselves.
+Write $A=A_0+O(\varepsilon)$, with $A_0$ the part at $\varepsilon=0$. The
+printout settles both questions above.
+\begin{itemize}
+\item In 15 of the 20 blocks $A_0$ is lower-triangular in all three variables,
+and every diagonal entry is the derivative of a logarithm. For the one-master
+sectors, $A_{0,ii}=\partial_x\log\prod_k L_k^{n_k}$ with letters $L_k$ and
+integer powers $n_k$; for example, the master with index 5 has
+$\sum_x A_{x,0}[5,5]\,dx=-d\log s-d\log(w-t)$.
+\item The five-master block contains one sector: its corner integral (all
+lines to the first power) and four integrals with one doubled line. The four
+dotted integrals again have logarithmic derivatives with integer powers.
+The corner integral has
+\begin{equation}
+\sum_{x\in\{s,t,w\}}A_{x,0}[11,11]\,dx=-\tfrac12\,d\log P,
+\qquad P=(1-w)^2-4st .
+\end{equation}
+A half-integer power means the corner integral behaves like $1/\sqrt{P}$
+times a pure function. To remove it, the integral must be multiplied by
+$\sqrt P$. No rational change of basis can do that, which is why every
+Libra variant (all rational) failed on this block. It also shows exactly where
+the square root of Section~\ref{sec:blockR} enters: through one master, as its
+normalization.
+\item In the five two-master blocks $A_0$ is a full $2\times2$ matrix: the
+two masters mix already at $\varepsilon=0$, and a rotation among them is
+needed. This is what Libra's balances did for $\{28,29\}$.
+\item Outside $A_0$, $\varepsilon$ enters through the constant factors
+$\varepsilon$, $1+\varepsilon$ and $1+2\varepsilon$. These can be absorbed by
+rescaling masters by $\varepsilon$-dependent constants.
+\end{itemize}
+
+\paragraph{Removing the $\varepsilon^0$ part.}
+The structure above suggests the method directly~\cite{magnus2014}. If $T_0$
+solves the equation at $\varepsilon=0$,
+\begin{equation}
+dT_0=A_0\,T_0 ,
+\end{equation}
+then the new masters $\vec M'=T_0^{-1}\vec M$ satisfy $d\vec M'=A'\vec M'$ with
+$A'=T_0^{-1}(A\,T_0-dT_0)$, and $A'$ vanishes at $\varepsilon=0$. When $A_0$ is
+lower-triangular this equation is solved one entry at a time. A diagonal entry
+gives $T_{0,ii}=\exp\!\int A_{0,ii}$, a product of letters to integer powers (or
+$P^{-1/2}$). Each entry below the diagonal is then an integral of a known
+closed form. The method treats $s$, $t$ and $w$ together.
+
+\emph{Calculation.} Mathematica integrated the diagonal entries of $A_0$ for the
+15 triangular blocks and then the entries below the diagonal of the
+five-master block. Every 1-form was checked to be closed (its integral
+reproduces it in all three variables). The diagonal of $T_0$ is, for example,
+$w$ for master 1, $1/(s(w-t))$ for master 5, and for the five-master sector
+\begin{equation}
+\Big(\frac1{st+w},\ \frac1{s(1+t)},\ \frac1{(1+s)t},\ \frac1{t(w-s)},\
+\frac1{\sqrt{(1-w)^2-4st}}\Big).
+\end{equation}
+After the transformation the $\varepsilon^0$ part of all 15 blocks vanishes in
+all three variables, and the integrability condition still holds (checked at a
+rational point). The new matrix contains $\sqrt P$ in 129 entries; the
+remaining pure-$\varepsilon$ denominators are $\varepsilon$, $1+\varepsilon$ and
+$1+2\varepsilon$. \emph{Next:} the five two-master blocks (their $2\times2$
+equation at $\varepsilon=0$), the $\varepsilon^0$ couplings between sectors,
+and the constant rescalings in $\varepsilon$.
 
 \subsection{Log}
 
@@ -1034,7 +1109,10 @@ by a change of variables, but the automatic route to the canonical form fails:
 the chosen master integrals do not give equations that factorize in
 $\varepsilon$. Following the published NNLO SIDIS calculation I chose the route: a basis
 with factorizing denominators, then the canonical form, then Goncharov
-polylogarithms. The search for the better basis is running.
+polylogarithms. In the better basis, reading the equations at $\varepsilon=0$
+showed what each sector needs: 15 of 20 sectors are brought to the right form
+by multiplying each master by letters (one by $\sqrt P$), 5 need a rotation of
+two masters.
 
 \subsection{Decisions}
 \label{sec:decisions}
@@ -1128,6 +1206,9 @@ integrals}, Nucl.\ Phys.\ B960 (2020) 115213, arXiv:2002.08042.
 \bibitem{rationalizeroots} M.~Besier, P.~Wasser, S.~Weinzierl,
 \emph{RationalizeRoots: software package for the rationalization of square
 roots}, Comput.\ Phys.\ Commun.\ 253 (2020) 107197, arXiv:1910.13251.
+\bibitem{magnus2014} M.~Argeri, S.~Di~Vita, P.~Mastrolia, E.~Mirabella, J.~Schlenk,
+U.~Schubert, L.~Tancredi, \emph{Magnus and Dyson series for master integrals},
+JHEP 03 (2014) 082, arXiv:1401.2979.
 \bibitem{gopen1990} G.~D.~Gopen, J.~A.~Swan, \emph{The science of scientific
 writing}, American Scientist 78 (1990) 550 (writing guide followed in these notes).
 \end{thebibliography}

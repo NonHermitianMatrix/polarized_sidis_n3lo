@@ -31,14 +31,30 @@ x = First[lin];
 monic[m_] := Append[DeleteDuplicates[Together[#/Coefficient[#, x]] & /@ Select[Denominators[m], !FreeQ[#, x] &]], 1/x];
 blocks = EntangledBlocksIndices[ds];
 pr["TOOL variable ", x, "; diagonal blocks (", Length[blocks], "): sizes ", Length /@ blocks];
-ok = Table[Module[{b, tr, r},
-    NewDSystem[b, x -> ds[x][[ii, ii]]];
-    r = TimeConstrained[
-      tr = Rookie[b, x, ep, monic[b]]; Transform[b, tr];
-      If[Length[ii] > 1, tr = FactorOut[b[x], x, ep, -1] /. _C -> 1; Transform[b, tr]];
-      Transform[ds, HistoryConsolidate[b], ii];
-      EFormQ[ds[x][[ii, ii]], ep], 1800, $Aborted];
-    pr["TOOL block ", ii, " eform ", r]; r], {ii, blocks}];
+(* residue eigenvalues of a block at its finite singular points and at infinity, for diagnosis *)
+resEV[m_] := Module[{pts = x /. Solve[# == 0, x][[1]] & /@ Select[Denominators[m], !FreeQ[#, x] && # =!= 1/x &]},
+   Join[Table[{x0, Eigenvalues[Together[SeriesCoefficient[(x - x0) m, {x, x0, 0}]]]}, {x0, DeleteDuplicates[pts]}],
+     {{Infinity, Eigenvalues[Together[-SeriesCoefficient[(1/x) (m /. x -> 1/x) / x^0, {x, 0, 0}]]]}}]];
+mus = {-1, 1/3, 7/5, -11/13};   (* FactorOut needs a generic value of ep *)
+(* one attempt on a diagonal block: optional Factor + Fuchsify (T0), Rookie balances (T1), FactorOut (T2);
+   returns {True, T0.T1.T2} if the transformed block is in epsilon form *)
+attempt[blk_, fuchs_] := Module[{b, T0, T1, T2, m1, r = False},
+   NewDSystem[b, x -> If[fuchs, Map[Factor, blk, {2}], blk]];
+   T0 = IdentityMatrix[Length[blk]];
+   If[fuchs, pr["TOOL   poles (position, Poincare rank): ", InputForm[PolesInfo[b[x], x]]];
+     T0 = Quiet[Fuchsify[b, x]]; If[MatrixQ[T0], Transform[b, T0], T0 = IdentityMatrix[Length[blk]]]];
+   T1 = Rookie[b, x, ep, monic[b]]; Transform[b, T1]; m1 = b[x];
+   If[EFormQ[m1, ep], T2 = IdentityMatrix[Length[blk]]; r = True,
+     Do[T2 = Quiet[FactorOut[m1, x, ep, mu] /. _C -> 1];
+       If[MatrixQ[T2] && Quiet[Det[T2]] =!= 0 && EFormQ[Together[Transform[m1, T2, x]], ep], r = True; Break[]], {mu, mus}]];
+   If[!r, pr["TOOL   residue eigenvalues after Rookie: ", InputForm[Map[Simplify, resEV[m1], {3}]]]];
+   {r, If[r, Together[T0 . T1 . T2], None]}];
+ok = Table[Module[{res},
+    res = TimeConstrained[attempt[ds[x][[ii, ii]], False], 1800, {$Aborted, None}];
+    If[res[[1]] =!= True, pr["TOOL block ", ii, " direct path failed; trying Factor + Fuchsify first"];
+      res = TimeConstrained[attempt[ds[x][[ii, ii]], True], 1800, {$Aborted, None}]];
+    If[res[[1]] === True, Transform[ds, res[[2]], ii]];
+    pr["TOOL block ", ii, " eform ", res[[1]]]; res[[1]]], {ii, blocks}];
 pr["TOOL diagonal blocks in epsilon form along ", x, ": ", Count[ok, True], " of ", Length[blocks], "; timed out ", Count[ok, $Aborted]];
 gate["diagonal_blocks_eform", AllTrue[ok, TrueQ]];
 gate["full_eform_along_x", EFormQ[ds[x], ep]];

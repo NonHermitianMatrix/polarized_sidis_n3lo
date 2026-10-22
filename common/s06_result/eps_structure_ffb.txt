@@ -1,0 +1,73 @@
+masters: {{0, 1, 0, 1, 0, 0, 0, 0, 1}, {0, 1, 0, 1, 1, 0, 0, 0, 1}, {1, 1, 0, 1, 1, 0, 0, 0, 1}, {0, 1, 1, 1, 1, 0, 0, 0, 1}, {1, 1, 1, 1, 1, 0, 0, 0, 1}, {0, 1, 0, 1, 0, 1, 0, 0, 1}, {0, 1, 0, 2, 1, 1, 0, 0, 1}, {0, 1, 0, 1, 2, 1, 0, 0, 1}, {0, 1, 0, 1, 1, 2, 0, 0, 1}, {0, 1, 0, 1, 1, 1, 0, 0, 2}, {0, 1, 0, 1, 1, 1, 0, 0, 1}, {1, 1, 0, 1, 1, 1, 0, 0, 1}, {0, 1, 1, 1, 1, 1, 0, 0, 1}, {0, 1, 0, 1, 0, 1, 1, 0, 1}, {0, 1, 0, 1, 1, 1, 1, 0, 1}, {1, 1, 0, 1, 1, 2, 1, 0, 1}, {1, 1, 0, 1, 1, 1, 1, 0, 1}, {0, 1, 1, 1, 0, 0, 0, 1, 1}, {1, 1, 1, 1, 1, 0, 0, 1, 2}, {1, 1, 1, 1, 1, 0, 0, 1, 1}, {0, 1, 0, 1, 0, 1, 0, 1, 1}, {0, 1, 0, 1, 1, 1, 0, 1, 1}, {0, 1, 1, 1, 1, 1, 0, 1, 2}, {0, 1, 1, 1, 1, 1, 0, 1, 1}, {1, 1, 1, 1, 0, 0, 1, 1, 2}, {1, 1, 1, 1, 0, 0, 1, 1, 1}, {0, 1, 0, 1, 0, 1, 1, 1, 1}, {0, 1, 1, 1, 0, 1, 1, 1, 2}, {0, 1, 1, 1, 0, 1, 1, 1, 1}}
+eps exponents k_i (M_i -> ep^k_i M_i): {-3, -2, 0, -1, 0, -2, -1, -1, -1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0, 0, 0}
+entries not polynomial in ep after rescaling: 191
+max ep-degree (numerator - denominator) over entries: 5
+
+block {1}: A0 lower-triangular in all variables: True
+  diag 1 A0_s = 0   potential = Log[w]   closed: True
+
+block {2}: A0 lower-triangular in all variables: True
+  diag 2 A0_s = 0   potential = 0   closed: True
+
+block {3}: A0 lower-triangular in all variables: True
+  diag 3 A0_s = -(s - w)^(-1)   potential = -Log[-s + w]   closed: True
+
+block {4}: A0 lower-triangular in all variables: True
+  diag 4 A0_s = -(1 + s)^(-1)   potential = -Log[1 + s]   closed: True
+
+block {5}: A0 lower-triangular in all variables: True
+  diag 5 A0_s = -s^(-1)   potential = -Log[s] - Log[-t + w]   closed: True
+
+block {6}: A0 lower-triangular in all variables: True
+  diag 6 A0_s = 0   potential = 0   closed: True
+
+block {7, 8, 9, 10, 11}: A0 lower-triangular in all variables: True
+  diag 7 A0_s = -(t/(s*t + w))   potential = -Log[s*t + w]   closed: True
+  diag 8 A0_s = -s^(-1)   potential = -Log[s] - Log[1 + t]   closed: True
+  diag 9 A0_s = -(1 + s)^(-1)   potential = -Log[1 + s] - Log[t]   closed: True
+  diag 10 A0_s = -(s - w)^(-1)   potential = -Log[t] - Log[-s + w]   closed: True
+  diag 11 A0_s = (-2*t)/(-1 + 4*s*t + 2*w - w^2)   potential = -1/2*Log[-4*s*t + (-1 + w)^2]   closed: True
+
+block {12}: A0 lower-triangular in all variables: True
+  diag 12 A0_s = -(1 + s)^(-1)   potential = -Log[1 + s] - Log[w]   closed: True
+
+block {13}: A0 lower-triangular in all variables: True
+  diag 13 A0_s = 0   potential = -Log[-t + w]   closed: True
+
+block {14}: A0 lower-triangular in all variables: True
+  diag 14 A0_s = 0   potential = -Log[-t + w]   closed: True
+
+block {15}: A0 lower-triangular in all variables: True
+  diag 15 A0_s = 0   potential = -Log[1 + t] - Log[w]   closed: True
+
+block {16, 17}: A0 lower-triangular in all variables: False
+  diag 16 A0_s = -((2*t + s*t + 2*t^2 - w - 2*t*w)/((1 + s + t - w)*(s*t + w)))   potential = Log[1 + s + t - w] - 2*Log[-(s*t) - w] - Log[-t + w]   closed: True
+  diag 17 A0_s = -(1 + s + t - w)^(-1)   potential = -Log[1 + s + t - w] - 2*Log[w]   closed: True
+
+block {18}: A0 lower-triangular in all variables: True
+  diag 18 A0_s = -(1 + s + t - w)^(-1)   potential = -Log[1 + s + t - w]   closed: True
+
+block {19, 20}: A0 lower-triangular in all variables: False
+  diag 19 A0_s = -((3*s*t + 2*s^2*t + 3*s*t^2 + w - t*w - 4*s*t*w - 2*t^2*w + 2*t*w^2)/((s - w)*(1 + s + t - w)*(s*t + w)))   potential = -Log[s - w] + Log[1 + s + t - w] - 2*Log[s*t + w]   closed: True
+  diag 20 A0_s = -((2 + 3*s + 2*t - 2*w)/(s*(1 + s + t - w)))   potential = -2*Log[s] - Log[1 + s + t - w]   closed: True
+
+block {21}: A0 lower-triangular in all variables: True
+  diag 21 A0_s = 0   potential = -Log[1 + t]   closed: True
+
+block {22}: A0 lower-triangular in all variables: True
+  diag 22 A0_s = -(s - w)^(-1)   potential = -Log[-s + w]   closed: True
+
+block {23, 24}: A0 lower-triangular in all variables: False
+  diag 23 A0_s = -((2*t + s*t + 2*t^2 - w - 2*t*w)/((1 + s + t - w)*(s*t + w)))   potential = -Log[1 + t] + Log[1 + s + t - w] - 2*Log[-(s*t) - w]   closed: True
+  diag 24 A0_s = -(1 + s + t - w)^(-1)   potential = -Log[1 + s + t - w]   closed: True
+
+block {25, 26}: A0 lower-triangular in all variables: False
+  diag 25 A0_s = -((s^2*t + s^3*t + s^2*t^2 - s*w - s^2*w - s*t*w - 2*s^2*t*w + 2*w^2 + 2*s*w^2 + 2*t*w^2 + s*t*w^2 - w^3)/(s*(s - w)*(1 + s + t - w)*(s*t + w)))   potential = (2*s*Log[s] - s*Log[s - w] + s*Log[t - w] - t*Log[t - w] + Log[1 + s + t - w] + s*Log[1 + s + t - w] + t*Log[1 + s + t - w] - 2*s*Log[w] - 2*s*Log[s*t + w])/s   closed: False
+  diag 26 A0_s = -((1 + s + t)/(s*(1 + s + t - w)))   potential = -((s*Log[s] + (s - t)*Log[t - w] + Log[1 + s + t - w] + s*Log[1 + s + t - w] + t*Log[1 + s + t - w] + s*Log[w])/s)   closed: False
+
+block {27}: A0 lower-triangular in all variables: True
+  diag 27 A0_s = -(s - w)^(-1)   potential = -Log[t] - Log[-s + w]   closed: True
+
+block {28, 29}: A0 lower-triangular in all variables: False
+  diag 28 A0_s = -((t*(2 + 2*s + 2*t + s*t - w))/((1 + s + t - w)*(s*t + w)))   potential = -2*Log[t] - Log[1 + t] + Log[t - w] + t*Log[t - w] - t*Log[1 + s + t - w] - 2*Log[-(s*t) - w]   closed: False
+  diag 29 A0_s = t/(1 + s + t - w)   potential = -Log[t] - (1 + t)*Log[t - w] + t*Log[1 + s + t - w]   closed: False
