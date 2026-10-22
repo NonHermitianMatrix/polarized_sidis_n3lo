@@ -13,6 +13,7 @@ See [../PLAN.md](../PLAN.md) Section 5 for the stage map.
 | s03_process_inventory | below | s03_result/ | accepted 2026-10-21 |
 | s04_conventions | below | s04_result/ | accepted 2026-10-21 |
 | s05_rr_rv_families | below | s05_result/ (masters.json) | accepted 2026-10-21 |
+| s06_master_function_class | below | s06_result/ | running |
 
 ### s01_import_reference — pin and index the reference calculation
 Coupling tags: (1,2), (2,2) [reference]. Scheme: BMHV (reference, read-only).
@@ -90,3 +91,11 @@ remaining 159 RR + 84 RV families (r = denominators + 1, s = 1) -> master counts
 RR 6784 summed over families (max 122 per family), RV 2683 (max 95); gate kira_all_reduced PASS.
 Sums overcount masters shared between families; distinct masters are found in s06 (integral mappings).
 Full symbolic reductions are deferred to s12/s13 (they need the actual numerators).
+
+### s06_master_function_class — distinct masters and their function class (contract)
+Step 1 (s06_distinct_masters.wls): read the Kira master lists of the 159 RR + 84 RV families (s05), convert to
+GLI on the step-B families (cut lines kept marked by mcut so mappings preserve cuts) and identify equal
+integrals across families with FeynCalc FCLoopFindIntegralMappings. Output: s06_result/distinct_masters.m,
+counts. Gate: every master parsed; mapping run completes. Step 2 (after step 1): differential equations in
+(s, t, w) at Q2 = 1 for a representative top family with Kira/LiteRed-type derivatives, canonical-form attempt
+(Libra or INITIAL), alphabet. The plan is re-estimated after s06 (PLAN Block R).

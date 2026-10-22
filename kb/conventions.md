@@ -35,6 +35,10 @@ documentation, not yet checked by a tool run in this project.
 - Reference: BMHV, finite helicity conversion to MS̄ applied in its S15 (Stratmann-sourced
   kernel). (reference report §S15)
 - This project: Larin for all new work, no scheme mixing, gate L-G1. (rules R28, decisions D2)
+- s04 (accepted 2026-10-21): Larin = FeynCalc `FCSetDiracGammaScheme["Larin"]` acting on the reference
+  numerators promoted with `ChangeDimension[…, D]`; `$LeviCivitaSign` taken from the reference basis.
+  All 8 quark/antiquark insertions give Larin = BMHV test traces at D = 4. Real photons use the gluon
+  polarization vectors; leptons use the quark U and H numerators. File: `common/s04_result/s04_result.wl`.
 
 ## Result format (reference)
 - Distribution keys `Delta, L0, L1, Regular` ↔ `δ(s23)`, `[1/s23]_+`,

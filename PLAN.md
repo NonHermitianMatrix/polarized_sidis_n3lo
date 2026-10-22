@@ -54,7 +54,7 @@ and lepton–hadron hard coefficients (Block Q).
 | Diagram generation with coupling tags (gluon + photon, up to 3 loops) | QGRAF | FeynArts (diagram counts) |
 | Dirac (Larin γ5), colour, spin-projector algebra | FORM | FeynCalc on small subsets |
 | Integral family mapping, symmetries | Kira / LiteRed2 | exact reconstruction |
-| IBP reduction | Kira + FireFly, Fermat | FIRE |
+| IBP reduction | Kira + FireFly, Fermat; for s12/s13 trial the user's ML seeding/settings method (github.com/NonHermitianMatrix/ML_for_Kira_Seeding_Reduction @ 3f9ada5) on a sample, adopt only if faster with identical coefficients | FIRE |
 | Canonical differential equations | Libra / INITIAL / CANONICA | — |
 | Boundary values, region expansion | asy (FIESTA), Mellin–Barnes | AMFlow |
 | Analytic integration | SubTropica / HyperInt | — |
@@ -191,4 +191,5 @@ See kb/lessons.md. Stage status ledger: kb/stages.md.
 | 2026-10-21 | v1 created | Initial setup |
 | 2026-10-21 | v2: loop moved to WORKFLOW.md, lessons to lessons.md; §3 scheme strategy; Block L now recomputes `n ≤ 2` in Larin (s07) with gate L-G1; stages renumbered (s07–s09 in Block L); tools installed in project space | User chose Larin with NLO consistency (R28) and project isolation (R29) |
 | 2026-10-21 | v2.1: decisions log and stage ledger moved to kb/ | Organized local knowledge base (R31) |
+| 2026-10-21 | v3.1: ML Kira seeding method added as a candidate for s12/s13 (user request) | Faster reductions; validated per family class before adoption |
 | 2026-10-21 | v3: counting with the exchange included; scope `a ≤ 3, b ≤ 3`; Block N covers (3,2), (2,3); pure-QED two/three-extra-photon terms removed; new Block T (s17–s21) for (3,3); Block Q follows b = 3 | User decision D9 |

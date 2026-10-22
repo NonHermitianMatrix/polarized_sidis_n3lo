@@ -12,3 +12,4 @@
 | D8 | 2026-10-21 | Memory/tokens | Keep organized local knowledge files and read only what is relevant | kb/INDEX.md |
 | D9 | 2026-10-21 | User asks for all a ≤ 3 and b ≤ 3, incl. (3,3), (2,3), in the final cross section | Resolved: count the exchanged photon in `b`; scope `a ≤ 3, b ≤ 3` = (1,2),(2,2),(3,2),(0,3),(1,3),(2,3),(3,3); (3,3) gets its own block with a feasibility gate. Supersedes the `a+b ≤ 3` reading of D1 | rules R1, PLAN §2 |
 | D10 | 2026-10-21 | GitHub authorship | Only the user as author; no Co-Authored-By trailers (R32). Rewriting the 5 earlier commits needs a force-push, which the permission system blocked; left to the user | rules R32 |
+| D11 | 2026-10-21 | Use the ML Kira seeding repo to speed up Kira? | Yes where it helps: trial in s12/s13 on a sample against default Kira; adopt only if faster and coefficients identical (outside its demonstrated domain otherwise) | PLAN §4, kb/tools.md |

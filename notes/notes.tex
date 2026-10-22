@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb}
+\usepackage{slashed}
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{tikz}
@@ -26,20 +27,20 @@
 
 \title{Polarized SIDIS at Large Transverse Momentum\\ through Third Order in $\as$ and $\aem$\\[4pt]
 \large Research notes}
-\author{Project \texttt{polarized\_sidis\_n3lo}}
+\author{Rushil Saraswat}
 \date{Version of 21 October 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-These notes explain, in plain language, a calculation that is now starting. The
-calculation predicts how often an electron hitting a spinning proton produces a
-fast hadron that flies off sideways, and how that rate depends on the spins
-involved. Earlier work computed this to second order in the strong coupling. This
-project goes one order further, and it adds the corrections from the
-electromagnetic coupling in the same counting. The notes describe the physics, the
-method, the plan, and the current status. They are updated after every step.
+These are my research notes on polarized semi-inclusive deep-inelastic
+scattering at large transverse momentum. My earlier calculation gave the
+spin-dependent partonic coefficients to second order in the strong coupling.
+Here I extend them to third order, together with the electromagnetic
+corrections counted in the same way. The notes record the physics, the
+mathematical steps and the results as the calculation proceeds, in language
+meant to be readable with only a little knowledge of QCD.
 \end{abstract}
 
 \tableofcontents
@@ -237,7 +238,7 @@ block of the plan (Section~\ref{sec:plan}).
 \section{What already exists}
 %======================================================================
 
-The starting point is the user's earlier calculation~\cite{refrepo}. It
+The starting point is my earlier calculation~\cite{refrepo}. It
 computed all six QCD channels to $n=2$ (order $\as^2$) with full spin
 information, following the definitions of Ref.~\cite{wang2019}, which itself
 built on Ref.~\cite{daleo2004}. Its final F hats are exact symbolic expressions.
@@ -386,78 +387,7 @@ convention, must agree exactly with the reference results, converted in the same
 way, before any third-order piece uses them.
 
 %======================================================================
-\section{The working method}
-\label{sec:method}
-%======================================================================
-
-\subsection{The agent loop}
-
-The calculation is run by an AI agent working as a disciplined, self-improving
-research assistant. Each stage goes through the same loop
-(Fig.~\ref{fig:loop}): read the rules and status; choose the next unblocked stage;
-write its contract (inputs, outputs, checks) before coding; implement; test on a
-small input; run on the Hoffman2 cluster with an automatic monitor; let the
-program check its own results; record the outcome; update these notes; and
-finally improve the workflow based on what went wrong. The last step is what
-makes the loop self-improving: recurring fixes become shared code or rules.
-
-\begin{figure}[h]
-\centering
-\begin{tikzpicture}[node distance=4mm and 4mm,font=\small]
-\node[stage] (o) {Orient\\rules, status};
-\node[stage,right=of o] (s) {Select\\next stage};
-\node[stage,right=of s] (c) {Contract\\inputs, gates};
-\node[stage,right=of c] (i) {Implement\\+ small test};
-\node[stage,below=10mm of i] (r) {Run on\\Hoffman2};
-\node[stage,left=of r] (g) {Gates\\(tool checks)};
-\node[stage,left=of g] (rec) {Record, notes,\\push};
-\node[stage,left=of rec] (imp) {Improve\\workflow};
-\draw[-Stealth] (o)--(s); \draw[-Stealth] (s)--(c); \draw[-Stealth] (c)--(i);
-\draw[-Stealth] (i)--(r); \draw[-Stealth] (r)--(g); \draw[-Stealth] (g)--(rec);
-\draw[-Stealth] (rec)--(imp); \draw[-Stealth] (imp)--(o);
-\draw[-Stealth,hard] (g.north) -- node[right,font=\scriptsize]{gate fails} (c.south);
-\end{tikzpicture}
-\caption{The agent loop. A failed gate sends the stage back to its contract and implementation;
-a failed result is never passed downstream.}
-\label{fig:loop}
-\end{figure}
-
-The agent's working memory is limited, so it keeps an organized set of small
-files that act as its long-term memory: the binding rules, the plan, a one-screen
-summary of the current state, and a knowledge base with one file per topic
-(conventions, accepted results and their checksums, decisions, tools, cluster
-facts, literature, lessons learned). At the start of a session the agent reads the
-rules, the current-state summary and the index of the knowledge base, and then
-only the files the next stage needs. New knowledge is written into these files at
-the end of every stage, so nothing has to be rediscovered.
-
-Two rules keep the physics honest. First, the agent never does algebra by hand:
-every physics result comes from a tool run and is checked by the program.
-Second, when a convention or step is ambiguous, the agent asks the user.
-
-\subsection{Tools}
-
-Diagrams are generated by QGRAF~\cite{qgraf}, with gluons and photons in the same
-model so that every coupling order comes out of one generation. Dirac, colour
-and spin algebra runs in FORM~\cite{form}, with FeynCalc as a cross-check on small
-pieces. Kira reduces integrals to masters. Differential equations, analytic
-integration (SubTropica/HyperInt, as in the reference) and polylogarithm
-tools compute the masters; AMFlow checks them numerically. Mathematica is
-available on the cluster. The notes are typeset with tectonic.
-
-\subsection{Where things live}
-
-All code, results and these notes live in the project folder on the UCLA
-Hoffman2 cluster (\texttt{\textasciitilde/polarized\_sidis\_n3lo}) and in the
-project's GitHub repository. The local machine keeps only the notes, the rules and the
-agent's workflow and memory files. Calculation tools are installed in the
-project's own space on the cluster. Each channel has its own
-folder; shared steps are in \texttt{common/}. Scripts are numbered
-\texttt{s01\_name}, \texttt{s02\_name}, \ldots, and each writes its output to
-\texttt{s01\_result}, \texttt{s02\_result}, \ldots
-
-%======================================================================
-\section{The plan}
+\section{Plan of the calculation}
 \label{sec:plan}
 %======================================================================
 
@@ -513,7 +443,7 @@ transverse-momentum-dependent factorization.
 \end{description}
 
 %======================================================================
-\section{Status}
+\section{Results so far}
 %======================================================================
 
 Figure~\ref{fig:status} shows how many stages of each block are complete. It is
@@ -527,8 +457,8 @@ redrawn whenever a stage is accepted.
   xlabel={number of stages}, xmin=0, bar width=9pt,
   legend style={at={(0.98,0.05)},anchor=south east,font=\small},
   enlarge y limits=0.12]
-\addplot[fill=done!70] coordinates {(3,F) (0,R) (0,L) (0,N) (0,T) (0,Q) (0,V)};
-\addplot[fill=gray!30] coordinates {(1,F) (2,R) (3,L) (7,N) (5,T) (3,Q) (3,V)};
+\addplot[fill=done!70] coordinates {(4,F) (1,R) (0,L) (0,N) (0,T) (0,Q) (0,V)};
+\addplot[fill=gray!30] coordinates {(0,F) (1,R) (3,L) (7,N) (5,T) (3,Q) (3,V)};
 \legend{accepted, to do}
 \end{axis}
 \end{tikzpicture}
@@ -536,18 +466,17 @@ redrawn whenever a stage is accepted.
 \label{fig:status}
 \end{figure}
 
-\subsection{Block F: what has been established}
+\subsection{Foundations}
 \label{sec:blockF}
 
-\paragraph{The tools work and agree with each other (stage s02).}
-Every program was installed at a fixed, checksummed version in the project's own
-space on the cluster: FORM~5.0.2 for Dirac and colour algebra, QGRAF~3.6.10 for
-diagrams, Kira~3.1 with Fermat for integral reduction, FeynCalc~10.2.1, and
-SubTropica~1.2.16. Each tool passed its own small test. The most useful test
-compared two independent programs: FORM and FeynCalc computed the same trace of
-eight Dirac matrices in $D$ dimensions, and the two results agree exactly.
+\paragraph{A cross-check of the algebra programs.}
+Dirac and colour algebra will be done with FORM~\cite{form}, and checked on
+smaller pieces with FeynCalc. As a first test the two programs computed the same
+trace of eight Dirac matrices in $D$ dimensions,
+$\mathrm{Tr}[\gamma^\mu\slashed p\gamma^\nu\slashed q\gamma_\mu\slashed r\gamma_\nu\slashed s]$;
+the two results agree exactly.
 
-\paragraph{The earlier calculation is pinned and intact (stage s01).}
+\paragraph{The second-order results to be reproduced.}
 The reference repository was fixed at one exact version (commit
 \texttt{4b61b363}). Its 314 large result files (6.4\,GB) were downloaded and each
 was checked against the fingerprint (sha256 hash) stored with it. The final
@@ -610,38 +539,228 @@ dominates the terms with an extra photon ($b=3$).}
 \label{fig:s03}
 \end{figure}
 
+\paragraph{The spin bases work in the Larin scheme (stage s04).}
+The earlier calculation defined how to project a quark onto each spin state.
+For an incoming quark of momentum $p$ the four projections are, in order U, X,
+Y, H, proportional to
+\begin{equation}
+\slashed p,\qquad \gamma_5\slashed s_X\slashed p,\qquad
+\gamma_5\slashed s_Y\slashed p,\qquad \gamma_5\slashed p ,
+\label{eq:insertions}
+\end{equation}
+where $s_X$ and $s_Y$ are the two transverse spin directions and
+$\slashed a\equiv a_\mu\gamma^\mu$. These matrices were derived and checked in
+four dimensions by the earlier calculation, so we reuse them unchanged. What
+changes is how $\gamma_5$ is handled once the matrices sit inside a trace in $D$
+dimensions. In the Larin scheme~\cite{larin1993}, $\gamma_5$ next to a Dirac
+matrix is replaced by a product of three Dirac matrices contracted with the
+totally antisymmetric tensor $\epsilon^{\mu\nu\rho\sigma}$; we use FeynCalc's
+built-in implementation of this rule rather than writing our own.
+
+Two schemes may differ only by terms that vanish when $D=4$. So the check is: for
+every projection $\Gamma$ in Eq.~\eqref{eq:insertions}, and for the same four
+projections of an antiquark, compute two test traces,
+\begin{equation}
+T_1(\Gamma)=\mathrm{Tr}\big[\Gamma\,\gamma^\mu\slashed k\gamma^\nu\big],\qquad
+T_2(\Gamma)=\mathrm{Tr}\big[\Gamma\,\gamma^\mu\gamma^\nu\big],
+\end{equation}
+once in the Larin scheme and once in the earlier calculation's scheme (BMHV),
+set $D=4$, and require equality. Two traces are needed because a trace of
+$\gamma_5$ with an odd number of other Dirac matrices vanishes: for the
+transverse projections only $T_2$ is non-zero, for U and H only $T_1$. All eight projections pass. The
+scheme difference at $D\ne4$ is not lost: it matters when these projections
+multiply infrared poles, and it is handled by recomputing the lower orders in
+the Larin scheme (Section~\ref{sec:gamma5}).
+
+\subsection{The third-order real-emission integrals}
+\label{sec:blockR}
+
+\paragraph{Why this comes first.}
+The most uncertain part of the whole project is the integration over the
+momenta of unobserved partons at third order. If those integrals were too hard,
+every other stage would be wasted effort. Block R therefore measures their size
+before any amplitude is computed in full. It uses one representative case, the
+QCD term $(3,2)$ with an incoming quark and a tagged quark. Photons and gluons are
+both massless, so the same integrals also serve the mixed term $(2,3)$.
+
+\paragraph{Momenta and kinematic variables (stage s05).}
+The incoming quark carries momentum $p$, the virtual photon $q$, and the tagged
+parton $k_1$. Everything else in the final state carries the total momentum
+\begin{equation}
+P_X = p + q - k_1 .
+\end{equation}
+In the double-real (RR) case three unobserved partons share $P_X$; we call their
+momenta $r_1$, $r_2$ and $r_3=P_X-r_1-r_2$. In the real--virtual (RV) case two
+partons share it, $r_1$ and $P_X-r_1$, and there is one loop momentum $\ell$. The
+external particles satisfy $p^2=k_1^2=0$ and $q^2=-Q^2$. We describe the
+kinematics by four numbers,
+\begin{equation}
+Q^2,\qquad s=(p+q)^2,\qquad t=(q-k_1)^2,\qquad w=(p+q-k_1)^2=P_X^2 ,
+\end{equation}
+where $w$ is the invariant mass of everything that is not observed. Mathematica
+solved these definitions for the scalar products that appear in the integrals;
+its output is
+\begin{equation}
+p\cdot q=\frac{Q^2+s}{2},\qquad q\cdot k_1=-\frac{Q^2+t}{2},\qquad
+p\cdot k_1=\frac{Q^2+s+t-w}{2}.
+\end{equation}
+
+\paragraph{Phase space as loop integrals.}
+An unobserved parton must be on its mass shell with positive energy. For the
+double-real case the integral over the unobserved momenta has the form
+\begin{equation}
+\int d^Dr_1\,d^Dr_2\;\delta_+(r_1^2)\,\delta_+(r_2^2)\,\delta_+\big((P_X-r_1-r_2)^2\big)\;
+\frac{N(r_1,r_2)}{D_1\cdots D_m},
+\label{eq:rrint}
+\end{equation}
+where the $D_i$ are the propagator denominators of the amplitude times its
+conjugate and $N$ is a polynomial numerator. Reverse
+unitarity~\cite{anastasiou2002} replaces each $\delta_+(k^2)$ by a ``cut''
+propagator $1/k^2$ that obeys the same algebraic identities as an ordinary
+propagator, with one extra rule: an integral in which a cut propagator is
+absent, or appears with power zero or less, vanishes. Equation~\eqref{eq:rrint}
+then looks like a two-loop integral with loop momenta $r_1$, $r_2$, and
+integration-by-parts identities apply to it. The real--virtual case is the same
+with loop momenta $\ell$, $r_1$ and two cut propagators.
+
+\paragraph{Step A: the diagrams.}
+QGRAF generated every diagram of the representative process with the momentum
+of each propagator. Table~\ref{tab:s05diag} lists the counts.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llc}
+\toprule
+contribution & final state besides $k_1$ & diagrams \\
+\midrule
+double real (tree) & $g\,g\,g$ & 50 \\
+ & $q'\,\bar q'\,g$ & 24 \\
+ & $q\,\bar q\,g$ & 48 \\
+real--virtual (one loop) & $g\,g$ & 160 \\
+ & $q'\,\bar q'$ & 62 \\
+ & $q\,\bar q$ & 124 \\
+conjugate trees for RV & $g\,g$ / $q'\bar q'$ / $q\bar q$ & 8 / 4 / 8 \\
+\bottomrule
+\end{tabular}
+\caption{Diagrams of the representative process $\gamma^*q\to q+X$ used to find
+the integral families (stage s05, QGRAF).}
+\label{tab:s05diag}
+\end{table}
+
+\paragraph{Step B: integral families.}
+Every pair (amplitude diagram, conjugate diagram) gives one product of
+denominators. There are 2751 such products for RR and 2520 for RV. A
+\emph{family} is a set of propagators from which every integral of interest can
+be built. With two loop momenta and three independent external momenta there
+are exactly nine independent scalar products, so a complete family has nine
+propagators. Many products have more than nine denominators, which means they
+are linearly dependent; \emph{partial fractioning} rewrites such a product as a
+sum of products with independent denominators. Different products are often the
+same up to a relabelling of loop momenta (\emph{mapping}), or are contained in a
+larger family (\emph{subtopology}). Finally, families with fewer than nine
+propagators are \emph{completed} by adding propagators that only ever appear in
+numerators. FeynCalc performs all four steps; Table~\ref{tab:s05fam} gives the
+numbers. One technical precaution: during these steps each cut propagator
+carried a fictitious mass label, so that it could never be identified with an
+ordinary propagator; the label was removed afterwards.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+step & RR & RV \\
+\midrule
+distinct denominator sets found & 198 & 181 \\
+after partial fractioning & 1123 & 779 \\
+after mappings & 491 & 501 \\
+after subtopologies, completion and final mapping & 223 & 191 \\
+containing all their cut propagators & 159 & 84 \\
+\bottomrule
+\end{tabular}
+\caption{Integral families of the representative $n=3$ process (stage s05).}
+\label{tab:s05fam}
+\end{table}
+
+The last line matters. Partial fractioning can cancel a cut propagator. A family
+whose denominators lack one of its cut propagators describes integrals without
+the corresponding $\delta$-function; by the reverse-unitarity rule above they
+vanish. This removes 64 RR and 107 RV families.
+
+\paragraph{Step C: master integrals per family.}
+Kira~\cite{kira} generated integration-by-parts identities for each remaining
+family, with integrals up to one extra power of a denominator and one numerator
+power beyond the family's top sector, and selected the independent equations.
+The integrals that cannot be reduced further are the family's master integrals.
+Figure~\ref{fig:masters} shows how many each family has.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=0.85\textwidth, height=5.2cm, bar width=7pt,
+  symbolic x coords={b1,b2,b3,b4,b5,b6,b7,b8,b9}, xtick=data,
+  xticklabels={{1--10},{11--20},{21--30},{31--40},{41--50},{51--60},{61--80},{81--100},{101--130}},
+  xticklabel style={font=\small}, xlabel={master integrals per family}, ylabel={families},
+  ymin=0, legend style={at={(0.98,0.98)},anchor=north east,font=\small}]
+\addplot[fill=hard!60] coordinates {(b1,11) (b2,20) (b3,28) (b4,31) (b5,19) (b6,17) (b7,22) (b8,4) (b9,7)};
+\addplot[fill=new!60] coordinates {(b1,25) (b2,7) (b3,17) (b4,6) (b5,7) (b6,6) (b7,11) (b8,5) (b9,0)};
+\legend{double real (159 families), real--virtual (84 families)}
+\end{axis}
+\end{tikzpicture}
+\caption{Number of master integrals per family (stage s05, Kira).}
+\label{fig:masters}
+\end{figure}
+
+Summed over families there are 6784 RR and 2683 RV master integrals, with at most
+122 and 95 in one family. These sums count an integral once for every family in
+which it appears.
+
+\paragraph{How many distinct master integrals (stage s06, step 1).}
+FeynCalc compared all master integrals across families and identified those that
+are equal after a relabelling of momenta, again keeping cut propagators
+distinguishable. The result is
+\begin{equation}
+1626 \text{ distinct RR masters},\qquad 615 \text{ distinct RV masters}.
+\end{equation}
+For comparison, the earlier calculation at second order needed 8 cut master
+integrals. Each new master depends on four scales ($Q^2$, $s$, $t$, $w$), and each
+must eventually be known analytically. This number can still decrease: further
+relations between integrals of different families, through integration-by-parts
+identities and symmetries, have not yet been searched.
+
+\paragraph{What comes next and why.}
+The next step (s06, step 2) chooses one representative family, derives the
+differential equations of its master integrals in $s$, $t$ and $w$ (with $Q^2=1$,
+since $Q^2$ only sets the overall scale), and tries to bring them to a
+``canonical'' form~\cite{henn2013}. Whether that works, and which functions
+appear, decides how the master integrals will be computed and how long Blocks N
+and T will take. The plan will be re-estimated after this step.
+
 \subsection{Log}
 
-\paragraph{21 October 2026 --- workspace and plan.}
-The project folders were created locally and on Hoffman2. The integral tools
-from the reference run (Kira~3.1, Fermat, SubTropica~1.2.10) are installed on the
-cluster and will be reused; the LaTeX compiler for these notes was installed with
-a checked fingerprint. The reference repository was read to fix the conventions
-we inherit. The user fixed the scope: all coupling orders $\as^a\aem^b$ with
-$a+b\le3$, and the full $4\times4$ spin matrix with 9 photon components. No
-physics stage has started yet.
+\paragraph{21 October 2026 --- scope and plan.}
+I fixed the aim: every term $\as^a\aem^b$ with $a\le3$ and $b\le3$, where $b$
+counts the exchanged photon, with the full $4\times4$ spin matrix and 9 photon
+components, as exact symbolic coefficients. I chose the Larin treatment of
+$\gamma_5$ for all new work, on the condition that it cannot conflict with the
+second-order results: the lower orders are recomputed in that scheme and must
+reproduce the earlier ones (Section~\ref{sec:gamma5}). Recent work by other
+groups computed the polarized large-$q_T$ term $(3,2)$ only numerically and only
+for helicity~\cite{dong2026pol}; it will serve as a check of one spin entry.
 
-\paragraph{21 October 2026 --- decisions and workflow.}
-The user confirmed the scope and chose the Larin scheme, with the condition that it
-must not conflict with the earlier results; the plan now recomputes the lower
-orders in that scheme and checks them against the reference
-(Section~\ref{sec:gamma5}). The project was isolated from other projects: tools
-will be installed afresh in its own space instead of reusing the earlier
-installations. The agent's workflow, its memory files, and the split between the
-local machine and the cluster were set up (Section~\ref{sec:method}). The calculation starts when
-the user gives the signal.
+\paragraph{21 October 2026 --- foundations.}
+The algebra programs agree with each other; the second-order results are
+intact; the full list of processes for every coupling order is known
+(Table~\ref{tab:s03}): besides the six earlier channels there are a tagged
+antiquark of another flavour, photon-initiated channels and photon-tagged
+channels. The spin projections carry over to the Larin scheme and agree with the
+earlier scheme in four dimensions.
 
-\paragraph{21 October 2026 --- Block F, three stages accepted.}
-Stages s02 (tools), s01 (reference) and s03 (process inventory) passed their
-checks (Section~\ref{sec:blockF}). Running on the cluster needed several fixes, recorded in the
-project's lessons file: the cluster's job shell, its Python version, and how its
-shared file system caches new files.
-
-\paragraph{21 October 2026 --- coupling scope revised.}
-The user chose to count the exchanged photon in the power of $\aem$ and to go up
-to the third power in both couplings. This removed the terms with two or three
-extra photons and added the term $(3,3)$, which needs third-order-type integrals.
-The plan gained Block T for it.
+\paragraph{21 October 2026 --- size of the third-order real emission.}
+For the representative term $(3,2)$ I found the integral families and their
+master integrals (Section~\ref{sec:blockR}): 1626 distinct double-real and 615
+distinct real--virtual masters, each a function of $Q^2$, $s$, $t$ and $w$. This
+is the central difficulty of the project. Next: differential equations and
+their canonical form for a representative family.
 
 \subsection{Decisions}
 \label{sec:decisions}
@@ -650,9 +769,9 @@ The plan gained Block T for it.
 \item[D1/D9, coupling scope.] Every term $\as^a\aem^b$ with $a\le3$ and $b\le3$,
 where $b$ includes the exchanged photon; hadronic and lepton side, including
 electron--quark boxes, and photon-initiated or photon-tagged channels if the
-process inventory produces them. Chosen by the user (this replaces an earlier
+process inventory produces them. My choice (this replaces an earlier
 counting that left out the exchanged photon and required $a+b\le3$).
-\item[D2, $\gamma_5$ scheme.] Larin scheme for all new work, chosen by the user.
+\item[D2, $\gamma_5$ scheme.] Larin scheme for all new work.
 The $n\le2$ results are recomputed in this scheme and must reproduce the BMHV
 reference after both are converted to the final convention.
 \end{description}

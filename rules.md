@@ -90,6 +90,8 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
   processes, jobs and files this project created, identified by their exact PID/job id/path.
   Never use pattern-based `pkill`/`killall`/`qdel`, never touch other projects' jobs, sessions
   or folders. One task at a time: finish it, then move to the next.
+- **R34. Small jobs for fast scheduling.** (User, 2026-10-21.) Prefer several small jobs (array jobs
+  with few cores each, e.g. 4) over one large job, so work starts and finishes sooner.
 - **R12. Folder layout.** One folder per partonic channel (`Hqq`, `Hqg`, ...) plus
   `common/` for shared stages. Scripts are named `sNN_<name>.<ext>` with a sequential
   two-digit stage number; each script writes its outputs into `sNN_result/`.
@@ -101,16 +103,21 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
 
 ## D. Notes
 
-- **R13. Research notes.** `notes/notes.tex` and `notes/notes.pdf` exist locally, on
-  Hoffman2 and in the repo. They explain the project, what has been done and what is
-  being done, in detail, with relevant graphs.
+- **R13. Research notes.** (Revised 2026-10-21.) `notes/notes.tex` and `notes/notes.pdf` exist locally,
+  on Hoffman2 and in the repo. They are the user's own research notebook, written as if kept by the
+  user (author Rushil Saraswat): physics and mathematics only — every definition, equation,
+  derivation step (as produced by the tools), reason, motivation and result, with graphs. No agent
+  workflow, cluster, scheduler, tool-installation or bookkeeping content (that lives in WORKFLOW.md and kb/).
 - **R14. Audience and style.** A reader with barely any QCD knowledge must be able to
   follow every part. Use simple language. Follow published guides to scientific writing
   (Gopen & Swan 1990 and similar): context before new information, the important idea at
   the end of the sentence, subject and verb close together, one idea per paragraph, every
   term defined at first use, the reason for each step stated.
-- **R15. Keep notes current.** Update and rebuild the notes after every completed stage or
-  decision, and push them with the stage.
+- **R15. Keep notes current and complete.** (Strengthened by the user, 2026-10-21.) Every step,
+  however small, goes into the notes as it happens: what was done, the equations (written in full,
+  as produced by the tools), the reason for each choice, the motivation for the next step, problems
+  met and how they were solved, and the numbers obtained. Update and rebuild the notes after every
+  step (not only after accepted stages) and push them with it.
 
 ## E. Agent workflow
 

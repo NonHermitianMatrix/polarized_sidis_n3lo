@@ -65,3 +65,12 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
 - 2026-10-21 — In batch jobs `module load python/3.9.6` did not take effect (system Python 3.6 ran) and the
   3.9 binary cannot start without its module library path → **job scripts use `/usr/bin/python3` (3.6)
   and 3.6-compatible code** (no `capture_output`); verify other module tools inside the job.
+- 2026-10-21 — Edited s05_families.wls in place while job 15238221 was running from it; Mathematica
+  -script reads incrementally, so the shifted text can garble the rest of that run → never edit a script a
+  running job reads; copy it or wait. Also: FCLoopFindSubtopologies on 491 families gave 56,758 candidates and
+  the mapping onto them ran > 1.5 h on one kernel → complete first, map complete families, let Kira handle
+  subsectors.
+- 2026-10-21 — `qsub -b y … bash -lc "a; b"` and `bash -lc "env V=x prog"`: csh drops the inner quotes, so
+  bash ran only `export`/`env` and the rest ran without the variable (step B used ~/.Mathematica FeynCalc
+  10.2.1 instead of the project copy, same version; the s05 fast job never saw S05_MODE; C1 ran nothing) →
+  **run the program directly and pass variables with `qsub -v`**.

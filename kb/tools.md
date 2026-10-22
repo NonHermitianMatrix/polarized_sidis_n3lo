@@ -16,3 +16,10 @@ gcc/12.5.0 gmp/6.2.1 mpfr/4.1.0 zlib/1.2.11`; Mathematica 14.0 also exists in /u
 Still to install when needed (Block R): FireFly, LiteRed2, Libra, FIESTA/asy, HPL.
 Builds of Kira 3.1, Fermat, SubTropica 1.2.10 and polymake exist in another project's scratch
 folder; per R29 they are not used (their install recipes may be consulted only if needed).
+
+ML Kira seeding/reduction method (user's repo, github.com/NonHermitianMatrix/ML_for_Kira_Seeding_Reduction,
+commit 3f9ada5): exact formulas (massless triangles, vacuum, products), learned seed bounds, Kira arithmetic
+settings; validated on 2-3 loop boxes, sunrise, vacuum (up to 40x on planar double boxes). Cut and numerator
+cases fall back to its earlier seed policy; our cut 4-scale families are outside its demonstrated domain.
+Needs its own .tools (PyTorch venv, native builds). Plan: trial at s12/s13 on a sample vs default Kira,
+adopt only if faster with identical coefficients (decisions.md D11).

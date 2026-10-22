@@ -5,14 +5,13 @@ read an entry only when the current state points to it.
 
 ## Current state (keep ≤ 25 lines; rewrite, do not append)
 
-- **Updated:** 2026-10-21 14:10 PDT
-- **Access:** one ControlMaster connection via nx2 (safe form, WORKFLOW §4).
-- **Last accepted stage:** s02_toolchain (commit 4125997).
-- **s01_import_reference:** job **15237063** (qw; LFS pull + manifest + hash gates + reload;
-  scripts `common/s01_import_reference.{sh,py}`, `s01_reload.wls`); monitor bmmbny0x7.
-- **s03_process_inventory:** job **15237049** (qw, 8 slots); monitor bgcno3tzq.
-- Earlier jobs 15236630, 15236639 failed in < 1 s (stdin job scripts under csh) — fixed pattern.
-- **Next:** accept s01 and s03 → s04_conventions.
+- **Updated:** 2026-10-21 21:50 PDT
+- **Accepted:** s01–s04 (Block F), s05 (e9075ef): RR 159 + RV 84 families with masters per family
+  (summed 6784 / 2683, max 122 / 95).
+- **Now:** s06_master_function_class, step 1: distinct masters across families (FeynCalc integral
+  mappings, cut lines kept marked), then differential equations / canonical form on representative
+  families; then re-estimate the plan (PLAN §5 Block R).
+- **Running jobs:** none.
 - **Open questions to user:** none.
 
 ## Log

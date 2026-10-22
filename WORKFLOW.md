@@ -56,16 +56,19 @@ Consumers: <later stages that read the outputs>
   otherwise falls back to password prompts and failed logins):
   `ssh -i ~/.ssh/hoffman2_key -o BatchMode=yes -o ControlMaster=auto -o ControlPath=~/.ssh/cm-pol-n3lo.sock
   -o ControlPersist=10h rushil@nx2.hoffman2.idre.ucla.edu 'bash -s' <<'EOF' … EOF` (script on stdin: no quoting).
-  Batch jobs (only proven form): `qsub -b y -cwd -N sNN_x -j y -o <ABSOLUTE log path in an existing
-  dir> -l h_data=…,h_rt=… [-pe shared N] bash -lc "bash /abs/path/common/sNN_x.sh"` — no `$` in the
-  submitted command (job shell is csh); scripts from stdin and `-S` did not run (exit 1 in < 1 s).
+  Batch jobs: `qsub -b y -cwd -N sNN_x -j y -o <log in an existing dir> -l h_data=…,h_rt=…
+  [-pe shared N] [-v VAR=value,…] /abs/path/program arg1 arg2` — run the program directly; pass
+  environment with `-v`. The scheduler re-parses the command in csh and drops inner quotes, so never wrap
+  it in `bash -lc "…"` with `;`, `&&` or `env`/`export` (only the first word runs). Scripts on stdin and
+  `-S` did not run.
   Never open fresh logins in loops; batch checks into one command; monitors poll at most every
   5 minutes; no hops between login nodes; no retry loops. Long or network work runs as a `qsub`
   job (or a single `nohup bash -c '…' > log 2>&1 < /dev/null &` as the *only* command, so the
   session can close). Never kill, alter or inspect other projects' processes (R33).
 
-- **Sizing.** Read `qquota | grep rushil` before each submission. Use `-pe shared 16`
-  per task; arrays for independent pieces (channels, diagram-pair chunks, projections).
+- **Sizing (R34).** Read `qquota | grep rushil` before each submission. Prefer array jobs of small
+  tasks (`qsub -t 1-N -pe shared 4`), each task taking every N-th piece of the work, over one large
+  job; small requests start sooner.
   Request realistic `h_rt` (≤ 24 h on shared nodes) and `h_data`. Never oversubscribe:
   15 workers on 16 slots.
 - **Submission without wrapper files (R27).** Submit the stage script directly with the batch-job
@@ -111,7 +114,9 @@ Consumers: <later stages that read the outputs>
   message `sNN_<name>: <what was accepted>`, author Rushil only, no co-author or AI
   attribution lines (R32).
 
-## 7. Notes update (after every stage or decision; R13–R15)
+## 7. Notes update (after every step, stage or decision; R13–R15)
+
+The notes are the user's physics/mathematics notebook (R13): no agent, cluster or tooling narrative.
 
 Each stage adds or updates one subsection with: **Context** (what we have, what we do
 now, every term defined), **Equation** (the defining relations, written in full),
