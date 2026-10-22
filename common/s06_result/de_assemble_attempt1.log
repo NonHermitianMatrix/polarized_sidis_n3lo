@@ -1,0 +1,6 @@
+TOOL family=rr129 masters=29
+GATE all_targets_reduced PASS
+GATE integrability FAIL
+TOOL candidate letters (denominator factors in s,t,w at Q2=1)=12
+ALLCHECKS FAIL
+DONE de assemble

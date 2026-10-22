@@ -77,3 +77,7 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
 - 2026-10-21 — Used `pkill -f "s06_de.wls"` (project-unique pattern, but still a pattern kill) → violates
   R33 → kill only exact PIDs/job ids; a qrsh started in the background of a short ssh session dies with it
   → long runs only via qsub.
+- 2026-10-21 — Kira kira2math failed: Fermat rejects capital letters in variable names ('Q2') → name kinematic
+  variables in lower case (qq). After renaming, FireFly reloaded stale checkpoints (ff_save, firefly_saves)
+  and crashed (std::out_of_range) → clear all Kira/FireFly state (results, tmp, sectormappings, ff_save,
+  firefly_saves) whenever the configuration changes. Kira needs r >= number of lines of the top sector.

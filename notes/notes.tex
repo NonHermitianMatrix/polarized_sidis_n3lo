@@ -824,9 +824,21 @@ closed system of first-order equations,
 \end{equation}
 with matrices $A_x$ whose entries are rational functions. I set $Q^2=1$; since
 $Q^2$ only fixes the overall scale, it can be restored by dimensional analysis.
-Because the integrals depend on the momenta only through scalar products, it is
-easiest to differentiate with respect to $p\cdot q$, $q\cdot k_1$ and $p\cdot k_1$
-and then convert with the chain rule,
+A master integral depends on the external momenta $v\in\{p,q,k_1\}$ only through
+the invariants $I\in\{p^2,k_1^2,q^2,p\cdot q,q\cdot k_1,p\cdot k_1\}$. A derivative
+with respect to a single invariant cannot be taken directly under the integral
+sign, because the propagators also contain products such as $r_1\cdot p$ of loop
+and external momenta. Instead one acts with the nine operators
+$O_{ab}=v_a\cdot\partial/\partial v_b$, which are well defined on the integrand,
+and uses
+\begin{equation}
+O_{ab}\,M=\sum_{I}\big(O_{ab}I\big)\,\frac{\partial M}{\partial I},\qquad
+O_{ab}\,(v_c\cdot v_d)=\delta_{bc}\,v_a\cdot v_d+\delta_{bd}\,v_c\cdot v_a .
+\end{equation}
+These are nine linear equations for the six derivatives $\partial M/\partial I$;
+solving them (and checking that the three extra equations are satisfied) gives the
+derivatives with respect to $p\cdot q$, $q\cdot k_1$, $p\cdot k_1$ at $p^2=k_1^2=0$.
+They are converted to $s$, $t$, $w$ with the chain rule,
 \begin{equation}
 \frac{\partial}{\partial x}=\sum_{j}\frac{\partial c_j}{\partial x}\,\frac{\partial}{\partial c_j},\qquad
 c_j\in\{p\cdot q,\;q\cdot k_1,\;p\cdot k_1\},
@@ -844,13 +856,18 @@ alphabet.
 \emph{Calculation.} The representative family is the double-real family with all
 nine propagators as denominators whose number of masters is closest to 30; this
 is family rr129 with 29 masters. FeynCalc's \texttt{FCLoopGLIDifferentiate}
-differentiated each master with respect to the three scalar products (on a copy of
-the family without kinematic substitutions, so that the scalar products are
-independent variables), giving 74 distinct integrals. Kira reduces these onto the
-same 29 masters, using finite-field sampling and rational reconstruction (its
-FireFly mode); Mathematica then forms $A_s$, $A_t$, $A_w$ by the chain rule,
-checks Eq.~\eqref{eq:integrability} exactly, and factors the denominators.
-\emph{Status: the reduction is running.}
+first differentiated each master directly with respect to the three scalar
+products, treating them as independent symbols. Kira reduced the resulting 74
+integrals onto the 29 masters (finite-field sampling with rational
+reconstruction, its FireFly mode), but the matrices built from them fail
+Eq.~\eqref{eq:integrability}: the direct derivative misses the dependence through
+products of loop and external momenta. The corrected calculation applies the
+nine operators $O_{ab}$ with FeynCalc (derivative with respect to the external
+vector, then contraction), reduces the results with Kira, solves the nine
+equations for the derivatives with respect to the invariants in Mathematica,
+checks their consistency, forms $A_s$, $A_t$, $A_w$, checks
+Eq.~\eqref{eq:integrability} exactly and factors the denominators.
+\emph{Status: running.}
 
 \subsection{Log}
 

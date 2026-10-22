@@ -92,6 +92,10 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
   or folders. One task at a time: finish it, then move to the next.
 - **R34. Small jobs for fast scheduling.** (User, 2026-10-21.) Prefer several small jobs (array jobs
   with few cores each, e.g. 4) over one large job, so work starts and finishes sooner.
+- **R35. Continuous operation.** (User, 2026-10-21.) Continue automatically. Every running job has a
+  monitor (completion, failure, stall), and a recurring self-check every 10 minutes (session cron)
+  reviews all jobs and continues the next step. Re-create the cron at the start of each session
+  (it is session-only and expires after 7 days).
 - **R12. Folder layout.** One folder per partonic channel (`Hqq`, `Hqg`, ...) plus
   `common/` for shared stages. Scripts are named `sNN_<name>.<ext>` with a sequential
   two-digit stage number; each script writes its outputs into `sNN_result/`.

@@ -13,7 +13,8 @@ for l in open('DETargets'):
     v=[int(x) for x in m.group(1).split(',')]
     r=max(r, sum(x for x in v if x>0)); s=max(s, -sum(x for x in v if x<0))
 print(r, s)")
-echo "TOOL targets r=$R s=$S"
+R=$(( R > 9 ? R + 1 : 10 )); S=$(( S > 1 ? S : 1 ))   # Kira needs r >= lines of the top sector (9)
+echo "TOOL seeds r=$R s=$S"
 cp results/rr129/masters preferred_masters
 cat > job_de.yaml <<Y
 jobs:
