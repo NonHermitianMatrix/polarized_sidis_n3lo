@@ -40,6 +40,12 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
 - **R7. Tools do the physics.** Never derive, simplify, expand, or evaluate a physics
   quantity by hand, in prose, or in a comment. Every physics result comes from a tool run
   and is gated by checks the program itself performs.
+- **R36. Read the expressions, then solve with definite tools.** (User, 2026-10-22.) When a step
+  fails or its tool choice is unclear, first print and read the actual mathematical expressions
+  involved (matrices, coefficients, denominators, residues, solutions) and choose the method from
+  their structure, instead of trial-and-error over tool variants. All solving (integration,
+  transformations, reductions, checks) is still done by definite tools (Mathematica, Libra, Kira,
+  FeynCalc, ...), never by hand (R7). Record what the expressions showed and why the method follows.
 - **R8. Ask when the physics is unclear.** If a convention, routing, weight, scheme, or
   step is ambiguous in a way that can change a result, stop and ask the user. Record the
   question and answer in progress.md.
@@ -86,6 +92,11 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
 - **R32. Authorship.** (User, 2026-10-21.) Only the user appears as author on GitHub. Commits
   are authored and committed as `Rushil <rushilsaraswat@g.ucla.edu>` and carry **no**
   `Co-Authored-By` or other AI attribution lines.
+- **R37. A README in every folder.** (User, 2026-10-22.) Every folder of the repository (root, `common/`,
+  each channel folder, each `sNN_result/`) has a `README.md` with human-readable descriptions: what each script
+  does, its inputs and outputs, how to run it, and, for every step, which script is the **final** one to use;
+  superseded, diagnostic and failed-attempt scripts are marked as such with the reason. Each result folder's
+  README says what every file is. READMEs are updated in the same commit as any new or changed script or result.
 - **R33. Never interfere with the user's other work.** (User, 2026-10-21.) Stop or modify only
   processes, jobs and files this project created, identified by their exact PID/job id/path.
   Never use pattern-based `pkill`/`killall`/`qdel`, never touch other projects' jobs, sessions
@@ -185,3 +196,6 @@ may strike any of them.
 | 2026-10-21 | R25 (revised) | Local Wolfram Engine use removed (nothing runs locally). |
 | 2026-10-21 | R31 (new) vs R19 | kb/ files could duplicate status; resolved: progress.md stays the only live status, kb/ holds durable ledgers only. |
 | 2026-10-21 | R29 vs plan to reuse Kira/Fermat/SubTropica in another project's scratch folder | Tools are reinstalled in this project's own space. |
+| 2026-10-22 | R36 (new) vs R7 | No conflict: R36 allows reading expressions to diagnose and choose a method; R7 still forbids solving by hand. |
+
+| 2026-10-22 | R37 (new) vs R23 | R23's per-channel convention ledger stays; R37 adds human-readable script/result guides to every folder. |

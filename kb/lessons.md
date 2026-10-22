@@ -81,3 +81,45 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
   variables in lower case (qq). After renaming, FireFly reloaded stale checkpoints (ff_save, firefly_saves)
   and crashed (std::out_of_range) → clear all Kira/FireFly state (results, tmp, sectormappings, ff_save,
   firefly_saves) whenever the configuration changes. Kira needs r >= number of lines of the top sector.
+- 2026-10-21 — DE chain "passed" every gate with 0 masters (the masters file had been deleted with the
+  Kira state) → gates were vacuous on empty input → **every stage gates its input size against the
+  known count** (e.g. masters == 29) before other gates; read inputs from files clean-ups never touch.
+- 2026-10-22 — DE assembly killed at 16 GB (exit 137) after 33 min: whole-expression Expand of reduced
+  derivatives and full symbolic matrix products → build coefficient tables and matrices entry by entry
+  with Together per entry, check identities at exact rational points, print a marker after each stage.
+- 2026-10-22 — `Table[…, {t, targets}, …]` used the kinematic symbol t as loop variable; inside the loop every t
+  in the kinematic rules became a GLI, corrupting the coefficient table (and inflating memory) → **never use
+  physics symbols (s, t, w, p, q, …) as loop or pattern variables**; use tt, ii, kk.
+- 2026-10-22 — FCLoopGLIDifferentiate w.r.t. an external vector leaves loop-momentum scalar products
+  outside the GLIs; FCLoopFindTopologies(PreferredTopologies) wraps them as FCGV["GLIProduct"] →
+  FCLoopFromGLI → FCLoopFindTopologies → FCLoopApplyTopologyMappings[…, {{}, {topo}}] turns them into GLIs;
+  gate: no GLI outside the family and no loop-momentum Pair left. Without it the operator system is
+  inconsistent (≈200 nonzero residuals per row).
+- 2026-10-22 — Kinematic rules written as SPD[a,b] -> … did not match FeynCalc's internal Pair[Momentum[a,D],…]
+  objects produced by ExpandScalarProduct/Contract; external scalar products survived and later got D
+  numeric → **always Join rules with FCI[rules]**, and gate with an exact identity (Euler scaling
+  Σ v·∂_v M = (2D − 2Σindices) M).
+- 2026-10-22 — RationalizeRoots: `ParametrizePolynomial[l]` parametrizes the surface l = 0; to remove
+  sqrt(l) call `RationalizeRoot[Sqrt[l]]` and gate that l becomes a square.
+- 2026-10-22 — Libra in batch: only ChangeVar, Rookie, FactorOut, Transform are scriptable (VisTransformation is
+  interactive). Rookie needs all denominators linear in the variable and no ε-dependent denominators; a
+  Laporta (Kira) master basis gave ε-dependent non-factorizing denominators → choose an ε-factorizing basis first.
+- 2026-10-22 — findFactorizedBasis `getNewBasis` takes the Kira command as a list {exe, "opts"} (not one string);
+  a wrong call loops 700 iterations in ~1 min and leaves a bad `problematicSectors` resume file → delete the work dir.
+- 2026-10-22 — background monitors: never put `~` in a remote path inside a local variable (expands locally);
+  use the absolute /u/home/... path and treat ssh errors separately from job state.
+- 2026-10-22 — Kira 3.1 aborts (`select_masters: File 'preferred' not found`) if the preferred_masters file is
+  missing; create an empty one before findFactorizedBasis. Monitors must EXIT on a failure signature (an
+  echoed line from a background loop never wakes the session).
+- 2026-10-22 — Libra batch ε-form: Rookie needs the block's denominators passed normalized to x + c (4th arg);
+  FactorOut needs a generic ε value (μ=−1 failed on 2×2 blocks, μ=1/3 worked); reject singular FactorOut
+  transforms (a singular one can make EFormQ return True spuriously); compose T = T0.T1.T2 explicitly.
+- 2026-10-22 — (user) Read the actual DE matrix entries before choosing a canonicalization tool. For rr129 the
+  ε=0 part showed directly: dlog diagonals (rational normalizations), −½ dlog P (needs √P → no rational balance can
+  work), coupled 2×2 sectors (rotation). Trial-and-error with Rookie variants wasted four jobs.
+- 2026-10-22 — Libra balances (Rookie/single-vector) are univariate: in a 3-variable system each balance along one
+  variable brings in point differences as new non-letter factors in the others and can undo ε-form there. For
+  multivariate rational systems use CANONICA (ansatz in the alphabet); rationalize roots first.
+- 2026-10-22 — Libra `EFormQ[m, ε]` only tests linearity in ε (A0 + ε A1 passes); the ε-form test is A|ε=0 = 0.
+  Multivariate (Libra paper §2): reduce variable 1 first; for later variables use only transformations independent
+  of the earlier ones. CANONICA at VerbosityLevel 3 prints nothing for hours — keep default verbosity (10).

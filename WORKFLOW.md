@@ -27,7 +27,7 @@ what went wrong. This file says *how*; PLAN.md says *what*; rules.md is binding.
 | 5 Test small | Smallest representative input on a compute node (`qrsh` or short `qsub`) | Gates pass on the small input; test cache deleted (R26) |
 | 6 Run | `qsub` sized to the quota (§4), monitor attached at launch (R21) | Job finished |
 | 7 Gate | The program checks itself (§5) and writes `sNN_result/checks.json` | All gates `true`; otherwise back to step 3 or 4 |
-| 8 Record | progress.md (rewrite Current state + log entry), kb/ (stages, artifacts, conventions, results, cluster job history), README ledger on Hoffman2, notes (§7), commit + push (§6) | Pushed |
+| 8 Record | progress.md (rewrite Current state + log entry), kb/ (stages, artifacts, conventions, results, cluster job history), folder READMEs on Hoffman2 (R37: script descriptions, final script per step, superseded/diagnostic marked, result-file index), notes (§7), commit + push (§6) | Pushed |
 | 9 Improve | Self-improvement step (§8) | kb/lessons.md updated if anything was learned |
 
 Never pass a failed or unchecked result downstream. A job that exits 0 is not accepted

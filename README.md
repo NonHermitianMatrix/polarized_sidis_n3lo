@@ -2,7 +2,8 @@
 
 Symbolic partonic coefficients ("F hats") for polarized semi-inclusive deep-inelastic
 scattering at large transverse momentum, for every coupling order `α_s^a α_em^b` with
-`1 ≤ a+b ≤ 3` (the exchanged photon's couplings are not counted). Each F hat is a 4×4
+`a ≤ 3` and `b ≤ 3`, where `b` counts the exchanged photon's couplings: (1,2), (2,2), (3,2), (0,3), (1,3),
+(2,3), (3,3). Each F hat is a 4×4
 spin matrix (incoming × tagged outgoing parton, U/X/Y/H) for each of 9 photon components.
 New work uses the Larin γ5 scheme; lower orders are recomputed in it and checked against
 the reference.
@@ -19,8 +20,10 @@ The calculation extends the polarized `α_s^2` results of
 | [WORKFLOW.md](WORKFLOW.md) | How the agent works: loop, contracts, gates, cluster use |
 | [progress.md](progress.md) | Live status |
 | [kb/](kb/INDEX.md) | Knowledge base: conventions, artifacts, decisions, tools, cluster, literature, results, lessons |
-| `common/` | Shared stages (inventory, conventions, integral families, masters, kernels) |
+| [common/](common/README.md) | Shared stages; its README lists every script, what it does, and the final script for each step |
 | `Hqq/`, `Hqg/`, `Hgq/`, `Hgg/`, `Hqqbar/`, `Hqqprime/` | One folder per partonic channel; more are added by `common/s03_process_inventory` |
 
 Scripts are named `sNN_<name>.<ext>` and write to `sNN_result/`. Calculations run on the
 UCLA Hoffman2 cluster.
+
+Every folder has a README describing its scripts and results (rule R37).

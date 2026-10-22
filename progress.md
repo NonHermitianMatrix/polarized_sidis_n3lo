@@ -5,15 +5,66 @@ read an entry only when the current state points to it.
 
 ## Current state (keep ≤ 25 lines; rewrite, do not append)
 
-- **Updated:** 2026-10-21 22:40 PDT
-- **Accepted:** s01–s05. **s06 step 1 done:** distinct masters RR 1626, RV 615 (b44c6b0).
-- **s06 step 2a running:** job **15241874** — SOFIA candidate alphabet for the RR and RV family with
-  9 denominators and most masters; monitor b89c7is1i.
-- **Next:** notes for step 2a → step 2b (differential equations, canonical form) → plan re-estimate.
-- **Notes:** now the user's physics/math notebook (R13 revised); updated through s06 step 1.
+- **Updated:** 2026-10-22 (after job 15243206)
+- **Accepted:** s01–s05. s06 step 1 done (distinct masters RR 1626, RV 615). s06 step 2a: SOFIA not
+  applicable. s06 step 2b done (commit 6fa48a2): DE of family rr129 (29 masters) pass Euler scaling,
+  mass-shell consistency and integrability at exact points; 14 candidate letters
+  (common/s06_result/de_letters_points.txt).
+- **s06 step 2c done (37d03a6):** symbolic A built + gates PASS (13 letters); root letter rationalized
+  (RationalizeRoots, gate PASS); automatic Libra ε-form NOT reached (job 15243224: no variable with
+  linear denominators; two ε-dependent non-factorizing denominators → Kira basis not ε-factorizing).
+- **User decision (2026-10-22):** F hats symbolic and as simplified as possible; method chosen (D12):
+  d-factorizing basis (findFactorizedBasis 12238a2 + Kira) → Libra ε-form → GPLs. Notes updated (eb159ee).
+- **s06 step 2d:** new basis for rr129 found (job 15244048): 29 masters, file s06_ffb/rr129/preferred
+  (Kira crashed once at sector 267; core dump deleted; covered by the factorization gate).
+- **s06 step 2e done:** DE in the new basis (prepare 15244270, Kira 15244271, matrix 15244272): all gates
+  PASS incl. eps_factorized_denominators (0 mixed factors); leaf count 135522 (old basis 239334); 368 targets.
+- **s06 step 2f done:** Libra along s on the new basis: 18/20 diagonal blocks in ε-form (attempts 15244316,
+  15244345, 15244351; transformation saved in canonical_ffb.m). Remaining: 5×5 block {7..11} has half-integer
+  residue eigenvalues (−1/2+5ε at the zero of the root letter, 1/2+2ε at ∞) → needs the root; 2×2 block
+  {28,29} has integer + ε eigenvalues but Rookie finds no balance.
+- **User (2026-10-22):** read the actual expressions and choose tools from them, no trial elimination.
+- **s06 step 2g (inspection, jobs 15244452, 15244456):** block {7..11} = one sector, corner + 4 dotted masters;
+  A0 lower-triangular, diag = dlog of letters, M11 diag = −½ dlog P (P = −1+4st+2w−w²) → needs √P normalization;
+  16 one-master sectors: A0 = dlog with closed potentials; 2×2 sectors {16,17},{19,20},{23,24},{25,26},{28,29}:
+  A0 coupled (need 2×2 rotation; Libra balances worked for {28,29} along s). ε enters via pure-ε factors
+  (not removable by ε^k) → constant rescaling (Libra FactorDependence). Only 6 of 18 s-only blocks were ε-form in t,w.
+- **s06 step 2h done (81f6754):** ε⁰ removal on 15 triangular sectors (job 15244469): gates
+  eps0_removed_on_triangular_blocks, integrability_after PASS; T0 diag e.g. M11 → 1/√P; √P in 129 entries;
+  pure-ε denominators {ε, 1+ε, 1+2ε}. Notes updated (inspection, method, result).
+- **User (2026-10-22):** new rule R36 (read actual expressions to choose the fix; solve only with tools).
+- **s06 step 2i:** Libra multivariate on 2×2 sectors: {19,20}, {25,26} ε-form in s,t,w; {16,17}, {23,24} fail.
+  R36 inspection (job 15244506, inspect_2x2_steps_ffb.txt): Libra balances along one variable insert non-letter
+  factors in the others ((2t−w) after the s-step; (4+s), s, (w−1), (1+s) later) and undo ε-form in other
+  variables → univariate balancing is the wrong tool here. Jobs 15244488, 15244510 stopped (qdel).
+- **s06 step 2j stopped (user):** CANONICA full system 15244520 (4.5 h, no output, 25 GB) and diagnostic array
+  15246738 stopped by qdel. Web/Libra paper (2012.00279 §2 + Tutorial Example 5): multivariate = first variable,
+  then later variables with transformations independent of earlier ones. Libra EFormQ tests only linearity in ε →
+  strict test now A|ε=0 = 0.
+- **s06 step 2k done:** s06_2x2_lee.wls (job 15246755): all five 2×2 sectors A|ε=0 = 0 in s,t,w, integrability
+  PASS; A_t^(0), A_w^(0) s-independent as required; T(t,w) rational. Open check: non-letter factor 2t−w (from the
+  s-step) in T — must not survive in final denominators.
+- **User (2026-10-22):** R37 — README in every folder (script descriptions, final script per step, superseded/
+  diagnostic marked, result-file index). Done: root, common, channels, each sNN_result.
+- **Next:** assemble full T (eps0 sectors + 2×2), apply to full A; ε⁰ couplings between sectors; gate: all
+  denominators are letters; constant ε rescaling (FactorDependence).
+- **Self-check:** session cron every 10 min (e46b9801).
 - **Open questions to user:** none.
 
 ## Log
+
+### 2026-10-22 — s06 step 2c; question to user
+**Actions.** Symbolic DE matrix (job 15243214), RationalizeRoots (first call wrong: ParametrizePolynomial on
+the letter; deleted, fixed, job 15243217 PASS), Libra automatic attempt (15243224) failed (reasons above).
+Committed 37d03a6. **Question.** Master-evaluation route. **Answer.** Symbolic, maximally simplified F hats; pick the
+appropriate method from the web and continue (decisions.md D12).
+
+### 2026-10-22 — s06 step 2b done
+**Requested.** Continue PLAN (s06 DE for a representative family). **Actions.** Fixed four defects
+(loop-momentum products mapped back to family; mass-shell-preserving operator combinations, 7,
+rank 4; kinematic rules in FeynCalc internal form; loop variable shadowing t); added Euler
+scaling gate; point-based job 15243206: ALLCHECKS PASS; 14 candidate letters. Results, README
+ledger committed (6fa48a2); notes, kb updated. **Status.** Complete. **Next.** s06 step 2c.
 
 ### 2026-10-21 — access recovered; s02 accepted; s01/s03 running
 - Lockout: main address and nx1 blocked after many fresh logins; nx2 open. Switched to one

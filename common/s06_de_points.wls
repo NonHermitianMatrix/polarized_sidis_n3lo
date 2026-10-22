@@ -1,6 +1,9 @@
-(* s06 step 2b: differential equations of the masters of one representative RR family.
-   DE_STEP=prepare : derivatives of the masters w.r.t. p.q, q.k1, p.k1 (FeynCalc), Kira target file + job.
-   DE_STEP=assemble: import the Kira reduction, build A_s, A_t, A_w, check integrability, factor denominators. *)
+(* s06 step 2b/2e: differential equations of the masters of the representative RR family rr129.
+   Reads the derivatives from s06_de.wls (DE_STEP=prepare) and their Kira reduction (s06_de_kira.sh); builds
+   A_s, A_t, A_w at Q2 = 1 from the mass-shell-preserving operator combinations.
+   Default mode: checks at exact rational points (master list, scaling, shell consistency, integrability) and
+   candidate letters. DE_MODE=matrix: symbolic A on parallel kernels, checked against the points.
+   DE_BASIS=ffb: use the d-factorizing basis (outputs with suffix _ffb). *)
 $HistoryLength = 0;
 pr[x__] := WriteString["stdout", StringJoin[ToString /@ {x}], "\n"];
 gates = <||>; gate[n_, t_] := (gates[n] = TrueQ[t]; pr["GATE ", n, If[TrueQ[t], " PASS", " FAIL"]]);

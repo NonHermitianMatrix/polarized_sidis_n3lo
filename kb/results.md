@@ -16,3 +16,6 @@ source named (R7). Used for cost estimates and re-planning.
 | 2026-10-21 | s05 | (3,2) families RR / RV (complete, 9 propagators) | 223 / 191; with all cut lines 159 / 84 | common/s05_result/kira_families.json |
 | 2026-10-21 | s05 | masters summed over families RR / RV (max per family) | 6784 (122) / 2683 (95); not yet deduplicated | common/s05_result/masters.json |
 | 2026-10-21 | s05 | step B runtime (FeynCalc subtopology mapping, 1 kernel) | 2.7 h | common/s05_result/stepB.log |
+| 2026-10-22 | s06 | distinct masters RR / RV | 1626 / 615 | common/s06_result/ |
+| 2026-10-22 | s06 | rr129 DE: masters / derivative targets / shell-preserving combinations / candidate letters (Q2=1) | 29 / 382 / 7 (rank 4) / 14 | common/s06_result/de_points.log, de_letters_points.txt |
+| 2026-10-22 | s06 | rr129 d-factorizing basis (findFactorizedBasis): masters / targets / A leaf count (old basis) / mixed ε-kinematic factors | 29 / 368 / 135522 (239334) / 0 | common/s06_result/de_matrix_ffb.log |

@@ -1094,7 +1094,39 @@ The fitting tool is CANONICA~\cite{canonica}. It treats all variables at once
 and builds the change of basis only from the letters of the system, sector by
 sector. It requires rational equations, so the system is first written in the
 variables $y_1,y_2,y_3$ of RationalizeRoots, in which $P$ is a perfect square:
-$A_{y_j}=\sum_x A_x\,\partial x/\partial y_j$. \emph{Status: running.}
+$A_{y_j}=\sum_x A_x\,\partial x/\partial y_j$. CANONICA accepted this input (it is
+integrable and has 10 letters in the new variables) but ran for four and a half
+hours without finishing, so I set it aside.
+
+\paragraph{One variable after another, done properly.}
+The Libra paper~\cite{libra} states the rule for several variables: bring the
+system to $\varepsilon$-form in the first variable; then, for each further
+variable, use only transformations that do not depend on the variables already
+treated. My earlier steps along $t$ and $w$ violated this rule, which is why
+they undid the form reached along $s$. One more correction: Libra's test
+\texttt{EFormQ} only checks that the matrix is linear in $\varepsilon$, so from
+here on the test is that $A$ vanishes at $\varepsilon=0$.
+
+Once $A_s=\varepsilon S_s$, the integrability condition at order
+$\varepsilon^0$ reads $\partial_s A_t^{(0)}=\partial_s A_w^{(0)}=0$. So the
+remaining $\varepsilon^0$ parts in $t$ and $w$ do not depend on $s$, and they are
+removed by a transformation $T(t,w)$ that solves $dT=A^{(0)}T$; such a
+transformation keeps the form along $s$.
+
+\emph{Calculation.} For each two-master sector Libra brought $A_s$ to
+$\varepsilon S_s$ (checked: $A_s$ vanishes at $\varepsilon=0$). The printed
+$A_t^{(0)}$ and $A_w^{(0)}$ are indeed independent of $s$, and upper-triangular.
+Mathematica's DSolve solved $dT/dt=A_t^{(0)}T$; its solutions are rational, and
+the $w$-dependence of the integration constants follows from a second equation
+that is independent of $t$, as it must be. For example, for sector $\{19,20\}$
+\begin{equation}
+T(t,w)=\begin{pmatrix}\dfrac{5(2t-w)^2}{16t^5}&\dfrac{2t-w}{8t^3}\\[2mm]
+\dfrac{2t-w}{8t^3}&0\end{pmatrix}.
+\end{equation}
+In all five sectors the new $A$ vanishes at $\varepsilon=0$ in $s$, $t$ and $w$,
+and the integrability condition holds. The factor $2t-w$, which entered through
+the step along $s$, is not a letter of the problem; whether it disappears from
+the final equations is the next check.
 
 \subsection{Log}
 

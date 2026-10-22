@@ -1,0 +1,7 @@
+CANONICA 1.0.3
+Author: Christoph Meyer
+TOOL change of variables: {s -> -1/4*(-1 + 2*y1 - y1^2 - y3^2)/(y1*y2), t -> y2/y1, w -> y1^(-1)}
+GATE P_is_square_in_y PASS
+GATE integrability_in_y PASS
+TOOL alphabet in y (10): {y1, -1 + y2, y2, y1 + y2, y3, -1 + 2*y1 - y1^2 + 4*y2 - y3^2, 1 - 2*y1 + y1^2 + y3^2, 1 + 2*y1 + y1^2 + y3^2, 1 - 2*y1 + y1^2 + 4*y1*y2 + y3^2, 1 - 2*y1 + y1^2 - 4*y2 + 4*y1*y2 + 4*y2^2 + y3^2}
+TOOL sector boundaries (20): {{1, 1}, {2, 2}, {3, 3}, {4, 4}, {5, 5}, {6, 6}, {7, 11}, {12, 12}, {13, 13}, {14, 14}, {15, 15}, {16, 17}, {18, 18}, {19, 20}, {21, 21}, {22, 22}, {23, 24}, {25, 26}, {27, 27}, {28, 29}}

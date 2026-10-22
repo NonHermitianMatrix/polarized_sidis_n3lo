@@ -1,19 +1,90 @@
 # common — shared stages
 
-Stages used by several channels: reference import, toolchain, process inventory,
-conventions, integral families, master integrals, collinear kernels.
-See [../PLAN.md](../PLAN.md) Section 5 for the stage map.
+Stages used by several channels: import of the earlier calculation, tools, process inventory, conventions,
+integral families, master integrals, differential equations. Everything here runs on the Hoffman2 cluster;
+scripts write their results to `sNN_result/` (each has its own README listing its files).
 
-## Stage ledger
+**How to run a script.** Mathematica scripts (`.wls`) run as batch jobs with Mathematica 13.1:
 
-| Stage | Contract | Result | Status |
+    qsub -b y -cwd -N <name> -j y -o <log> -l h_data=<mem>,h_rt=<time> [-pe shared <n>] [-v VAR=value,...] \
+         /u/local/apps/mathematica/13.1/Executables/math -script /u/home/r/rushil/polarized_sidis_n3lo/common/<script>.wls
+
+Shell and Python scripts run the same way with `/bin/bash` or `/usr/bin/python3` as the program. Every script prints
+`GATE <name> PASS|FAIL` lines for its checks and `ALLCHECKS PASS` when all pass; a result is accepted only then.
+
+**Status words.** *final* = the script to use for that step; *superseded* = replaced by a better method (kept
+because its output is cited in the notes); *diagnostic* = prints expressions to choose a method (rule R36);
+*failed attempt* = did not give a result, reason given; *running* = current work.
+
+## Scripts and the final pipeline
+
+### s01 — import the earlier (n ≤ 2) calculation — accepted
+| Script | Status | What it does |
+|---|---|---|
+| `s01_import_reference.sh` | final | Batch entry point: fetch the reference's large files, check hashes, write the manifest, reload results. |
+| `s01_lfs_fetch.py` | final | Downloads the Git-LFS objects of `polarized_SIDIS/` through the GitHub LFS API and checks each sha256. |
+| `s01_import_reference.py` | final | Gates 1–3 (pinned commit, no LFS pointers left, result hashes) and the file manifest. |
+| `s01_reload.wls` | final | Gate 4: every channel's final result reloads in Mathematica with the documented 9×4×4 layout. |
+
+### s02 — tools — accepted
+| Script | Status | What it does |
+|---|---|---|
+| `s02_toolchain.sh` | final | `fetch` (login node) downloads pinned sources; `build` (compute node) builds and installs them in `.tools/`. |
+| `s02_toolchain_check.wls` | final | Self-tests of every tool and a FORM-vs-FeynCalc trace cross-check. |
+
+Pinned tools and checksums: `s02_result/sources.sha256` (Kira 3.1, QGRAF 3.6.10, FORM 5.0.2, Fermat, FeynCalc 10.2.1,
+SubTropica 1.2.16, AMFlow 2.0, PolyLogTools, SOFIA, RationalizeRoots, Libra, findFactorizedBasis, CANONICA).
+
+### s03 — inventory of all processes and coupling terms — accepted
+| Script | Status | What it does |
+|---|---|---|
+| `s03_process_inventory.py` | final | QGRAF counts of every amplitude for e + parton → e + 2–5 partons/photons up to 3 loops; pairs them into cross-section terms α_s^a α_em^b (a ≤ 3, b ≤ 3, exchanged photon counted) and assigns channels. |
+
+### s04 — spin and photon bases in the Larin scheme — accepted
+| Script | Status | What it does |
+|---|---|---|
+| `s04_conventions.wls` | final | Builds the U/X/Y/H spin projectors and photon bases in the Larin scheme and checks them against the reference (BMHV) in 4 dimensions. |
+
+### s05 — integral families of the (3,2) real emission — accepted
+| Script | Status | What it does |
+|---|---|---|
+| `s05_diagrams.sh` | final | Step A: QGRAF diagrams with momenta for the double-real (RR) and real-virtual (RV) processes. |
+| `s05_families.wls` | final | Step B: FeynCalc topologies → partial fractions → mappings → complete families (cut lines marked). |
+| `s05_kira_inputs.wls` | final | Step C1: Kira configuration and job files for every family. |
+| `s05_kira.py` | final | Steps C2/C3: `prepare` keeps families containing all cut lines (others vanish); `count` collects masters. |
+| `s05_kira_task.sh` | final | Array task: reduces every 8th family with Kira (used for the production run). |
+| `s05_kira.sh` | superseded | Single-job version of the reduction (replaced by the array tasks for faster scheduling). |
+
+### s06 — master integrals: function class and canonical form — running
+Representative family: **rr129** (double real, 29 masters). Steps in order, with the script to use:
+
+| Step | Script | Status | What it does |
 |---|---|---|---|
-| s01_import_reference | below | s01_result/ | accepted 2026-10-21 |
-| s02_toolchain | below | s02_result/ (summary.json) | accepted 2026-10-21 |
-| s03_process_inventory | below | s03_result/ | accepted 2026-10-21 |
-| s04_conventions | below | s04_result/ | accepted 2026-10-21 |
-| s05_rr_rv_families | below | s05_result/ (masters.json) | accepted 2026-10-21 |
-| s06_master_function_class | below | s06_result/ | running |
+| 1 | `s06_distinct_masters.wls` | final | Distinct masters over all RR and RV families (FeynCalc integral mappings): RR 1626, RV 615. |
+| 2a | `s06_alphabet.wls` | failed attempt | SOFIA letters from a Feynman graph; not applicable (families after partial fractioning are not graphs). |
+| 2b | `s06_de.wls` with `DE_STEP=prepare` | final | Derivatives of the masters by the operators v_a·∂/∂v_b (FeynCalc), mapped back onto the family; Kira target list. |
+| 2b | `s06_de_kira.sh` | final | Kira+FireFly reduction of the derivative targets onto the masters (`DE_BASIS=ffb` for the improved basis). |
+| 2b | `s06_de_points.wls` | final | Builds the matrices A_s, A_t, A_w (mass-shell operator combinations) and checks them at exact points (scaling, consistency, integrability); with `DE_MODE=matrix` builds them symbolically on parallel kernels. |
+| 2b | `s06_de.wls` with `DE_STEP=assemble` | superseded | Old assembly (9-operator solve, off the mass shell); replaced by `s06_de_points.wls`. |
+| 2c | `s06_roots.wls` | final | Finds letters that can give square roots (only P = (1−w)² − 4st) and rationalizes √P with RationalizeRoots. |
+| 2d | `s06_factorized_basis.wls` | final | findFactorizedBasis + Kira: a master basis whose denominators factor into ε-part × kinematic part (`s06_result/rr129_preferred_ffb.txt`). |
+| 2e | `s06_de.wls`, `s06_de_kira.sh`, `s06_de_points.wls` with `DE_BASIS=ffb` | final | The DE of rr129 in that basis → `s06_result/de_matrix_ffb.m` (all gates pass, no mixed ε-kinematic factors). |
+| 2f | `s06_canonical.wls` | superseded | Libra balances along s only; 18 of 20 blocks, but Libra's `EFormQ` only tests linearity in ε. |
+| 2g | `s06_inspect_blocks.wls` | diagnostic | Prints the matrices of the blocks Libra could not reduce. |
+| 2g | `s06_eps_structure.wls` | diagnostic | ε structure of every block: which have triangular ε⁰ parts and their logarithmic potentials. |
+| 2g | `s06_canonical_blocks.wls` | superseded | Extra balances for two blocks; replaced after the inspection. |
+| 2h | `s06_eps0_removal.wls` | final | ε⁰ removal (Magnus) for the 15 sectors with triangular ε⁰ part, in s, t, w at once; √P kept exact → `eps0_ffb.m`. |
+| 2i | `s06_inspect_2x2.wls` | diagnostic | The five two-master sectors at ε = 0: matrices, eigenvalues, DSolve (one rational and one logarithmic solution each). |
+| 2i | `s06_2x2_blocks.wls` | superseded | Libra balances along s, t, w in turn; balances along one variable add non-letter factors in the others. |
+| 2i | `s06_inspect_2x2_steps.wls` | diagnostic | Replays those steps and prints the matrices after each (shows the non-letter factors 2t−w, 4+s, w−1). |
+| 2j | `s06_canonica.wls` | failed attempt | CANONICA on the whole system in rationalized variables; stopped after 4.5 h without progress output. |
+| 2j | `s06_canonica_diag.wls` | failed attempt | Per-sector CANONICA diagnostic; stopped together with the above. |
+| 2k | `s06_2x2_lee.wls` | running | Two-master sectors by Lee's multivariate procedure: s first (Libra), then t, w with s-independent transformations from DSolve; strict test A at ε = 0 vanishes. |
+
+Still to do in s06: the ε⁰ couplings between sectors, constant ε rescalings, boundary values, solution in
+Goncharov polylogarithms; then the plan re-estimate (end of Block R).
+
+## Stage records (contracts and accepted results, chronological)
 
 ### s01_import_reference — pin and index the reference calculation
 Coupling tags: (1,2), (2,2) [reference]. Scheme: BMHV (reference, read-only).

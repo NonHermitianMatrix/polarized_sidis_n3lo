@@ -8,3 +8,8 @@ the reference channel `polarized_SIDIS/Hgq` (commit `4b61b363`) until a stage re
 | Stage | Coupling tag (a,b) | Contract | Result | Status |
 |---|---|---|---|---|
 | — | — | — | — | No stage started |
+
+## Scripts
+
+None yet. Channel-specific scripts start at stage s07 (recomputation of the lower orders in the
+Larin scheme); shared stages s01–s06 are in [../common](../common/README.md).
