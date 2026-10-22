@@ -916,6 +916,35 @@ of it may appear in the solution. Whether the system can be brought to a form in
 which $\varepsilon$ factors out (the canonical form), and hence whether the
 integrals are multiple polylogarithms in these letters, is the next question.
 
+\paragraph{The symbolic matrices and an attempt at the canonical form.}
+The full matrices $A_s$, $A_t$, $A_w$ were then built symbolically (at $Q^2=1$),
+entry by entry, from the same reduction. They agree with the point values above
+and satisfy Eq.~\eqref{eq:integrability}. Their denominators contain 13
+$\varepsilon$-independent factors; the factor $-1-s-t+st+2w$ of the earlier list
+does not appear, so it came from intermediate steps only.
+
+A canonical form needs rational letters, so the square root of
+$-1+4st+2w-w^2$ must be removed first. The program RationalizeRoots finds
+new variables $y_1,y_2,y_3$ in which this polynomial becomes the square of a
+rational function, and the program confirmed that it does. In the new variables
+the matrices were recomputed by Libra and checked against the chain rule.
+
+Libra's automatic steps then failed for two reasons. First, its balancing step
+needs a variable in which all denominators are linear; after the change of
+variables there is none. Second, two denominators depend on $\varepsilon$ and do
+not split into an $\varepsilon$-part times a kinematic part. This means the
+master integrals chosen by the reduction program are not a good starting basis:
+a basis whose equations factorize in $\varepsilon$ would have to be chosen first.
+
+\emph{Calculation.} Mathematica built the matrices on four parallel kernels in
+two minutes from the reduction of the 382 derivative integrals. RationalizeRoots
+(git aa31728) was applied to $\sqrt{-1+4st+2w-w^2}$; an earlier run applied it
+to the polynomial itself, which parametrizes the surface where the polynomial
+vanishes instead of removing the root, and was discarded. Libra (release
+54df72bcba84) performed the change of variables; its routine \texttt{Rookie}
+was not applicable for the reasons above. No canonical form was obtained
+automatically for this family.
+
 \subsection{Log}
 
 \paragraph{21 October 2026 --- scope and plan.}
@@ -947,9 +976,10 @@ their canonical form for a representative family.
 For the double-real family with 29 masters the derivatives in $s$, $t$, $w$ close
 on the masters and pass every consistency check, including the requirement that
 mixed derivatives agree. The equations admit 14 candidate singular factors (some
-equal up to sign), one of them an irreducible quadratic. Next: try to bring the
-system to canonical form, which needs a change of variables that removes the
-square root of that quadratic.
+equal up to sign), one of them an irreducible quadratic. The square root can be removed
+by a change of variables, but the automatic route to the canonical form fails:
+the chosen master integrals do not give equations that factorize in
+$\varepsilon$. How to evaluate the masters is now the main open choice.
 
 \subsection{Decisions}
 \label{sec:decisions}
