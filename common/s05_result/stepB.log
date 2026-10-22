@@ -1,0 +1,188 @@
+GATE kinematics_solved PASS
+TOOL kinematics {pq -> (Q2 + s)/2, qk -> (-Q2 - t)/2, pk -> (Q2 + s + t - w)/2}
+TOOL terms RR=2751 RV=2520
+"FCLoopFindTopologies: Number of the initial candidate topologies: "1429
+"FCLoopFindTopologies: Number of the identified unique topologies: "198
+"FCLoopFindTopologies: Number of the preferred topologies among the unique topologies: "0
+"FCLoopFindTopologies: Number of the identified subtopologies: "1231
+"FCLoopFindTopologyMappings: ""Final number of found topologies: "198
+"FCLoopFindTopologies: ""Your topologies depend on the follwing kinematic invariants that are not all entirely lowercase: "{"mcut", "Q2", "s", "t", "w"}
+"FCLoopFindTopologies: ""This may lead to issues if these topologies are meant to be processed using tools such as FIRE, KIRA or Fermat."
+TOOL rr raw topologies=198
+TOOL rr after partial fractions=1123
+"FCLoopFindTopologyMappings: ""Found "632" mapping relations "
+"FCLoopFindTopologyMappings: ""Final number of independent topologies: "491
+TOOL rr after mappings=491
+GATE rr_bases_complete PASS
+TOOL rr family sizes={{9, 491}}
+"FCLoopFindTopologies: Number of the initial candidate topologies: "712
+"FCLoopFindTopologies: Number of the identified unique topologies: "181
+"FCLoopFindTopologies: Number of the preferred topologies among the unique topologies: "0
+"FCLoopFindTopologies: Number of the identified subtopologies: "531
+"FCLoopFindTopologyMappings: ""Final number of found topologies: "181
+"FCLoopFindTopologies: ""Your topologies depend on the follwing kinematic invariants that are not all entirely lowercase: "{"mcut", "Q2", "s", "t", "w"}
+"FCLoopFindTopologies: ""This may lead to issues if these topologies are meant to be processed using tools such as FIRE, KIRA or Fermat."
+TOOL rv raw topologies=181
+TOOL rv after partial fractions=779
+"FCLoopFindTopologyMappings: ""Found "278" mapping relations "
+"FCLoopFindTopologyMappings: ""Final number of independent topologies: "501
+TOOL rv after mappings=501
+GATE rv_bases_complete PASS
+TOOL rv family sizes={{9, 501}}
+DONE stepB
+declare -x ARC="lx-amd64"
+declare -x BASH_ENV="/u/local/Modules/4.7.0/gcc-4.8.5/init/bash"
+declare -x CLASSPATH="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib/mpi.jar:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/lib/daal.jar"
+declare -x CLASSPATH_modshare="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/lib/daal.jar:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib/mpi.jar:1"
+declare -x CPATH="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/ipp/include:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mkl/include:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/pstl/include:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/pstl/stdlib:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/tbb/include:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/include"
+declare -x CPATH_modshare="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/pstl/include:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/tbb/include:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mkl/include:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/pstl/stdlib:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/ipp/include:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/include:1"
+declare -x DAALROOT="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal"
+declare -x ENV="/u/local/Modules/4.7.0/gcc-4.8.5/init/profile.sh"
+declare -x ENVIRONMENT="BATCH"
+declare -x FI_PROVIDER_PATH="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/lib/prov:/usr/lib64/libfabric"
+declare -x GROUP="saltzber"
+declare -x HISTCONTROL="ignoredups"
+declare -x HISTSIZE="1000"
+declare -x HOME="/u/home/r/rushil"
+declare -x HOST="n1835"
+declare -x HOSTNAME="n1835"
+declare -x HOSTTYPE="x86_64-linux"
+declare -x INFOPATH="/u/local/compilers/intel/2020.4/documentation_2020/en/debugger/gdb-ia/info"
+declare -x INFOPATH_modshare="/u/local/compilers/intel/2020.4/documentation_2020/en/debugger/gdb-ia/info:1"
+declare -x INTEL_LICENSE_FILE="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/licenses:/u/local/licenses/license.intel:/opt/intel/licenses"
+declare -x INTEL_LICENSE_FILE_modshare="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/licenses:1:/opt/intel/licenses:1:/u/local/licenses/license.intel:1"
+declare -x INTEL_PYTHONHOME="/u/local/compilers/intel/2020.4/debugger_2020/python/intel64"
+declare -x IPPROOT="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/ipp"
+declare -x I_MPI_HYDRA_BOOTSTRAP="ssh"
+declare -x I_MPI_ROOT="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi"
+declare -x JOB_ID="15238221"
+declare -x JOB_NAME="s05_families"
+declare -x JOB_SCRIPT="bash"
+declare -x LD_LIBRARY_PATH="/u/local/apps/ucx/1.12/lib:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/compiler/lib/intel64_lin:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/../tbb/lib/intel64_lin/gcc4.4:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/../tbb/lib/intel64_lin/gcc4.8:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/lib/intel64_lin:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/ipp/../tbb/lib/intel64/gcc4.8:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/ipp/lib/intel64:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mkl/lib/intel64_lin:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib/release:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/lib:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/tbb/lib/intel64/gcc4.8:/u/local/compilers/intel/2020.4/debugger_2020/libipt/intel64/lib:/u/local/compilers/intel/2020.4/debugger_2020/python/intel64/lib"
+declare -x LD_LIBRARY_PATH_modshare="/u/local/compilers/intel/2020.4/debugger_2020/libipt/intel64/lib:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/ipp/lib/intel64:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/lib:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/lib/intel64_lin:1:/u/local/compilers/intel/2020.4/debugger_2020/python/intel64/lib:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/compiler/lib/intel64_lin:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mkl/lib/intel64_lin:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/../tbb/lib/intel64_lin/gcc4.4:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/ipp/../tbb/lib/intel64/gcc4.8:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/../tbb/lib/intel64_lin/gcc4.8:1:/u/local/apps/ucx/1.12/lib:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/tbb/lib/intel64/gcc4.8:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib/release:1"
+declare -x LESSOPEN="||/usr/bin/lesspipe.sh %s"
+declare -x LIBRARY_PATH="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/compiler/lib/intel64_lin:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/../tbb/lib/intel64_lin/gcc4.4:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/../tbb/lib/intel64_lin/gcc4.8:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/lib/intel64_lin:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/ipp/../tbb/lib/intel64/gcc4.8:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/ipp/lib/intel64:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mkl/lib/intel64_lin:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib/release:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/lib:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/tbb/lib/intel64/gcc4.8:/u/local/compilers/intel/2020.4/debugger_2020/libipt/intel64/lib:/u/local/compilers/intel/2020.4/debugger_2020/python/intel64/lib"
+declare -x LIBRARY_PATH_modshare="/u/local/compilers/intel/2020.4/debugger_2020/libipt/intel64/lib:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/ipp/lib/intel64:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/lib:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/lib/intel64_lin:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/compiler/lib/intel64_lin:1:/u/local/compilers/intel/2020.4/debugger_2020/python/intel64/lib:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mkl/lib/intel64_lin:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/../tbb/lib/intel64_lin/gcc4.4:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/ipp/../tbb/lib/intel64/gcc4.8:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/daal/../tbb/lib/intel64_lin/gcc4.8:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/tbb/lib/intel64/gcc4.8:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib/release:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/lib:1"
+declare -x LOADEDMODULES="IDRE:intel/2020.4:intel/vtune"
+declare -x LOADEDMODULES_modshare="IDRE:1:intel/vtune:1:intel/2020.4:1"
+declare -x LOGNAME="rushil"
+declare -x MACHTYPE="x86_64"
+declare -x MAIL="/var/spool/mail/rushil"
+declare -x MANPATH="/u/systems/UGE8.6.4/man:/u/local/compilers/intel/2020.4/documentation_2020/en/man/common:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/man:/u/local/compilers/intel/2020.4/documentation_2020/en/debugger/gdb-ia/man/:/u/systems/UGE8.6.4/man:::/u/local/man"
+declare -x MANPATH_modshare="/u/local/compilers/intel/2020.4/documentation_2020/en/man/common:1:/u/systems/UGE8.6.4/man:1::1:/u/local/man:1:/u/local/compilers/intel/2020.4/documentation_2020/en/debugger/gdb-ia/man/:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/man:1"
+declare -x MEGASCRATCH="/u/megascratch/r/rushil"
+declare -x MKLROOT="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mkl"
+declare -x MKL_NUM_THREADS="1"
+declare -x MODULEPATH="/u/local/Modules/intel/2020.4/modulefiles:/u/local/Modules/modulefiles"
+declare -x MODULEPATH_modshare="/u/local/Modules/intel/2020.4/modulefiles:1:/u/local/Modules/modulefiles:1"
+declare -x MODULESHOME="/u/local/Modules/4.7.0/gcc-4.8.5"
+declare -x MODULES_CMD="/u/local/Modules/4.7.0/gcc-4.8.5/libexec/modulecmd.tcl"
+declare -x MODULES_LMALTNAME="intel/2020.4&intel/default&intel"
+declare -x MODULES_LMALTNAME_modshare="intel/2020.4&intel/default&intel:1"
+declare -x NHOSTS="1"
+declare -x NLSPATH="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/compiler/lib/intel64/locale/%l_%t/%N:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mkl/lib/intel64_lin/locale/%l_%t/%N:/u/local/compilers/intel/2020.4/debugger_2020/gdb/intel64/share/locale/%l_%t/%N"
+declare -x NLSPATH_modshare="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mkl/lib/intel64_lin/locale/%l_%t/%N:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/compiler/lib/intel64/locale/%l_%t/%N:1:/u/local/compilers/intel/2020.4/debugger_2020/gdb/intel64/share/locale/%l_%t/%N:1"
+declare -x NQUEUES="1"
+declare -x NSLOTS="1"
+declare -x OLDPWD
+declare -x OMP_NUM_THREADS="1"
+declare -x OPENBLAS_NUM_THREADS="1"
+declare -x OSTYPE="linux"
+declare -x PATH="/u/local/compilers/intel/2020.4/vtune_profiler_2020.3.0.612611/bin64:/u/systems/UGE8.6.4/bin/lx-amd64:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/bin/intel64:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/bin:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/bin:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin:/u/local/compilers/intel/2020.4/debugger_2020/gdb/intel64/bin:/u/systems/UGE8.6.4/bin/lx-amd64:/u/local/bin:/u/local/sbin:/u/local/Modules/4.7.0/gcc-4.8.5/bin:/work/15238221.1.pod_smp.q:/usr/local/bin:/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/u/home/r/rushil/bin"
+declare -x PATH_modshare="/usr/bin:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin:1:/u/local/compilers/intel/2020.4/debugger_2020/gdb/intel64/bin:2:/usr/local/bin:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/bin/intel64:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/bin:1:/u/local/bin:1:/bin:1:/u/local/compilers/intel/2020.4/vtune_profiler_2020.3.0.612611/bin64:1:/u/local/sbin:1:/u/local/Modules/4.7.0/gcc-4.8.5/bin:1:/usr/sbin:1:/u/systems/UGE8.6.4/bin/lx-amd64:1:/usr/local/sbin:1:/work/15238221.1.pod_smp.q:1:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/bin:1"
+declare -x PKG_CONFIG_PATH="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mkl/bin/pkgconfig"
+declare -x PKG_CONFIG_PATH_modshare="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mkl/bin/pkgconfig:1"
+declare -x PSTLROOT="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/pstl"
+declare -x PWD="/u/home/r/rushil/polarized_sidis_n3lo"
+declare -x QT_GRAPHICSSYSTEM_CHECKED="1"
+declare -x QUEUE="pod_smp.q"
+declare -x REQNAME="s05_families"
+declare -x REQUEST="s05_families"
+declare -x RESTARTED="0"
+declare -x SCRATCH="/u/scratch/r/rushil"
+declare -x SGE_ACCOUNT="sge"
+declare -x SGE_ARCH="lx-amd64"
+declare -x SGE_BINARY_PATH="/u/systems/UGE8.6.4/bin/lx-amd64"
+declare -x SGE_CELL="hoffman2"
+declare -x SGE_CLUSTER_NAME="h2"
+declare -x SGE_CWD_PATH="/u/home/r/rushil/polarized_sidis_n3lo"
+declare -x SGE_EXECD_PORT="6445"
+declare -x SGE_HGR_h_data="16.000G"
+declare -x SGE_JOB_SPOOL_DIR="/work/UGE/8.6.4/n1835/active_jobs/15238221.1"
+declare -x SGE_O_HOME="/u/home/r/rushil"
+declare -x SGE_O_HOST="nx2"
+declare -x SGE_O_LOGNAME="rushil"
+declare -x SGE_O_MAIL="/var/mail/rushil"
+declare -x SGE_O_PATH="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/bin/intel64:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/bin:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/libfabric/bin:/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/mpi/intel64/bin:/u/local/compilers/intel/2020.4/debugger_2020/gdb/intel64/bin:/u/systems/UGE8.6.4/bin/lx-amd64:/u/local/bin:/u/local/sbin:/u/local/Modules/4.7.0/gcc-4.8.5/bin:/usr/lib64/qt-3.3/bin:/usr/local/bin:/usr/bin"
+declare -x SGE_O_SHELL="/bin/bash"
+declare -x SGE_O_WORKDIR="/u/home/r/rushil/polarized_sidis_n3lo"
+declare -x SGE_QMASTER_PORT="6444"
+declare -x SGE_RERUN_JOB="0"
+declare -x SGE_RERUN_REQUESTED="2"
+declare -x SGE_ROOT="/u/systems/UGE8.6.4"
+declare -x SGE_STDERR_PATH="/u/home/r/rushil/polarized_sidis_n3lo/common/s05_result/stepB.log"
+declare -x SGE_STDIN_PATH="/dev/null"
+declare -x SGE_STDOUT_PATH="/u/home/r/rushil/polarized_sidis_n3lo/common/s05_result/stepB.log"
+declare -x SGE_TASK_FIRST="undefined"
+declare -x SGE_TASK_ID="undefined"
+declare -x SGE_TASK_LAST="undefined"
+declare -x SGE_TASK_STEPSIZE="undefined"
+declare -x SHELL="/bin/csh"
+declare -x SHLVL="2"
+declare -x SSH_ASKPASS="/usr/libexec/openssh/gnome-ssh-askpass"
+declare -x TBBROOT="/u/local/compilers/intel/2020.4/compilers_and_libraries_2020.4.304/linux/tbb"
+declare -x TMP="/work/15238221.1.pod_smp.q"
+declare -x TMPDIR="/work/15238221.1.pod_smp.q"
+declare -x UCX_TLS="rc,ud,sm,self"
+declare -x USER="rushil"
+declare -x USE_SYSTEMD="true"
+declare -x VENDOR="unknown"
+declare -x VTUNE_PROFILER_2020_DIR="/u/local/compilers/intel/2020.4/vtune_profiler_2020.3.0.612611"
+declare -x XDG_DATA_DIRS="/u/home/r/rushil/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share"
+declare -x _LMFILES_="/u/local/Modules/modulefiles/IDRE:/u/local/Modules/modulefiles/intel/2020.4:/u/local/Modules/intel/2020.4/modulefiles/intel/vtune"
+declare -x _LMFILES__modshare="/u/local/Modules/modulefiles/IDRE:1:/u/local/Modules/intel/2020.4/modulefiles/intel/vtune:1:/u/local/Modules/modulefiles/intel/2020.4:1"
+GATE kinematics_solved PASS
+TOOL kinematics {pq -> (Q2 + s)/2, qk -> (-Q2 - t)/2, pk -> (Q2 + s + t - w)/2}
+TOOL terms RR=2751 RV=2520
+"FCLoopFindTopologies: Number of the initial candidate topologies: "1429
+"FCLoopFindTopologies: Number of the identified unique topologies: "198
+"FCLoopFindTopologies: Number of the preferred topologies among the unique topologies: "0
+"FCLoopFindTopologies: Number of the identified subtopologies: "1231
+"FCLoopFindTopologyMappings: ""Final number of found topologies: "198
+"FCLoopFindTopologies: ""Your topologies depend on the follwing kinematic invariants that are not all entirely lowercase: "{"mcut", "Q2", "s", "t", "w"}
+"FCLoopFindTopologies: ""This may lead to issues if these topologies are meant to be processed using tools such as FIRE, KIRA or Fermat."
+TOOL rr raw topologies=198
+TOOL rr after partial fractions=1123
+"FCLoopFindTopologyMappings: ""Found "632" mapping relations "
+"FCLoopFindTopologyMappings: ""Final number of independent topologies: "491
+TOOL rr after mappings=491
+TOOL rr subtopologies generated=56758
+"FCLoopFindTopologyMappings: ""Found "328" mapping relations "
+"FCLoopFindTopologyMappings: ""Final number of independent topologies: "223
+TOOL rr after subtopology mappings=223
+GATE rr_bases_complete PASS
+"FCLoopFindTopologyMappings: ""Found "0" mapping relations "
+"FCLoopFindTopologyMappings: ""Final number of independent topologies: "223
+TOOL rr final families=223 sizes={{9, 223}}
+"FCLoopFindTopologies: Number of the initial candidate topologies: "712
+"FCLoopFindTopologies: Number of the identified unique topologies: "181
+"FCLoopFindTopologies: Number of the preferred topologies among the unique topologies: "0
+"FCLoopFindTopologies: Number of the identified subtopologies: "531
+"FCLoopFindTopologyMappings: ""Final number of found topologies: "181
+"FCLoopFindTopologies: ""Your topologies depend on the follwing kinematic invariants that are not all entirely lowercase: "{"mcut", "Q2", "s", "t", "w"}
+"FCLoopFindTopologies: ""This may lead to issues if these topologies are meant to be processed using tools such as FIRE, KIRA or Fermat."
+TOOL rv raw topologies=181
+TOOL rv after partial fractions=779
+"FCLoopFindTopologyMappings: ""Found "278" mapping relations "
+"FCLoopFindTopologyMappings: ""Final number of independent topologies: "501
+TOOL rv after mappings=501
+TOOL rv subtopologies generated=34583
+"FCLoopFindMomentumShifts: ""Failed to derive the momentum shifts between topologies rv120PFR67 and rv109Rx1x5. Possibly due to no valid shifts, nonquadratic propagators, or required external momentum shifts."
+"FCLoopFindTopologyMappings: ""Found "368" mapping relations "
+"FCLoopFindTopologyMappings: ""Final number of independent topologies: "191
+TOOL rv after subtopology mappings=191
+GATE rv_bases_complete PASS
+"FCLoopFindTopologyMappings: ""Found "0" mapping relations "
+"FCLoopFindTopologyMappings: ""Final number of independent topologies: "191
+TOOL rv final families=191 sizes={{9, 191}}
+DONE stepB

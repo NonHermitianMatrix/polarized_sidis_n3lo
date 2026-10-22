@@ -12,6 +12,7 @@ See [../PLAN.md](../PLAN.md) Section 5 for the stage map.
 | s02_toolchain | below | s02_result/ (summary.json) | accepted 2026-10-21 |
 | s03_process_inventory | below | s03_result/ | accepted 2026-10-21 |
 | s04_conventions | below | s04_result/ | accepted 2026-10-21 |
+| s05_rr_rv_families | below | s05_result/ (masters.json) | accepted 2026-10-21 |
 
 ### s01_import_reference — pin and index the reference calculation
 Coupling tags: (1,2), (2,2) [reference]. Scheme: BMHV (reference, read-only).
@@ -66,3 +67,26 @@ Output: s04_result/s04_result.wl, s04_result/checks.json. Run: qrsh, Mathematica
 Consumers: s07 (Larin recomputation), s08-s10, Block Q.
 Result (accepted 2026-10-21): all 10 gates pass; every quark and antiquark insertion (U, X, Y, H) gives the same
 test traces in Larin and BMHV at D = 4 (two test strings, odd and even, so each insertion has a nonzero trace).
+
+### s05_rr_rv_families — integral families for n = 3 real emission (contract)
+Representative hadron-side (3,2) channel: gamma*(q) + q(p) -> q(k1) + X. RR: X in {ggg, Q Qbar g, q qbar g} at tree
+level, unobserved momenta r1, r2, r3 = p + q - k1 - r1 - r2 (cut). RV: X in {gg, Q Qbar, q qbar} at one loop (loop l,
+cut r1, r2 = p + q - k1 - r1). Massless photons and gluons share topologies, so the families also serve (2,3).
+Step A: QGRAF 3.6.10 (s02) diagrams with propagator momenta. Step B: FeynCalc FCLoopFindTopologies and
+FCLoopFindTopologyMappings on amplitude x conjugate denominator products (cuts included) -> minimal family set;
+kinematics: p^2 = k1^2 = 0, q^2 = -Q2, s = (p+q)^2, t = (q-k1)^2, w = (p+q-k1)^2, solved by Mathematica.
+Step C (after B): Kira 3.1 reduction of each top sector with cut propagators; record master counts.
+Gates: every diagram pair maps onto a family (no unmapped products); family propagator sets complete (basis
+completion); Kira finishes on each top sector. Outputs: s05_result/{diagrams_*.txt, families.m, summary.json}.
+Result (accepted 2026-10-21). Step A: QGRAF diagrams RR 50/24/48 (ggg/QQg/qqg), RV 160/62/124 (one loop), trees 8/4/8.
+Step B (job 15238221; FeynCalc 10.2.1 from ~/.Mathematica because of a qsub quoting bug, same version as the
+project copy): kinematics solved by Mathematica (p.q = (Q2+s)/2, q.k1 = -(Q2+t)/2, p.k1 = (Q2+s+t-w)/2);
+FCLoopFindTopologies -> partial fractions -> mappings -> subtopology mappings -> completion -> mappings:
+RR 223, RV 191 complete 9-propagator families (families.m). Step C1 (s05_kira_inputs.wls): Kira configs via
+FeynHelpers 2.0.0; top sector = the family's own denominators; cut lines = mcut-marked propagators.
+171 families lack one or more cut lines among their denominators and vanish in reverse unitarity (kira_prepare.json).
+Step C2 (s05_kira.sh/.py, s05_kira_task.sh; array 15240256, 8 x 4 cores): Kira 3.1 equation selection for the
+remaining 159 RR + 84 RV families (r = denominators + 1, s = 1) -> master counts (masters.json):
+RR 6784 summed over families (max 122 per family), RV 2683 (max 95); gate kira_all_reduced PASS.
+Sums overcount masters shared between families; distinct masters are found in s06 (integral mappings).
+Full symbolic reductions are deferred to s12/s13 (they need the actual numerators).

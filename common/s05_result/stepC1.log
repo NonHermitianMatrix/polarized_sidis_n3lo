@@ -1,0 +1,17 @@
+GATE families_loaded PASS
+GATE RR_denominator_counts_known PASS
+GATE RR_cut_lines FAIL
+
+Part::partw: Part 1 of {} does not exist.
+
+Part::partw: Part 2 of {} does not exist.
+
+Part::partw: Part 1 of {} does not exist.
+
+General::stop: Further output of Part::partw will be suppressed during this calculation.
+TOOL RR families=223 denominators per family={{9, 67}, {7, 52}, {8, 100}, {6, 4}}
+GATE RV_denominator_counts_known PASS
+GATE RV_cut_lines FAIL
+TOOL RV families=191 denominators per family={{6, 7}, {7, 101}, {8, 55}, {9, 28}}
+ALLCHECKS FAIL
+DONE C1

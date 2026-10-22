@@ -1,0 +1,9 @@
+{
+	"gates":{
+		"families_loaded":true,
+		"RR_denominator_counts_known":true,
+		"RR_cut_lines":false,
+		"RV_denominator_counts_known":true,
+		"RV_cut_lines":false
+	}
+}

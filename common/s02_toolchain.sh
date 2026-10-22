@@ -19,6 +19,7 @@ PINS=(
 "HyperFLINT-1.2.16.paclet|https://github.com/SubTropica/SubTropica/releases/download/v1.2.16/HyperFLINT-1.2.16.paclet|"
 "amflow-2.0.tar.gz|https://gitlab.com/multiloop-pku/amflow/-/archive/2.0/amflow-2.0.tar.gz|"
 "plt-e0284d0.tar.gz|https://gitlab.com/pltteam/plt/-/archive/e0284d0cba0299f6d584094a053d3e890d13aebe/plt-e0284d0.tar.gz|"
+"feynhelpers-2.0.0.tar.gz|https://github.com/FeynCalc/feynhelpers/archive/refs/tags/Release-2_0_0.tar.gz|"
 )
 
 fetch() {
@@ -58,6 +59,7 @@ build() {
   done
   rm -rf "$A/FeynCalc" && cp -r "$B"/feyncalc-Release-10_2_1/FeynCalc "$A/FeynCalc"
   rm -rf "$A/amflow" && cp -r "$B"/amflow-2.0 "$A/amflow"
+  tar xzf "$SRC/feynhelpers-2.0.0.tar.gz" -C "$B" && mkdir -p "$A/FeynCalc/AddOns" && rm -rf "$A/FeynCalc/AddOns/FeynHelpers" && cp -r "$B"/feynhelpers-Release-2_0_0 "$A/FeynCalc/AddOns/FeynHelpers"
   rm -rf "$A/PolyLogTools" && cp -r "$B"/plt-*/PolyLogTools "$A/PolyLogTools" 2>/dev/null || cp -r "$B"/plt-* "$A/PolyLogTools"
   echo "PROGRESS 4/5 wolfram packages unpacked"
   # Checks (each tool on its own test problem, FORM vs FeynCalc cross-check)
