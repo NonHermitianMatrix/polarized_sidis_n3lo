@@ -29,10 +29,11 @@ read an entry only when the current state points to it.
   16 one-master sectors: A0 = dlog with closed potentials; 2×2 sectors {16,17},{19,20},{23,24},{25,26},{28,29}:
   A0 coupled (need 2×2 rotation; Libra balances worked for {28,29} along s). ε enters via pure-ε factors
   (not removable by ε^k) → constant rescaling (Libra FactorDependence). Only 6 of 18 s-only blocks were ε-form in t,w.
-- **s06 step 2h done (81f6754):** ε⁰ removal on 15 triangular sectors (job 15244469): gates
-  eps0_removed_on_triangular_blocks, integrability_after PASS; T0 diag e.g. M11 → 1/√P; √P in 129 entries;
-  pure-ε denominators {ε, 1+ε, 1+2ε}. Notes updated (inspection, method, result).
-- **User (2026-10-22):** new rule R36 (read actual expressions to choose the fix; solve only with tools).
+- **UPSTREAM ERROR (found 2026-10-22, R11):** s06 step 2h (s06_eps0_removal.wls) accepted transcendental T entries
+  (ArcTanh from integrating √P forms) below the diagonal of sector {7..11}; gates only tested closedness and ε⁰
+  vanishing. Invalid downstream: 2l assemble, 2m eps_normalize (deleted .m; logs in s06_result/
+  invalid_eps0_transcendental_T/). Not affected: 2k (T = identity on 2×2 blocks). Fix: T accepted only if algebraic,
+  log couplings left for the ε rescaling; new gates T_algebraic, eps0_diagonal_removed. Notes paragraph to correct.
 - **s06 step 2i:** Libra multivariate on 2×2 sectors: {19,20}, {25,26} ε-form in s,t,w; {16,17}, {23,24} fail.
   R36 inspection (job 15244506, inspect_2x2_steps_ffb.txt): Libra balances along one variable insert non-letter
   factors in the others ((2t−w) after the s-step; (4+s), s, (w−1), (1+s) later) and undo ε-form in other
@@ -46,8 +47,9 @@ read an entry only when the current state points to it.
   s-step) in T — must not survive in final denominators.
 - **User (2026-10-22):** R37 — README in every folder (script descriptions, final script per step, superseded/
   diagnostic marked, result-file index). Done: root, common, channels, each sNN_result.
-- **Next:** assemble full T (eps0 sectors + 2×2), apply to full A; ε⁰ couplings between sectors; gate: all
-  denominators are letters; constant ε rescaling (FactorDependence).
+- **s06 steps 2h→2l→2m rerun:** jobs **15247251** (eps0) → **15247252** (assemble) → **15247253** (eps_normalize),
+  syntax checked, one monitor for the chain. (Earlier 2m on invalid input: integer k found, FactorDependence failed;
+  inspection showed ArcTanh in S → traced to 2h.)
 - **Self-check:** session cron every 10 min (e46b9801).
 - **Open questions to user:** none.
 

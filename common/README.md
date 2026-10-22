@@ -73,15 +73,17 @@ Representative family: **rr129** (double real, 29 masters). Steps in order, with
 | 2g | `s06_inspect_blocks.wls` | diagnostic | Prints the matrices of the blocks Libra could not reduce. |
 | 2g | `s06_eps_structure.wls` | diagnostic | ε structure of every block: which have triangular ε⁰ parts and their logarithmic potentials. |
 | 2g | `s06_canonical_blocks.wls` | superseded | Extra balances for two blocks; replaced after the inspection. |
-| 2h | `s06_eps0_removal.wls` | final | ε⁰ removal (Magnus) for the 15 sectors with triangular ε⁰ part, in s, t, w at once; √P kept exact → `eps0_ffb.m`. |
+| 2h | `s06_eps0_removal.wls` | final (corrected) | ε⁰ removal (Magnus) for the 15 sectors with triangular ε⁰ part, in s, t, w at once; √P kept exact → `eps0_ffb.m`. Only algebraic entries of T are accepted (the first version accepted artanh entries in sector {7..11}; its results were discarded). |
 | 2i | `s06_inspect_2x2.wls` | diagnostic | The five two-master sectors at ε = 0: matrices, eigenvalues, DSolve (one rational and one logarithmic solution each). |
 | 2i | `s06_2x2_blocks.wls` | superseded | Libra balances along s, t, w in turn; balances along one variable add non-letter factors in the others. |
 | 2i | `s06_inspect_2x2_steps.wls` | diagnostic | Replays those steps and prints the matrices after each (shows the non-letter factors 2t−w, 4+s, w−1). |
 | 2j | `s06_canonica.wls` | failed attempt | CANONICA on the whole system in rationalized variables; stopped after 4.5 h without progress output. |
 | 2j | `s06_canonica_diag.wls` | failed attempt | Per-sector CANONICA diagnostic; stopped together with the above. |
-| 2k | `s06_2x2_lee.wls` | running | Two-master sectors by Lee's multivariate procedure: s first (Libra), then t, w with s-independent transformations from DSolve; strict test A at ε = 0 vanishes. |
+| 2k | `s06_2x2_lee.wls` | final | Two-master sectors by Lee's multivariate procedure: s first (Libra), then t, w with s-independent transformations from DSolve; strict test A at ε = 0 vanishes (all five pass). |
+| 2l | `s06_assemble.wls` | final | Combines all sector transformations (block-diagonal T, inverted block by block) and applies them to the full system; checks every sector vanishes at ε = 0 and integrability; prints remaining letters and the ε⁰ couplings between sectors. |
+| 2m | `s06_eps_normalize.wls` | running (rerun on corrected input) | Rescales masters by powers of ε so that every entry is of order ε, then removes constant ε factors with Libra FactorDependence; target A = ε S. |
 
-Still to do in s06: the ε⁰ couplings between sectors, constant ε rescalings, boundary values, solution in
+Still to do in s06: boundary values, solution in
 Goncharov polylogarithms; then the plan re-estimate (end of Block R).
 
 ## Stage records (contracts and accepted results, chronological)

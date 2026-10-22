@@ -1065,9 +1065,23 @@ $w$ for master 1, $1/(s(w-t))$ for master 5, and for the five-master sector
 \Big(\frac1{st+w},\ \frac1{s(1+t)},\ \frac1{(1+s)t},\ \frac1{t(w-s)},\
 \frac1{\sqrt{(1-w)^2-4st}}\Big).
 \end{equation}
-After the transformation the $\varepsilon^0$ part of all 15 blocks vanishes in
-all three variables, and the integrability condition still holds (checked at a
-rational point). The new matrix contains $\sqrt P$ in 129 entries; the
+After the transformation the $\varepsilon^0$ part of all 15 blocks vanished in
+all three variables, and the integrability condition still held.
+
+\emph{Correction.} This first version was wrong for the five-master sector.
+Two steps later, reading the remaining $\varepsilon$-dependence entry by entry
+showed functions $\operatorname{artanh}(\dots\sqrt P\dots)$ in the equations. They came
+from $T_0$: below the diagonal of that sector, the closed 1-forms contain
+$\sqrt P$, and their integrals are logarithms (artanh), not algebraic functions.
+A change of basis that contains logarithms is not allowed: the new masters
+would no longer be integrals of the same kind, and the equations would not be
+in canonical form. My checks had tested only that the forms are closed and that
+the $\varepsilon^0$ part vanishes, not that $T_0$ is algebraic. The corrected
+step keeps an entry of $T_0$ only if it is algebraic. A coupling whose potential
+is a logarithm is left in the equations; it is the same situation as the
+couplings between sectors below, and it is treated in the same way, by
+rescaling the masters with powers of $\varepsilon$. The results built on the
+first version were discarded and are being recomputed. The new matrix contains $\sqrt P$ in 129 entries; the
 remaining pure-$\varepsilon$ denominators are $\varepsilon$, $1+\varepsilon$ and
 $1+2\varepsilon$. 
 

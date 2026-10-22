@@ -123,3 +123,10 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
 - 2026-10-22 — Libra `EFormQ[m, ε]` only tests linearity in ε (A0 + ε A1 passes); the ε-form test is A|ε=0 = 0.
   Multivariate (Libra paper §2): reduce variable 1 first; for later variables use only transformations independent
   of the earlier ones. CANONICA at VerbosityLevel 3 prints nothing for hours — keep default verbosity (10).
+- 2026-10-22 — (user) Write code suited to the equations: sector transformations are block-diagonal, so invert and
+  transform block by block (never a symbolic 29×29 Inverse). Don't over-invest in speed beyond such structural wins.
+- 2026-10-22 — Syntax-check every new .wls before submission: SQ_FILE=<file> math -script syntaxq.wls (scratch helper,
+  SyntaxQ on the file text; light, login node). math -script passes no arguments — use environment variables.
+- 2026-10-22 — A gauge transformation for a canonical basis must be ALGEBRAIC: gate T free of Log/ArcTanh/PolyLog.
+  Integrating a closed form with √P gave ArcTanh in T (step 2h) and passed all other gates; caught only by reading
+  the expressions two steps later.

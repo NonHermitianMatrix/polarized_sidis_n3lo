@@ -27,3 +27,7 @@ Files marked (old) belong to superseded steps and are kept because the notes cit
 | `inspect_2x2_steps_ffb.txt` | Matrices after each of those Libra steps. | s06_inspect_2x2_steps.wls |
 | `canonica_ffb.log`, `canonica_diag/` | CANONICA attempt (stopped, no result). | s06_canonica*.wls |
 | `blocks2x2_lee_ffb.*` | Two-master sectors by Lee's multivariate procedure. | s06_2x2_lee.wls |
+| `assemble_ffb.m`, `assemble_ffb.txt`, `assemble_ffb.log` | Full transformation T and new A; printed ε⁰ couplings between sectors and the algebraic letters (a ± √P). | s06_assemble.wls |
+| `eps_normalize_ffb.m`, `eps_normalize_ffb.log` | ε powers of the masters, constant ε transformation, and S with A = ε S. | s06_eps_normalize.wls |
+| `invalid_eps0_transcendental_T/` | Logs of the first ε⁰-removal, assembly and normalization runs and of the inspection that found the artanh entries; their results were deleted (invalid, transcendental T). | — |
+| `inspect_eps_ffb.*` | (in the folder above) entry-by-entry ε dependence of A/ε that revealed the error. | s06_inspect_eps.wls |
