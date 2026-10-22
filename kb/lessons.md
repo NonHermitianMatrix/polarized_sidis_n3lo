@@ -74,3 +74,6 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
   bash ran only `export`/`env` and the rest ran without the variable (step B used ~/.Mathematica FeynCalc
   10.2.1 instead of the project copy, same version; the s05 fast job never saw S05_MODE; C1 ran nothing) →
   **run the program directly and pass variables with `qsub -v`**.
+- 2026-10-21 — Used `pkill -f "s06_de.wls"` (project-unique pattern, but still a pattern kill) → violates
+  R33 → kill only exact PIDs/job ids; a qrsh started in the background of a short ssh session dies with it
+  → long runs only via qsub.

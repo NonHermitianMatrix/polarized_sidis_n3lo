@@ -812,17 +812,45 @@ reason is that partial fractioning produces sets of propagators that need not
 belong to a single Feynman diagram; a graph-based tool therefore does not apply to
 these families as they stand.
 
-\paragraph{What comes next and why.}
-The singularities can also be read off from the differential equations of the
-master integrals, which exist for every family, graph or not. The next step
-derives these equations for a representative family in $s$, $t$ and $w$ (with
-$Q^2=1$, since $Q^2$ only sets the overall scale): the derivative of each master
-is expressed through the masters by integration by parts. The polynomials in the
-denominators of the resulting coefficients are the candidate letters. Bringing the
-equations to the ``canonical'' form~\cite{henn2013} then shows which functions
-appear. Whether that works, and which functions
-appear, decides how the master integrals will be computed and how long Blocks N
-and T will take. The plan will be re-estimated after this step.
+\paragraph{Differential equations for a representative family.}
+The master integrals $\vec M=(M_1,\dots,M_N)$ of a family are functions of the
+kinematic variables. Differentiating one of them with respect to a variable
+gives integrals of the same family (with raised powers or new numerators), and
+integration by parts expresses those again through the masters. The result is a
+closed system of first-order equations,
+\begin{equation}
+\frac{\partial \vec M}{\partial x}=A_x(s,t,w,\varepsilon)\,\vec M,\qquad x\in\{s,t,w\},
+\label{eq:de}
+\end{equation}
+with matrices $A_x$ whose entries are rational functions. I set $Q^2=1$; since
+$Q^2$ only fixes the overall scale, it can be restored by dimensional analysis.
+Because the integrals depend on the momenta only through scalar products, it is
+easiest to differentiate with respect to $p\cdot q$, $q\cdot k_1$ and $p\cdot k_1$
+and then convert with the chain rule,
+\begin{equation}
+\frac{\partial}{\partial x}=\sum_{j}\frac{\partial c_j}{\partial x}\,\frac{\partial}{\partial c_j},\qquad
+c_j\in\{p\cdot q,\;q\cdot k_1,\;p\cdot k_1\},
+\end{equation}
+where the derivatives $\partial c_j/\partial x$ follow from Eq.~(8). Two checks are
+built in. First, mixed derivatives must agree, which requires
+\begin{equation}
+\partial_x A_y-\partial_y A_x+[A_x,A_y]=0\qquad\text{for all pairs }x\ne y.
+\label{eq:integrability}
+\end{equation}
+Second, the zeros of the denominators of $A_x$ are where the integrals can be
+singular; their irreducible polynomial factors are the candidate letters of the
+alphabet.
+
+\emph{Calculation.} The representative family is the double-real family with all
+nine propagators as denominators whose number of masters is closest to 30; this
+is family rr129 with 29 masters. FeynCalc's \texttt{FCLoopGLIDifferentiate}
+differentiated each master with respect to the three scalar products (on a copy of
+the family without kinematic substitutions, so that the scalar products are
+independent variables), giving 74 distinct integrals. Kira reduces these onto the
+same 29 masters, using finite-field sampling and rational reconstruction (its
+FireFly mode); Mathematica then forms $A_s$, $A_t$, $A_w$ by the chain rule,
+checks Eq.~\eqref{eq:integrability} exactly, and factors the denominators.
+\emph{Status: the reduction is running.}
 
 \subsection{Log}
 
