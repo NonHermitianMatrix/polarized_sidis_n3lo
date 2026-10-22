@@ -110,3 +110,11 @@ integrability (all pairs, 2 points) -> PASS. Candidate letters at Q2 = 1 (supers
 reduction coefficients and of the solved system): s06_result/de_letters_points.txt (14 polynomials).
 Discarded attempts recorded in kb/lessons.md: scalar-product derivatives, unsubstituted Pair kinematics,
 shadowed loop variable t, off-shell operators.
+
+s06 step 2c (2026-10-22): symbolic A_s, A_t, A_w for rr129 at Q2 = 1 (s06_de_points.wls DE_MODE=matrix, job 15243214):
+s06_result/de_matrix.m; checks matrix_matches_points, matrix_integrability_points PASS; 13 letters
+(de_letters_matrix.txt). Root letter -1+4st+2w-w^2 rationalized by RationalizeRoots aa31728 (s06_roots.wls,
+RationalizeRoot[Sqrt[l]], gate root_rationalized PASS): s06_result/roots.m. Automatic Libra 54df72bcba84
+epsilon-form attempt (s06_canonical.wls, job 15243224): change of variables passes the chain-rule gate, but no
+variable has all denominators linear (Rookie not applicable) and the Kira master basis gives two denominators that
+depend on ep and do not factor -> no automatic epsilon form. s06_result/canonical.m, canonical.log.

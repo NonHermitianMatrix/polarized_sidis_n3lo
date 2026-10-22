@@ -60,6 +60,23 @@ jac = Table[D[{pq, qk, pk} /. kin, x] /. Q2 -> 1, {x, {s, t, w}}];
 W = Table[Together[Sum[jac[[v, j]] inv4[[1 + j, r]] lam[[sel4[[r]], o]], {j, 3}, {r, 4}]], {v, 3}, {o, 9}];
 pts0 = Table[{s -> RandomInteger[{2, 97}]/RandomInteger[{2, 89}], t -> -RandomInteger[{2, 97}]/RandomInteger[{2, 89}],
     w -> RandomInteger[{2, 97}]/RandomInteger[{2, 89}], ep -> RandomInteger[{2, 97}]/RandomInteger[{101, 197}]}, {2}];
+(* DE_MODE=matrix: symbolic A_s, A_t, A_w at Q2 = 1, entry-wise on parallel kernels; checked against the point-built A *)
+If[Environment["DE_MODE"] === "matrix",
+  vars = {s, t, w};
+  Aent[v_, i_, k_, sub_] := Together[Sum[(W[[v, o]] /. sub) (Rent[o, i, k] /. sub), {o, 9}]];
+  pr["TOOL parallel kernels ", Length[LaunchKernels[ToExpression[Environment["NSLOTS"]]]]];
+  DistributeDefinitions[cT, dcoef, W, Rent];
+  Amat = ParallelTable[Together[Sum[W[[v, o]] Rent[o, i, k], {o, 9}]], {v, 3}, {i, nm}, {k, nm}, Method -> "FinestGrained"];
+  pr["TOOL symbolic A built ", Dimensions[Amat], " leafcount ", LeafCount[Amat], " nonzero ", Count[Flatten[Amat], Except[0]]];
+  gate["matrix_matches_points", And @@ Flatten@Table[(Amat[[v]] /. pt) === Table[Aent[v, i, k, pt], {i, nm}, {k, nm}], {v, 3}, {pt, pts0}]];
+  gate["matrix_integrability_points", And @@ Flatten@Table[
+      Together[(D[Amat[[a]], vars[[b]]] /. pt) - (D[Amat[[b]], vars[[a]]] /. pt) + (Amat[[a]] /. pt) . (Amat[[b]] /. pt) - (Amat[[b]] /. pt) . (Amat[[a]] /. pt)] === ConstantArray[0, {nm, nm}],
+      {a, 3}, {b, a + 1, 3}, {pt, pts0}]];
+  lettersA = Select[DeleteDuplicates@Flatten[FactorList[Denominator[#]][[All, 1]] & /@ Flatten[Amat]], !FreeQ[#, s | t | w] && FreeQ[#, ep] &];
+  pr["TOOL letters of A (denominator factors free of ep) = ", Length[lettersA]];
+  Put[<|"family" -> name, "vars" -> vars, "Q2" -> 1, "masters" -> ms, "A" -> Amat, "letters" -> lettersA, "Gates" -> gates|>, FileNameJoin[{out, "de_matrix.m"}]];
+  Export[FileNameJoin[{out, "de_letters_matrix.txt"}], StringRiffle[ToString[InputForm[#]] & /@ lettersA, "\n"], "Text"];
+  pr[If[And @@ Values[gates], "ALLCHECKS PASS", "ALLCHECKS FAIL"]]; pr["DONE de matrix"]; Exit[]];
 restL = Complement[Range[Length[lam]], sel4];
 shellOK = And @@ Flatten@Table[Module[{Rp = Table[Rent[o, i, k] /. pt, {o, 9}, {i, nm}, {k, nm}], lp = lam /. pt, cp = cred /. pt, Xp},
       Xp = Table[LinearSolve[cp[[sel4]], Table[lp[[r]] . Rp[[All, i, k]], {r, sel4}]], {i, nm}, {k, nm}];

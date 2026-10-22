@@ -1,0 +1,13 @@
+s
+s - w
+1 + s
+s*t + w
+1 + s + t - w
+w
+-1 + 4*s*t + 2*w - w^2
+t
+t - w
+1 + t
+-1 - s - t + w
+-t + w
+-s + w
