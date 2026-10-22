@@ -846,7 +846,7 @@ c_j\in\{p\cdot q,\;q\cdot k_1,\;p\cdot k_1\},
 where the derivatives $\partial c_j/\partial x$ follow from Eq.~(8). Two checks are
 built in. First, mixed derivatives must agree, which requires
 \begin{equation}
-\partial_x A_y-\partial_y A_x+[A_x,A_y]=0\qquad\text{for all pairs }x\ne y.
+\partial_x A_y-\partial_y A_x=[A_x,A_y]\qquad\text{for all pairs }x\ne y.
 \label{eq:integrability}
 \end{equation}
 Second, the zeros of the denominators of $A_x$ are where the integrals can be
@@ -867,7 +867,54 @@ vector, then contraction), reduces the results with Kira, solves the nine
 equations for the derivatives with respect to the invariants in Mathematica,
 checks their consistency, forms $A_s$, $A_t$, $A_w$, checks
 Eq.~\eqref{eq:integrability} exactly and factors the denominators.
-\emph{Status: running.}
+
+Three further problems appeared and were fixed before the result below.
+(i) Some derivatives contain products of loop momenta that are not among the
+family's propagators. FeynCalc rewrites each such integral back onto the family
+(\texttt{FCLoopFromGLI}, \texttt{FCLoopFindTopologies} with the family as
+preferred topology, \texttt{FCLoopApplyTopologyMappings}). A check confirms that
+every derivative then lies in the family.
+(ii) A general operator $O_{ab}$ changes $p^2$ and $k_1^2$, so it leads off the
+mass shell $p^2=k_1^2=0$ on which the masters are defined. Only combinations
+$\sum\lambda_{ab}O_{ab}$ whose action on $p^2$ and $k_1^2$ vanishes are used. Mathematica
+finds them as the null space of the corresponding two columns: there are seven,
+and four of them are enough to fix the three derivatives in $s,t,w$ (the fourth
+unknown is the derivative in $q^2$).
+(iii) The kinematic substitution rules were written for FeynCalc's input form of
+scalar products and missed its internal form; both forms are now supplied.
+A sign of these problems is the scaling check: a master integral with propagator
+powers $\nu_i$ is homogeneous in the external momenta, so
+\begin{equation}
+\sum_{v}v\cdot\frac{\partial M}{\partial v}=\Big(2D-2\sum_i\nu_i\Big)M ,
+\end{equation}
+where $D$ is the number of space-time dimensions and the factor $2D$ counts the
+two loop momenta. The program checks this for each of the 29 masters.
+
+To keep the expressions small, the checks are done at exact rational kinematic
+points rather than on the full symbolic matrices. Kira (seeds $r=10$, $s=2$)
+reduced the 382 derivative integrals onto the 29 masters. The program then
+checked, in this order: the master list is complete (29); the nine operators have
+rank six on the invariants; the scaling identity holds for all masters; the
+mass-shell system has rank four and its seven equations are consistent; and
+Eq.~\eqref{eq:integrability} holds for all three pairs $(s,t)$, $(s,w)$, $(t,w)$
+at two independent points, with derivatives of $A$ taken along one variable at a
+time. All checks passed.
+
+The denominators of the reduction coefficients and of the solved system give a
+superset of the letters. At $Q^2=1$ Mathematica found 14 irreducible factors, listed here as the tool
+printed them (some differ only by an overall sign):
+\begin{equation}
+\begin{gathered}
+w,\quad s-w,\quad s,\quad -s+w,\quad st+w,\quad 1+s,\quad t-w,\quad -t+w,\quad t,\quad 1+t,\\
+-1+4st+2w-w^2,\quad 1+s+t-w,\quad -1-s-t+w,\quad -1-s-t+st+2w .
+\end{gathered}
+\end{equation}
+Some
+of these may be spurious, i.e.\ they may cancel in the final integrals. The
+quadratic $-1+4st+2w-w^2$ cannot be factored over the rationals, so square roots
+of it may appear in the solution. Whether the system can be brought to a form in
+which $\varepsilon$ factors out (the canonical form), and hence whether the
+integrals are multiple polylogarithms in these letters, is the next question.
 
 \subsection{Log}
 
@@ -895,6 +942,14 @@ master integrals (Section~\ref{sec:blockR}): 1626 distinct double-real and 615
 distinct real--virtual masters, each a function of $Q^2$, $s$, $t$ and $w$. This
 is the central difficulty of the project. Next: differential equations and
 their canonical form for a representative family.
+
+\paragraph{22 October 2026 --- differential equations of one family.}
+For the double-real family with 29 masters the derivatives in $s$, $t$, $w$ close
+on the masters and pass every consistency check, including the requirement that
+mixed derivatives agree. The equations admit 14 candidate singular factors (some
+equal up to sign), one of them an irreducible quadratic. Next: try to bring the
+system to canonical form, which needs a change of variables that removes the
+square root of that quadratic.
 
 \subsection{Decisions}
 \label{sec:decisions}
