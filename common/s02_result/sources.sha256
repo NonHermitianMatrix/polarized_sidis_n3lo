@@ -13,3 +13,4 @@ d57a64ffe5afd3d1174f8805da78b5134f9636359c821d9523ca1b757bf83fbf  kira-3.1
 c91bd466ed4013b31c09127672d425f5d0264a7d855ec10600d310adbf0f7c00  scrj.m
 e42f44231d939fb795194e189a4a1a2c477e0b00b567fae5b8d750f7fcafb59e  .tools/libra_dl/libra.zip (Libra rnlee-libra-54df72bcba84, inp.nsk.su/~lee/programs/Libra/LibraV1)
 0edee0bac0f3222128dfce2229689f9512d6da8e3f239bd2bf0e959d19e16786  .tools/rationalizeroots/RationalizeRoots.m (git aa31728b5ec25dfd759800a2ff8f90172b2c382f)
+4513909d52f681487d818a25ec985aaa5f71e5e8d34b06b3b6beba93d1dbfdd9  .tools/findfactorizedbasis/findFactorizedBasis.m (git 12238a2f0107ecab5d21a160cf35907b81afd93c, gitlab.com/jusovitsch/findfactorizedbasis)

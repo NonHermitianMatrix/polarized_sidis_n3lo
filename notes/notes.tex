@@ -924,7 +924,7 @@ $\varepsilon$-independent factors; the factor $-1-s-t+st+2w$ of the earlier list
 does not appear, so it came from intermediate steps only.
 
 A canonical form needs rational letters, so the square root of
-$-1+4st+2w-w^2$ must be removed first. The program RationalizeRoots finds
+$-1+4st+2w-w^2$ must be removed first. The program RationalizeRoots~\cite{rationalizeroots} finds
 new variables $y_1,y_2,y_3$ in which this polynomial becomes the square of a
 rational function, and the program confirmed that it does. In the new variables
 the matrices were recomputed by Libra and checked against the chain rule.
@@ -944,6 +944,45 @@ vanishes instead of removing the root, and was discarded. Libra (release
 54df72bcba84) performed the change of variables; its routine \texttt{Rookie}
 was not applicable for the reasons above. No canonical form was obtained
 automatically for this family.
+
+\paragraph{How the master integrals will be evaluated.}
+I want the final coefficient functions in closed form and as short as
+possible. The closest published calculation, the NNLO phase-space integrals for
+semi-inclusive DIS~\cite{sidisps2024}, uses the same chain as here (cut
+propagators, integration by parts, differential equations), brings the equations
+to canonical form with Libra~\cite{libra} and writes the masters as Goncharov
+polylogarithms. I follow this route, in three steps.
+\begin{enumerate}
+\item \emph{A better set of master integrals.} Which integrals of a sector are
+called ``masters'' is a free choice; any equally many independent integrals of
+the sector will do. The reduction program picks the simplest ones by its own
+ordering, and for rr129 this choice produced coefficients whose denominators mix
+$\varepsilon$ and the kinematics. A different choice can make every denominator a
+product of a polynomial in $\varepsilon$ alone and a polynomial in $s,t,w$
+alone~\cite{usovitsch2020,smirnov2020}. The program findFactorizedBasis
+searches for such a choice: it reduces the sector twice at different numerical
+kinematic points, finds the denominator factors that change with the point
+(these are the mixed ones) and swaps masters, sector by sector, for integrals
+with extra propagator powers until no mixed factor is left.
+\item \emph{Canonical form.} With the improved basis Libra is applied again,
+block by block (one sector at a time), along a variable in which all
+denominators are linear. The square root is removed by the change of
+variables above only if it is needed.
+\item \emph{Integration.} In canonical form, $d\vec M=\varepsilon\,dA\,\vec M$ with
+$A$ a combination of logarithms of the letters, so each order in $\varepsilon$ is
+an iterated integral of the previous one: a Goncharov polylogarithm in the
+letters. The constants of integration are fixed from limits where the integrals
+are known or simple. The result is then written in a fixed basis of such
+functions, which removes hidden identities and gives the shortest form.
+\end{enumerate}
+
+\emph{Calculation.} findFactorizedBasis (git 12238a2) is run on rr129 with
+Kira 3.1 on the top sector (nine lines, at most one extra numerator power, up
+to two extra propagator powers), the kinematic variables set to the primes
+1297, 1301, 1303 and nearby ones. Two first runs gave no basis because of how the
+program was called (the Kira command must be passed as a list, and Kira needs
+an existing, possibly empty, file of preferred masters); neither produced any
+physics output. \emph{Status: running.}
 
 \subsection{Log}
 
@@ -979,7 +1018,9 @@ mixed derivatives agree. The equations admit 14 candidate singular factors (some
 equal up to sign), one of them an irreducible quadratic. The square root can be removed
 by a change of variables, but the automatic route to the canonical form fails:
 the chosen master integrals do not give equations that factorize in
-$\varepsilon$. How to evaluate the masters is now the main open choice.
+$\varepsilon$. Following the published NNLO SIDIS calculation I chose the route: a basis
+with factorizing denominators, then the canonical form, then Goncharov
+polylogarithms. The search for the better basis is running.
 
 \subsection{Decisions}
 \label{sec:decisions}
@@ -1062,6 +1103,17 @@ arXiv:math-ph/0010025.
 \bibitem{liu2021} T.~Liu, W.~Melnitchouk, J.-W.~Qiu, N.~Sato, \emph{Factorized
 approach to radiative corrections for inelastic lepton-hadron collisions},
 arXiv:2008.02895.
+\bibitem{sidisps2024} \emph{NNLO phase-space integrals for semi-inclusive
+deep-inelastic scattering}, arXiv:2412.16509.
+\bibitem{libra} R.~N.~Lee, \emph{Libra: a package for transformation of
+differential systems for multiloop integrals}, Comput.\ Phys.\ Commun.\ 267 (2021) 108058, arXiv:2012.00279.
+\bibitem{usovitsch2020} J.~Usovitsch, \emph{Factorization of denominators in
+integration-by-parts reductions}, arXiv:2002.08173.
+\bibitem{smirnov2020} A.~V.~Smirnov, V.~A.~Smirnov, \emph{How to choose master
+integrals}, Nucl.\ Phys.\ B960 (2020) 115213, arXiv:2002.08042.
+\bibitem{rationalizeroots} M.~Besier, P.~Wasser, S.~Weinzierl,
+\emph{RationalizeRoots: software package for the rationalization of square
+roots}, Comput.\ Phys.\ Commun.\ 253 (2020) 107197, arXiv:1910.13251.
 \bibitem{gopen1990} G.~D.~Gopen, J.~A.~Swan, \emph{The science of scientific
 writing}, American Scientist 78 (1990) 550 (writing guide followed in these notes).
 \end{thebibliography}
