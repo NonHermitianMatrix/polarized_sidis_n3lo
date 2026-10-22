@@ -23,3 +23,12 @@ settings; validated on 2-3 loop boxes, sunrise, vacuum (up to 40x on planar doub
 cases fall back to its earlier seed policy; our cut 4-scale families are outside its demonstrated domain.
 Needs its own .tools (PyTorch venv, native builds). Plan: trial at s12/s13 on a sample vs default Kira,
 adopt only if faster with identical coefficients (decisions.md D11).
+
+SOFIA 1.0.0 (github.com/StrangeQuark007/SOFIA @ d4498b9, MIT; arXiv:2503.16601): Landau singularities and
+candidate symbol alphabets from a Feynman graph. Installed at `.tools/sofia/` (SOFIA.zip, scr.m, scrj.m,
+bundled EffortlessMarch2025; sha256 in common/s02_result/sources.sha256). `SOFIA.m` patched to load the
+local pinned scr.m, scrj.m and Effortless instead of GitHub main. Load: `Get[".tools/sofia/SOFIA.m"]`;
+call `SOFIA[{edges, nodes}, FindLetters -> True]` → {even letters, odd letters, square roots}.
+Graph input from FeynCalc `FCLoopIntegralToGraph[FCTopology]` (external legs = edges from negative vertices).
+FeynHelpers 2.0.0 (FeynCalc add-on) also installed: Kira config/job helpers (no cut-propagator support;
+cut lines added afterwards in code).

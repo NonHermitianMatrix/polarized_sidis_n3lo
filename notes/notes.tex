@@ -476,6 +476,16 @@ trace of eight Dirac matrices in $D$ dimensions,
 $\mathrm{Tr}[\gamma^\mu\slashed p\gamma^\nu\slashed q\gamma_\mu\slashed r\gamma_\nu\slashed s]$;
 the two results agree exactly.
 
+\emph{Calculation.} Programs and versions used throughout: FORM~5.0.2 (Dirac and
+colour algebra), QGRAF~3.6.10 (diagrams), Kira~3.1 with Fermat (integration by
+parts), FeynCalc~10.2.1 with its add-on FeynHelpers~2.0.0 (symbolic algebra,
+integral families, interface to Kira), SubTropica~1.2.16 and SOFIA~1.0.0
+(integration and singularities), all in Mathematica~13.1. The trace above was
+computed in FORM with the $D$-dimensional trace routine and in FeynCalc with
+\texttt{DiracTrace}; Mathematica subtracted the two results and obtained zero. In
+addition, QGRAF produced the expected diagrams for $\gamma^*q\to qg$ (2 at tree
+level, 23 at one loop) and Kira reduced a one-loop test family.
+
 \paragraph{The second-order results to be reproduced.}
 The reference repository was fixed at one exact version (commit
 \texttt{4b61b363}). Its 314 large result files (6.4\,GB) were downloaded and each
@@ -484,6 +494,16 @@ results of all six channels match the fingerprints the earlier calculation
 recorded when it produced them, and all six reload with their full structure: a
 $4\times4$ spin matrix for each of the 9 photon components. These are the results
 that the Larin-scheme recomputation must reproduce.
+
+\emph{Calculation.} The earlier repository holds its large result files in Git's
+large-file storage; I downloaded the 314 files (6.4\,GB) of the polarized part and
+compared each file's SHA-256 checksum with the one recorded for it. The earlier
+calculation also recorded the checksums of its final results when it produced
+them; all 200 of these match. Each channel's final file was then loaded in
+Mathematica (with FeynCalc, which defines the colour symbols) and checked to
+contain the coefficient tables with dimensions $9\times4\times4$. Loading prints
+a division-by-zero warning for some entries; these will be examined when the
+coefficients are used.
 
 \paragraph{Every process is listed (stage s03).}
 QGRAF generated every partonic process $e + i \to e + F$ that can contribute, for
@@ -499,6 +519,20 @@ photon from the proton ($H_{\gamma q}$, $H_{\gamma g}$, $H_{\gamma\gamma}$), and
 tagged photon that turns into the hadron ($H_{q\gamma}$, $H_{g\gamma}$). The counts
 still include terms that vanish by colour or charge-conjugation symmetry; later
 stages remove those.
+
+\emph{Calculation.} The QGRAF model contains the electron $e$, two quark flavours
+$q$ and $Q$ (to distinguish same-flavour from different-flavour quarks), the
+gluon, the photon and the ghosts. Every vertex carries three integer labels: its
+power of $g_s$ (1 for quark--gluon and three-gluon vertices, 2 for the
+four-gluon vertex), its power of $e$ (1 for each photon vertex), and a label that
+is 1 only for the electron--photon vertex. For each process $e+i\to e+F$, with
+$i\in\{q,\bar q,g,\gamma\}$ and two to five final particles $F$ conserving
+flavour, QGRAF counted the diagrams separately for each loop number and each pair
+of powers $(k,l)$ of $g_s$ and $e$, and separately for exactly one or more than
+one photon on the electron line (options: no tadpoles, no self-energies on
+external legs). A cross-section term pairs two amplitudes with the same particles
+and gives $a=(k_1+k_2)/2$, $b=(l_1+l_2)/2$; only $a\le3$, $b\le3$ were kept. In
+total QGRAF ran 842 times and found 285 non-empty amplitude classes and 574 terms.
 
 \begin{table}[h]
 \centering
@@ -571,6 +605,16 @@ transverse projections only $T_2$ is non-zero, for U and H only $T_1$. All eight
 scheme difference at $D\ne4$ is not lost: it matters when these projections
 multiply infrared poles, and it is handled by recomputing the lower orders in
 the Larin scheme (Section~\ref{sec:gamma5}).
+
+\emph{Calculation.} I loaded the earlier basis file (projections, gluon
+polarization tensors, the nine photon components and the sign convention of the
+$\epsilon$-tensor), promoted the four-dimensional Dirac objects to $D$ dimensions
+with FeynCalc's \texttt{ChangeDimension}, and evaluated the sixteen test traces
+once with \texttt{FCSetDiracGammaScheme["BMHV"]} and once with
+\texttt{FCSetDiracGammaScheme["Larin"]}. After setting $D=4$, Mathematica found
+every difference to be zero. The resulting basis (with real photons using the
+gluon polarization vectors and the electron using the U and H projections) is the
+starting point for all later spin projections.
 
 \subsection{The third-order real-emission integrals}
 \label{sec:blockR}
@@ -714,6 +758,23 @@ Summed over families there are 6784 RR and 2683 RV master integrals, with at mos
 122 and 95 in one family. These sums count an integral once for every family in
 which it appears.
 
+\paragraph{Calculation for steps A--C.}
+QGRAF printed each propagator's momentum for every diagram. In Mathematica each
+diagram became a product of denominators $1/k^2$; for RR the momentum $r_3$ was
+replaced by $P_X-r_1-r_2$, and the cut propagators $1/r_1^2$, $1/r_2^2$,
+$1/(P_X-r_1-r_2)^2$ (for RV: $1/r_1^2$, $1/(P_X-r_1)^2$) were attached to every
+product. The families were then found with FeynCalc's
+\texttt{FCLoopFindTopologies} (allowing over-determined sets),
+\texttt{FCLoopCreatePartialFractioningRules}, \texttt{FCLoopFindTopologyMappings},
+\texttt{FCLoopFindSubtopologies} and \texttt{FCLoopBasisFindCompletion}, with the
+scalar products of Eq.~(8) inserted. For Kira, FeynHelpers wrote each family's
+configuration; the cut propagators were then declared to Kira as cut lines. Kira
+generated identities from all integrals of each family's top sector with up to
+one extra power of a denominator ($r$ = number of denominators $+1$) and one
+numerator power ($s=1$), selected the independent equations and reported the
+number of master integrals. The full symbolic solution of these equations is not
+needed for counting and is left to the stage that has the true numerators.
+
 \paragraph{How many distinct master integrals (stage s06, step 1).}
 FeynCalc compared all master integrals across families and identified those that
 are equal after a relabelling of momenta, again keeping cut propagators
@@ -727,11 +788,39 @@ must eventually be known analytically. This number can still decrease: further
 relations between integrals of different families, through integration-by-parts
 identities and symmetries, have not yet been searched.
 
+\emph{Calculation.} I read Kira's list of master integrals for each of the 243
+families, wrote each as an integral of its family in FeynCalc, and ran
+\texttt{FCLoopFindIntegralMappings} over all of them together. The cut
+propagators kept their fictitious mass label during this step, so a cut line could
+only be identified with another cut line. The function returns the equivalence
+classes; their numbers are the counts above.
+
+\paragraph{Which functions? A first attempt through the singularities.}
+The functions that can appear in a Feynman integral are constrained by where the
+integral can become singular. For integrals that evaluate to multiple
+polylogarithms, the singular points are the zeros of a finite set of
+polynomials in the kinematic variables, the \emph{alphabet}. If the alphabet
+contains square roots that cannot be removed by a change of variables, more
+general functions may be needed. The program SOFIA~\cite{sofia} computes a
+candidate alphabet from the Feynman graph of an integral.
+
+\emph{Calculation.} I chose the RR family with the most master integrals that
+uses all nine propagators as denominators (122 masters) and the corresponding RV
+family (95 masters), and asked FeynCalc's \texttt{FCLoopIntegralToGraph} for their
+graphs, to pass to SOFIA. For both families no graph could be constructed. The
+reason is that partial fractioning produces sets of propagators that need not
+belong to a single Feynman diagram; a graph-based tool therefore does not apply to
+these families as they stand.
+
 \paragraph{What comes next and why.}
-The next step (s06, step 2) chooses one representative family, derives the
-differential equations of its master integrals in $s$, $t$ and $w$ (with $Q^2=1$,
-since $Q^2$ only sets the overall scale), and tries to bring them to a
-``canonical'' form~\cite{henn2013}. Whether that works, and which functions
+The singularities can also be read off from the differential equations of the
+master integrals, which exist for every family, graph or not. The next step
+derives these equations for a representative family in $s$, $t$ and $w$ (with
+$Q^2=1$, since $Q^2$ only sets the overall scale): the derivative of each master
+is expressed through the masters by integration by parts. The polynomials in the
+denominators of the resulting coefficients are the candidate letters. Bringing the
+equations to the ``canonical'' form~\cite{henn2013} then shows which functions
+appear. Whether that works, and which functions
 appear, decides how the master integrals will be computed and how long Blocks N
 and T will take. The plan will be re-estimated after this step.
 
@@ -820,6 +909,8 @@ arXiv:2603.29673.
 \bibitem{dong2026pol} L.~Dong, S.~Fang, J.~Gao, H.~T.~Li, D.~Y.~Shao, B.~Zhou,
 Y.~J.~Zhu, \emph{Polarized semi-inclusive deep-inelastic scattering at
 $\mathcal{O}(\alpha_s^3)$ in QCD}, arXiv:2609.13743.
+\bibitem{sofia} M.~Correia, M.~Giroux, S.~Mizera, \emph{SOFIA: Singularities of Feynman integrals
+automatized}, Comput.\ Phys.\ Commun.\ 320 (2026) 109970, arXiv:2503.16601.
 \bibitem{anastasiou2002} C.~Anastasiou, K.~Melnikov, \emph{Higgs boson production
 at hadron colliders in NNLO QCD}, arXiv:hep-ph/0207004.
 \bibitem{chetyrkin1981} K.~G.~Chetyrkin, F.~V.~Tkachov, Nucl.\ Phys.\ B192 (1981) 159.

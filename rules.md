@@ -106,8 +106,10 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
 - **R13. Research notes.** (Revised 2026-10-21.) `notes/notes.tex` and `notes/notes.pdf` exist locally,
   on Hoffman2 and in the repo. They are the user's own research notebook, written as if kept by the
   user (author Rushil Saraswat): physics and mathematics only — every definition, equation,
-  derivation step (as produced by the tools), reason, motivation and result, with graphs. No agent
-  workflow, cluster, scheduler, tool-installation or bookkeeping content (that lives in WORKFLOW.md and kb/).
+  derivation step (as produced by the tools), reason, motivation and result, with graphs. After each
+  step's physics comes its calculation in detail (user, 2026-10-21): what we do, which tool/version/
+  settings and inputs we use, what we get, and which checks pass; failed attempts with their reason.
+  No agent workflow, cluster, scheduler or bookkeeping content (that lives in WORKFLOW.md and kb/).
 - **R14. Audience and style.** A reader with barely any QCD knowledge must be able to
   follow every part. Use simple language. Follow published guides to scientific writing
   (Gopen & Swan 1990 and similar): context before new information, the important idea at

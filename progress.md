@@ -5,13 +5,12 @@ read an entry only when the current state points to it.
 
 ## Current state (keep ≤ 25 lines; rewrite, do not append)
 
-- **Updated:** 2026-10-21 21:50 PDT
-- **Accepted:** s01–s04 (Block F), s05 (e9075ef): RR 159 + RV 84 families with masters per family
-  (summed 6784 / 2683, max 122 / 95).
-- **Now:** s06_master_function_class, step 1: distinct masters across families (FeynCalc integral
-  mappings, cut lines kept marked), then differential equations / canonical form on representative
-  families; then re-estimate the plan (PLAN §5 Block R).
-- **Running jobs:** none.
+- **Updated:** 2026-10-21 22:40 PDT
+- **Accepted:** s01–s05. **s06 step 1 done:** distinct masters RR 1626, RV 615 (b44c6b0).
+- **s06 step 2a running:** job **15241874** — SOFIA candidate alphabet for the RR and RV family with
+  9 denominators and most masters; monitor b89c7is1i.
+- **Next:** notes for step 2a → step 2b (differential equations, canonical form) → plan re-estimate.
+- **Notes:** now the user's physics/math notebook (R13 revised); updated through s06 step 1.
 - **Open questions to user:** none.
 
 ## Log
