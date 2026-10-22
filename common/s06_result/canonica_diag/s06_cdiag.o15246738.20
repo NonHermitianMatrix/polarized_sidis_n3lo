@@ -1,0 +1,8 @@
+CANONICA 1.0.3
+Author: Christoph Meyer
+TOOL sector 20 masters {28, 29}; letters in block: {y1, -1 + y2, y2, y1 + y2, 1 + 2*y1 + y1^2 + y3^2, 1 - 2*y1 + y1^2 - 4*y2 + 4*y1*y2 + 4*y2^2 + y3^2}
+Generating equations at order eps^0.
+Solving equations at order eps^0.
+Checking whether series terminates.
+Generating equations at order eps^1.
+Solving equations at order eps^1.

@@ -1,0 +1,11 @@
+CANONICA 1.0.3
+Author: Christoph Meyer
+TOOL sector 18 masters {25, 26}; letters in block: {y1, -1 + y2, y2, -1 + 2*y1 - y1^2 + 4*y2 - y3^2, 1 - 2*y1 + y1^2 + y3^2, 1 + 2*y1 + y1^2 + y3^2, 1 - 2*y1 + y1^2 - 4*y2 + 4*y1*y2 + 4*y2^2 + y3^2}
+Generating equations at order eps^0.
+Solving equations at order eps^0.
+No solution found at order eps^0. Try different Ansatz.
+
+Part::partd: Part specification False[[2]] is longer than depth of object.
+TOOL sector 18 time 106 s; eps form:                                                                                     2            2               2     2               2     2               2               2               2                        2     2
+CheckEpsForm[False[[2]], {y1, y2, y3}, {y1, -1 + y2, y2, y1 + y2, y3, -1 + 2 y1 - y1  + 4 y2 - y3 , 1 - 2 y1 + y1  + y3 , 1 + 2 y1 + y1  + y3 , 1 - 2 y1 + y1  + 4 y1 y2 + y3 , 1 - 2 y1 + y1  - 4 y2 + 4 y1 y2 + 4 y2  + y3 }]
+DONE sector 18

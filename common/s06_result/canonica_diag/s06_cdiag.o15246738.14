@@ -1,0 +1,4 @@
+CANONICA 1.0.3
+Author: Christoph Meyer
+TOOL sector 14 masters {19, 20}; letters in block: {y1, y2, -1 + 2*y1 - y1^2 + 4*y2 - y3^2, 1 - 2*y1 + y1^2 + y3^2, 1 + 2*y1 + y1^2 + y3^2, 1 - 2*y1 + y1^2 + 4*y1*y2 + y3^2, 1 - 2*y1 + y1^2 - 4*y2 + 4*y1*y2 + 4*y2^2 + y3^2}
+Generating equations at order eps^0.

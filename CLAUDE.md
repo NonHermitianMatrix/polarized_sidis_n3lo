@@ -3,7 +3,7 @@
 This file is the project's own entry point. The parent `CLAUDE.md` files
 (`/home/physics/projects/CLAUDE.md`, `/home/physics/projects/AI_Assisted_SIDIS/CLAUDE.md`)
 and memories from other projects are outdated for this project and are ignored (user,
-2026-10-22; rules.md R29).
+2026-10-21; rules.md R29).
 
 At the start of every session, in this order:
 1. `rules.md` — binding rules (user instruction > rules.md > everything else).
