@@ -47,9 +47,23 @@ read an entry only when the current state points to it.
   s-step) in T — must not survive in final denominators.
 - **User (2026-10-22):** R37 — README in every folder (script descriptions, final script per step, superseded/
   diagnostic marked, result-file index). Done: root, common, channels, each sNN_result.
-- **s06 steps 2h→2l→2m rerun:** jobs **15247251** (eps0) → **15247252** (assemble) → **15247253** (eps_normalize),
-  syntax checked, one monitor for the chain. (Earlier 2m on invalid input: integer k found, FactorDependence failed;
-  inspection showed ArcTanh in S → traced to 2h.)
+- **s06 steps 2h→2l→2m rerun (15247251-3):** 2h corrected: T_algebraic PASS, log couplings [11,7..10] left for
+  rescaling; 2l: only non-letter factor √P (a±√P were artifacts of the bad T), 62 off-diagonal blocks; 2m:
+  vanishes_at_ep0 PASS but FactorDependence fails again (A/ε ε-dependent). Cause to check: FindInstance only
+  imposes order ≥ 1; canonical form needs order exactly 1 for every nonzero entry.
+- **R36 inspection done (job 15247278, 11 s; inspect_eps_orders_ffb.txt):** no integer ε powers give order exactly 1
+  everywhere (min excess 75, 56 entries above order 1); all offending entries are couplings INTO the five 2×2 sectors
+  from lower sectors; their ε-dependence is mixed (e.g. ε²(−1+3ε)(a+bε)/((1+ε)(1+2ε)) with a/b kinematic) → not
+  fixable by constant transformations. Diagonal blocks are fine. Needed: off-diagonal block reduction T_IJ(s,t,w,ε)
+  (last stage of Lee's algorithm) → CANONICA TransformOffDiagonalBlock / RecursivelyTransformSectors in y-variables,
+  verbosity 10, after checking each diagonal block is ε S with S ε-free.
+- **s06 step 2n:** attempt 1 (15247283): diagonal blocks ε-form PASS, integrability PASS, but CANONICA rejected the
+  input as non-rational: √P → i·q in y-variables (P = −q² there; my square gate ignored the sign). Fix: rescale the
+  corner master by i (constant), gate = CANONICA`Private`CheckRationality. Attempt 2 (15247349): rationality PASS,
+  sectors 1–6 done, then > 25 min re-deriving sector 7's (already canonical) diagonal block → stopped (qdel).
+  Version 2 s06_offdiag2.wls: own sector recursion with CANONICA functions (CalculateNexta, TransformOffDiagonalBlock,
+  TransformDlogToEpsForm), diagonal step only for blocks failing CheckEpsForm; per-sector timing + resumable
+  progress file. Job **15247641**, monitor armed. (SSH master hung once at 16:55; closed with -O exit, one new login.)
 - **Self-check:** session cron every 10 min (e46b9801).
 - **Open questions to user:** none.
 

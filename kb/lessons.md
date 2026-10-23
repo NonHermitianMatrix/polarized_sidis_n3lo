@@ -130,3 +130,10 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
 - 2026-10-22 — A gauge transformation for a canonical basis must be ALGEBRAIC: gate T free of Log/ArcTanh/PolyLog.
   Integrating a closed form with √P gave ArcTanh in T (step 2h) and passed all other gates; caught only by reading
   the expressions two steps later.
+- 2026-10-22 — RationalizeRoots variables can make P = −q²: then √P = i q and CANONICA (heads allowed: Integer, List,
+  Plus, Power, Rational, Symbol, Times) rejects the system. Gate with CANONICA`Private`CheckRationality itself and
+  rescale the √P-normalized master by i.
+- 2026-10-22 — (user: "too many mistakes") Web check: use the package's own manual/examples/tests for call patterns
+  (CANONICA Tests/, manual.nb; TransformNextSector source shows the off-diagonal call order); symbolic Together on big
+  rational expressions is the known bottleneck (FiniteFieldSolve 2311.01671, FiniteFlow 1905.08019) → sample at exact
+  points / finite fields, partition. Checklist now rule R38 / WORKFLOW §4a.

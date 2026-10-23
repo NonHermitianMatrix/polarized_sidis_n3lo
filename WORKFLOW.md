@@ -88,6 +88,24 @@ Consumers: <later stages that read the outputs>
   `/u/scratch/r/rushil/polarized_sidis_n3lo_work/software/` (large), installed by
   `common/s02_toolchain` with recorded versions and checksums (R29).
 
+## 4a. Code checklist (R38) — before every submission
+
+1. **Call patterns from the source.** For every package function: copy the call from its manual, example or
+   test; if undocumented, read its definition in the source (arguments, return format, required input form).
+   Remember `math -script` passes no arguments (use `-v VAR=...`).
+2. **Gate the real property.** E.g. ε-form = (A at ε=0 vanishes) and (A/ε free of ε); a canonical-basis
+   transformation must be algebraic; run the tool's own validators (CANONICA `CheckDE`, `CheckRationality`,
+   `CheckIntegrability`) before calling it. Never rely on a weaker library predicate (Libra `EFormQ` = linear in ε).
+3. **Syntax.** `SQ_FILE=<file> math -script /u/scratch/.../syntaxq.wls` must print True.
+4. **Smoke test.** Run the new code on the smallest sub-problem (one block, two sectors) as a short job, read its
+   output, time it, and extrapolate before the full run.
+5. **Structure, not brute force.** Work block by block / sector by sector; evaluate at exact sample points
+   (rational points, finite fields) instead of `Together`/`Inverse` on whole symbolic matrices; partition big
+   expressions.
+6. **Visibility and resume.** Keep tool verbosity on for long calls (CANONICA default 10); print per-unit timing;
+   `Put` progress after each unit so a failure resumes.
+7. **Read the expressions first** when a step fails or the method is unclear (R36).
+
 ## 5. Gates (every stage applies the ones that fit)
 
 1. Exact reconstruction after every mapping, reduction or substitution.

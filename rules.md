@@ -46,6 +46,12 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
   their structure, instead of trial-and-error over tool variants. All solving (integration,
   transformations, reductions, checks) is still done by definite tools (Mathematica, Libra, Kira,
   FeynCalc, ...), never by hand (R7). Record what the expressions showed and why the method follows.
+- **R38. Correct and fast code at once.** (User, 2026-10-22.) Before any cluster submission, go through the code
+  checklist in WORKFLOW.md §4a: copy call patterns from the tool's own manual, examples and tests; read the
+  source of any function whose signature is not documented; gate the defining property itself and the tool's own
+  input validators; syntax-check; smoke-test on the smallest sub-problem with timing before the full run; use the
+  structure of the equations (blocks, sectors, sampling at exact points) instead of whole-matrix symbolic algebra;
+  keep tool progress output on and save resumable progress per unit.
 - **R8. Ask when the physics is unclear.** If a convention, routing, weight, scheme, or
   step is ambiguous in a way that can change a result, stop and ask the user. Record the
   question and answer in progress.md.
@@ -199,3 +205,4 @@ may strike any of them.
 | 2026-10-22 | R36 (new) vs R7 | No conflict: R36 allows reading expressions to diagnose and choose a method; R7 still forbids solving by hand. |
 
 | 2026-10-22 | R37 (new) vs R23 | R23's per-channel convention ledger stays; R37 adds human-readable script/result guides to every folder. |
+| 2026-10-22 | R38 (new) vs R24, R36 | Extends R24 (review before submission) and R36 (read expressions) with a concrete pre-submission checklist. |

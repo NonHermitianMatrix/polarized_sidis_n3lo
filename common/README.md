@@ -81,8 +81,11 @@ Representative family: **rr129** (double real, 29 masters). Steps in order, with
 | 2j | `s06_canonica_diag.wls` | failed attempt | Per-sector CANONICA diagnostic; stopped together with the above. |
 | 2k | `s06_2x2_lee.wls` | final | Two-master sectors by Lee's multivariate procedure: s first (Libra), then t, w with s-independent transformations from DSolve; strict test A at ε = 0 vanishes (all five pass). |
 | 2l | `s06_assemble.wls` | final | Combines all sector transformations (block-diagonal T, inverted block by block) and applies them to the full system; checks every sector vanishes at ε = 0 and integrability; prints remaining letters and the ε⁰ couplings between sectors. |
-| 2m | `s06_eps_normalize.wls` | running (rerun on corrected input) | Rescales masters by powers of ε so that every entry is of order ε, then removes constant ε factors with Libra FactorDependence; target A = ε S. |
+| 2m | `s06_eps_normalize.wls` | superseded | Integer ε powers (vanishes at ε = 0) + FactorDependence; showed that constant transformations cannot finish (couplings into the two-master sectors have mixed ε dependence). |
 
+| 2m | `s06_inspect_eps_orders.wls` | diagnostic | Exact order-1 ε normalization test and classification of the ε dependence of every entry. |
+| 2n | `s06_offdiag.wls` | superseded | CANONICA RecursivelyTransformSectors on the whole system; re-derives every diagonal block (stalled on sector 7). |
+| 2n | `s06_offdiag2.wls` | running | Sector recursion with CANONICA's functions (CalculateNexta, TransformOffDiagonalBlock, TransformDlogToEpsForm); diagonal step only where CheckEpsForm fails; per-sector timing and resumable progress. |
 Still to do in s06: boundary values, solution in
 Goncharov polylogarithms; then the plan re-estimate (end of Block R).
 
