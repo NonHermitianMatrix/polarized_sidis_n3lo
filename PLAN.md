@@ -184,6 +184,23 @@ Full Q&A log: kb/decisions.md. Summary:
 
 See kb/lessons.md. Stage status ledger: kb/stages.md.
 
+## 11. Re-estimate after Block R (2026-10-22)
+
+**Measured** (kb/results.md): (3,2) has 159 RR + 84 RV families with all cut lines; 6784 + 2683 masters summed over
+families (max 122 / 95 per family), 1626 + 615 distinct. The representative family rr129 (29 masters) went through the
+whole function-class pipeline (common/README.md, s06 steps 2b–2o) to verified canonical form, 13 rational letters,
+in ≈ 2.5 h wall on 4 cores (≈ 10 core-hours): basis search ≈ 40 min, DE ≈ 10 min, sector transformations ≈ 10 min,
+CANONICA couplings 94 min (largest sector 45 min).
+
+**Not yet measured (so no total is quoted):** (i) scaling with the number of masters per family (CANONICA's ansatz
+grows faster than linearly; families reach 122 masters); (ii) families with other square roots (rr129's root was
+linear in s); (iii) boundary values and the polylogarithm solution; (iv) (3,3): only the term inventory (117 + 199
+terms) exists, no family or master counts.
+
+**Proposed next measurements** (cheap, before any production): run the same pipeline on two larger (3,2) families
+(≈ 60 and the 122-master one) and on one RV family; count the (3,3) families and masters (QGRAF + FeynCalc + Kira
+counting only, as in s05). Then fix the plan for Blocks N and T from those numbers.
+
 ## 10. Plan changes
 
 | Date | Change | Reason |
@@ -193,3 +210,4 @@ See kb/lessons.md. Stage status ledger: kb/stages.md.
 | 2026-10-21 | v2.1: decisions log and stage ledger moved to kb/ | Organized local knowledge base (R31) |
 | 2026-10-21 | v3.1: ML Kira seeding method added as a candidate for s12/s13 (user request) | Faster reductions; validated per family class before adoption |
 | 2026-10-21 | v3: counting with the exchange included; scope `a ≤ 3, b ≤ 3`; Block N covers (3,2), (2,3); pure-QED two/three-extra-photon terms removed; new Block T (s17–s21) for (3,3); Block Q follows b = 3 | User decision D9 |
+| 2026-10-22 | §11 re-estimate after Block R: rr129 canonical form measured; scaling, other roots, boundary values and (3,3) counts still unmeasured | PLAN s06 contract |

@@ -18,6 +18,8 @@ because its output is cited in the notes); *diagnostic* = prints expressions to 
 
 ## Scripts and the final pipeline
 
+**Check before every submission (R38):** `SQ_FILE=<abs path> math -script common/s00_syntax_check.wls` — syntax of the whole file and any assignment to a protected (built-in) symbol.
+
 ### s01 — import the earlier (n ≤ 2) calculation — accepted
 | Script | Status | What it does |
 |---|---|---|

@@ -96,7 +96,8 @@ Consumers: <later stages that read the outputs>
 2. **Gate the real property.** E.g. ε-form = (A at ε=0 vanishes) and (A/ε free of ε); a canonical-basis
    transformation must be algebraic; run the tool's own validators (CANONICA `CheckDE`, `CheckRationality`,
    `CheckIntegrability`) before calling it. Never rely on a weaker library predicate (Libra `EFormQ` = linear in ε).
-3. **Syntax.** `SQ_FILE=<file> math -script /u/scratch/.../syntaxq.wls` must print True.
+3. **Syntax and protected names.** `SQ_FILE=<abs file> math -script common/s00_syntax_check.wls` must print
+   `SyntaxQ ... True` and `Assignments to protected symbols: none` (e.g. `Tr`, `N`, `D`, `C`, `E`, `I` are built-ins).
 4. **Smoke test.** Run the new code on the smallest sub-problem (one block, two sectors) as a short job, read its
    output, time it, and extrapolate before the full run.
 5. **Structure, not brute force.** Work block by block / sector by sector; evaluate at exact sample points

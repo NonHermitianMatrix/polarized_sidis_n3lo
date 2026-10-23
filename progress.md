@@ -62,8 +62,15 @@ read an entry only when the current state points to it.
   21 GB): all 20 sectors, δN = 1 for {16,17}, 2 for {23,24} and {28,29}; CheckEpsForm PASS. s06_verify_canonical.wls
   (job 15247752, 11 s): end-to-end transformation, ε-form, integrability PASS → canonical_rr129_ffb.m. PLAN s06 gate
   (canonical form with rationalized alphabet) PASSED for the representative family.
-- **Next (PLAN):** plan re-estimate at the end of Block R (incl. first Block T estimate) from these measurements;
-  then boundary values + GPL solution route for the masters.
+- **Re-estimate (PLAN §11) written; user decision (2026-10-22):** make the pipeline as fast as possible with real
+  methods (read the equations, web), then measure and continue; notes about everything. Literature: UT/pure basis per
+  sector (Baikov LS / DlogBasis / INITIAL) + Kira reduction onto it gives the canonical DE directly; dedupe by distinct
+  sectors (2241 distinct of 9467 masters). Measuring: s06_sector_inventory.wls job **15248546**, s06_inspect_ut_rr129.wls
+  job 15248547 failed (variable named Tr = protected built-in) → fixed, rerun as job **15248571** (no monitor yet).
+  Sector inventory DONE: RR 1177 distinct sectors (1626 masters, ≤ 6 per sector, 877 with 1), 2370 sector/sub-sector
+  pairs, one sector in all 159 families; RV 470 sectors (≤ 5 masters), 906 pairs. common/s00_syntax_check.wls added
+  (also flags protected-symbol assignments; its self-check reports a harmless {Pattern} from its own rule patterns).
+  NEXT: read inspect_ut_rr129.txt, design per-sector UT pipeline, measure on a few families, update notes.
 - **Self-check:** session cron every 10 min (e46b9801).
 - **Open questions to user:** none.
 

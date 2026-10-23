@@ -146,3 +146,5 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
 - 2026-10-22 — CANONICA off-diagonal D-ansatz (arXiv:1705.06252 §2.5): denominators = irreducible factors of the
   coupling block b (powers bounded by b), numerators = monomials of total degree ≤ 3+δN (DDeltaNumeratorDegree).
   "No solution" = ansatz too small OR no rational T exists (arXiv:1611.01087). Documented remedy: raise δN only.
+- 2026-10-22 — A variable named Tr (built-in trace, Protected) broke s06_inspect_ut_rr129 silently past SyntaxQ.
+  common/s00_syntax_check.wls now also lists assignments/definitions to protected symbols; run it before every job.
