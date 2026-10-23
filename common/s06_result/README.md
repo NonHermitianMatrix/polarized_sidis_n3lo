@@ -31,3 +31,6 @@ Files marked (old) belong to superseded steps and are kept because the notes cit
 | `eps_normalize_ffb.m`, `eps_normalize_ffb.log` | ε powers of the masters, constant ε transformation, and S with A = ε S. | s06_eps_normalize.wls |
 | `invalid_eps0_transcendental_T/` | Logs of the first ε⁰-removal, assembly and normalization runs and of the inspection that found the artanh entries; their results were deleted (invalid, transcendental T). | — |
 | `inspect_eps_ffb.*` | (in the folder above) entry-by-entry ε dependence of A/ε that revealed the error. | s06_inspect_eps.wls |
+| `inspect_sector7_ffb.txt` | Sector 7 in RationalizeRoots' variables (complex letters). | s06_inspect_sector7.wls |
+| `inspect_sector12_ffb.txt` | Sector-12 coupling block in (u,t,w): all factors are letters, poles up to cubic, ε-orders 1–4. | s06_inspect_sector12.wls |
+| `offdiag2_ffb.log`, `offdiag2_progress_ffb.m` | Sector recursion log; saved state after the last finished sector (used to resume, R40). | s06_offdiag2.wls |

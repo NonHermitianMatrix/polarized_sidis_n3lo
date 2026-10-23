@@ -78,6 +78,10 @@ read an entry only when the current state points to it.
   (arXiv:1705.06252 §2.5: raise DDeltaNumeratorDegree; if 4 fails → no rational T or missing denominators →
   inspect). Run job **15247750**; verify job **15247752** held on it; one monitor. Resume added (user, R40):
   s06_offdiag2.wls restarts after the last saved sector once the saved state passes an exact check (atomic replace).
+  Sector-12 equations read (s06_inspect_sector12.wls, job 15247880, inspect_sector12_ffb.txt): all denominator factors
+  of the coupling b are letters (none missing from the ansatz); poles up to cubic (non-dlog before D, expected);
+  numerators up to total degree ~7 > default 3 → raising DDeltaNumeratorDegree is justified by the equations;
+  ε-orders of b 1–4. Main run at 3+1 progressing.
   (Earlier verify 15247734 removed.) s06_verify_canonical.wls:
   end-to-end check T_total^-1(A_u T_total − dT_total) = A_can at exact points, ε-form, integrability; writes
   canonical_rr129_ffb.m. User (2026-10-22): rule R39 (whole-problem fixes, no unnecessary work, web help).
