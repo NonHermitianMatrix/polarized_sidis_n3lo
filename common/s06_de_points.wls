@@ -1,31 +1,27 @@
-(* s06 step 2b/2e: differential equations of the masters of the representative RR family rr129.
+(* s06 step 2b/2e: differential equations of the masters of family FAMILY (s06_family.wl), d-factorizing basis.
    Reads the derivatives from s06_de.wls (DE_STEP=prepare) and their Kira reduction (s06_de_kira.sh); builds
    A_s, A_t, A_w at Q2 = 1 from the mass-shell-preserving operator combinations.
    Default mode: checks at exact rational points (master list, scaling, shell consistency, integrability) and
    candidate letters. DE_MODE=matrix: symbolic A on parallel kernels, checked against the points.
-   DE_BASIS=ffb: use the d-factorizing basis (outputs with suffix _ffb). *)
+   Outputs in s06_result/fam/<family>/. *)
 $HistoryLength = 0;
 pr[x__] := WriteString["stdout", StringJoin[ToString /@ {x}], "\n"];
 gates = <||>; gate[n_, t_] := (gates[n] = TrueQ[t]; pr["GATE ", n, If[TrueQ[t], " PASS", " FAIL"]]);
+Get["/u/home/r/rushil/polarized_sidis_n3lo/common/s06_family.wl"];   (* famName, kind, ffbDir, out, famRec *)
 r5 = "/u/home/r/rushil/polarized_sidis_n3lo/common/s05_result";
-out = "/u/home/r/rushil/polarized_sidis_n3lo/common/s06_result";
-kdir = "/u/scratch/r/rushil/polarized_sidis_n3lo_work/s05_kira/RR";
-(* DE_BASIS=ffb: d-factorizing basis from s06_factorized_basis.wls, reduced in its own Kira directory; outputs get "_ffb" *)
-ffb = Environment["DE_BASIS"] === "ffb"; sfx = If[ffb, "_ffb", ""];
-If[ffb, kdir = "/u/scratch/r/rushil/polarized_sidis_n3lo_work/s06_ffb"];
+kdir = DirectoryName[ffbDir];          (* Kira directory of the d-factorizing basis (s06_factorized_basis.wls) *)
+sfx = "";
 $FeynCalcStartupMessages = False; $LoadAddOns = {"FeynHelpers"}; Needs["FeynCalc`"];
 fam = Get[FileNameJoin[{r5, "families.m"}]];
 kin = fam["Kinematics"];                                   (* {pq -> ..., qk -> ..., pk -> ...} from s05 *)
-masters = Import[FileNameJoin[{r5, "masters.json"}], "RawJSON"]["families"];
-pick = First@MinimalBy[Select[masters, #["kind"] === "RR" && #["denominators"] === 9 &], Abs[#["masters"] - 30] &];
-name = pick["family"]; fdir = FileNameJoin[{kdir, name}];
-topoK = SelectFirst[fam["RR"][[5, 2]], ToString[#[[1]]] === name &] /. mcut -> 0;   (* with kinematics *)
+name = famName; fdir = ffbDir;
+topoK = SelectFirst[fam[kind][[5, 2]], ToString[#[[1]]] === name &] /. mcut -> 0;   (* with kinematics *)
 topo0 = ReplacePart[topoK, 5 -> {}];                                              (* no kinematics: SPs free *)
-fid = topoK[[1]];
+fid = topoK[[1]]; lmom = topoK[[3]];                                              (* loop momenta of this family *)
 mlist = GLI[fid, ToExpression["{" <> StringCases[First[StringSplit[#, "#"]], "[" ~~ x__ ~~ "]" :> x][[1]] <> "}"]] & /@
-   Select[ReadList[FileNameJoin[{fdir, If[ffb, "preferred", "preferred_masters"]}], String], StringContainsQ[#, "["] &];
-pr["TOOL family=", name, " masters=", Length[mlist]];
-gate["master_list_complete", Length[mlist] === pick["masters"] && Length[mlist] > 0];
+   Select[ReadList[FileNameJoin[{fdir, "preferred"}], String], StringContainsQ[#, "["] &];
+pr["TOOL family=", name, " (", kind, ") masters=", Length[mlist]];
+gate["master_list_complete", Length[mlist] === famRec["masters"] && Length[mlist] > 0];
 vecs = {p, q, k1};
 sps = {SPD[p, q], SPD[q, k1], SPD[p, k1]};
 kinFull = {SPD[p, p] -> 0, SPD[k1, k1] -> 0, SPD[q, q] -> -Q2, SPD[p, q] -> (pq /. kin), SPD[q, k1] -> (qk /. kin), SPD[p, k1] -> (pk /. kin)};
@@ -34,7 +30,7 @@ kinFull = DeleteDuplicates@Join[kinFull, FCI[kinFull]];   (* rules must also mat
 prep = Get[FileNameJoin[{out, "de_prepare" <> sfx <> ".m"}]];
 rules = KiraImportResults[fid, kdir, KiraIntegrals -> "DETargets"];
 ms = prep["masters"]; nm = Length[ms]; tg = prep["targets"];
-gate["master_list_complete_points", nm === 29];
+gate["master_list_complete_points", nm === Length[mlist] && nm === famRec["masters"]];
 rhs = AssociationThread[First /@ rules, Last /@ rules];
   (* coefficient table at Q2 = 1: target t -> master k, each entry simplified on its own *)
 cT = Table[If[MemberQ[ms, tt], If[tt === ms[[k]], 1, 0],

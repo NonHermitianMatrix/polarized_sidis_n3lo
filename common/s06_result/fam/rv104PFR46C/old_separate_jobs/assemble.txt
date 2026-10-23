@@ -1,0 +1,23 @@
+non-letter denominator factors: {Sqrt[s^2 + 2*s*t + t^2 + 4*w]}
+
+ep = 0 couplings between sectors (row block <- column block), factored:
+
+{4, 5} <- {1, 2}:
+  A_s = {{0, 2/(1 + s)}, {-1/2*((s - t)*(t - w))/((1 + s)*(s*t + w)*Sqrt[s^2 + 2*s*t + t^2 + 4*w]), ComplexInfinity}}
+  A_t = {{0, 0}, {-1/2*(s^2 + s*t + 2*w)/((s*t + w)*Sqrt[s^2 + 2*s*t + t^2 + 4*w]), ComplexInfinity}}
+  A_w = {{0, 0}, {(t*(s^2 + s*t + 2*w))/(2*w*(s*t + w)*Sqrt[s^2 + 2*s*t + t^2 + 4*w]), ComplexInfinity}}
+
+{4, 5} <- {3}:
+  A_s = {{(-3*(s*t + 2*s^2*t + 2*w + 3*s*w + t*w - w^2))/(2*(1 + s)*(s - w)*(s*t + w))}, {ComplexInfinity}}
+  A_t = {{(3*s)/(2*(s*t + w))}, {ComplexInfinity}}
+  A_w = {{(3*s*(s*t + 2*w + t*w))/(2*(s - w)*w*(s*t + w))}, {ComplexInfinity}}
+
+{6, 7} <- {3}:
+  A_s = {{(-3*(s*t + 2*w + t*w))/(4*(s - w)*(s*t + w))}, {-1/4*(-3*s*t + s^2*t - t^2 - t^3 - 4*w - 5*s*t*w + t^2*w - 4*w^2)/((1 + s + t - w)*(s*t + w)*Sqrt[s^2 + 2*s*t + t^2 + 4*w])}}
+  A_t = {{(3*s)/(4*(s*t + w))}, {-1/4*(s^2 + s^3 - s*t + 4*s^2*t + 3*s*t^2 + 4*s*w - s^2*w + 4*t*w - 7*s*t*w - 8*w^2)/((1 + s + t - w)*(s*t + w)*Sqrt[s^2 + 2*s*t + t^2 + 4*w])}}
+  A_w = {{(3*s*(s*t + 2*w + t*w))/(4*(s - w)*w*(s*t + w))}, {-1/4*(s^2*t + s^3*t + s*t^2 + 2*s^2*t^2 + s*t^3 + 2*s*w + 2*s^2*w + 10*s*t*w + 3*s^2*t*w + 3*s*t^2*w + 8*w^2 + 2*s*w^2 + 4*t*w^2)/((1 + s + t - w)*w*(s*t + w)*Sqrt[s^2 + 2*s*t + t^2 + 4*w])}}
+
+{8} <- {1, 2}:
+  A_s = {{0, (s*t + 2*s^2*t + s*t^2 + 2*w + 3*s*w + 2*t*w - s*t*w - 2*w^2)/(s*(1 + s + t - w)*(s*t + w))}}
+  A_t = {{0, -(((1 + s)*(s - w))/((1 + s + t - w)*(s*t + w)))}}
+  A_w = {{0, -((-(s*t) - s^2*t - s*t^2 - 2*w - 2*s*w - 2*t*w + w^2)/(w*(-1 - s - t + w)*(s*t + w)))}}

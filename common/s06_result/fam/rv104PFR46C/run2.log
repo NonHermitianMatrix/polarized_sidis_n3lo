@@ -1,0 +1,9 @@
+START rv104PFR46C n1897 Thu Oct 22 21:54:17 PDT 2026 slots=4
+SKIP de_prepare (done)
+SKIP de_kira (done)
+SKIP de_matrix (done)
+SKIP eps0 (done)
+STEP lee 6 s rc=0
+STEP assemble 3 s rc=0
+STEP offdiag 40 s rc=0
+FAILED offdiag

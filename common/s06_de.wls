@@ -4,25 +4,21 @@
 $HistoryLength = 0;
 pr[x__] := WriteString["stdout", StringJoin[ToString /@ {x}], "\n"];
 gates = <||>; gate[n_, t_] := (gates[n] = TrueQ[t]; pr["GATE ", n, If[TrueQ[t], " PASS", " FAIL"]]);
+Get["/u/home/r/rushil/polarized_sidis_n3lo/common/s06_family.wl"];   (* famName, kind, ffbDir, out, famRec *)
 r5 = "/u/home/r/rushil/polarized_sidis_n3lo/common/s05_result";
-out = "/u/home/r/rushil/polarized_sidis_n3lo/common/s06_result";
-kdir = "/u/scratch/r/rushil/polarized_sidis_n3lo_work/s05_kira/RR";
-(* DE_BASIS=ffb: d-factorizing basis from s06_factorized_basis.wls, reduced in its own Kira directory; outputs get "_ffb" *)
-ffb = Environment["DE_BASIS"] === "ffb"; sfx = If[ffb, "_ffb", ""];
-If[ffb, kdir = "/u/scratch/r/rushil/polarized_sidis_n3lo_work/s06_ffb"];
+kdir = DirectoryName[ffbDir];          (* Kira directory of the d-factorizing basis (s06_factorized_basis.wls) *)
+sfx = "";
 $FeynCalcStartupMessages = False; $LoadAddOns = {"FeynHelpers"}; Needs["FeynCalc`"];
 fam = Get[FileNameJoin[{r5, "families.m"}]];
 kin = fam["Kinematics"];                                   (* {pq -> ..., qk -> ..., pk -> ...} from s05 *)
-masters = Import[FileNameJoin[{r5, "masters.json"}], "RawJSON"]["families"];
-pick = First@MinimalBy[Select[masters, #["kind"] === "RR" && #["denominators"] === 9 &], Abs[#["masters"] - 30] &];
-name = pick["family"]; fdir = FileNameJoin[{kdir, name}];
-topoK = SelectFirst[fam["RR"][[5, 2]], ToString[#[[1]]] === name &] /. mcut -> 0;   (* with kinematics *)
+name = famName; fdir = ffbDir;
+topoK = SelectFirst[fam[kind][[5, 2]], ToString[#[[1]]] === name &] /. mcut -> 0;   (* with kinematics *)
 topo0 = ReplacePart[topoK, 5 -> {}];                                              (* no kinematics: SPs free *)
-fid = topoK[[1]];
+fid = topoK[[1]]; lmom = topoK[[3]];                                              (* loop momenta of this family *)
 mlist = GLI[fid, ToExpression["{" <> StringCases[First[StringSplit[#, "#"]], "[" ~~ x__ ~~ "]" :> x][[1]] <> "}"]] & /@
-   Select[ReadList[FileNameJoin[{fdir, If[ffb, "preferred", "preferred_masters"]}], String], StringContainsQ[#, "["] &];
-pr["TOOL family=", name, " masters=", Length[mlist]];
-gate["master_list_complete", Length[mlist] === pick["masters"] && Length[mlist] > 0];
+   Select[ReadList[FileNameJoin[{fdir, "preferred"}], String], StringContainsQ[#, "["] &];
+pr["TOOL family=", name, " (", kind, ") masters=", Length[mlist]];
+gate["master_list_complete", Length[mlist] === famRec["masters"] && Length[mlist] > 0];
 vecs = {p, q, k1};
 sps = {SPD[p, q], SPD[q, k1], SPD[p, k1]};
 kinFull = {SPD[p, p] -> 0, SPD[k1, k1] -> 0, SPD[q, q] -> -Q2, SPD[p, q] -> (pq /. kin), SPD[q, k1] -> (qk /. kin), SPD[p, k1] -> (pk /. kin)};
@@ -34,10 +30,10 @@ Switch[Environment["DE_STEP"],
     {m, mlist}, {va, vecs}, {vb, vecs}];
   (* absorb leftover loop-momentum scalar products into the family: GLI -> explicit integrals -> back onto topo0 *)
   toFamily[e_] := Module[{x = FCLoopFromGLI[e, {topo0}], r},
-     r = FCLoopFindTopologies[x, {r1, r2}, PreferredTopologies -> {topo0}, FCVerbose -> -1];
+     r = FCLoopFindTopologies[x, lmom, PreferredTopologies -> {topo0}, FCVerbose -> -1];
      FCLoopApplyTopologyMappings[r[[1]], {{}, {topo0}}]];   (* turns GLIProduct[numerator, GLI] into GLIs of topo0 *)
   derivs = Map[toFamily, derivs, {3}];
-  gate["derivatives_in_family", FreeQ[derivs /. GLI[fid, _] -> 0, GLI] && FreeQ[derivs, Pair[Momentum[r1 | r2, ___], _] | Pair[_, Momentum[r1 | r2, ___]]]];
+  gate["derivatives_in_family", FreeQ[derivs /. GLI[fid, _] -> 0, GLI] && FreeQ[derivs, Pair[Momentum[Alternatives @@ lmom, ___], _] | Pair[_, Momentum[Alternatives @@ lmom, ___]]]];
   targets = DeleteDuplicates@Cases[derivs, _GLI, Infinity];
   gate["derivatives_computed", FreeQ[derivs, FCLoopGLIDifferentiate] && Length[targets] > 0];
   pr["TOOL derivative targets=", Length[targets], " max r,s=", KiraGetRS[FCLoopFindSectors[targets], Max -> True]];

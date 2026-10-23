@@ -1,0 +1,11 @@
+s - w
+1 + s + t - w
+s*t + w
+s
+w
+1 + s
+s*t + w + t*w - w^2
+t - w
+-s + w
+-1 - s - t + w
+-t + w

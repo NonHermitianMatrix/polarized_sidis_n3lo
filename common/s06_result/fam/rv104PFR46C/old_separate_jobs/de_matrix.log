@@ -1,0 +1,17 @@
+TOOL family=rv104PFR46C (RV) masters=8
+GATE master_list_complete PASS
+GATE master_list_complete_points PASS
+TOOL coefficient table built {131, 8}
+GATE operator_matrix_rank_6 PASS
+GATE euler_scaling PASS
+TOOL shell-preserving operator combinations: 7
+GATE shell_system_rank_4 PASS
+TOOL parallel kernels 4
+TOOL symbolic A built {3, 8, 8} leafcount 4767 nonzero 69
+GATE matrix_matches_points PASS
+GATE matrix_integrability_points PASS
+TOOL mixed ep-kinematic denominator factors: 0
+GATE eps_factorized_denominators PASS
+TOOL letters of A (denominator factors free of ep) = 9
+ALLCHECKS PASS
+DONE de matrix

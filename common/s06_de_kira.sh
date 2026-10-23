@@ -1,10 +1,15 @@
 #!/bin/bash
-# s06 step 2b: Kira (FireFly) reduction of the derivative targets of family rr129 onto its preferred masters.
-T=/u/home/r/rushil/polarized_sidis_n3lo; F=/u/scratch/r/rushil/polarized_sidis_n3lo_work/s05_kira/RR/rr129
+# s06 step 2b/2e: Kira (FireFly) reduction of the derivative targets of family $FAMILY onto its d-factorizing basis
+# (s06_factorized_basis.wls). Seeds: r = max(largest target r + 1, lines of the top sector + 1), s = max(target s, 1).
+# Run: qsub ... -v FAMILY=<family> /bin/bash common/s06_de_kira.sh
+T=/u/home/r/rushil/polarized_sidis_n3lo; W=/u/scratch/r/rushil/polarized_sidis_n3lo_work
 export PATH=$T/.tools/bin:$PATH FERMATPATH=$T/.tools/Ferl7/fer64
-echo "START $(hostname) $(date)"
-[ "$DE_BASIS" = ffb ] && F=/u/scratch/r/rushil/polarized_sidis_n3lo_work/s06_ffb/rr129
-cd $F
+[ -z "$FAMILY" ] && { echo "FAMILY not set"; exit 1; }
+F=$W/s06_ffb/$FAMILY
+echo "START $(hostname) $(date) family $FAMILY"
+cd $F || exit 1
+SEC=$(grep -o "top_level_sectors: \[b[01]*\]" config/integralfamilies.yaml | grep -o "b[01]*")
+LINES=$(echo -n "${SEC#b}" | tr -cd 1 | wc -c)
 read R S < <(/usr/bin/python3 -c "
 import re
 r=s=0
@@ -14,24 +19,23 @@ for l in open('DETargets'):
     v=[int(x) for x in m.group(1).split(',')]
     r=max(r, sum(x for x in v if x>0)); s=max(s, -sum(x for x in v if x<0))
 print(r, s)")
-R=$(( R > 9 ? R + 1 : 10 )); S=$(( S > 1 ? S : 1 ))   # Kira needs r >= lines of the top sector (9)
-echo "TOOL seeds r=$R s=$S"
-if [ "$DE_BASIS" = ffb ]; then rm -rf results tmp sectormappings firefly_saves ff_save; cp preferred preferred_masters
-else cp results/rr129/masters preferred_masters; fi
+R=$(( R + 1 > LINES + 1 ? R + 1 : LINES + 1 )); S=$(( S > 1 ? S : 1 ))
+echo "TOOL top sector $SEC lines $LINES seeds r=$R s=$S"
+rm -rf results tmp sectormappings firefly_saves ff_save; cp preferred preferred_masters
 cat > job_de.yaml <<Y
 jobs:
   - reduce_sectors:
       reduce:
-        - {topologies: [rr129], sectors: [b111111111], r: $R, s: $S}
+        - {topologies: [$FAMILY], sectors: [$SEC], r: $R, s: $S}
       select_integrals:
         select_mandatory_list:
-          - [rr129, DETargets]
+          - [$FAMILY, DETargets]
       preferred_masters: preferred_masters
       run_initiate: true
       run_firefly: true
   - kira2math:
       target:
-        - [rr129, DETargets]
+        - [$FAMILY, DETargets]
 Y
 kira --parallel=${NSLOTS:-4} job_de.yaml > kira_de.log 2>&1; echo "TOOL kira exit=$?"
 grep -E "master integrals|Total time" kira_de.log | tail -3

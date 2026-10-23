@@ -148,3 +148,8 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
   "No solution" = ansatz too small OR no rational T exists (arXiv:1611.01087). Documented remedy: raise δN only.
 - 2026-10-22 — A variable named Tr (built-in trace, Protected) broke s06_inspect_ut_rr129 silently past SyntaxQ.
   common/s00_syntax_check.wls now also lists assignments/definitions to protected symbols; run it before every job.
+- 2026-10-22 — Libra FactorDependence on symbolic matrices can return a kinematics-dependent matrix; applied as a
+  constant (no dT term) it breaks integrability. Call it on matrices sampled at rational points (Libra tutorial) and
+  gate the result free of the kinematic variables.
+- 2026-10-22 — Libra Rookie needs denominators linear in the chosen variable; a letter quadratic and irreducible in
+  every variable defeats it → hand such sectors to CANONICA's diagonal step (ansatz in all variables).

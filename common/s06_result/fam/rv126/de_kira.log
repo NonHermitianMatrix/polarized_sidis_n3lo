@@ -1,0 +1,7 @@
+START n6029 Thu Oct 22 21:40:38 PDT 2026 family rv126
+TOOL top sector b111111111 lines 9 seeds r=10 s=2
+TOOL kira exit=0
+master integrals which should be avoided
+Total number of master integrals: 61
+Total time:
+DONE

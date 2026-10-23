@@ -1,0 +1,3 @@
+START rr154 n6440 Thu Oct 22 21:35:46 PDT 2026 slots=4
+BASIS default Kira masters: 60
+STEP de_prepare 223 s rc=0

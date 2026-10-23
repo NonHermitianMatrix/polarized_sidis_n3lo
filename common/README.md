@@ -91,6 +91,25 @@ Representative family: **rr129** (double real, 29 masters). Steps in order, with
 | 2n | `s06_inspect_sector12.wls` | diagnostic | Prints the coupling block of sector 12 exactly as CANONICA sees it (from the saved state after sector 11): denominators vs letters, pole orders, ε-orders, dlog test. |
 | 2o | `s06_verify_canonical.wls` | final | End-to-end check of the whole chain at exact points: T_total⁻¹(A_u T_total − dT_total) = CANONICA result; ε-form; integrability. Writes `canonical_rr129_ffb.m`. |
 
+### s06 for any family (generalized pipeline, 2026-10-22)
+
+Run one family in ONE job (all steps, timed, resumable):
+
+    qsub -b y -cwd -N s06fam -j y -o common/s06_result/fam/<family>/run.log -l h_data=10G,h_rt=24:00:00 -pe shared 4 \
+         -v FAMILY=<family> /bin/bash /u/home/r/rushil/polarized_sidis_n3lo/common/s06_run_family.sh
+
+| Script | Status | What it does |
+|---|---|---|
+| `s06_run_family.sh` | final | Runner (needed: the job shell is csh): basis (Kira default first; findFactorizedBasis only if the DE has mixed ε-kinematic denominators) → derivatives → Kira → DE → ε⁰ removal → Lee → assemble → couplings → end-to-end check. Markers `.<step>.ok` make a rerun resume (R40). |
+| `s06_family.wl` | final | Shared settings from FAMILY: kind, Kira directories, top sector (Kira's b-notation, leftmost digit = propagator 1), results folder `s06_result/fam/<family>/`. |
+| `s06_eps0_removal.wls` | final | Square root first (one radicand linear in a variable → that variable from root = u²); then per sector, in an order making the ε⁰ part triangular (topological sort), letter normalizations and algebraic couplings; flags sectors whose log couplings cannot be fixed by ε powers. |
+| `s06_2x2_lee.wls` | final | Lee's procedure for cyclic or flagged sectors (any size); sectors Libra cannot reduce (a letter quadratic and irreducible in every variable) are left to CANONICA. |
+| `s06_offdiag2.wls` | final | ε powers (integer optimization), constant ε rescaling from FactorDependence on sampled matrices (gate: kinematics-free), CANONICA diagonal step where needed and couplings sector by sector. |
+| `s06_inspect_block.wls` | diagnostic | Prints the ε⁰ matrices, eigenvalues, residues and DSolve of one sector (FAMILY, BLOCK=1_2). |
+
+Verified families (end-to-end gate): rr129 (29 masters, 13 letters), rr102PFR37C (8, 10 letters, 107 s total),
+rv104PFR46C (8, 14 letters, new root √((s+t)²+4w) → u).
+
 Result: canonical DE of rr129 in `s06_result/canonical_rr129_ffb.m` (verified end to end). Still to do in s06: boundary values, solution in
 Goncharov polylogarithms; then the plan re-estimate (end of Block R).
 

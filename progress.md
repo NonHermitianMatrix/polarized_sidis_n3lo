@@ -76,8 +76,35 @@ read an entry only when the current state points to it.
   multi-master), one Kira reduction per family, CANONICA couplings only for multi-master sectors, once per sector pair.
   Check (job 15248967): cheap normalization = canonical up to ε-constants for all 19 masters covered → PASS.
   Cost drivers left: basis search (40 min/family) and CANONICA couplings of multi-master sectors. Notes updated.
-  NEXT: generalize the s06 scripts to a FAMILY parameter (currently rr129-specific), reuse per-sector results, and
-  measure on a ~60-master RR family and one RV family.
+  s06 pipeline generalized (R39, one revision): s06_family.wl (FAMILY → kind, Kira dirs, top sector via Kira's
+  reversed b-notation, results in s06_result/fam/<family>/), loop momenta from topology, Q2→qq for Fermat, sectors and
+  block-triangular gate from masters, Lee for n×n blocks, roots found from the transformation (one linear radicand →
+  u), verify in the run's variables; s00_syntax_check extended (List/Part excluded). Smoke test: full chains for
+  rr102PFR37C (RR, 7 lines, 8 masters) jobs 15248995–15249004 and rv104PFR46C (RV) jobs 15249005–15249013; one
+  monitor. Then measure rr154 (60), rr49 (122), rv126 (61).
+  Smoke results: rr102PFR37C ALL steps through canonical form PASS (offdiag: 7 sectors ≤1 s, no root); verify queued.
+  (de_matrix 'master_list_complete_points' FAIL was a hard-wired 29 → fixed; real gates all PASS.) rv104PFR46C: new
+  root √((s+t)²+4w) (linear in w, handled); Lee FAILED on sector {1,2} (Rookie gives up; A_s|ε=0 ≠ 0) → asm/offd/ver
+  jobs removed; R36 inspection (s06_inspect_block.wls): sector {1,2} A0 is UPPER-triangular in Kira order (row 2 = 0),
+  diag −½ dlog((s+t)²+4w) → √ normalization, coupling [1,2] integrates to Log/ArcTanh (left for ε rescaling).
+  Fix: eps0 orders each sector by topological sort of its ε⁰ couplings (Lee only for cycles). rv104 rerun from eps0:
+  jobs 15249079–83: eps0 reorder PASS but offdiag FAIL (in-sector log coupling not fixable by ε powers; Libra cannot
+  take √). rr102PFR37C VERIFIED end to end (10 rational letters, no root).
+  User: make it fast (1 single job/family, 2 skip basis search when default basis passes, 3 reuse). Done: (1)
+  s06_run_family.sh (one job, timed steps, resume markers, default basis first, findFactorizedBasis only if needed);
+  roots-first refactor (eps0 changes to rational variables at once; Lee for sectors whose log couplings are not
+  ε-fixable; Lee generic in variables, loop-var u/v clash fixed). Running: rr154 15249103, rv126 15249104,
+  rr49 15249105 (measurement), rv104 15249108 + rr102 15249109 (smoke of refactor); one monitor.
+  rr102 DONE in one job: 107 s total (was 22 min wall). rv104: roots-first OK (vars {s,t,u}), Lee failed on {1,2}:
+  Rookie needs linear denominators, letter s²+2st+t²+4t−u² irreducible quadratic in every variable → sectors Libra
+  cannot reduce now go to CANONICA's diagonal step (Lee leaves them unchanged; offdiag excludes their internal entries
+  from the ε-power optimization; guard on integer k). rv104 run2 (15249232): Lee/assemble ok, offdiag FAIL:
+  integrability_in_y broke because Libra FactorDependence on SYMBOLIC block {6,7} returned a kinematics-dependent
+  'constant' applied without dT. Fix: FactorDependence on samples at 3 rational points (Libra tutorial) + gate
+  eps_transformation_constant. rv104 resumed (15249367): DONE, VERIFIED end to end, 14 rational letters in (s,t,u);
+  sector {1,2} via CANONICA diagonal step; couplings ≤ 2 s/sector. Measurement: rv126 Kira step 1094 s; rr154, rr49
+  still in Kira. (3) per-sector reuse:
+  after timings show where it pays.
 - **Self-check:** session cron every 10 min (e46b9801).
 - **Open questions to user:** none.
 

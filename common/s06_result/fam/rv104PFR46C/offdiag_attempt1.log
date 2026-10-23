@@ -1,0 +1,84 @@
+
+******************** Libra v1.2 ********************
+Libra (\:2696) is a package for the manipulation with differential systems.
+Written by Roman N. Lee, Budker Institute of Nuclear Physics.
+Read from: /u/home/r/rushil/polarized_sidis_n3lo/.tools/libra_dl/rnlee-libra-54df72bcba84/Source/Libra.m (CRC32: 3397418289)
+TOOL sectors for CANONICA's diagonal step: {{1, 2}}
+TOOL k_i: {0, -1, -1, 0, 1, 0, 0, 0} (total excess 0)
+GATE vanishes_at_ep0_outside_canonica_sectors PASS
+[12|.5.6.7.8.9.10.11.12]
+TOOL block {6, 7} constant eps transformation: {{1, 1}, {1/(16*(-1 + 2*ep)), -1/3*1/(-1 + 2*ep) + (s^2 - t^2 + u^2)/(6*(-1 + 2*ep)*s*u)}}
+GATE diagonal_blocks_eps_form PASS
+CANONICA 1.0.3
+Author: Christoph Meyer
+GATE no_root_left PASS
+TOOL masters in entries with a complex unit: {}
+GATE rational_in_y PASS
+GATE integrability_in_y FAIL
+TOOL sector boundaries: {{1, 2}, {3, 3}, {4, 5}, {6, 7}, {8, 8}}
+TOOL alphabet (12)
+TOOL diagonal blocks already in epsilon form (dlog in the alphabet): 4 of 5; not: {{1, 2}}
+Generating equations at order eps^0.
+Solving equations at order eps^0.
+Checking whether series terminates.
+TOOL k=2 aNew {List, 3, {3, 3, 3}} trafoB {List, 3, {3, 3}}
+Transforming off-diagonal block below sector 2 into dlog-form.
+Off-diagonal blocks below sector 2 are already in dlog-form.
+TOOL sector 2: off-diagonal ansatz numerator degree 3+0
+TOOL k=2 off-diagonal result: Length 2; parts {{List, 3, {3, 3}}, {List, 3, {3, 3, 3}}}
+Transforming sector 2 from dlog-form into epsilon-form.
+TOOL sector 2 {3, 3} done in 0 s
+TOOL k=3 aNew {List, 3, {3, 5, 5}} trafoB {List, 5, {5, 5}}
+Transforming off-diagonal block below sector 3 into dlog-form.
+Off-diagonal blocks below sector 3 are already in dlog-form.
+TOOL sector 3: off-diagonal ansatz numerator degree 3+0
+TOOL k=3 off-diagonal result: Length 2; parts {{List, 5, {5, 5}}, {List, 3, {3, 5, 5}}}
+Transforming sector 3 from dlog-form into epsilon-form.
+TOOL sector 3 {4, 5} done in 2 s
+TOOL k=4 aNew {List, 3, {3, 7, 7}} trafoB {List, 7, {7, 7}}
+Transforming off-diagonal block below sector 4 into dlog-form.
+Transforming sector 3 below sector 4 into dlog-form.
+Block is already in the required form.
+Transforming sector 2 below sector 4 into dlog-form.
+Generating equations at order eps^0.
+Solving equations at order eps^0.
+No solution found. Try different Ansatz.
+TOOL sector 4: no solution with numerator degree 3+0
+Transforming off-diagonal block below sector 4 into dlog-form.
+Transforming sector 3 below sector 4 into dlog-form.
+Block is already in the required form.
+Transforming sector 2 below sector 4 into dlog-form.
+Generating equations at order eps^0.
+Solving equations at order eps^0.
+No solution found. Try different Ansatz.
+TOOL sector 4: no solution with numerator degree 3+1
+Transforming off-diagonal block below sector 4 into dlog-form.
+Transforming sector 3 below sector 4 into dlog-form.
+Block is already in the required form.
+Transforming sector 2 below sector 4 into dlog-form.
+Generating equations at order eps^0.
+Solving equations at order eps^0.
+No solution found. Try different Ansatz.
+TOOL sector 4: no solution with numerator degree 3+2
+Transforming off-diagonal block below sector 4 into dlog-form.
+Transforming sector 3 below sector 4 into dlog-form.
+Block is already in the required form.
+Transforming sector 2 below sector 4 into dlog-form.
+Generating equations at order eps^0.
+Solving equations at order eps^0.
+No solution found. Try different Ansatz.
+TOOL sector 4: no solution with numerator degree 3+3
+Transforming off-diagonal block below sector 4 into dlog-form.
+Transforming sector 3 below sector 4 into dlog-form.
+Block is already in the required form.
+Transforming sector 2 below sector 4 into dlog-form.
+Generating equations at order eps^0.
+Solving equations at order eps^0.
+No solution found. Try different Ansatz.
+TOOL sector 4: no solution with numerator degree 3+4
+TOOL k=4 off-diagonal result: Length 2; parts {{Symbol, 0, {}}, {List, 2, {2, 2}}}
+TOOL sector 4: off-diagonal transformation failed
+GATE all_sectors_done FAIL
+GATE eps_form_all_variables FAIL
+ALLCHECKS FAIL
+DONE offdiag2

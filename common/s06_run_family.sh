@@ -1,0 +1,50 @@
+#!/bin/bash
+# s06 pipeline for one family in ONE job (no queue waits between steps; a runner is needed because the Grid Engine
+# job shell is csh). Run:
+#   qsub -b y -cwd -N s06fam -j y -o <log> -l h_data=10G,h_rt=24:00:00 -pe shared 4 -v FAMILY=<family> /bin/bash common/s06_run_family.sh
+# Steps: basis -> derivatives (s06_de.wls prepare) -> Kira (s06_de_kira.sh) -> DE matrix (s06_de_points.wls matrix)
+#   -> eps^0 removal -> Lee (cyclic sectors only) -> assemble -> couplings (CANONICA) -> end-to-end check.
+# Basis: Kira's default masters first; findFactorizedBasis only if the DE has mixed eps-kinematic denominators, then the
+#   DE steps are redone in the new basis. Each step is timed; a step with a marker .<step>.ok is skipped (resume, R40);
+#   the run stops at the first failed gate. Logs and results: common/s06_result/fam/<family>/.
+T=/u/home/r/rushil/polarized_sidis_n3lo; C=$T/common; W=/u/scratch/r/rushil/polarized_sidis_n3lo_work
+M=/u/local/apps/mathematica/13.1/Executables/math
+export MATHEMATICA_USERBASE=$T/.tools/wolfram_userbase FERMATPATH=$T/.tools/Ferl7/fer64 PATH=$T/.tools/bin:$PATH
+[ -z "$FAMILY" ] && { echo "FAMILY not set"; exit 1; }
+case $FAMILY in rr*) KIND=RR;; rv*) KIND=RV;; *) echo "unknown kind"; exit 1;; esac
+O=$C/s06_result/fam/$FAMILY; F=$W/s06_ffb/$FAMILY; SRC=$W/s05_kira/$KIND/$FAMILY
+mkdir -p $O $F/config
+echo "START $FAMILY $(hostname) $(date) slots=$NSLOTS"
+step() { local name=$1; shift
+  [ -f $O/.$name.ok ] && { echo "SKIP $name (done)"; return 0; }
+  local t0=$(date +%s); env "$@" > $O/$name.log 2>&1; local rc=$?
+  echo "STEP $name $(( $(date +%s) - t0 )) s rc=$rc"
+  if [ $rc -ne 0 ] || grep -qE "GATE .* FAIL|ALLCHECKS FAIL|not set|not in masters|transformation failed|epsilon form failed|malformed|not handled" $O/$name.log; then return 1; fi
+  touch $O/.$name.ok; }
+run_de() {
+  step de_prepare DE_STEP=prepare $M -script $C/s06_de.wls || return 1
+  step de_kira /bin/bash $C/s06_de_kira.sh || return 1
+  step de_matrix DE_MODE=matrix $M -script $C/s06_de_points.wls; }
+if [ ! -f $F/preferred ]; then          # default basis: Kira's masters of the s05 reduction; kinematics with Q2 -> qq
+  cp $SRC/config/integralfamilies.yaml $F/config/
+  sed 's/Q2/qq/g' $SRC/config/kinematics.yaml > $F/config/kinematics.yaml
+  grep "\[" $SRC/results/$FAMILY/masters > $F/preferred
+  echo "BASIS default Kira masters: $(wc -l < $F/preferred)"
+fi
+if ! run_de; then
+  if [ ! -f $O/.basis_ffb ] && grep -q "GATE eps_factorized_denominators FAIL" $O/de_matrix.log 2>/dev/null \
+     && [ $(grep -cE "GATE .* FAIL" $O/de_matrix.log) -eq 1 ]; then
+    echo "BASIS default basis has mixed eps-kinematic denominators -> findFactorizedBasis"
+    mkdir -p $O/default_basis; cp $O/de_matrix.log $O/de_letters_matrix.txt $O/default_basis/ 2>/dev/null
+    rm -f $O/.de_prepare.ok $O/.de_kira.ok $O/.de_matrix.ok
+    step ffb NSLOTS=$NSLOTS $M -script $C/s06_factorized_basis.wls || { echo "FAILED ffb"; exit 1; }
+    touch $O/.basis_ffb
+    run_de || { echo "FAILED DE in the d-factorizing basis"; exit 1; }
+  else echo "FAILED DE"; exit 1; fi
+fi
+step eps0 $M -script $C/s06_eps0_removal.wls || { echo "FAILED eps0"; exit 1; }
+step lee $M -script $C/s06_2x2_lee.wls || { echo "FAILED lee"; exit 1; }
+step assemble $M -script $C/s06_assemble.wls || { echo "FAILED assemble"; exit 1; }
+step offdiag $M -script $C/s06_offdiag2.wls || { echo "FAILED offdiag"; exit 1; }
+step verify $M -script $C/s06_verify_canonical.wls || { echo "FAILED verify"; exit 1; }
+echo "DONE $FAMILY $(date)"

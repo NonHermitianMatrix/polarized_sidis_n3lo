@@ -1,0 +1,7 @@
+START rv104PFR46C n6066 Thu Oct 22 21:44:03 PDT 2026 slots=4
+STEP de_prepare 38 s rc=0
+STEP de_kira 26 s rc=0
+STEP de_matrix 13 s rc=0
+STEP eps0 3 s rc=0
+STEP lee 6 s rc=0
+FAILED lee

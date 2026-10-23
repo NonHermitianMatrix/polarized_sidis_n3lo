@@ -1,0 +1,30 @@
+GATE sectors_contiguous PASS
+GATE block_lower_triangular PASS
+TOOL sectors: 5; sizes {2, 1, 2, 2, 1}
+
+                                 1
+Power::infy: Infinite expression - encountered.
+                                 0
+
+                                 1
+Power::infy: Infinite expression - encountered.
+                                 0
+
+                                 1
+Power::infy: Infinite expression - encountered.
+                                 0
+
+General::stop: Further output of Power::infy will be suppressed during this calculation.
+TOOL triangular-A0 blocks: 4 of 5
+TOOL block {3} transformation found: True  diag: {1}
+TOOL block {4, 5} transformation found: True  diag: {1/(s*(1 + s + t - w)), (-t + w)^(-1)}
+TOOL block {6, 7} transformation found: True  diag: {1/(s*(1 + s + t - w)), 1/Sqrt[s^2 + 2*s*t + t^2 + 4*w]}
+TOOL block {8} transformation found: True  diag: {(-s + w)^(-1)}
+TOOL couplings inside sectors with logarithmic potential (left for the eps rescaling): {{5, 4}}
+GATE T_algebraic PASS
+GATE eps0_diagonal_removed_on_triangular_blocks PASS
+GATE integrability_after PASS
+TOOL ep-only denominator factors: {-1 + 2*ep, ep}
+TOOL algebraic entries (contain Sqrt): 9
+ALLCHECKS PASS
+DONE eps0

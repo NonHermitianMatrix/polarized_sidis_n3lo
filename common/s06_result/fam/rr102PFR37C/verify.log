@@ -1,0 +1,13 @@
+CANONICA 1.0.3
+Author: Christoph Meyer
+GATE input_offdiag_passed PASS
+GATE shapes PASS
+GATE no_complex_rescaling PASS
+GATE T_asm_rational_in_u PASS
+GATE end_to_end_transformation PASS
+GATE vanishes_at_ep0 PASS
+GATE S_ep_independent PASS
+GATE integrability PASS
+TOOL letters of the canonical form in {s, t, w}: 10 {s - w, s*t + w, 1 + s + t - w, s, 1 + s, s*t + w + t*w - w^2, t - w, w, -s + w, -t + w}
+ALLCHECKS PASS
+DONE verify canonical
