@@ -102,8 +102,11 @@ Consumers: <later stages that read the outputs>
 5. **Structure, not brute force.** Work block by block / sector by sector; evaluate at exact sample points
    (rational points, finite fields) instead of `Together`/`Inverse` on whole symbolic matrices; partition big
    expressions.
-6. **Visibility and resume.** Keep tool verbosity on for long calls (CANONICA default 10); print per-unit timing;
-   `Put` progress after each unit so a failure resumes.
+6. **Visibility and resume (R40).** Keep tool verbosity on for long calls (CANONICA default 10); print per-unit
+   timing; `Put` progress after each unit, and on start resume from the first uncomputed unit after an exact
+   consistency check of the saved state against the current inputs.
+8. **Editing a script whose job is running:** write the new version to a temporary file and rename it into place
+   (atomic replace; the running process keeps reading the old file). Never edit it in place.
 7. **Read the expressions first** when a step fails or the method is unclear (R36).
 
 ## 5. Gates (every stage applies the ones that fit)

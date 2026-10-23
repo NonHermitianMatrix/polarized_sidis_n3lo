@@ -76,7 +76,8 @@ read an entry only when the current state points to it.
   different Ansatz" for sub-sector 8 (default D-ansatz degrees {0,0}). Fix: ansatz ladder {0,0}…{3,1} per sector
   (DDeltaNumeratorDegree/DenominatorDegree) — replaced (user: no guesswork) by the documented CANONICA procedure
   (arXiv:1705.06252 §2.5: raise DDeltaNumeratorDegree; if 4 fails → no rational T or missing denominators →
-  inspect). Run job **15247750**; verify job **15247752** held on it; one monitor.
+  inspect). Run job **15247750**; verify job **15247752** held on it; one monitor. Resume added (user, R40):
+  s06_offdiag2.wls restarts after the last saved sector once the saved state passes an exact check (atomic replace).
   (Earlier verify 15247734 removed.) s06_verify_canonical.wls:
   end-to-end check T_total^-1(A_u T_total − dT_total) = A_can at exact points, ε-form, integrability; writes
   canonical_rr129_ffb.m. User (2026-10-22): rule R39 (whole-problem fixes, no unnecessary work, web help).

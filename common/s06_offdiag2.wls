@@ -9,7 +9,8 @@
    TransformDlogToEpsForm), skipping the diagonal step where CheckEpsForm already holds; if the off-diagonal ansatz
    has no solution, raise DDeltaNumeratorDegree 0..4 as documented in the CANONICA paper (attempt 3: default 0
    failed at sector 12 for sub-sector 8); if 4 fails, stop and inspect the coupling block. MAXSECTOR=k stops early (smoke test).
-   Gates: all sectors done, CheckEpsForm. Output: offdiag2_ffb.m; per-sector progress offdiag2_progress_ffb.m. *)
+   Gates: all sectors done, CheckEpsForm. Output: offdiag2_ffb.m; per-sector progress offdiag2_progress_ffb.m, from which
+   a rerun resumes after an exact consistency check (NORESUME=1 to start over). *)
 $HistoryLength = 0;
 pr[x__] := WriteString["stdout", StringJoin[ToString /@ {x}], "\n"];
 gates = <||>; gate[n_, t_] := (gates[n] = TrueQ[t]; pr["GATE ", n, If[TrueQ[t], " PASS", " FAIL"]]);
@@ -70,6 +71,19 @@ maxSec = If[Environment["MAXSECTOR"] === $Failed, Length[sb], ToExpression[Envir
 shape[x_] := {Head[x], Length[x], Dimensions[x]};
 (* guard after every CANONICA call: transformation = square matrix, system = 3 square matrices of the same size *)
 okDE[trf_, a_] := MatrixQ[trf] && SquareMatrixQ[trf] && ListQ[a] && Length[a] === 3 && AllTrue[a, MatrixQ] && Dimensions[a][[2]] === Length[trf];
+(* resume from the saved progress (sectors already reduced are never recomputed). The block lower-triangular DE makes the
+   first m masters a closed subsystem, so the saved state is accepted only if trafo^-1 (A_m trafo - d trafo) equals the
+   saved a exactly at a rational point, with A_m the upper-left m x m block of the current Ay. NORESUME=1 disables. *)
+kStart = 2; progressFile = FileNameJoin[{out, "offdiag2_progress_ffb.m"}];
+If[FileExistsQ[progressFile] && Environment["NORESUME"] =!= "1",
+  Module[{pg = Get[progressFile], m, pt, T, ok},
+    m = Length[pg["trafo"]]; pt = {u -> 3/7, t -> -5/11, w -> 2/13, eps -> 3/101};
+    ok = okDE[pg["trafo"], pg["a"]] && MemberQ[sb[[All, 2]], m];
+    If[ok, T = pg["trafo"] /. pt;
+      ok = AllTrue[Range[3], Function[j, Together[Inverse[T] . ((Ay[[j, 1 ;; m, 1 ;; m]] /. pt) . T - (D[pg["trafo"], yv[[j]]] /. pt)) - (pg["a"][[j]] /. pt)] === ConstantArray[0, {m, m}]]]];
+    If[ok, trafo = pg["trafo"]; aPrev = pg["a"]; kStart = pg["sectorsDone"] + 1;
+      pr["TOOL resumed after sector ", pg["sectorsDone"], " (", m, " masters), state verified"],
+      pr["TOOL progress file present but not consistent with the current input; starting from sector 2"]]]];
 Do[Module[{tm, aNew, trafoB, aB, bnds, r, e},
     tm = AbsoluteTime[];
     aNew = CalculateNexta[Ay, yv, sb, trafo, aPrev];   (* public CANONICA function *)
@@ -98,7 +112,7 @@ Do[Module[{tm, aNew, trafoB, aB, bnds, r, e},
       Put[<|"aNew" -> aNew, "trafoB" -> trafoB, "r" -> r, "e" -> e|>, FileNameJoin[{out, "offdiag2_debug_ffb.m"}]]; Break[]];
     trafo = e[[1]]; aPrev = e[[2]];
     pr["TOOL sector ", k, " ", bnds, " done in ", Round[AbsoluteTime[] - tm], " s"];
-    Put[<|"sectorsDone" -> k, "trafo" -> trafo, "a" -> aPrev|>, FileNameJoin[{out, "offdiag2_progress_ffb.m"}]]], {k, 2, maxSec}];
+    Put[<|"sectorsDone" -> k, "trafo" -> trafo, "a" -> aPrev|>, progressFile]], {k, kStart, maxSec}];
 gate["all_sectors_done", Length[aPrev[[1]]] === n];
 gate["eps_form_all_variables", Length[aPrev[[1]]] === n && CheckEpsForm[aPrev, yv, alphabet]];
 Put[<|"k" -> kvec, "Tconst" -> Tc, "complexRescaled" -> cplx, "variables" -> yv, "change" -> par, "Ay" -> Ay, "trafo" -> trafo, "A" -> aPrev, "alphabet" -> alphabet, "gates" -> gates|>, FileNameJoin[{out, "offdiag2_ffb.m"}]];

@@ -59,6 +59,11 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
   All mathematics is still done by determinate tools (R7, R36). No guesswork (user, 2026-10-22): every choice of
   method, option or parameter comes from the documentation, papers, package source/tests or the expressions
   themselves, reasoned through, never from trying variants until something works.
+- **R40. Never waste computed results; resume from the latest uncomputed unit.** (User, 2026-10-22.) Every
+  long computation saves its results per unit (sector, family, channel, order, ...) as soon as each unit is done,
+  and a rerun starts from the first unit not yet computed. A saved state is reused only after an exact,
+  tool-checked consistency test against the current inputs (else it is ignored and the reason logged). Stage
+  outputs are reused by later stages and never recomputed unless an upstream error invalidates them (R11).
 - **R8. Ask when the physics is unclear.** If a convention, routing, weight, scheme, or
   step is ambiguous in a way that can change a result, stop and ask the user. Record the
   question and answer in progress.md.
@@ -214,3 +219,4 @@ may strike any of them.
 | 2026-10-22 | R37 (new) vs R23 | R23's per-channel convention ledger stays; R37 adds human-readable script/result guides to every folder. |
 | 2026-10-22 | R38 (new) vs R24, R36 | Extends R24 (review before submission) and R36 (read expressions) with a concrete pre-submission checklist. |
 | 2026-10-22 | R39 (new) vs R36, R38 | Consistent: R39 adds 'fix all foreseeable issues per revision' and 'no unnecessary work' to R36/R38. |
+| 2026-10-22 | R40 (new) vs R26 | Consistent: R26 keeps resume/provenance caches; R40 makes per-unit saving and verified resume mandatory. |
