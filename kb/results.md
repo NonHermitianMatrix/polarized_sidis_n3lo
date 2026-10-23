@@ -19,3 +19,4 @@ source named (R7). Used for cost estimates and re-planning.
 | 2026-10-22 | s06 | distinct masters RR / RV | 1626 / 615 | common/s06_result/ |
 | 2026-10-22 | s06 | rr129 DE: masters / derivative targets / shell-preserving combinations / candidate letters (Q2=1) | 29 / 382 / 7 (rank 4) / 14 | common/s06_result/de_points.log, de_letters_points.txt |
 | 2026-10-22 | s06 | rr129 d-factorizing basis (findFactorizedBasis): masters / targets / A leaf count (old basis) / mixed ε-kinematic factors | 29 / 368 / 135522 (239334) / 0 | common/s06_result/de_matrix_ffb.log |
+| 2026-10-22 | s06 | rr129 canonical DE: masters / letters / variables / CANONICA time / larger ansatz sectors | 29 / 13 (rational in u,t,w) / s=(1−u²−2w+w²)/(4t), √P=u / 94 min, 4 cores, 21 GB / {16,17} δN=1, {23,24} δN=2, {28,29} δN=2 | common/s06_result/canonical_rr129_ffb.m, offdiag2_ffb.log |

@@ -11,7 +11,7 @@ owning README on Hoffman2.
 | s03_process_inventory | F | common | accepted | common/s03_result/ (terms.json, channels.json) | 2026-10-21 | s04–s16, Q |
 | s04_conventions | F | common | accepted | common/s04_result/s04_result.wl | 2026-10-21 | s07–s16 |
 | s05_rr_rv_families | R | common | accepted | common/s05_result/ (families.m, masters.json) | 2026-10-21 | s06, s12, s13 |
-| s06_master_function_class | R | common | running: step 1 distinct masters, 2a SOFIA n/a, 2b DE rr129 PASS (6fa48a2); 2c symbolic A + roots PASS, automatic Libra ε-form not reached (37d03a6); waiting for method decision | common/s06_result/ | — | s12, s13 |
+| s06_master_function_class | R | common | step 2 done: canonical DE of rr129 verified (13 rational letters in u,t,w); boundary values + GPLs and plan re-estimate pending | common/s06_result/ | — | s12, s13 |
 | s07_lower_orders_larin | L | channels | planned | — | — | s14, s15 |
 | s08_direct_qed_lo | L | channels | planned | — | — | s09, s15 |
 | s09_mixed_nlo | L | channels | planned | — | — | s14, s15 |

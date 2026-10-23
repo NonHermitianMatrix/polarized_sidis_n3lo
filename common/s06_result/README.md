@@ -34,3 +34,6 @@ Files marked (old) belong to superseded steps and are kept because the notes cit
 | `inspect_sector7_ffb.txt` | Sector 7 in RationalizeRoots' variables (complex letters). | s06_inspect_sector7.wls |
 | `inspect_sector12_ffb.txt` | Sector-12 coupling block in (u,t,w): all factors are letters, poles up to cubic, ε-orders 1–4. | s06_inspect_sector12.wls |
 | `offdiag2_ffb.log`, `offdiag2_progress_ffb.m` | Sector recursion log; saved state after the last finished sector (used to resume, R40). | s06_offdiag2.wls |
+| `offdiag2_ffb.m` | CANONICA result: transformation and canonical matrices in (u,t,w) (eps symbol of CANONICA; load CANONICA first). | s06_offdiag2.wls |
+| **`canonical_rr129_ffb.m`** | **Canonical DE of rr129**: S_u, S_t, S_w (dg = ep S g), 13 letters, change of variables, and the factors of T_total (g = T_total^-1 M). | s06_verify_canonical.wls |
+| `verify_canonical_ffb.log` | End-to-end check: transformation chain, eps form, integrability — all PASS. | s06_verify_canonical.wls |

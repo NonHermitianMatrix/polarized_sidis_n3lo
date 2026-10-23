@@ -57,35 +57,13 @@ read an entry only when the current state points to it.
   fixable by constant transformations. Diagonal blocks are fine. Needed: off-diagonal block reduction T_IJ(s,t,w,ε)
   (last stage of Lee's algorithm) → CANONICA TransformOffDiagonalBlock / RecursivelyTransformSectors in y-variables,
   verbosity 10, after checking each diagonal block is ε S with S ε-free.
-- **s06 step 2n:** attempt 1 (15247283): diagonal blocks ε-form PASS, integrability PASS, but CANONICA rejected the
-  input as non-rational: √P → i·q in y-variables (P = −q² there; my square gate ignored the sign). Fix: rescale the
-  corner master by i (constant), gate = CANONICA`Private`CheckRationality. Attempt 2 (15247349): rationality PASS,
-  sectors 1–6 done, then > 25 min re-deriving sector 7's (already canonical) diagonal block → stopped (qdel).
-  Version 2 s06_offdiag2.wls: own sector recursion with CANONICA functions (CalculateNexta, TransformOffDiagonalBlock,
-  TransformDlogToEpsForm), diagonal step only for blocks failing CheckEpsForm; per-sector timing + resumable
-  progress file. Job 15247641: 19/20 diagonal blocks pass CheckEpsForm (not {7..11}); failed at sector 2
-  (TransformDlogToEpsForm: malformed input). R38 smoke test 1 (15247652) found the cause: CalculateNexta is public, called as CANONICA`Private` (undefined →
-  unevaluated → wrong dimensions); and the False return was not caught. Fixed + shape guards (okDE) after every call;
-  smoke test 2 (15247674, 128 s): sectors 2, 3 reduced in < 1 s each, all shapes correct → PASS.
-  Full run 15247698: sectors 2–6 in < 1 s each, then sector 7. R36 diagnostic 15247701 (inspect_sector7_ffb.txt):
-  in RationalizeRoots' y the odd letters a±√P become complex (entries y3/((y1−1)²+y3²) = dlog of (y1−1±i y3)) →
-  CANONICA (letters over Q) cannot reach dlog form for sector 7. Fix: u-variable from Solve[P == u², s] (P linear
-  in s), √P = u, letters real. Smoke test through sector 7 (15247715, 82 s, 4 GB): P = u² PASS, no complex unit,
-  13 real letters, 20/20 diagonal blocks pass CheckEpsForm, sectors 2–7 reduced (sector 7 in 5 s) → PASS.
-  Full run 15247730: sectors 2–11 done (≤ 4 s each), failed at sector 12 ({16,17}): CANONICA "No solution found. Try
-  different Ansatz" for sub-sector 8 (default D-ansatz degrees {0,0}). Fix: ansatz ladder {0,0}…{3,1} per sector
-  (DDeltaNumeratorDegree/DenominatorDegree) — replaced (user: no guesswork) by the documented CANONICA procedure
-  (arXiv:1705.06252 §2.5: raise DDeltaNumeratorDegree; if 4 fails → no rational T or missing denominators →
-  inspect). Run job **15247750**; verify job **15247752** held on it; one monitor. Resume added (user, R40):
-  s06_offdiag2.wls restarts after the last saved sector once the saved state passes an exact check (atomic replace).
-  Sector-12 equations read (s06_inspect_sector12.wls, job 15247880, inspect_sector12_ffb.txt): all denominator factors
-  of the coupling b are letters (none missing from the ansatz); poles up to cubic (non-dlog before D, expected);
-  numerators up to total degree ~7 > default 3 → raising DDeltaNumeratorDegree is justified by the equations;
-  ε-orders of b 1–4. Main run at 3+1 progressing.
-  (Earlier verify 15247734 removed.) s06_verify_canonical.wls:
-  end-to-end check T_total^-1(A_u T_total − dT_total) = A_can at exact points, ε-form, integrability; writes
-  canonical_rr129_ffb.m. User (2026-10-22): rule R39 (whole-problem fixes, no unnecessary work, web help).
-  (SSH master hung once at 16:55; closed with -O exit, one new login.)
+- **s06 step 2 DONE (2026-10-22):** canonical DE of rr129: dg = ε (S_u du + S_t dt + S_w dw) g, g = T_total⁻¹ M,
+  variables (u,t,w), s = (1−u²−2w+w²)/(4t), √P = u; 13 rational letters. s06_offdiag2.wls (job 15247750, 94 min,
+  21 GB): all 20 sectors, δN = 1 for {16,17}, 2 for {23,24} and {28,29}; CheckEpsForm PASS. s06_verify_canonical.wls
+  (job 15247752, 11 s): end-to-end transformation, ε-form, integrability PASS → canonical_rr129_ffb.m. PLAN s06 gate
+  (canonical form with rationalized alphabet) PASSED for the representative family.
+- **Next (PLAN):** plan re-estimate at the end of Block R (incl. first Block T estimate) from these measurements;
+  then boundary values + GPL solution route for the masters.
 - **Self-check:** session cron every 10 min (e46b9801).
 - **Open questions to user:** none.
 

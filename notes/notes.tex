@@ -1081,9 +1081,12 @@ step keeps an entry of $T_0$ only if it is algebraic. A coupling whose potential
 is a logarithm is left in the equations; it is the same situation as the
 couplings between sectors below, and it is treated in the same way, by
 rescaling the masters with powers of $\varepsilon$. The results built on the
-first version were discarded and are being recomputed. The new matrix contains $\sqrt P$ in 129 entries; the
-remaining pure-$\varepsilon$ denominators are $\varepsilon$, $1+\varepsilon$ and
-$1+2\varepsilon$. 
+first version were discarded and recomputed. In the corrected version $T_0$ is
+algebraic; the diagonal $\varepsilon^0$ parts of the 15 sectors vanish; four
+couplings inside the five-master sector (from the corner integral to the dotted
+ones) have logarithmic potentials and are left for the rescaling in
+$\varepsilon$. The remaining pure-$\varepsilon$ denominators are $\varepsilon$,
+$1+\varepsilon$ and $1+2\varepsilon$.
 
 \paragraph{The two-master sectors, and why one variable at a time fails.}
 For each of the five two-master sectors Mathematica solved the equation at
@@ -1139,8 +1142,67 @@ T(t,w)=\begin{pmatrix}\dfrac{5(2t-w)^2}{16t^5}&\dfrac{2t-w}{8t^3}\\[2mm]
 \end{equation}
 In all five sectors the new $A$ vanishes at $\varepsilon=0$ in $s$, $t$ and $w$,
 and the integrability condition holds. The factor $2t-w$, which entered through
-the step along $s$, is not a letter of the problem; whether it disappears from
-the final equations is the next check.
+the step along $s$, is not a letter of the problem; in the assembled equations
+of all 29 masters it cancels.
+
+\paragraph{Couplings between sectors.}
+After the transformations inside the sectors, every diagonal block of $A$
+vanishes at $\varepsilon=0$, but the couplings between sectors still have
+$\varepsilon^0$ parts or poles $1/\varepsilon$. Rescaling the masters by powers of
+$\varepsilon$, $M_i\to\varepsilon^{k_i}M_i$, multiplies the coupling $(i,j)$ by
+$\varepsilon^{k_i-k_j}$; integer optimization in Mathematica found exponents that
+make every entry vanish at $\varepsilon=0$. It also showed that no choice makes
+every entry exactly of order $\varepsilon$: the couplings into the two-master
+sectors depend on $\varepsilon$ in a mixed way, e.g.\ at a fixed kinematic point
+$\varepsilon^2(3\varepsilon-1)(568384+1886843\,\varepsilon)/((1+\varepsilon)(1+2\varepsilon))$.
+Such couplings need the last step of Lee's algorithm: a change of basis that adds
+to each master a combination of lower masters, with coefficients rational in the
+kinematics and in $\varepsilon$.
+
+This step was done with CANONICA, sector by sector from the bottom up, using its
+own routines but skipping the transformation of diagonal blocks that are already
+canonical. CANONICA needs letters that are rational over the rational numbers.
+In the variables of RationalizeRoots, $P=-q^2$, so $\sqrt P=i\,q$ and the letters
+$a\pm\sqrt P$ become complex; CANONICA could not treat the five-master sector there.
+Since $P=(1-w)^2-4st$ is linear in $s$, solving $P=u^2$ for $s$ gives better
+variables:
+\begin{equation}
+s=\frac{1-u^2-2w+w^2}{4t},\qquad \sqrt P=u .
+\end{equation}
+In $(u,t,w)$ all letters are real polynomials; there are 13 of them,
+\begin{equation}
+\begin{gathered}
+t,\ 1+t,\ u,\ t-w,\ w,\ 1+u-w,\ u-w-1,\ u+w-1,\ 1+u+w,\\
+1+2t-u-w,\ 1+2t+u-w,\ u^2-1-4t+2w-w^2,\ u^2-1+2w+4tw-w^2 ,
+\end{gathered}
+\end{equation}
+and every diagonal block is canonical in CANONICA's sense. For each sector,
+CANONICA writes the coupling transformation as rational functions whose
+denominators are the letters already present in the coupling and whose
+numerators are monomials up to a total degree $3+\delta N$~\cite{canonica}. The
+default $\delta N=0$ was too small for three of the two-master sectors. For the
+first of them, $\{16,17\}$, I printed the coupling: its numerators have total
+degree up to about 7 and its poles are up to third order, all at letters. Raising $\delta N$, as the method prescribes, solved them:
+$\delta N=1$ for sector $\{16,17\}$, $\delta N=2$ for $\{23,24\}$ and $\{28,29\}$.
+
+\paragraph{Result: the canonical equations of the family.}
+With $g=T^{-1}M$, where $M$ are the 29 masters of the improved basis and $T$ is
+the product of all the transformations above,
+\begin{equation}
+dg=\varepsilon\,\big(S_u\,du+S_t\,dt+S_w\,dw\big)\,g ,
+\end{equation}
+with matrices $S$ that do not depend on $\varepsilon$ and are combinations of
+$d\log$ of the 13 letters. So the master integrals of this family are, order by
+order in $\varepsilon$, iterated integrals of $d\log$ of these letters: Goncharov
+polylogarithms in $(u,t,w)$, i.e.\ in $(s,t,w)$ with $\sqrt P$.
+
+\emph{Calculation.} The whole chain was checked independently at two exact
+rational points: the original equations of the 29 Kira masters, rewritten in
+$(u,t,w)$ by the chain rule and transformed by $T$, reproduce the canonical
+matrices exactly; the canonical $A$ vanishes at $\varepsilon=0$, $A/\varepsilon$ does
+not depend on $\varepsilon$, and the integrability condition holds. The CANONICA
+step took 94 minutes on four cores (the three sectors with larger ansatz took 34,
+45 and 6 minutes); the check took 11 seconds.
 
 \subsection{Log}
 
@@ -1182,6 +1244,16 @@ polylogarithms. In the better basis, reading the equations at $\varepsilon=0$
 showed what each sector needs: 15 of 20 sectors are brought to the right form
 by multiplying each master by letters (one by $\sqrt P$), 5 need a rotation of
 two masters.
+
+\paragraph{22 October 2026 --- canonical form of one family.}
+The double-real family with 29 masters now has canonical differential
+equations, $dg=\varepsilon\,dA\,g$, in variables $(u,t,w)$ where $u=\sqrt P$; the
+alphabet has 13 letters, all rational. The masters are therefore Goncharov
+polylogarithms. On the way: a better master basis, removal of the
+$\varepsilon^0$ parts sector by sector (one transformation had to be corrected
+because it contained logarithms), and CANONICA for the couplings between sectors.
+Next: boundary values, the solution in polylogarithms, and an estimate of the
+work for all families.
 
 \subsection{Decisions}
 \label{sec:decisions}
