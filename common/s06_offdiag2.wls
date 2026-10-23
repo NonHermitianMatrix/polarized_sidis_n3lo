@@ -1,15 +1,15 @@
-(* s06 step 2n (version 2): as s06_offdiag.wls up to the rational system in y1..y3, then a sector recursion with CANONICA's
-   own functions that SKIPS the diagonal transformation for blocks already in epsilon form (CheckEpsForm per block);
-   attempt 2 of s06_offdiag.wls spent > 25 min re-deriving sector 7's diagonal block, which was already canonical.
-   Original description: couplings between sectors (off-diagonal blocks) of rr129, the last stage of Lee's algorithm.
-   Input: assemble_ffb.m (every diagonal block vanishes at ep = 0). inspect_eps_orders_ffb.txt showed that the couplings
-   into the two-master sectors have mixed eps dependence, so they need T_IJ(kinematics, ep), not constant rescalings.
-   (1) M_i -> ep^k_i M_i with the k of least total excess over order 1 (integer optimization, as in the inspection);
-   (2) per diagonal block: if A_II/ep still depends on ep, constant Libra FactorDependence on that block;
-       gate: every diagonal block = ep S_I with S_I ep-independent;
-   (3) rewrite in the RationalizeRoots variables y1..y3 (sqrt(P) rational there; gate: no Sqrt left; integrability);
-   (4) CANONICA 1.0.3 RecursivelyTransformSectors (diagonal blocks already canonical, so it works on the off-diagonal
-       blocks), VerbosityLevel 10; gate CheckEpsForm. Output: offdiag_ffb.m *)
+(* s06 step 2n: canonical form of the full rr129 system (d-factorizing basis): couplings between sectors (last stage of
+   Lee's algorithm) with CANONICA 1.0.3, after all diagonal blocks are in epsilon form.
+   (1) M_i -> ep^k_i M_i, k of least total excess over order 1 (integer optimization); (2) constant Libra FactorDependence
+   per diagonal block where needed; gate: every diagonal block = ep S_I, S_I ep-free;
+   (3) variables (u,t,w) with s = s(u,t,w) from Solve[P == u^2, s], so sqrt(P) = u and all letters are real
+   (RationalizeRoots' chart gave P = -q^2, complex letters; inspect_sector7_ffb.txt); gates: rational (CANONICA's
+   CheckRationality), integrability;
+   (4) sector recursion with CANONICA's functions as in its TransformNextSector (CalculateNexta, TransformOffDiagonalBlock,
+   TransformDlogToEpsForm), skipping the diagonal step where CheckEpsForm already holds; if the off-diagonal ansatz
+   has no solution, raise DDeltaNumeratorDegree 0..4 as documented in the CANONICA paper (attempt 3: default 0
+   failed at sector 12 for sub-sector 8); if 4 fails, stop and inspect the coupling block. MAXSECTOR=k stops early (smoke test).
+   Gates: all sectors done, CheckEpsForm. Output: offdiag2_ffb.m; per-sector progress offdiag2_progress_ffb.m. *)
 $HistoryLength = 0;
 pr[x__] := WriteString["stdout", StringJoin[ToString /@ {x}], "\n"];
 gates = <||>; gate[n_, t_] := (gates[n] = TrueQ[t]; pr["GATE ", n, If[TrueQ[t], " PASS", " FAIL"]]);
@@ -82,7 +82,14 @@ Do[Module[{tm, aNew, trafoB, aB, bnds, r, e},
         aB = TransformDE[aNew, yv, tb]; trafoB = trafoB . tb]];
     pr["TOOL k=", k, " aNew ", shape[aNew], " trafoB ", shape[trafoB]];
     If[!okDE[trafoB, aB], pr["TOOL sector ", k, ": next system malformed"]; Break[]];
-    r = TransformOffDiagonalBlock[yv, sb, trafoB, aB, VerbosityLevel -> 10];
+    r = False;
+    (* CANONICA paper (arXiv:1705.06252, Sec. 2.5): D-ansatz denominators come from b, numerators are monomials of total
+       degree <= 3 + dN, dN = DDeltaNumeratorDegree; "for high enough dN" the solution is in the span. If dN = 4 fails,
+       either no rational transformation exists or the ansatz misses denominators (arXiv:1611.01087): stop and inspect. *)
+    Do[r = TransformOffDiagonalBlock[yv, sb, trafoB, aB, DDeltaNumeratorDegree -> dN, VerbosityLevel -> 10];
+      If[ListQ[r] && Length[r] >= 2 && okDE[r[[1]], r[[2]]], pr["TOOL sector ", k, ": off-diagonal ansatz numerator degree 3+", dN]; Break[],
+        pr["TOOL sector ", k, ": no solution with numerator degree 3+", dN]],
+      {dN, 0, 4}];
     pr["TOOL k=", k, " off-diagonal result: Length ", Length[r], "; parts ", shape /@ r];
     If[!ListQ[r] || Length[r] < 2 || !okDE[r[[1]], r[[2]]], pr["TOOL sector ", k, ": off-diagonal transformation failed"];
       Put[<|"aNew" -> aNew, "trafoB" -> trafoB, "r" -> r|>, FileNameJoin[{out, "offdiag2_debug_ffb.m"}]]; Break[]];

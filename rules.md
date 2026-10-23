@@ -56,7 +56,9 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
   current step needs. Use the internet (papers, manuals, package sources and tests) wherever it can help. When
   something fails, or before running anything new, read the entire relevant code and the entire expressions
   involved, list every issue that may occur, and fix them all in one revision, instead of fixing one issue per run.
-  All mathematics is still done by determinate tools (R7, R36).
+  All mathematics is still done by determinate tools (R7, R36). No guesswork (user, 2026-10-22): every choice of
+  method, option or parameter comes from the documentation, papers, package source/tests or the expressions
+  themselves, reasoned through, never from trying variants until something works.
 - **R8. Ask when the physics is unclear.** If a convention, routing, weight, scheme, or
   step is ambiguous in a way that can change a result, stop and ask the user. Record the
   question and answer in progress.md.

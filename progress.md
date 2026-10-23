@@ -72,7 +72,12 @@ read an entry only when the current state points to it.
   CANONICA (letters over Q) cannot reach dlog form for sector 7. Fix: u-variable from Solve[P == u², s] (P linear
   in s), √P = u, letters real. Smoke test through sector 7 (15247715, 82 s, 4 GB): P = u² PASS, no complex unit,
   13 real letters, 20/20 diagonal blocks pass CheckEpsForm, sectors 2–7 reduced (sector 7 in 5 s) → PASS.
-  Full run job **15247730** (4 cores), monitor armed. Then s06_verify_canonical.wls job **15247734** (held on 15247730):
+  Full run 15247730: sectors 2–11 done (≤ 4 s each), failed at sector 12 ({16,17}): CANONICA "No solution found. Try
+  different Ansatz" for sub-sector 8 (default D-ansatz degrees {0,0}). Fix: ansatz ladder {0,0}…{3,1} per sector
+  (DDeltaNumeratorDegree/DenominatorDegree) — replaced (user: no guesswork) by the documented CANONICA procedure
+  (arXiv:1705.06252 §2.5: raise DDeltaNumeratorDegree; if 4 fails → no rational T or missing denominators →
+  inspect). Run job **15247750**; verify job **15247752** held on it; one monitor.
+  (Earlier verify 15247734 removed.) s06_verify_canonical.wls:
   end-to-end check T_total^-1(A_u T_total − dT_total) = A_can at exact points, ε-form, integrability; writes
   canonical_rr129_ffb.m. User (2026-10-22): rule R39 (whole-problem fixes, no unnecessary work, web help).
   (SSH master hung once at 16:55; closed with -O exit, one new login.)

@@ -143,3 +143,6 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
 - 2026-10-22 — Choose the root-rationalizing variables so that √P = +u (real): for P linear in one variable, solve
   P = u² for it. RationalizeRoots' generic 3-variable chart gave P = −q², which makes the odd letters a±√P complex
   and blocks CANONICA (alphabet over Q).
+- 2026-10-22 — CANONICA off-diagonal D-ansatz (arXiv:1705.06252 §2.5): denominators = irreducible factors of the
+  coupling block b (powers bounded by b), numerators = monomials of total degree ≤ 3+δN (DDeltaNumeratorDegree).
+  "No solution" = ansatz too small OR no rational T exists (arXiv:1611.01087). Documented remedy: raise δN only.
