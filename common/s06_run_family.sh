@@ -5,7 +5,9 @@
 # Steps: basis -> derivatives (s06_de.wls prepare) -> Kira (s06_de_kira.sh) -> DE matrix (s06_de_points.wls matrix)
 #   -> eps^0 removal -> Lee (cyclic sectors only) -> assemble -> couplings (CANONICA) -> end-to-end check.
 # Basis: Kira's default masters first (FORCE_FFB=1: search first); findFactorizedBasis only if the DE has mixed eps-kinematic
-#   denominators (started from an empty preferred file), then the
+#   denominators and the repair from the DE reductions (s06_fix_basis.wls, Smirnov-Smirnov replacements) fails
+#   (search started from an empty preferred file). A step counts as done only if: exit 0, no failed gate or fatal
+#   message, and "ALLCHECKS PASS" when it prints ALLCHECKS. After a search the
 #   DE steps are redone in the new basis. Each step is timed; a step with a marker .<step>.ok is skipped (resume, R40);
 #   the run stops at the first failed gate. Logs and results: common/s06_result/fam/<family>/.
 T=/u/home/r/rushil/polarized_sidis_n3lo; C=$T/common; W=/u/scratch/r/rushil/polarized_sidis_n3lo_work
@@ -20,7 +22,8 @@ step() { local name=$1; shift
   [ -f $O/.$name.ok ] && { echo "SKIP $name (done)"; return 0; }
   local t0=$(date +%s); env "$@" > $O/$name.log 2>&1; local rc=$?
   echo "STEP $name $(( $(date +%s) - t0 )) s rc=$rc"
-  if [ $rc -ne 0 ] || grep -qE "GATE .* FAIL|ALLCHECKS FAIL|not set|not in masters|transformation failed|epsilon form failed|malformed|not handled" $O/$name.log; then return 1; fi
+  if [ $rc -ne 0 ] || grep -qE "GATE .* FAIL|ALLCHECKS FAIL|not set|not in masters|transformation failed|epsilon form failed|malformed|not handled|::failmsg|fatal problem|File not found|FAILED" $O/$name.log \
+     || { grep -q "ALLCHECKS" $O/$name.log && ! grep -q "ALLCHECKS PASS" $O/$name.log; }; then return 1; fi
   touch $O/.$name.ok; }
 run_de() {
   step de_prepare DE_STEP=prepare $M -script $C/s06_de.wls || return 1
@@ -34,17 +37,23 @@ if [ ! -f $F/preferred ]; then          # default basis: Kira's masters of the s
 fi
 start_ffb() {   # d-factorizing basis search from an empty preferred file (as validated for rr129), fresh resume files
   mkdir -p $O/default_basis; cp $O/de_matrix.log $O/de_letters_matrix.txt $O/default_basis/ 2>/dev/null
-  rm -f $O/.de_prepare.ok $O/.de_kira.ok $O/.de_matrix.ok
+  rm -f $O/.de_prepare.ok $O/.de_kira.ok $O/.de_matrix.ok $O/.fixbasis.ok
   (cd $F && rm -f problematicSectors resultsA.m resultsB.m trimBasis core.* && : > preferred)
   step ffb NSLOTS=$NSLOTS $M -script $C/s06_factorized_basis.wls || { echo "FAILED ffb"; exit 1; }
   touch $O/.basis_ffb; }
 if [ "$FORCE_FFB" = 1 ] && [ ! -f $O/.basis_ffb ]; then echo "BASIS FORCE_FFB=1 -> findFactorizedBasis first"; start_ffb; fi
-if ! run_de; then
-  if [ ! -f $O/.basis_ffb ] && grep -q "GATE eps_factorized_denominators FAIL" $O/de_matrix.log 2>/dev/null \
-     && [ $(grep -cE "GATE .* FAIL" $O/de_matrix.log) -eq 1 ]; then
-    echo "BASIS default basis has mixed eps-kinematic denominators -> findFactorizedBasis"
+only_eps() { grep -q "GATE eps_factorized_denominators FAIL" $O/de_matrix.log 2>/dev/null && [ $(grep -cE "GATE .* FAIL" $O/de_matrix.log) -eq 1 ]; }
+de_ok() {        # DE of the current basis; mixed eps-kinematic denominators only -> repair the basis from the reductions
+  [ -f $O/.fixbasis.ok ] && { echo "SKIP DE (basis repaired)"; return 0; }
+  run_de && return 0
+  only_eps || return 1
+  echo "BASIS mixed eps-kinematic denominators -> s06_fix_basis (Smirnov-Smirnov replacements from the DE reductions)"
+  step fixbasis $M -script $C/s06_fix_basis.wls; }
+if ! de_ok; then
+  if [ ! -f $O/.basis_ffb ] && only_eps; then
+    echo "BASIS repair failed -> findFactorizedBasis"
     start_ffb
-    run_de || { echo "FAILED DE in the d-factorizing basis"; exit 1; }
+    de_ok || { echo "FAILED DE in the d-factorizing basis"; exit 1; }
   else echo "FAILED DE"; exit 1; fi
 fi
 step eps0 $M -script $C/s06_eps0_removal.wls || { echo "FAILED eps0"; exit 1; }

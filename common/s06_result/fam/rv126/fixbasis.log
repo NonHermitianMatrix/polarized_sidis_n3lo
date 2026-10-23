@@ -1,0 +1,15 @@
+TOOL family rv126 masters 61 vars {s, t, w}
+GATE reductions_onto_masters PASS
+TOOL reduction rules 983
+TOOL pass 1: sector {1, 1, 0, 0, 1, 0, 1, 1, 1} (6 lines) masters {51, 52, 53, 54} bad entries 204 (all 408)
+TOOL candidates (integral, master) carrying a bad factor: 188
+  trial 1: {1, 1, 0, 0, 1, -1, 2, 1, 1} for master 53 {1, 1, 0, 0, 1, 0, 1, 1, 2} -> bad entries in sector 0, all 0
+TOOL replaced master 53 by {1, 1, 0, 0, 1, -1, 2, 1, 1}; bad entries in sector now 0
+TOOL mixed ep-kinematic denominator factors after repair: 0
+GATE eps_factorized_denominators PASS
+GATE masters_distinct_same_sectors PASS
+GATE transformation_consistent PASS
+GATE integrability PASS
+TOOL replacements 1; letters of A = 32; time 471 s
+ALLCHECKS PASS
+DONE fix basis

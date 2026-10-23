@@ -136,6 +136,36 @@ read an entry only when the current state points to it.
   monitor bhch3oxxs stopped. rr154 ffb: 28 sectors finished, 0 cores. Monitor bqis3nbnb covers all three runs.
   rr154: ffb 6017 s, 60 masters, basis_size PASS; de_prepare 294 s (gates PASS); Kira now in full-FireFly mode.
   rv126: Kira (sectorwise+back, ffb basis) 28813 s (vs 1094 s full FireFly in the default basis) → now de_matrix.
+  rv126 FAILED DE in the ffb basis: de_matrix 2158 s (61×61, leafcount 4.4M, 1747 nonzero), all gates PASS except
+  eps_factorized_denominators: 2 mixed ep-kinematic factors (31 letters). Unexpected (ffb should guarantee it) →
+  reading the expressions: new diagnostic common/s06_inspect_mixed.wls (mixed factors, entries/masters/sectors,
+  Kira masters vs ffb list), job **15253134**. Monitors: bszse5oe1 (inspection), b4qo5alxq (rr154, rr49).
+  Inspection 1: mixed factor ±[(−s+2s²−2st−2sw+tw) + ep(−s+4s²−4st−4sw+3tw)], only in d/ds rows of sector b110010111
+  (=467, 4 masters: 1 undotted + 3 dotted) and parents (rows 55,56,58). Kira masters == ffb list (verified via files;
+  the script's own comparison was format-broken → fixed). ffb checked sector 467 (108 relations, 0 problematic).
+  W (jacobian/operator system) is ep-free → factor comes from Kira reduction coefficients of targets ffb did not test.
+  Inspection 2 (targets with mixed d-kin denominators, their r/s/dots vs ffb seeds r=11 s=1 d=2): job **15253151**.
+  Inspection 2 result: 95 targets, all in sector 467, reduce with the mixed factor (in d: (−6s+20s²−20st−20sw+14tw)
+  + d(s−4s²+4st+4sw−3tw)); all within ffb's tested range (r ≤ 9, s ≤ 1, dots ≤ 2). ffb's own 'safe' weight for 467
+  contains (−848210+141367 d) = this factor at its sample point: ffb rescales masters by sample-point weights before
+  comparing, so the point-dependent d-root cancels and the sector passes (method gap; reading of package code).
+  Fix (literature: Smirnov–Smirnov arXiv:2002.08042): new common/s06_fix_basis.wls — replace sector masters by
+  same-sector DE targets whose reduction coefficient carries the bad factor, lowest level first, A' = U^-1(A U − dU)
+  from the existing Kira reductions (no new Kira run); gates: no mixed factors, A·U = dU + U·A_kira at exact points,
+  integrability. Runner: fix step when only eps_factorized fails, ffb only as fallback; .fixbasis.ok skips DE.
+  Test on rv126 (saved DE): job **15253191**.
+  rr154 FAILED: Kira killed (exit 137, SIGKILL) at the 2nd FireFly prime field after 7581 s; job had h_data=8G×4 =
+  32 GB (my qalter from 10G based on a sampled maxvmem of another run — wrong; sampled maxvmem misses peaks). Runner
+  then marked de_kira/de_matrix done (no gate failed, rc 0) and eps0 ran on nothing → runner hardened: s06_de_kira.sh
+  exits 1 on kira exit ≠ 0 or missing output; step() fails on ::failmsg / fatal problem / File not found / FAILED and
+  requires ALLCHECKS PASS when ALLCHECKS is printed. Invalid rr154 markers/results deleted (de_kira, de_matrix, eps0);
+  resubmitted h_data=12G×4: job **15253192**. rr49 (old runner): when its Kira step ends, copy output, qdel, resubmit
+  on the fixed runner (its old start_ffb would delete the Kira results). Monitors: bfeywaj7o (fix rv126),
+  b7ga9dw9a (rr154 end / rr49 Kira end).
+  rv126 repair PASS (471 s, 4.4 GB): 1 replacement (master 53 → {1,1,0,0,1,−1,2,1,1}) removes the factor from all 408
+  entries; gates eps_factorized, masters_distinct_same_sectors, transformation_consistent, integrability PASS; 32
+  letters. .fixbasis.ok set; rv126 runner resubmitted (SKIP DE → eps0 …): job **15253240**, monitor bw2zin8vg.
+  rr154 rerun started (de_prepare skipped, Kira fresh, 12G×4).
 - **Self-check:** session cron every 10 min (e46b9801).
 - **GitLab (user request 2026-10-23):** user's GitHub LFS quota (account-wide, 10 GiB) nearly full from OTHER repos; this
   repo: 6.7 MB, 0 LFS files. Chosen: mirror pushes to GitHub + GitLab, LFS objects only on GitLab (.lfsconfig), user's
@@ -147,8 +177,12 @@ read an entry only when the current state points to it.
   only). Force push to replace it rejected: main protected. LFS test (temp clone, branch lfs-test, git 2.40) PASS:
   upload + fresh-clone download identical sha256; test branch deleted, temp clone removed. Main repo: remote gitlab,
   origin push URLs GitHub+GitLab, local lfs.url = GitLab via SSH, LFS hooks installed. Nothing committed yet.
-- **Open questions to user:** allow force push on GitLab main once (Settings → Repository → Protected branches) so the
-  template commit can be replaced; then push main, commit .lfsconfig.
+  DONE: user allowed force push; GitLab template commit replaced (guarded: only if main == aef60c6); .lfsconfig 5795590;
+  user asked: LFS files on GitLab only + human-readable guide on GitHub → common/s00_lfs_sync.sh (≥ 10 MB → LFS by exact
+  path; per-folder LFS_FILES.md), README sections, .gitignore core dumps (235 MB Mathematica core in common/ deleted).
+  Commit f31a4f3 on GitHub = GitLab = local; verified: fresh GitHub clone has pointer, git lfs pull from GitLab gives
+  identical sha256 (54ee6036…, 27473103 B). GitLab project is PRIVATE: anonymous downloads need it Public.
+- **Open questions to user:** none.
 
 ## Log
 

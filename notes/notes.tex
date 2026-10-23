@@ -1291,6 +1291,38 @@ rr154 equations (same input, same machine) this mode had not finished a single
 one of its 10149 functions after 13400 seconds, against 8331 seconds for the
 full reconstruction used so far, so the full reconstruction is kept.
 
+\paragraph{When the better basis is not good enough, and a direct repair.}
+For the real--virtual family rv126 (61 masters) the basis found by the search
+still gave equations with a denominator that mixes $\varepsilon$ and the
+kinematics. Reading the equations showed that it is a single polynomial,
+\begin{equation}
+P=(-6s+20s^2-20st-20sw+14tw)+d\,(s-4s^2+4st+4sw-3tw),\qquad d=4-2\varepsilon ,
+\end{equation}
+which appears only in the $s$-derivatives of the four masters of one sector (lines
+1, 2, 5, 7, 8, 9) and of the sectors above it. It comes from the reduction: 95 of
+the derivative integrals of that sector reduce onto these masters with $P$ in a
+denominator, and all of them lie within the range the search examined. The search
+did not reject the sector because it compares two numerical kinematic points
+only after normalizing the masters by weights taken at those points, and the
+weight of this sector contains $P$ at the sample point; the comparison then no
+longer sees it.
+
+The repair follows Smirnov and Smirnov~\cite{smirnov2020}: a mixed factor caused
+by the choice of masters disappears if a master $f_i$ of the sector is replaced by
+an integral $g$ of the same sector whose reduction coefficient on $f_i$ contains
+the factor, sectors being treated from the fewest lines upwards. The candidates
+$g$ are the derivative integrals themselves, whose exact reductions are already
+known, so no new reduction is needed: with $M_{\rm old}=U M_{\rm new}$ the
+equations in the new basis are $A'=U^{-1}(AU-\partial U)$.
+
+\emph{Calculation.} Of 188 candidate replacements in the sector, the first one
+tried, $I_{1,1,0,0,1,0,1,1,2}\to I_{1,1,0,0,1,-1,2,1,1}$ (a squared line traded for a
+numerator and a squared line elsewhere), removed $P$ from all 408 entries at
+once. Checks, exact at rational points: no mixed denominator remains,
+$AU=\partial U+UA'$ holds, and the integrability condition holds. The equations
+have 32 candidate letters. The repair took eight minutes, against 84 minutes for
+the basis search, which had missed the problem.
+
 \subsection{Log}
 
 \paragraph{21 October 2026 --- scope and plan.}
@@ -1349,6 +1381,9 @@ rational letters. For families with about 60 masters the reduction producing
 the differential equations takes over two hours and is the bottleneck; the
 mode of the reduction recommended for large systems turned out slower here and
 was dropped. Families with 29 or more masters search for the better basis first.
+The search can miss a mixed denominator (rv126); such a defect is now repaired
+directly from the known reductions by exchanging one master of the affected
+sector, which took eight minutes for rv126.
 
 \subsection{Decisions}
 \label{sec:decisions}

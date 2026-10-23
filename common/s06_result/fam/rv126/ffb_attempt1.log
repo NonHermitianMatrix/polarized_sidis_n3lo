@@ -1,0 +1,983 @@
+TOOL family rv126 (RV), top sector b111111111 = 511, lines 9, masters (s05) 61
+Get Denominators in Factorized Form 1.0
+by Johann Usovitsch
+Number of propagators detected: 9
+If it is a new run, remove the backup files resultsA.m and resultsB.m in the working directory. And resume the run.
+Get trivial Sectors
+Check sector: 511
+*** Iteration step: 1 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=511}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 510
+*** Iteration step: 2 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=510}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 507
+*** Iteration step: 3 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=507}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 506
+*** Iteration step: 4 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=506}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 503
+*** Iteration step: 5 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=503}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 502
+*** Iteration step: 6 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=502}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 499
+*** Iteration step: 7 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=499}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 498
+*** Iteration step: 8 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=498}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 495
+*** Iteration step: 9 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=495}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 494
+*** Iteration step: 10 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=494}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 491
+*** Iteration step: 11 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=491}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+Read reduction results from: resultsA.m
+getSteps:
+Number of potential new master integral candidates: 1
+DynamicModule[{gD`Private`texture = {{0.471412, 0.108766, 0.527016}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}, {0.857359, 0.131106, 0.132128}}}, Graphics[{Polygon[{{0, 0}, {0, 1}, {50, 1}, {50, 0}}], GrayLevel[0.9], Dynamic[Polygon[{{gD`Private`oo, 0}, {gD`Private`oo, 1}, {50, 1}, {50, 0}}]]}, PlotRange -> {{0, 50}, {0, 1}}, PlotRangePadding -> 0, ImagePadding -> {{5, 5}, {18, 18}}, ImageSize -> {300, 70}, AspectRatio -> 0.1, Frame -> True, FrameTicks -> {{None, None}, {All, True}}], DynamicModuleValues :> {}]
+Number of master integrals:1
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1307, -st=1319, -sw=1321, --set_sector=491}
+Create backup file: resultsB.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsB.m
+Read reduction results from: resultsB.m
+getSteps:
+Number of potential new master integral candidates: 1
+Number of master integrals:1
+Number of relations to be tested: 107
+new set of master integrals for the current sector is: {safe[rv126[1, 1, 0, 1, 0, 1, 1, 1, 1], 3]}
+***check master integrals***
+Length of preferred integrals: 62
+{}
+Problematic denominator building blocks: 0
+Sectors left to scan: 1
+choiceMI: 1
+finished sector: 491
+We clean up
+remove backup result: resultsA.m
+remove backup result: resultsB.m
+Check sector: 490
+*** Iteration step: 12 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=490}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 487
+*** Iteration step: 13 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=487}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 483
+*** Iteration step: 14 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=483}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 479
+*** Iteration step: 15 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=479}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 478
+*** Iteration step: 16 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=478}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 475
+*** Iteration step: 17 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=475}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 474
+*** Iteration step: 18 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=474}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 471
+*** Iteration step: 19 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=471}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 470
+*** Iteration step: 20 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=470}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 467
+*** Iteration step: 21 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=467}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 466
+*** Iteration step: 22 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=466}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 463
+*** Iteration step: 23 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=463}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 462
+*** Iteration step: 24 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=462}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 459
+*** Iteration step: 25 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=459}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 458
+*** Iteration step: 26 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=458}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 455
+*** Iteration step: 27 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=455}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 451
+*** Iteration step: 28 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=451}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 447
+*** Iteration step: 29 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=447}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 446
+*** Iteration step: 30 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=446}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 443
+*** Iteration step: 31 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=443}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 442
+*** Iteration step: 32 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=442}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 439
+*** Iteration step: 33 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=439}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 438
+*** Iteration step: 34 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=438}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 435
+*** Iteration step: 35 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=435}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 434
+*** Iteration step: 36 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=434}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 431
+*** Iteration step: 37 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=431}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 430
+*** Iteration step: 38 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=430}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 427
+*** Iteration step: 39 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=427}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 426
+*** Iteration step: 40 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=426}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 423
+*** Iteration step: 41 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=423}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 419
+*** Iteration step: 42 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=419}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 415
+*** Iteration step: 43 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=415}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 414
+*** Iteration step: 44 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=414}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 411
+*** Iteration step: 45 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=411}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 410
+*** Iteration step: 46 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=410}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 407
+*** Iteration step: 47 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=407}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 406
+*** Iteration step: 48 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=406}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 403
+*** Iteration step: 49 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=403}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 402
+*** Iteration step: 50 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=402}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 399
+*** Iteration step: 51 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=399}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 398
+*** Iteration step: 52 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=398}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 395
+*** Iteration step: 53 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=395}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 394
+*** Iteration step: 54 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=394}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 391
+*** Iteration step: 55 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=391}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 387
+*** Iteration step: 56 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=387}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 383
+*** Iteration step: 57 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=383}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 382
+*** Iteration step: 58 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=382}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 379
+*** Iteration step: 59 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=379}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 378
+*** Iteration step: 60 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=378}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 375
+*** Iteration step: 61 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=375}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 374
+*** Iteration step: 62 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=374}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 371
+*** Iteration step: 63 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=371}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 370
+*** Iteration step: 64 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=370}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 367
+*** Iteration step: 65 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=367}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 363
+*** Iteration step: 66 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=363}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 359
+*** Iteration step: 67 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=359}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 355
+*** Iteration step: 68 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=355}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 351
+*** Iteration step: 69 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=351}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 350
+*** Iteration step: 70 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=350}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 347
+*** Iteration step: 71 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=347}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 346
+*** Iteration step: 72 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=346}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 343
+*** Iteration step: 73 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=343}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 342
+*** Iteration step: 74 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=342}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 339
+*** Iteration step: 75 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=339}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 338
+*** Iteration step: 76 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=338}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 335
+*** Iteration step: 77 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=335}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 331
+*** Iteration step: 78 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=331}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 327
+*** Iteration step: 79 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=327}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 323
+*** Iteration step: 80 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=323}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 319
+*** Iteration step: 81 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=319}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 318
+*** Iteration step: 82 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=318}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 315
+*** Iteration step: 83 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=315}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 314
+*** Iteration step: 84 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=314}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 311
+*** Iteration step: 85 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=311}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 307
+*** Iteration step: 86 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=307}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 303
+*** Iteration step: 87 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=303}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 299
+*** Iteration step: 88 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=299}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 287
+*** Iteration step: 89 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=287}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 286
+*** Iteration step: 90 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=286}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 283
+*** Iteration step: 91 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=283}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 282
+*** Iteration step: 92 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=282}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 279
+*** Iteration step: 93 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=279}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 275
+*** Iteration step: 94 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=275}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 271
+*** Iteration step: 95 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=271}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+Check sector: 267
+*** Iteration step: 96 ***
+{/u/home/r/rushil/polarized_sidis_n3lo/.tools/bin/kira, -i2, jobs.yaml, -p4, -ss=1297, -st=1301, -sw=1303, --set_sector=267}
+Create backup file: resultsA.m
+***Reduction process***
+rm -r tmp/ results/ sectormappings/
+mv results/rv126/kira_rv126.m resultsA.m
+mv: cannot stat 'results/rv126/kira_rv126.m': No such file or directory
+Read reduction results from: resultsA.m
+remove backup result: resultsA.m
+New Basis is written to the file preferred: {rv126[1, 1, 0, 1, 0, 1, 1, 1, 1], 275*rv126[1, 1, 0, 0, 1, 0, 0, 0, 1]*#1, 311*rv126[1, 1, 1, 0, 1, 1, 0, 0, 1]*#1, 282*rv126[0, 1, 0, 1, 1, 0, 0, 0, 1]*#1, 282*rv126[-1, 1, 0, 1, 1, 0, 0, 0, 1]*#1, 283*rv126[1, 1, 0, 1, 1, 0, 0, 0, 1]*#1, 286*rv126[0, 1, 1, 1, 1, 0, 0, 0, 1]*#1, 287*rv126[1, 1, 1, 1, 1, 0, 0, 0, 1]*#1, 314*rv126[0, 1, 0, 1, 1, 1, 0, 0, 1]*#1, 315*rv126[1, 1, 0, 1, 1, 1, 0, 0, 1]*#1, 318*rv126[0, 1, 1, 1, 1, 1, 0, 0, 1]*#1, 323*rv126[1, 1, 0, 0, 0, 0, 1, 0, 1]*#1, 338*rv126[0, 1, 0, 0, 1, 0, 1, 0, 1]*#1, 339*rv126[1, 1, 0, 0, 1, 0, 1, 0, 1]*#1, 339*rv126[1, 1, -1, 0, 1, 0, 1, 0, 1]*#1, 339*rv126[1, 1, 0, 0, 1, -1, 1, 0, 1]*#1, 339*rv126[1, 1, 0, -1, 1, 0, 1, 0, 1]*#1, 339*rv126[1, 1, 0, 0, 1, 0, 2, 0, 1]*#1, 342*rv126[0, 1, 1, 0, 1, 0, 1, 0, 1]*#1, 343*rv126[1, 1, 1, 0, 1, 0, 1, 0, 1]*#1, 355*rv126[1, 1, 0, 0, 0, 1, 1, 0, 1]*#1, 371*rv126[1, 1, 0, 0, 1, 1, 1, 0, 1]*#1, 346*rv126[0, 1, 0, 1, 1, 0, 1, 0, 1]*#1, 346*rv126[-1, 1, 0, 1, 1, 0, 1, 0, 1]*#1, 347*rv126[1, 1, 0, 1, 1, 0, 1, 0, 1]*#1, 347*rv126[1, 1, -1, 1, 1, 0, 1, 0, 1]*#1, 347*rv126[1, 1, 0, 1, 1, -1, 1, 0, 1]*#1, 347*rv126[1, 1, 0, 1, 1, 0, 1, -1, 1]*#1, 379*rv126[1, 1, 0, 1, 1, 1, 1, 0, 1]*#1, 379*rv126[1, 1, -1, 1, 1, 1, 1, 0, 1]*#1, 391*rv126[1, 1, 1, 0, 0, 0, 0, 1, 1]*#1, 407*rv126[1, 1, 1, 0, 1, 0, 0, 1, 1]*#1, 419*rv126[1, 1, 0, 0, 0, 1, 0, 1, 1]*#1, 423*rv126[1, 1, 1, 0, 0, 1, 0, 1, 1]*#1, 435*rv126[1, 1, 0, 0, 1, 1, 0, 1, 1]*#1, 394*rv126[0, 1, 0, 1, 0, 0, 0, 1, 1]*#1, 395*rv126[1, 1, 0, 1, 0, 0, 0, 1, 1]*#1, 399*rv126[1, 1, 1, 1, 0, 0, 0, 1, 1]*#1, 411*rv126[1, 1, 0, 1, 1, 0, 0, 1, 1]*#1, 414*rv126[0, 1, 1, 1, 1, 0, 0, 1, 1]*#1, 415*rv126[1, 1, 1, 1, 1, 0, 0, 1, 1]*#1, 415*rv126[1, 1, 1, 1, 1, -1, 0, 1, 1]*#1, 427*rv126[1, 1, 0, 1, 0, 1, 0, 1, 1]*#1, 430*rv126[0, 1, 1, 1, 0, 1, 0, 1, 1]*#1, 442*rv126[0, 1, 0, 1, 1, 1, 0, 1, 1]*#1, 443*rv126[1, 1, 0, 1, 1, 1, 0, 1, 1]*#1, 443*rv126[1, 1, -1, 1, 1, 1, 0, 1, 1]*#1, 447*rv126[1, 1, 1, 1, 1, 1, 0, 1, 1]*#1, 451*rv126[1, 1, 0, 0, 0, 0, 1, 1, 1]*#1, 451*rv126[1, 1, -1, 0, 0, 0, 1, 1, 1]*#1, 467*rv126[1, 1, 0, 0, 1, 0, 1, 1, 1]*#1, 467*rv126[1, 1, -1, 0, 1, 0, 1, 1, 1]*#1, 467*rv126[1, 1, 0, 0, 1, -1, 1, 1, 1]*#1, 467*rv126[1, 1, 0, -1, 1, 0, 1, 1, 1]*#1, 471*rv126[1, 1, 1, 0, 1, 0, 1, 1, 1]*#1, 471*rv126[1, 1, 1, 0, 1, -1, 1, 1, 1]*#1, 459*rv126[1, 1, 0, 1, 0, 0, 1, 1, 1]*#1, 474*rv126[0, 1, 0, 1, 1, 0, 1, 1, 1]*#1, 475*rv126[1, 1, 0, 1, 1, 0, 1, 1, 1]*#1, 475*rv126[1, 1, -1, 1, 1, 0, 1, 1, 1]*#1, 478*rv126[0, 1, 1, 1, 1, 0, 1, 1, 1]*#1, 491*rv126[1, 1, 0, 1, 0, 1, 1, 1, 1]*#1}
+If the list is empty, no replacements were needed
+TOOL preferred basis: 62 entries; GATE basis_size FAIL
+DONE ffb

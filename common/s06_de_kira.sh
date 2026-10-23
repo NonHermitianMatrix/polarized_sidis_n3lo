@@ -42,6 +42,7 @@ jobs:
       target:
         - [$FAMILY, DETargets]
 Y
-kira --parallel=${NSLOTS:-4} job_de.yaml > kira_de.log 2>&1; echo "TOOL kira exit=$?"
+kira --parallel=${NSLOTS:-4} job_de.yaml > kira_de.log 2>&1; rc=$?; echo "TOOL kira exit=$rc"
 grep -E "master integrals|Total time" kira_de.log | tail -3
+[ $rc -eq 0 ] && [ -s results/$FAMILY/kira_DETargets.m ] || { echo "FAILED kira (exit $rc or no results/$FAMILY/kira_DETargets.m)"; exit 1; }
 echo DONE

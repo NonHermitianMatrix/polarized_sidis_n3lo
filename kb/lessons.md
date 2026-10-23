@@ -160,3 +160,10 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
   rr154/rr49 (submitted before the runner seeding fix) still seeded 'preferred' with '# sector' lines; on fallback the
   old start_ffb fed them to findFactorizedBasis ('# 268' → 268*#1) → 62 Kira core dumps. A fix reaches only jobs
   submitted after it: resubmit (or plan for) jobs started with the old script.
+- 2026-10-23 — Grid Engine maxvmem is sampled: it misses short peaks (Kira at a FireFly prime-field change). Never
+  lower h_data below a request that is known to have worked; rr154 Kira was SIGKILLed at 32 GB.
+- 2026-10-23 — A step with rc 0 and no failed gate is not a success: KiraImportResults 'File not found' passed as done.
+  Require positive evidence (ALLCHECKS PASS, output file present, Kira exit 0).
+- 2026-10-23 — findFactorizedBasis can accept a non-d-factorizing sector: it normalizes masters by sample-point weights
+  before comparing two points, which hides a d-root that moves with the kinematics (rv126 sector 467). Always gate the
+  symbolic DE (eps_factorized_denominators); repair with s06_fix_basis.wls (Smirnov–Smirnov replacements).

@@ -26,3 +26,4 @@ source named (R7). Used for cost estimates and re-planning.
 | 2026-10-23 | s06 | Kira mode A/B, rr154 DE targets (same inputs, 4 cores): full FireFly / sectorwise + firefly back | 8331 s / > 13400 s unfinished (0/10149 functions) → full FireFly kept | progress.md 2026-10-23 |
 | 2026-10-23 | s06 | rr154 findFactorizedBasis: masters / time | 60 (basis_size PASS) / 6017 s | fam/rr154/ffb.log |
 | 2026-10-23 | s06 | rv126 Kira, ffb basis, sectorwise + firefly back | 28813 s (default basis, full FireFly: 1094 s) | fam/rv126/run.log |
+| 2026-10-23 | s06 | rv126 basis repair (s06_fix_basis, Smirnov–Smirnov): bad entries / replacements / letters / time | 408 → 0 / 1 (master 53: I_{1,1,0,0,1,0,1,1,2} → I_{1,1,0,0,1,-1,2,1,1}) / 32 / 471 s, 4.4 GB | fam/rv126/fixbasis.log |
