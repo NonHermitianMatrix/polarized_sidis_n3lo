@@ -11,7 +11,14 @@
   `github-pol-n3lo:NonHermitianMatrix/polarized_sidis_n3lo.git`).
 - Caches: `/u/scratch/r/rushil/polarized_sidis_n3lo_work`.
 - Deploy key `~/.ssh/polarized_sidis_n3lo_deploy`, host alias `github-pol-n3lo` in
-  `~/.ssh/config`. First contact needs `-o StrictHostKeyChecking=no` (old OpenSSH).
+  `~/.ssh/config`.
+- GitLab mirror (2026-10-23, user's GitHub LFS quota full from other repos): gitlab.com/sidis_n3lo/sidis-n3lo-test,
+  remote `gitlab` = `git@gitlab-pol-n3lo:sidis_n3lo/sidis-n3lo-test.git`, deploy key (write)
+  `~/.ssh/polarized_sidis_n3lo_gitlab`, alias `gitlab-pol-n3lo`. `origin` has two push URLs (GitHub + GitLab):
+  `git push origin main` updates both. LFS objects go ONLY to GitLab: local `lfs.url =
+  ssh://gitlab-pol-n3lo/sidis_n3lo/sidis-n3lo-test.git` (SSH auth via git-lfs-authenticate; tested 2026-10-23:
+  4 KB object up + fresh-clone download, sha256 identical); committed `.lfsconfig` gives the HTTPS URL for clones
+  (anonymous only if the GitLab project is Public). GitLab `main` is protected (no force push). First contact needs `-o StrictHostKeyChecking=no` (old OpenSSH).
 - Login node has internet (downloads OK). `hoffman2.idre.ucla.edu` round-robins login1–4; for
   detached work use `rushil@login4.hoffman2.idre.ucla.edu` (same key) and check `ps` there.
 - Login-node sessions: start detached work with `setsid nohup bash -lc '…' > log 2>&1 < /dev/null &`.

@@ -1242,6 +1242,55 @@ has to remove, by reusing these results across families and by choosing better
 integrals for the multi-master sectors from the start, as is done in the
 literature with integrals of uniform weight~\cite{dlapa2021,dlapa2020}.
 
+\paragraph{The same procedure for every family.}
+The steps of the previous paragraphs were written once for an arbitrary family:
+(i) differential equations of the Kira masters in $(s,t,w)$ and their symbolic
+matrices; (ii) square roots first: if a diagonal $\varepsilon^0$ entry contains
+$\sqrt{r}$ with $r$ linear in one variable $v$, the program solves $r=u^2$ for $v$
+and rewrites the equations in the new variable by the chain rule, so all later
+steps see rational letters only; (iii) the $\varepsilon^0$ part is removed sector
+by sector; inside a sector the masters are ordered so that the $\varepsilon^0$
+couplings point one way (a topological order of the graph ``master $k$ appears
+in the equation of master $i$''), and only sectors where such an order does not
+exist, or where the powers of the singular factors cannot be balanced, go to
+Lee's procedure in all variables; sectors that Lee's procedure cannot reduce
+(denominators not linear in the variable) go to CANONICA's diagonal step;
+(iv) the couplings between sectors with CANONICA, with the transformation in
+$\varepsilon$ fixed from three rational kinematic points and checked to be
+independent of the kinematics; (v) an independent check of the whole chain at
+two exact points. The basis is the one Kira chooses unless its equations do not
+factorize in $\varepsilon$; only then is the better basis searched for.
+
+\emph{Calculation.} Two further families with 8 masters each were brought to
+canonical form and checked end to end: the double-real family rr102PFR37C
+(10 letters, no square root; 107 seconds for all steps, against 22 minutes when
+the better basis was searched first) and the real--virtual family rv104PFR46C
+(14 rational letters in $(s,t,u)$ after rationalizing $u^2=(s+t)^2+4w$; one
+two-master sector needed CANONICA's diagonal step).
+\emph{Failed attempts.} Ordering masters by their index left $\varepsilon^0$
+couplings above the diagonal in rv104PFR46C; the topological order removed this.
+Lee's step in one variable cannot treat a square root, hence roots first. Fixing
+the $\varepsilon$-transformation from the symbolic block gave a ``constant'' that
+depended on the kinematics and broke the integrability condition; fixing it from
+sampled points with the independence check removed the error.
+
+\emph{Where the time goes for larger families.} For 8 masters all steps take
+seconds. For 60 masters (rr154) the reduction that produces the equations took
+8331 seconds and dominates; building the symbolic $60\times60$ matrices took
+another 6171 seconds (2120 non-zero entries, 31 candidate letters), and all checks
+passed except one: the equations do not factorize in $\varepsilon$. The 61-master
+family rv126 had the same defect. Since every family with 29 or more masters met
+so far needed the better basis, while both 8-master families did not, the larger
+families now search for the better basis first (40 to 84 minutes) instead of
+first spending about four hours on equations in the Kira basis.
+
+\emph{Failed attempt: a different mode of the reduction.} The Kira 2.0 paper
+recommends solving the triangular system sector by sector exactly and
+reconstructing only the back substitution from numerical samples. On the
+rr154 equations (same input, same machine) this mode had not finished a single
+one of its 10149 functions after 13400 seconds, against 8331 seconds for the
+full reconstruction used so far, so the full reconstruction is kept.
+
 \subsection{Log}
 
 \paragraph{21 October 2026 --- scope and plan.}
@@ -1292,6 +1341,14 @@ $\varepsilon^0$ parts sector by sector (one transformation had to be corrected
 because it contained logarithms), and CANONICA for the couplings between sectors.
 Next: boundary values, the solution in polylogarithms, and an estimate of the
 work for all families.
+
+\paragraph{23 October 2026 --- canonical form for any family.}
+The procedure now runs for any family in one pass and was checked on two more
+families (8 masters each, double real and real--virtual), with 10 and 14
+rational letters. For families with about 60 masters the reduction producing
+the differential equations takes over two hours and is the bottleneck; the
+mode of the reduction recommended for large systems turned out slower here and
+was dropped. Families with 29 or more masters search for the better basis first.
 
 \subsection{Decisions}
 \label{sec:decisions}

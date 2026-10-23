@@ -27,3 +27,11 @@ Scripts are named `sNN_<name>.<ext>` and write to `sNN_result/`. Calculations ru
 UCLA Hoffman2 cluster.
 
 Every folder has a README describing its scripts and results (rule R37).
+
+## Mirror and large files
+
+The repository is mirrored at <https://gitlab.com/sidis_n3lo/sidis-n3lo-test>; every push updates both. Files of
+10 MB or more are stored with [Git LFS](https://git-lfs.com) on GitLab only. On GitHub such a file is a small
+pointer, and its folder contains `LFS_FILES.md` listing each large file with its size, SHA-256 and GitLab download
+link. To get all of them from a GitHub clone: `git lfs install && git lfs pull` (the committed `.lfsconfig` points
+Git LFS to GitLab).

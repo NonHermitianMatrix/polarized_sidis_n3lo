@@ -10,3 +10,5 @@ notes/*.log
 notes/*.out
 notes/*.toc
 notes/tectonic_build.txt
+core
+core.[0-9]*

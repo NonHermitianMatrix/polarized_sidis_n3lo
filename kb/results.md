@@ -20,3 +20,9 @@ source named (R7). Used for cost estimates and re-planning.
 | 2026-10-22 | s06 | rr129 DE: masters / derivative targets / shell-preserving combinations / candidate letters (Q2=1) | 29 / 382 / 7 (rank 4) / 14 | common/s06_result/de_points.log, de_letters_points.txt |
 | 2026-10-22 | s06 | rr129 d-factorizing basis (findFactorizedBasis): masters / targets / A leaf count (old basis) / mixed ε-kinematic factors | 29 / 368 / 135522 (239334) / 0 | common/s06_result/de_matrix_ffb.log |
 | 2026-10-22 | s06 | rr129 canonical DE: masters / letters / variables / CANONICA time / larger ansatz sectors | 29 / 13 (rational in u,t,w) / s=(1−u²−2w+w²)/(4t), √P=u / 94 min, 4 cores, 21 GB / {16,17} δN=1, {23,24} δN=2, {28,29} δN=2 | common/s06_result/canonical_rr129_ffb.m, offdiag2_ffb.log |
+| 2026-10-22 | s06 | rr102PFR37C / rv104PFR46C canonical DE (default Kira basis): masters / letters / total time | 8 / 10 (no root) / 107 s; 8 / 14 (rational in s,t,u) / ~2 min | common/s06_result/fam/<fam>/canonical.m |
+| 2026-10-23 | s06 | rr154 default basis (60 masters): Kira (full FireFly) / DE matrix / A leafcount / nonzero / letters / gates | 8331 s / 6171 s / 12981001 / 2120 / 31 / all PASS except eps_factorized_denominators | common/s06_result/fam/rr154/default_basis/ |
+| 2026-10-23 | s06 | findFactorizedBasis time: rr129 (29) / rv126 (61) | 40 min / 5016 s | fam/rv126/run.log |
+| 2026-10-23 | s06 | Kira mode A/B, rr154 DE targets (same inputs, 4 cores): full FireFly / sectorwise + firefly back | 8331 s / > 13400 s unfinished (0/10149 functions) → full FireFly kept | progress.md 2026-10-23 |
+| 2026-10-23 | s06 | rr154 findFactorizedBasis: masters / time | 60 (basis_size PASS) / 6017 s | fam/rr154/ffb.log |
+| 2026-10-23 | s06 | rv126 Kira, ffb basis, sectorwise + firefly back | 28813 s (default basis, full FireFly: 1094 s) | fam/rv126/run.log |

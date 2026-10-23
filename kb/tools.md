@@ -45,3 +45,7 @@ work dir → file `preferred` (d-factorizing basis). Kira 3.1 accepts its short 
 CANONICA 1.0.3 (C. Meyer, GPLv3, arXiv:1705.06252) git c753f6d: `.tools/CANONICA/src/CANONICA.m`; multivariate
 rational ε-form: `RecursivelyTransformSectors[{A_x1,A_x2,..}, vars, SectorBoundariesFromDE[a], {1,n}]`, checks
 `CheckIntegrability`, `CheckEpsForm[a, vars, ExtractIrreducibles[a0]]`; regulator symbol `eps` (protected).
+Kira speed options (Kira 2.0 paper arXiv:2008.06494): run_triangular: sectorwise + run_firefly: back (FireFly only for the
+back substitution; their benchmark 6 d → 4.9 h); --parallel = all cores of the node; preferred_masters may hold linear
+combinations (a 1 factor marks the first integral); insert_prefactors divides out known denominators (basis-dependent).
+ML seeding repo (D11): validated on double box / sunrise / vacuum, no cut-propagator or FireFly cases → not a direct fit.

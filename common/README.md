@@ -20,6 +20,8 @@ because its output is cited in the notes); *diagnostic* = prints expressions to 
 
 **Check before every submission (R38):** `SQ_FILE=<abs path> math -script common/s00_syntax_check.wls` — syntax of the whole file and any assignment to a protected (built-in) symbol.
 
+**Before every commit:** `module load git/2.40.0; bash common/s00_lfs_sync.sh` — every file of 10 MB or more is put into Git LFS by its exact path (contents stored only on the GitLab mirror), and each folder holding such files gets a generated `LFS_FILES.md` (size, SHA-256, GitLab view/download links, how to fetch) that readers on GitHub see in place of the contents.
+
 ### s01 — import the earlier (n ≤ 2) calculation — accepted
 | Script | Status | What it does |
 |---|---|---|
@@ -65,7 +67,7 @@ Representative family: **rr129** (double real, 29 masters). Steps in order, with
 | 1 | `s06_distinct_masters.wls` | final | Distinct masters over all RR and RV families (FeynCalc integral mappings): RR 1626, RV 615. |
 | 2a | `s06_alphabet.wls` | failed attempt | SOFIA letters from a Feynman graph; not applicable (families after partial fractioning are not graphs). |
 | 2b | `s06_de.wls` with `DE_STEP=prepare` | final | Derivatives of the masters by the operators v_a·∂/∂v_b (FeynCalc), mapped back onto the family; Kira target list. |
-| 2b | `s06_de_kira.sh` | final | Kira+FireFly reduction of the derivative targets onto the masters (`DE_BASIS=ffb` for the improved basis). |
+| 2b | `s06_de_kira.sh` | final | Kira+FireFly reduction of the derivative targets onto the masters (`DE_BASIS=ffb` for the improved basis). Mode: `run_firefly: true` (default, full FireFly); `KIRA_FIREFLY=back` = sectorwise + back substitution only, measured slower on rr154 (> 13400 s unfinished vs 8331 s); `KIRA_DIR=<dir>` runs in a separate work directory (A/B timing tests). |
 | 2b | `s06_de_points.wls` | final | Builds the matrices A_s, A_t, A_w (mass-shell operator combinations) and checks them at exact points (scaling, consistency, integrability); with `DE_MODE=matrix` builds them symbolically on parallel kernels. |
 | 2b | `s06_de.wls` with `DE_STEP=assemble` | superseded | Old assembly (9-operator solve, off the mass shell); replaced by `s06_de_points.wls`. |
 | 2c | `s06_roots.wls` | final | Finds letters that can give square roots (only P = (1−w)² − 4st) and rationalizes √P with RationalizeRoots. |
@@ -100,7 +102,7 @@ Run one family in ONE job (all steps, timed, resumable):
 
 | Script | Status | What it does |
 |---|---|---|
-| `s06_run_family.sh` | final | Runner (needed: the job shell is csh): basis (Kira default first; findFactorizedBasis only if the DE has mixed ε-kinematic denominators) → derivatives → Kira → DE → ε⁰ removal → Lee → assemble → couplings → end-to-end check. Markers `.<step>.ok` make a rerun resume (R40). |
+| `s06_run_family.sh` | final | Runner (needed: the job shell is csh): basis (Kira default first; findFactorizedBasis only if the DE has mixed ε-kinematic denominators) → derivatives → Kira → DE → ε⁰ removal → Lee → assemble → couplings → end-to-end check. Markers `.<step>.ok` make a rerun resume (R40). `FORCE_FFB=1`: basis search first — use it for families with ≥ 29 masters (decision D14: every such family so far had a non-d-factorizing default basis). A fix to this script reaches only jobs submitted after it (a running bash keeps the old file). |
 | `s06_family.wl` | final | Shared settings from FAMILY: kind, Kira directories, top sector (Kira's b-notation, leftmost digit = propagator 1), results folder `s06_result/fam/<family>/`. |
 | `s06_eps0_removal.wls` | final | Square root first (one radicand linear in a variable → that variable from root = u²); then per sector, in an order making the ε⁰ part triangular (topological sort), letter normalizations and algebraic couplings; flags sectors whose log couplings cannot be fixed by ε powers. |
 | `s06_2x2_lee.wls` | final | Lee's procedure for cyclic or flagged sectors (any size); sectors Libra cannot reduce (a letter quadratic and irreducible in every variable) are left to CANONICA. |

@@ -134,7 +134,11 @@ Consumers: <later stages that read the outputs>
   copy `notes.pdf` back to the local folder.
 - Commit and push from Hoffman2 after every accepted stage and every notes update:
   message `sNN_<name>: <what was accepted>`, author Rushil only, no co-author or AI
-  attribution lines (R32).
+  attribution lines (R32). `git push origin main` pushes to GitHub AND GitLab (two push URLs); LFS files are stored
+  on GitLab only (kb/cluster.md). Check both with `git ls-remote origin main` / `git ls-remote gitlab main`.
+- Before every commit: `module load git/2.40.0; bash common/s00_lfs_sync.sh` — files ≥ 10 MB go to Git LFS (GitLab
+  only) by exact path, and each folder with LFS files gets a generated LFS_FILES.md (size, SHA-256, GitLab links,
+  how to fetch) that GitHub readers see in place of the content. Core dumps are ignored (`core`, `core.[0-9]*`).
 
 ## 7. Notes update (after every step, stage or decision; R13–R15)
 

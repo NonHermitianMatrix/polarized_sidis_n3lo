@@ -102,11 +102,53 @@ read an entry only when the current state points to it.
   integrability_in_y broke because Libra FactorDependence on SYMBOLIC block {6,7} returned a kinematics-dependent
   'constant' applied without dT. Fix: FactorDependence on samples at 3 rational points (Libra tutorial) + gate
   eps_transformation_constant. rv104 resumed (15249367): DONE, VERIFIED end to end, 14 rational letters in (s,t,u);
-  sector {1,2} via CANONICA diagonal step; couplings ≤ 2 s/sector. Measurement: rv126 Kira step 1094 s; rr154, rr49
-  still in Kira. (3) per-sector reuse:
+  sector {1,2} via CANONICA diagonal step; couplings ≤ 2 s/sector. Committed 808b4f2.
+  Measurement so far: rv126 prepare 292 s, Kira 1094 s, DE matrix 1344 s (A leafcount 1.5M), default basis NOT
+  d-factorizing → ffb FAILED: runner seeded 'preferred' with Kira master lines incl. '# sector' comments, which
+  findFactorizedBasis parses as garbage (#1 slots) → Kira crashed 85× (335 MB cores, deleted). Runner fixed (clean
+  seeding; ffb from empty preferred; FORCE_FFB=1); rv126 resubmitted FORCE_FFB=1: job **15249841**. rr154 (7978 fns)
+  and rr49 (25823 fns) still in Kira/FireFly reconstruction (bottleneck for ≥60 masters). One monitor.
+  Speed (documented options): s06_de_kira.sh now run_triangular: sectorwise + run_firefly: back (KIRA_FIREFLY=true =
+  old mode); A/B on rr154's Kira step after its baseline run, coefficients must be identical (D11 rule). ML repo:
+  not a direct fit (no cut/FireFly cases validated). (3) per-sector reuse:
   after timings show where it pays.
+  2026-10-23: rr154 baseline Kira (old full-FireFly mode) 8331 s; rv126 ffb basis 61 entries PASS, prepare 202 s, now
+  Kira in new mode; rr49 in Kira. A/B started: s06_de_kira.sh got KIRA_DIR (separate work dir); rr154 Kira step with
+  KIRA_FIREFLY=back in work/ab_kira/rr154, job **15250841**; compare time vs 8331 s and kira_DETargets.m (120 MB)
+  coefficients exactly. Monitors: b4er0e2r2 (3 runs), b558mtknr (A/B); old rr129 monitor stopped.
+  Notes: paragraph 'The same procedure for every family' + log 23 Oct added; PDF rebuilt (tectonic, Hoffman2).
+  rr154: default basis Kira 8331 s, DE matrix 6171 s (60×60, leafcount 13.0M), all gates PASS except
+  eps_factorized_denominators (31 letters) → fallback search FAILED in 115 s: job ran the pre-fix runner (atomic replace
+  keeps old code in a running bash), 'preferred' with '# sector' lines → garbage basis, 62 Kira cores (deleted).
+  Default-basis de_matrix.m/logs kept in fam/rr154/default_basis/ (for the A/B coefficient check: A/B Kira output →
+  DE matrix at rational points vs this symbolic A; the raw baseline kira file was removed by the search). rr154
+  resubmitted FORCE_FFB=1 (current runner): job **15251439**. rr49 (15249105) also runs the old runner: if its default
+  basis fails, resubmit with FORCE_FFB=1. Decision D14: families ≥ 29 masters search first. Monitor bqis3nbnb.
+  rr154 pending 2 h; old job peak maxvmem 22.0 GB (rss 5.4 GB) of 40 requested → qalter h_data=8G (32 GB).
+  A/B RESULT (05:28): rr154 Kira sectorwise+firefly back ran 13400 s (01:44–05:28), still 0/10149 functions done
+  (first prime field) vs 8331 s full-FireFly baseline → new mode REJECTED; A/B job 15250841 stopped (qdel), its dir
+  deleted. s06_de_kira.sh default back to run_firefly: true (rendered job file == baseline file, byte-identical);
+  KIRA_FIREFLY=back optional. rr154 job 15251439 (started, ffb clean: empty preferred, 0 cores) will use the old mode.
+  rv126 production Kira (new mode, running since 00:07, 0/6491 done) kept; old mode on the same inputs in parallel:
+  ab_kira/rv126, job **15251995**; whichever finishes first is used, coefficients compared exactly. Monitors:
+  bqis3nbnb (rr154/rv126/rr49 runs), bhch3oxxs (ab_rv126).
+  06:37: rv126 new-mode Kira at 6402/6491 functions → queued ab_rv126 (15251995) cancelled, its input copy removed,
+  monitor bhch3oxxs stopped. rr154 ffb: 28 sectors finished, 0 cores. Monitor bqis3nbnb covers all three runs.
+  rr154: ffb 6017 s, 60 masters, basis_size PASS; de_prepare 294 s (gates PASS); Kira now in full-FireFly mode.
+  rv126: Kira (sectorwise+back, ffb basis) 28813 s (vs 1094 s full FireFly in the default basis) → now de_matrix.
 - **Self-check:** session cron every 10 min (e46b9801).
-- **Open questions to user:** none.
+- **GitLab (user request 2026-10-23):** user's GitHub LFS quota (account-wide, 10 GiB) nearly full from OTHER repos; this
+  repo: 6.7 MB, 0 LFS files. Chosen: mirror pushes to GitHub + GitLab, LFS objects only on GitLab (.lfsconfig), user's
+  reply "LFS on github" read as typo for GitLab (told user). Key generated on Hoffman2 ~/.ssh/polarized_sidis_n3lo_gitlab.
+  GitLab project: gitlab.com/sidis_n3lo/sidis-n3lo-test. Hoffman2 ~/.ssh/config alias gitlab-pol-n3lo added; key offered
+  but rejected (Permission denied (publickey)) → deploy key not yet added. User's pasted GitLab commands (replace origin,
+  push -uf) NOT used: GitLab will be a second remote.
+  Key added by user: works ("Welcome to GitLab"). GitLab main = aef60c6 = GitLab template 'Initial commit' (README.md
+  only). Force push to replace it rejected: main protected. LFS test (temp clone, branch lfs-test, git 2.40) PASS:
+  upload + fresh-clone download identical sha256; test branch deleted, temp clone removed. Main repo: remote gitlab,
+  origin push URLs GitHub+GitLab, local lfs.url = GitLab via SSH, LFS hooks installed. Nothing committed yet.
+- **Open questions to user:** allow force push on GitLab main once (Settings → Repository → Protected branches) so the
+  template commit can be replaced; then push main, commit .lfsconfig.
 
 ## Log
 

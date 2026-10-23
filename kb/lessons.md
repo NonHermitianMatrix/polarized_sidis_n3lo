@@ -153,3 +153,10 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
   gate the result free of the kinematic variables.
 - 2026-10-22 — Libra Rookie needs denominators linear in the chosen variable; a letter quadratic and irreducible in
   every variable defeats it → hand such sectors to CANONICA's diagonal step (ansatz in all variables).
+- 2026-10-22 — findFactorizedBasis reads 'preferred' as Mathematica expressions: Kira master-file lines with
+  '# sector' comments become garbage (#1 slots) and make Kira crash repeatedly. Seed with bare integrals only, or
+  start the search from an empty file (as for rr129).
+- 2026-10-23 — A running bash job keeps executing the OLD script after an atomic replace (os.replace → new inode):
+  rr154/rr49 (submitted before the runner seeding fix) still seeded 'preferred' with '# sector' lines; on fallback the
+  old start_ffb fed them to findFactorizedBasis ('# 268' → 268*#1) → 62 Kira core dumps. A fix reaches only jobs
+  submitted after it: resubmit (or plan for) jobs started with the old script.

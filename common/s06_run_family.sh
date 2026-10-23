@@ -4,7 +4,8 @@
 #   qsub -b y -cwd -N s06fam -j y -o <log> -l h_data=10G,h_rt=24:00:00 -pe shared 4 -v FAMILY=<family> /bin/bash common/s06_run_family.sh
 # Steps: basis -> derivatives (s06_de.wls prepare) -> Kira (s06_de_kira.sh) -> DE matrix (s06_de_points.wls matrix)
 #   -> eps^0 removal -> Lee (cyclic sectors only) -> assemble -> couplings (CANONICA) -> end-to-end check.
-# Basis: Kira's default masters first; findFactorizedBasis only if the DE has mixed eps-kinematic denominators, then the
+# Basis: Kira's default masters first (FORCE_FFB=1: search first); findFactorizedBasis only if the DE has mixed eps-kinematic
+#   denominators (started from an empty preferred file), then the
 #   DE steps are redone in the new basis. Each step is timed; a step with a marker .<step>.ok is skipped (resume, R40);
 #   the run stops at the first failed gate. Logs and results: common/s06_result/fam/<family>/.
 T=/u/home/r/rushil/polarized_sidis_n3lo; C=$T/common; W=/u/scratch/r/rushil/polarized_sidis_n3lo_work
@@ -28,17 +29,21 @@ run_de() {
 if [ ! -f $F/preferred ]; then          # default basis: Kira's masters of the s05 reduction; kinematics with Q2 -> qq
   cp $SRC/config/integralfamilies.yaml $F/config/
   sed 's/Q2/qq/g' $SRC/config/kinematics.yaml > $F/config/kinematics.yaml
-  grep "\[" $SRC/results/$FAMILY/masters > $F/preferred
+  grep -o "$FAMILY\[[-0-9,]*\]" $SRC/results/$FAMILY/masters > $F/preferred   # integrals only (no "# sector" comments)
   echo "BASIS default Kira masters: $(wc -l < $F/preferred)"
 fi
+start_ffb() {   # d-factorizing basis search from an empty preferred file (as validated for rr129), fresh resume files
+  mkdir -p $O/default_basis; cp $O/de_matrix.log $O/de_letters_matrix.txt $O/default_basis/ 2>/dev/null
+  rm -f $O/.de_prepare.ok $O/.de_kira.ok $O/.de_matrix.ok
+  (cd $F && rm -f problematicSectors resultsA.m resultsB.m trimBasis core.* && : > preferred)
+  step ffb NSLOTS=$NSLOTS $M -script $C/s06_factorized_basis.wls || { echo "FAILED ffb"; exit 1; }
+  touch $O/.basis_ffb; }
+if [ "$FORCE_FFB" = 1 ] && [ ! -f $O/.basis_ffb ]; then echo "BASIS FORCE_FFB=1 -> findFactorizedBasis first"; start_ffb; fi
 if ! run_de; then
   if [ ! -f $O/.basis_ffb ] && grep -q "GATE eps_factorized_denominators FAIL" $O/de_matrix.log 2>/dev/null \
      && [ $(grep -cE "GATE .* FAIL" $O/de_matrix.log) -eq 1 ]; then
     echo "BASIS default basis has mixed eps-kinematic denominators -> findFactorizedBasis"
-    mkdir -p $O/default_basis; cp $O/de_matrix.log $O/de_letters_matrix.txt $O/default_basis/ 2>/dev/null
-    rm -f $O/.de_prepare.ok $O/.de_kira.ok $O/.de_matrix.ok
-    step ffb NSLOTS=$NSLOTS $M -script $C/s06_factorized_basis.wls || { echo "FAILED ffb"; exit 1; }
-    touch $O/.basis_ffb
+    start_ffb
     run_de || { echo "FAILED DE in the d-factorizing basis"; exit 1; }
   else echo "FAILED DE"; exit 1; fi
 fi
