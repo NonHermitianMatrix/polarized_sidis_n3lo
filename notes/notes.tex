@@ -1204,6 +1204,44 @@ not depend on $\varepsilon$, and the integrability condition holds. The CANONICA
 step took 94 minutes on four cores (the three sectors with larger ansatz took 34,
 45 and 6 minutes); the check took 11 seconds.
 
+\paragraph{How large is the whole problem, and where does the time go?}
+After this first family I estimated the rest of the calculation. For the term
+$(3,2)$ there are 159 double-real and 84 real-virtual families, with 9467 masters
+counted family by family but only 2241 distinct masters. Sorting the distinct
+masters by sector (the set of lines with positive power) gives
+\begin{center}
+\begin{tabular}{lcc}
+ & double real & real--virtual\\\hline
+distinct sectors & 1177 & 470\\
+sectors with 1 / 2 / 3 masters & 877 / 181 / 102 & 369 / 63 / 33\\
+largest number of masters in a sector & 6 & 5\\
+(sector, sub-sector) pairs & 2370 & 906\\
+\end{tabular}
+\end{center}
+One double-real sector occurs in all 159 families; most occur in several. Every
+problem that has to be solved sector by sector is therefore small, and it can be
+solved once and reused in every family that contains the sector.
+
+The canonical integrals of rr129 show where the work really is. Writing
+$g=T^{-1}M$ in terms of the 29 original masters, the integral of each of the 14
+one-master sectors, and each of the five integrals of the five-master sector, is a
+single master times a product of letters times a constant in $\varepsilon$; for
+example $g_{15}\propto\varepsilon^4(1+t)\,w\,M_{15}$ and the corner integral is
+$\propto u\,M_{11}$. They contain no masters of lower sectors. Only the five
+two-master sectors need more: a rotation of their two masters and an admixture of
+lower masters, which is what CANONICA computed. I checked that the cheap
+normalization from the $\varepsilon^0$ part of the diagonal (Removing the
+$\varepsilon^0$ part, above) agrees with the canonical integrals up to a constant
+in $\varepsilon$ for all 19 masters it covers (exactly, at two rational points).
+
+So for most sectors the canonical integral costs seconds. In rr129 the time went
+into two things: the search for the better basis (40 minutes) and CANONICA's
+treatment of the couplings of three two-master sectors (34, 45 and 6 minutes);
+all other sectors took a few seconds each. This is what the faster procedure
+has to remove, by reusing these results across families and by choosing better
+integrals for the multi-master sectors from the start, as is done in the
+literature with integrals of uniform weight~\cite{dlapa2021,dlapa2020}.
+
 \subsection{Log}
 
 \paragraph{21 October 2026 --- scope and plan.}
@@ -1352,6 +1390,10 @@ U.~Schubert, L.~Tancredi, \emph{Magnus and Dyson series for master integrals},
 JHEP 03 (2014) 082, arXiv:1401.2979.
 \bibitem{canonica} C.~Meyer, \emph{Algorithmic transformation of multi-loop master integrals to a
 canonical basis with CANONICA}, Comput.\ Phys.\ Commun.\ 222 (2018) 295, arXiv:1705.06252.
+\bibitem{dlapa2021} C.~Dlapa, X.~Li, Y.~Zhang, \emph{Leading singularities in Baikov representation and Feynman
+integrals with uniform transcendental weight}, JHEP 07 (2021) 227, arXiv:2103.04638.
+\bibitem{dlapa2020} C.~Dlapa, J.~Henn, K.~Yan, \emph{Deriving canonical differential equations for Feynman integrals
+from a single uniform weight integral}, JHEP 05 (2020) 025, arXiv:2002.02340.
 \bibitem{gopen1990} G.~D.~Gopen, J.~A.~Swan, \emph{The science of scientific
 writing}, American Scientist 78 (1990) 550 (writing guide followed in these notes).
 \end{thebibliography}

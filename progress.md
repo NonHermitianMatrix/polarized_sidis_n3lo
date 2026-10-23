@@ -70,7 +70,14 @@ read an entry only when the current state points to it.
   Sector inventory DONE: RR 1177 distinct sectors (1626 masters, ≤ 6 per sector, 877 with 1), 2370 sector/sub-sector
   pairs, one sector in all 159 families; RV 470 sectors (≤ 5 masters), 906 pairs. common/s00_syntax_check.wls added
   (also flags protected-symbol assignments; its self-check reports a harmless {Pattern} from its own rule patterns).
-  NEXT: read inspect_ut_rr129.txt, design per-sector UT pipeline, measure on a few families, update notes.
+  UT structure of rr129 read (job 15248571, inspect_ut_rr129.txt): pure integrals of the 14 one-master sectors and of
+  sector {7..11} = ε-const × letter monomial × one master, NO lower-sector admixture; only the five 2×2 sectors need a
+  rotation + admixtures (what CANONICA built). → v2 pipeline: per distinct sector cheap ε⁰ normalization (Lee for
+  multi-master), one Kira reduction per family, CANONICA couplings only for multi-master sectors, once per sector pair.
+  Check (job 15248967): cheap normalization = canonical up to ε-constants for all 19 masters covered → PASS.
+  Cost drivers left: basis search (40 min/family) and CANONICA couplings of multi-master sectors. Notes updated.
+  NEXT: generalize the s06 scripts to a FAMILY parameter (currently rr129-specific), reuse per-sector results, and
+  measure on a ~60-master RR family and one RV family.
 - **Self-check:** session cron every 10 min (e46b9801).
 - **Open questions to user:** none.
 
