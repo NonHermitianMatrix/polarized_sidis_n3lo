@@ -1,0 +1,48 @@
+
+******************** Libra v1.2 ********************
+Libra (\:2696) is a package for the manipulation with differential systems.
+Written by Roman N. Lee, Budker Institute of Nuclear Physics.
+Read from: /u/home/r/rushil/polarized_sidis_n3lo/.tools/libra_dl/rnlee-libra-54df72bcba84/Source/Libra.m (CRC32: 3397418289)
+TOOL k_i: {0, 1, 3, 2, 3, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 3, 4, 4, 2, 3, 4, 4, 4, 4, 3, 4, 4} (total excess 75)
+GATE vanishes_at_ep0 PASS
+GATE diagonal_blocks_eps_form PASS
+CANONICA 1.0.3
+Author: Christoph Meyer
+TOOL masters in entries with a complex unit: {1, 2, 6, 7, 8, 9, 10, 11, 16, 17, 23, 24}
+TOOL master 11 rescaled by i
+GATE rational_in_y PASS
+GATE integrability_in_y PASS
+TOOL sector boundaries: {{1, 1}, {2, 2}, {3, 3}, {4, 4}, {5, 5}, {6, 6}, {7, 11}, {12, 12}, {13, 13}, {14, 14}, {15, 15}, {16, 17}, {18, 18}, {19, 20}, {21, 21}, {22, 22}, {23, 24}, {25, 26}, {27, 27}, {28, 29}}
+TOOL alphabet (10)
+TOOL diagonal blocks already in epsilon form (dlog in the alphabet): 19 of 20; not: {{7, 11}}
+TOOL k=2 aNew {List, 3, {3, 2, 2}} trafoB {List, 2, {2, 2}}
+Transforming off-diagonal block below sector 2 into dlog-form.
+Off-diagonal blocks below sector 2 are already in dlog-form.
+TOOL k=2 off-diagonal result: Length 2; parts {{List, 2, {2, 2}}, {List, 3, {3, 2, 2}}}
+Transforming sector 2 from dlog-form into epsilon-form.
+TOOL sector 2 {2, 2} done in 0 s
+TOOL k=3 aNew {List, 3, {3, 3, 3}} trafoB {List, 3, {3, 3}}
+Transforming off-diagonal block below sector 3 into dlog-form.
+Off-diagonal blocks below sector 3 are already in dlog-form.
+TOOL k=3 off-diagonal result: Length 2; parts {{List, 3, {3, 3}}, {List, 3, {3, 3, 3}}}
+Transforming sector 3 from dlog-form into epsilon-form.
+TOOL sector 3 {3, 3} done in 0 s
+TOOL k=4 aNew {List, 3, {3, 4, 4}} trafoB {List, 4, {4, 4}}
+Transforming off-diagonal block below sector 4 into dlog-form.
+Off-diagonal blocks below sector 4 are already in dlog-form.
+TOOL k=4 off-diagonal result: Length 2; parts {{List, 4, {4, 4}}, {List, 3, {3, 4, 4}}}
+Transforming sector 4 from dlog-form into epsilon-form.
+TOOL sector 4 {4, 4} done in 0 s
+TOOL k=5 aNew {List, 3, {3, 5, 5}} trafoB {List, 5, {5, 5}}
+Transforming off-diagonal block below sector 5 into dlog-form.
+Off-diagonal blocks below sector 5 are already in dlog-form.
+TOOL k=5 off-diagonal result: Length 2; parts {{List, 5, {5, 5}}, {List, 3, {3, 5, 5}}}
+Transforming sector 5 from dlog-form into epsilon-form.
+TOOL sector 5 {5, 5} done in 0 s
+TOOL k=6 aNew {List, 3, {3, 6, 6}} trafoB {List, 6, {6, 6}}
+Transforming off-diagonal block below sector 6 into dlog-form.
+Off-diagonal blocks below sector 6 are already in dlog-form.
+TOOL k=6 off-diagonal result: Length 2; parts {{List, 6, {6, 6}}, {List, 3, {3, 6, 6}}}
+Transforming sector 6 from dlog-form into epsilon-form.
+TOOL sector 6 {6, 6} done in 0 s
+Generating equations at order eps^0.

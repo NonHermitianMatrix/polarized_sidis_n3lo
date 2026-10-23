@@ -52,6 +52,11 @@ bottom. Rule numbers are stable; a replaced rule keeps its number with the new t
   input validators; syntax-check; smoke-test on the smallest sub-problem with timing before the full run; use the
   structure of the equations (blocks, sectors, sampling at exact points) instead of whole-matrix symbolic algebra;
   keep tool progress output on and save resumable progress per unit.
+- **R39. Whole-problem fixes, no unnecessary work.** (User, 2026-10-22.) Do not overcomplicate: do only what the
+  current step needs. Use the internet (papers, manuals, package sources and tests) wherever it can help. When
+  something fails, or before running anything new, read the entire relevant code and the entire expressions
+  involved, list every issue that may occur, and fix them all in one revision, instead of fixing one issue per run.
+  All mathematics is still done by determinate tools (R7, R36).
 - **R8. Ask when the physics is unclear.** If a convention, routing, weight, scheme, or
   step is ambiguous in a way that can change a result, stop and ask the user. Record the
   question and answer in progress.md.
@@ -206,3 +211,4 @@ may strike any of them.
 
 | 2026-10-22 | R37 (new) vs R23 | R23's per-channel convention ledger stays; R37 adds human-readable script/result guides to every folder. |
 | 2026-10-22 | R38 (new) vs R24, R36 | Extends R24 (review before submission) and R36 (read expressions) with a concrete pre-submission checklist. |
+| 2026-10-22 | R39 (new) vs R36, R38 | Consistent: R39 adds 'fix all foreseeable issues per revision' and 'no unnecessary work' to R36/R38. |

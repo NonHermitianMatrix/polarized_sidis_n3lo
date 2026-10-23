@@ -63,7 +63,19 @@ read an entry only when the current state points to it.
   sectors 1–6 done, then > 25 min re-deriving sector 7's (already canonical) diagonal block → stopped (qdel).
   Version 2 s06_offdiag2.wls: own sector recursion with CANONICA functions (CalculateNexta, TransformOffDiagonalBlock,
   TransformDlogToEpsForm), diagonal step only for blocks failing CheckEpsForm; per-sector timing + resumable
-  progress file. Job **15247641**, monitor armed. (SSH master hung once at 16:55; closed with -O exit, one new login.)
+  progress file. Job 15247641: 19/20 diagonal blocks pass CheckEpsForm (not {7..11}); failed at sector 2
+  (TransformDlogToEpsForm: malformed input). R38 smoke test 1 (15247652) found the cause: CalculateNexta is public, called as CANONICA`Private` (undefined →
+  unevaluated → wrong dimensions); and the False return was not caught. Fixed + shape guards (okDE) after every call;
+  smoke test 2 (15247674, 128 s): sectors 2, 3 reduced in < 1 s each, all shapes correct → PASS.
+  Full run 15247698: sectors 2–6 in < 1 s each, then sector 7. R36 diagnostic 15247701 (inspect_sector7_ffb.txt):
+  in RationalizeRoots' y the odd letters a±√P become complex (entries y3/((y1−1)²+y3²) = dlog of (y1−1±i y3)) →
+  CANONICA (letters over Q) cannot reach dlog form for sector 7. Fix: u-variable from Solve[P == u², s] (P linear
+  in s), √P = u, letters real. Smoke test through sector 7 (15247715, 82 s, 4 GB): P = u² PASS, no complex unit,
+  13 real letters, 20/20 diagonal blocks pass CheckEpsForm, sectors 2–7 reduced (sector 7 in 5 s) → PASS.
+  Full run job **15247730** (4 cores), monitor armed. Then s06_verify_canonical.wls job **15247734** (held on 15247730):
+  end-to-end check T_total^-1(A_u T_total − dT_total) = A_can at exact points, ε-form, integrability; writes
+  canonical_rr129_ffb.m. User (2026-10-22): rule R39 (whole-problem fixes, no unnecessary work, web help).
+  (SSH master hung once at 16:55; closed with -O exit, one new login.)
 - **Self-check:** session cron every 10 min (e46b9801).
 - **Open questions to user:** none.
 

@@ -34,10 +34,15 @@ A2 = Table[Map[Together, Tci . A1[[v]] . Tc, {2}], {v, 3}];
 gate["diagonal_blocks_eps_form", AllTrue[blocks, Function[ii, AllTrue[Range[3], Function[v, FreeQ[Together[A2[[v, ii, ii]]/ep], ep] && AllTrue[Flatten[A2[[v, ii, ii]] /. ep -> 0], # === 0 &]]]]]];
 (* (3) rational variables *)
 Get["/u/home/r/rushil/polarized_sidis_n3lo/.tools/CANONICA/src/CANONICA.m"];
-par = First[Get[FileNameJoin[{out, "roots.m"}]]["parametrizations"][[1, 2]]] /. t[i_Integer] :> Symbol["y" <> ToString[i]];
-yv = {y1, y2, y3};
+(* Variables in which sqrt(P) is rational. RationalizeRoots' y1..y3 give P = -q^2, so sqrt(P) = i q and the odd letters
+   a +- sqrt(P) become complex (inspect_sector7_ffb.txt: entries y3/((y1-1)^2 + y3^2)); CANONICA needs letters over Q.
+   P = (1-w)^2 - 4 s t is linear in s: Solve[P == u^2, s] gives (s, t, w) -> (u, t, w) with sqrt(P) = u. *)
+par = First[Solve[(1 - w)^2 - 4 s t == u^2, s]];
+yv = {u, t, w};
+gate["P_equals_u_squared", Together[((1 - w)^2 - 4 s t) /. par] === u^2];
+pr["TOOL change of variables: ", InputForm[par]];
 rat[e_] := Together[PowerExpand[Factor[e]]];
-Ay = Table[Map[rat, Sum[(A2[[i]] /. par) D[vars[[i]] /. par, yv[[j]]], {i, 3}], {2}] /. ep -> eps, {j, 3}];
+Ay = Table[Map[rat, Sum[(A2[[i]] /. par) D[vars[[i]] /. par, yv[[j]]], {i, 3}] /. Sqrt[u^2] -> u, {2}] /. ep -> eps, {j, 3}];
 (* sqrt(P) becomes i q in these variables if P = -q^2 there (attempt 1: CANONICA rejected the complex unit). The corner
    integral's normalization by sqrt(P) is changed by the constant i where needed (M_m -> i M_m): entry ij scales by i^(d_i - d_j). *)
 cplx = Union[Flatten[Position[Ay, _Complex][[All, {2, 3}]]]];
@@ -61,9 +66,13 @@ pr["TOOL diagonal blocks already in epsilon form (dlog in the alphabet): ", Coun
 If[diagOK[[1]],
   trafo = IdentityMatrix[sb[[1, 2]]]; aPrev = Ay[[All, 1 ;; sb[[1, 2]], 1 ;; sb[[1, 2]]]],
   With[{r = TransformDiagonalBlock[Ay[[All, 1 ;; sb[[1, 2]], 1 ;; sb[[1, 2]]]], yv, VerbosityLevel -> 10]}, trafo = r[[1]]; aPrev = r[[2]]]];
+maxSec = If[Environment["MAXSECTOR"] === $Failed, Length[sb], ToExpression[Environment["MAXSECTOR"]]];
+shape[x_] := {Head[x], Length[x], Dimensions[x]};
+(* guard after every CANONICA call: transformation = square matrix, system = 3 square matrices of the same size *)
+okDE[trf_, a_] := MatrixQ[trf] && SquareMatrixQ[trf] && ListQ[a] && Length[a] === 3 && AllTrue[a, MatrixQ] && Dimensions[a][[2]] === Length[trf];
 Do[Module[{tm, aNew, trafoB, aB, bnds, r, e},
     tm = AbsoluteTime[];
-    aNew = CANONICA`Private`CalculateNexta[Ay, yv, sb, trafo, aPrev];
+    aNew = CalculateNexta[Ay, yv, sb, trafo, aPrev];   (* public CANONICA function *)
     bnds = sb[[k]];
     trafoB = CANONICA`Private`InsertBlockIntoIdentity[trafo, Length[aNew[[1]]], 1]; aB = aNew;
     If[!diagOK[[k]],
@@ -71,13 +80,18 @@ Do[Module[{tm, aNew, trafoB, aB, bnds, r, e},
         If[d === False, pr["TOOL sector ", k, ": diagonal transformation failed"]; Break[]];
         tb = CANONICA`Private`InsertBlockIntoIdentity[d[[1]], Length[aNew[[1]]], bnds[[1]]];
         aB = TransformDE[aNew, yv, tb]; trafoB = trafoB . tb]];
+    pr["TOOL k=", k, " aNew ", shape[aNew], " trafoB ", shape[trafoB]];
+    If[!okDE[trafoB, aB], pr["TOOL sector ", k, ": next system malformed"]; Break[]];
     r = TransformOffDiagonalBlock[yv, sb, trafoB, aB, VerbosityLevel -> 10];
-    If[r[[1]] === False, pr["TOOL sector ", k, ": off-diagonal transformation failed"]; Break[]];
+    pr["TOOL k=", k, " off-diagonal result: Length ", Length[r], "; parts ", shape /@ r];
+    If[!ListQ[r] || Length[r] < 2 || !okDE[r[[1]], r[[2]]], pr["TOOL sector ", k, ": off-diagonal transformation failed"];
+      Put[<|"aNew" -> aNew, "trafoB" -> trafoB, "r" -> r|>, FileNameJoin[{out, "offdiag2_debug_ffb.m"}]]; Break[]];
     e = TransformDlogToEpsForm[yv, sb, r[[1]], r[[2]], VerbosityLevel -> 10];
-    If[e[[1]] === False, pr["TOOL sector ", k, ": dlog to epsilon form failed"]; Break[]];
+    If[!ListQ[e] || Length[e] < 2 || !okDE[e[[1]], e[[2]]], pr["TOOL sector ", k, ": dlog to epsilon form failed"];
+      Put[<|"aNew" -> aNew, "trafoB" -> trafoB, "r" -> r, "e" -> e|>, FileNameJoin[{out, "offdiag2_debug_ffb.m"}]]; Break[]];
     trafo = e[[1]]; aPrev = e[[2]];
     pr["TOOL sector ", k, " ", bnds, " done in ", Round[AbsoluteTime[] - tm], " s"];
-    Put[<|"sectorsDone" -> k, "trafo" -> trafo, "a" -> aPrev|>, FileNameJoin[{out, "offdiag2_progress_ffb.m"}]]], {k, 2, Length[sb]}];
+    Put[<|"sectorsDone" -> k, "trafo" -> trafo, "a" -> aPrev|>, FileNameJoin[{out, "offdiag2_progress_ffb.m"}]]], {k, 2, maxSec}];
 gate["all_sectors_done", Length[aPrev[[1]]] === n];
 gate["eps_form_all_variables", Length[aPrev[[1]]] === n && CheckEpsForm[aPrev, yv, alphabet]];
 Put[<|"k" -> kvec, "Tconst" -> Tc, "complexRescaled" -> cplx, "variables" -> yv, "change" -> par, "Ay" -> Ay, "trafo" -> trafo, "A" -> aPrev, "alphabet" -> alphabet, "gates" -> gates|>, FileNameJoin[{out, "offdiag2_ffb.m"}]];

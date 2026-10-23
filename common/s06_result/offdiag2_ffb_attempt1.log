@@ -1,0 +1,29 @@
+
+******************** Libra v1.2 ********************
+Libra (\:2696) is a package for the manipulation with differential systems.
+Written by Roman N. Lee, Budker Institute of Nuclear Physics.
+Read from: /u/home/r/rushil/polarized_sidis_n3lo/.tools/libra_dl/rnlee-libra-54df72bcba84/Source/Libra.m (CRC32: 3397418289)
+TOOL k_i: {0, 1, 3, 2, 3, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 3, 4, 4, 2, 3, 4, 4, 4, 4, 3, 4, 4} (total excess 75)
+GATE vanishes_at_ep0 PASS
+GATE diagonal_blocks_eps_form PASS
+CANONICA 1.0.3
+Author: Christoph Meyer
+TOOL masters in entries with a complex unit: {1, 2, 6, 7, 8, 9, 10, 11, 16, 17, 23, 24}
+TOOL master 11 rescaled by i
+GATE rational_in_y PASS
+GATE integrability_in_y PASS
+TOOL sector boundaries: {{1, 1}, {2, 2}, {3, 3}, {4, 4}, {5, 5}, {6, 6}, {7, 11}, {12, 12}, {13, 13}, {14, 14}, {15, 15}, {16, 17}, {18, 18}, {19, 20}, {21, 21}, {22, 22}, {23, 24}, {25, 26}, {27, 27}, {28, 29}}
+TOOL alphabet (10)
+TOOL diagonal blocks already in epsilon form (dlog in the alphabet): 19 of 20; not: {{7, 11}}
+Transforming sector 2 from dlog-form into epsilon-form.
+
+CANONICA`Private`CheckDE::diffdims: Differential equation is not in the right format.
+
+CANONICA`Private`CheckDE::varnumber: Length of differential equation list does not match the number of invariants.
+
+TransformDlogToEpsForm::notdlog: Differential equation is not in dlog-form.
+TOOL sector 2: dlog to epsilon form failed
+GATE all_sectors_done FAIL
+GATE eps_form_all_variables FAIL
+ALLCHECKS FAIL
+DONE offdiag2

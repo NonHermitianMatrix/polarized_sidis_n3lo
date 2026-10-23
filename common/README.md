@@ -84,7 +84,9 @@ Representative family: **rr129** (double real, 29 masters). Steps in order, with
 | 2m | `s06_eps_normalize.wls` | superseded | Integer ε powers (vanishes at ε = 0) + FactorDependence; showed that constant transformations cannot finish (couplings into the two-master sectors have mixed ε dependence). |
 | 2m | `s06_inspect_eps_orders.wls` | diagnostic | Exact order-1 ε normalization test and classification of the ε dependence of every entry. |
 | 2n | `s06_offdiag.wls` | superseded | CANONICA RecursivelyTransformSectors on the whole system; re-derives every diagonal block (stalled on sector 7). |
-| 2n | `s06_offdiag2.wls` | running | Sector recursion with CANONICA's functions (CalculateNexta, TransformOffDiagonalBlock, TransformDlogToEpsForm); diagonal step only where CheckEpsForm fails; per-sector timing and resumable progress. |
+| 2n | `s06_offdiag2.wls` | running | Rewrites the system in (u,t,w) with s = (1−u²−2w+w²)/(4t), so √P = u and all 13 letters are real; sector recursion with CANONICA's functions (CalculateNexta, TransformOffDiagonalBlock, TransformDlogToEpsForm), diagonal step only where CheckEpsForm fails (none in these variables); MAXSECTOR=k for a smoke test; per-sector timing and resumable progress. |
+| 2n | `s06_inspect_sector7.wls` | diagnostic | Printed sector 7 in RationalizeRoots' variables: complex letters (P = −q² there) → reason for the u-variable. |
+| 2o | `s06_verify_canonical.wls` | queued | End-to-end check of the whole chain at exact points: T_total⁻¹(A_u T_total − dT_total) = CANONICA result; ε-form; integrability. Writes `canonical_rr129_ffb.m`. |
 
 Still to do in s06: boundary values, solution in
 Goncharov polylogarithms; then the plan re-estimate (end of Block R).

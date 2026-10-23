@@ -137,3 +137,9 @@ Format: date — symptom → cause → fix → how to avoid. Promoted lessons sa
   (CANONICA Tests/, manual.nb; TransformNextSector source shows the off-diagonal call order); symbolic Together on big
   rational expressions is the known bottleneck (FiniteFieldSolve 2311.01671, FiniteFlow 1905.08019) → sample at exact
   points / finite fields, partition. Checklist now rule R38 / WORKFLOW §4a.
+- 2026-10-22 — Mathematica package contexts: a function with a ::usage before Begin["`Private`"] is public (Pkg`f);
+  calling Pkg`Private`f creates an undefined symbol and the call stays unevaluated silently. Check with grep for
+  "^f::usage" and guard every result's shape (head, dimensions) before passing it on.
+- 2026-10-22 — Choose the root-rationalizing variables so that √P = +u (real): for P linear in one variable, solve
+  P = u² for it. RationalizeRoots' generic 3-variable chart gave P = −q², which makes the odd letters a±√P complex
+  and blocks CANONICA (alphabet over Q).
