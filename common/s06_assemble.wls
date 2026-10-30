@@ -7,6 +7,7 @@ $HistoryLength = 0;
 pr[x__] := WriteString["stdout", StringJoin[ToString /@ {x}], "\n"];
 gates = <||>; gate[n_, t_] := (gates[n] = TrueQ[t]; pr["GATE ", n, If[TrueQ[t], " PASS", " FAIL"]]);
 Get["/u/home/r/rushil/polarized_sidis_n3lo/common/s06_family.wl"];   (* famName, out, ... *)
+tStart = AbsoluteTime[]; tm[label_] := pr["TIME ", label, " ", Round[AbsoluteTime[] - tStart, 0.1], " s"];   (* phase timings *)
 e0 = Get[FileNameJoin[{out, "eps0.m"}]]; T0 = e0["T"]; vars = e0["vars"]; A = e0["Ain"]; n = Length[A[[1]]];   (* DE in eps0's variables *)
 lee = Get[FileNameJoin[{out, "lee.m"}]]["blocks"];
 blocks = e0["blocks"];
@@ -20,9 +21,15 @@ An = Table[ConstantArray[0, {n, n}], {3}];
 Do[An[[v, bi, bj]] = Map[Together, Tib[bi] . A[[v, bi, bj]] . Tb[bj] - If[bi === bj, Tib[bi] . D[Tb[bi], vars[[v]]], 0], {2}],
   {v, 3}, {bi, blocks}, {bj, blocks}];
 gate["T_algebraic", FreeQ[T, Log | ArcTanh | ArcTan | ArcCoth | ArcCot | ArcSinh | ArcSin | PolyLog]];
-gate["diagonal_entries_vanish_at_ep0", AllTrue[Range[3], AllTrue[Together[Diagonal[An[[#]]] /. ep -> 0], Function[e, e === 0]] &]];
+(* sectors Lee could not reduce (lee.m "failed") keep their eps^0 block for CANONICA's diagonal step (s06_offdiag2.wls);
+   every other diagonal entry must vanish at ep = 0 *)
+canIdx = Flatten[Get[FileNameJoin[{out, "lee.m"}]]["failed"]];
+badDiag = Select[Complement[Range[n], canIdx], Function[i, AnyTrue[Range[3], Together[An[[#, i, i]] /. ep -> 0] =!= 0 &]]];
+pr["TOOL masters of sectors left to CANONICA: ", Length[canIdx], "; other diagonal entries nonzero at ep = 0: ", badDiag];
+gate["diagonal_entries_vanish_at_ep0", badDiag === {}];
 pt = Append[Thread[vars -> {3/7, -5/11, 2/13}], ep -> 3/101];
-gate["integrability", And @@ Flatten@Table[Together[(D[An[[a]], vars[[b]]] /. pt) - (D[An[[b]], vars[[a]]] /. pt) + (An[[a]] /. pt) . (An[[b]] /. pt) - (An[[b]] /. pt) . (An[[a]] /. pt)] === ConstantArray[0, {n, n}], {a, 3}, {b, a + 1, 3}]];
+dAt[m_, x_, pt_] := D[m /. DeleteCases[pt, x -> _], x] /. pt;   (* derivative at the point: other variables fixed first *)
+gate["integrability", And @@ Flatten@Table[Together[dAt[An[[a]], vars[[b]], pt] - dAt[An[[b]], vars[[a]], pt] + (An[[a]] /. pt) . (An[[b]] /. pt) - (An[[b]] /. pt) . (An[[a]] /. pt)] === ConstantArray[0, {n, n}], {a, 3}, {b, a + 1, 3}]];
 facs[m_] := DeleteDuplicates@Flatten[FactorList[Denominator[Together[#]]][[All, 1]] & /@ Flatten[m]];
 lettersA = Select[facs[A], !FreeQ[#, Alternatives @@ vars] && FreeQ[#, ep] &];
 newF = Select[facs[An], !FreeQ[#, Alternatives @@ vars] && FreeQ[#, ep] &];
@@ -39,4 +46,4 @@ nc = Count[Flatten@Table[If[Max[bi] > Max[bj], AllTrue[Flatten[Together[An[[All,
 pr["TOOL off-diagonal blocks with nonzero ep = 0 part: ", nc];
 Close[f];
 Put[<|"T" -> T, "A" -> An, "nonLetters" -> nonLetters, "gates" -> gates|>, FileNameJoin[{out, "assemble.m"}]];
-pr[If[And @@ Values[gates], "ALLCHECKS PASS", "ALLCHECKS FAIL"]]; pr["DONE assemble"];
+tm["total"]; pr[If[And @@ Values[gates], "ALLCHECKS PASS", "ALLCHECKS FAIL"]]; pr["DONE assemble"];

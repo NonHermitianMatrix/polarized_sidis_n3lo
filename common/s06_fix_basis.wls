@@ -98,11 +98,14 @@ gate["masters_distinct_same_sectors", DuplicateFreeQ[cur] && (sec /@ cur) === (s
 Akira = dm["A"];
 pts = Table[Thread[vars -> {RandomInteger[{2, 97}]/RandomInteger[{2, 89}], -RandomInteger[{2, 97}]/RandomInteger[{2, 89}], RandomInteger[{2, 97}]/RandomInteger[{2, 89}]}]
     ~Join~ {ep -> RandomInteger[{2, 97}]/RandomInteger[{101, 197}]}, {2}];
+(* derivative at an exact point: the other variables are fixed first, then one derivative of a much smaller
+   expression (same value as D[m, x] /. pt, without differentiating the full symbolic matrix) *)
+dAt[m_, x_, pt_] := D[m /. DeleteCases[pt, x -> _], x] /. pt;   (* defined before both gates that use it *)
 (* M_cur = Ucum M_kira  =>  A = (dUcum + Ucum Akira) Ucum^-1, checked at exact points *)
 gate["transformation_consistent", And @@ Flatten@Table[
-    With[{uPt = Ucum /. pt}, (A[[v]] /. pt) . uPt === (D[Ucum, vars[[v]]] /. pt) + uPt . (Akira[[v]] /. pt)], {v, Length[vars]}, {pt, pts}]];
+    With[{uPt = Ucum /. pt}, (A[[v]] /. pt) . uPt === dAt[Ucum, vars[[v]], pt] + uPt . (Akira[[v]] /. pt)], {v, Length[vars]}, {pt, pts}]];
 gate["integrability", And @@ Flatten@Table[
-    Together[(D[A[[a]], vars[[b]]] /. pt) - (D[A[[b]], vars[[a]]] /. pt) + (A[[a]] /. pt) . (A[[b]] /. pt) - (A[[b]] /. pt) . (A[[a]] /. pt)] === ConstantArray[0, {nm, nm}],
+    Together[dAt[A[[a]], vars[[b]], pt] - dAt[A[[b]], vars[[a]], pt] + (A[[a]] /. pt) . (A[[b]] /. pt) - (A[[b]] /. pt) . (A[[a]] /. pt)] === ConstantArray[0, {nm, nm}],
     {a, Length[vars]}, {b, a + 1, Length[vars]}, {pt, pts}]];
 lettersA = Select[DeleteDuplicates@Flatten[FactorList[Denominator[#]][[All, 1]] & /@ Flatten[A]], !FreeQ[#, kinv] && FreeQ[#, ep] &];
 pr["TOOL replacements ", Length[reps], "; letters of A = ", Length[lettersA], "; time ", Round[AbsoluteTime[] - t0], " s"];

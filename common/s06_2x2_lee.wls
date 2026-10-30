@@ -9,6 +9,7 @@ $HistoryLength = 0;
 pr[x__] := WriteString["stdout", StringJoin[ToString /@ {x}], "\n"];
 gates = <||>; gate[n_, t_] := (gates[n] = TrueQ[t]; pr["GATE ", n, If[TrueQ[t], " PASS", " FAIL"]]);
 Get["/u/home/r/rushil/polarized_sidis_n3lo/common/s06_family.wl"];   (* famName, out, ... *)
+tStart = AbsoluteTime[]; tm[label_] := pr["TIME ", label, " ", Round[AbsoluteTime[] - tStart, 0.1], " s"];   (* phase timings *)
 Get["/u/home/r/rushil/polarized_sidis_n3lo/.tools/libra_dl/rnlee-libra-54df72bcba84/Source/Libra.m"];
 e0 = Get[FileNameJoin[{out, "eps0.m"}]]; An = e0["A"]; vars = e0["vars"]; {x1, x2, x3} = vars;
 blocks = Union[Complement[e0["blocks"], e0["triangularBlocks"]], e0["needLee"]];
@@ -57,15 +58,28 @@ stepTW[b_] := Module[{a0t, a0w, sol, Phi, Cm, rhs, solw, T, nb, fs, gs},
    If[!FreeQ[Cm, Log | PolyLog], pr["TOOL   logarithmic solution in x3"]; Return[False]];
    T = Map[Together, Phi . Cm, {2}]; pr["TOOL   T(x2,x3): ", InputForm[Map[Factor, T, {2}]]];
    Transform[b, T]; zero0[b[x2]] && zero0[b[x3]] && zero0[b[x1]]];
+(* Rookie needs every denominator of the block linear in x1: checked exactly first (a letter quadratic in x1 sends the
+   sector straight to CANONICA instead of 30 balance attempts and FactorOut; rv126 sector {28,29} hung there 3 h);
+   every block also has a 600 s limit, after which it goes to CANONICA as well *)
+linearIn[m_, x_] := AllTrue[DeleteDuplicates@Flatten[FactorList[Denominator[Together[#]]][[All, 1]] & /@ Flatten[m]], Exponent[#, x] <= 1 &];
 res = Table[Module[{b, ok1, ok2, pt},
     pr["TOOL block ", ii];
-    NewDSystem[b, Thread[vars -> (An[[#, ii, ii]] & /@ Range[3])]];
-    ok1 = stepS[b]; pr["TOOL   step x1: A_s at ep=0 vanishes: ", ok1];
-    ok2 = ok1 && stepTW[b];
-    pt = {x1 -> 3/7, x2 -> -5/11, x3 -> 2/13, ep -> 3/101};
-    pr["TOOL   final: A at ep=0 vanishes in x1,x2,x3: ", ok2, "; integrability: ",
-      And @@ Flatten@Table[Together[(D[b[vars[[a]]], vars[[c]]] /. pt) - (D[b[vars[[c]]], vars[[a]]] /. pt) + (b[vars[[a]]] /. pt) . (b[vars[[c]]] /. pt) - (b[vars[[c]]] /. pt) . (b[vars[[a]]] /. pt)] === ConstantArray[0, {Length[ii], Length[ii]}], {a, 3}, {c, a + 1, 3}]];
-    {ii, ok2, If[ok2, HistoryConsolidate[b], IdentityMatrix[Length[ii]]]}], {ii, blocks}];
+    (* first variable: one in which every denominator of the block's matrix in that direction is linear (Rookie's
+       requirement); s first if possible, else t, else the third; none -> CANONICA *)
+    With[{first = SelectFirst[Range[3], linearIn[An[[#, ii, ii]], vars[[#]]] &, None]},
+    If[first === None, pr["TOOL   every variable has a nonlinear denominator: Rookie does not apply -> CANONICA"];
+      {ii, False, IdentityMatrix[Length[ii]]},
+      Block[{x1 = vars[[first]], x2 = Delete[vars, first][[1]], x3 = Delete[vars, first][[2]]},
+      If[first =!= 1, pr["TOOL   first variable ", x1, " (denominators nonlinear in ", vars[[1]], ")"]];
+      TimeConstrained[
+        NewDSystem[b, Thread[vars -> (An[[#, ii, ii]] & /@ Range[3])]];
+        ok1 = stepS[b]; pr["TOOL   step x1: A_s at ep=0 vanishes: ", ok1];
+        ok2 = ok1 && stepTW[b];
+        pt = {x1 -> 3/7, x2 -> -5/11, x3 -> 2/13, ep -> 3/101};
+        pr["TOOL   final: A at ep=0 vanishes in x1,x2,x3: ", ok2, "; integrability: ",
+          And @@ Flatten@Table[Together[(D[b[vars[[a]]], vars[[c]]] /. pt) - (D[b[vars[[c]]], vars[[a]]] /. pt) + (b[vars[[a]]] /. pt) . (b[vars[[c]]] /. pt) - (b[vars[[c]]] /. pt) . (b[vars[[a]]] /. pt)] === ConstantArray[0, {Length[ii], Length[ii]}], {a, 3}, {c, a + 1, 3}]];
+        {ii, ok2, If[ok2, HistoryConsolidate[b], IdentityMatrix[Length[ii]]]},
+        600, (pr["TOOL   time limit 600 s -> CANONICA"]; {ii, False, IdentityMatrix[Length[ii]]})]]]]], {ii, blocks}];
 (* a sector Libra cannot reduce (Rookie needs denominators linear in the variable; e.g. a quadratic letter irreducible in
    every variable) is left unchanged here and handed to CANONICA's diagonal step (s06_offdiag2.wls), whose ansatz is built
    from the irreducible factors in all variables at once *)

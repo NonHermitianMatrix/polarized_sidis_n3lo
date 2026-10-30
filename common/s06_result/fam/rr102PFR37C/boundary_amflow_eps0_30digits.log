@@ -1,0 +1,330 @@
+GATE point_unique PASS
+GATE point_physical PASS
+TOOL point {s -> 2, t -> -5/8, w -> 7/8}
+TOOL family rr102PFR37C: loops {r1, r2}, 9 propagators {k1^2 + 2*k1*r1 + r1^2, r2^2, r1^2, p^2 - 2*p*r1 + r1^2, p^2 + 2*p*q + q^2 - 2*p*r2 - 2*q*r2 + r2^2, k1^2 - 2*k1*p + p^2 - 2*k1*q + 2*p*q + q^2 + 2*k1*r1 - 2*p*r1 - 2*q*r1 + r1^2, k1^2 - 2*k1*p + p^2 - 2*k1*q + 2*p*q + q^2 + 2*k1*r1 - 2*p*r1 - 2*q*r1 + r1^2 + 2*k1*r2 - 2*p*r2 - 2*q*r2 + 2*r1*r2 + r2^2, k1*r2, p*r2}, cut {2, 3, 7}
+GATE propagators_read PASS
+--------------------------------------------------
+AMFlow: package loaded
+Author: Rui-Jun Huang[huangrj2215@pku.edu.cn], Xiao Liu[xiao.liu@ucas.ac.cn] and Yan-Qing Ma[yqma@pku.edu.cn]
+Current version: 2.0
+Release date: 10-July-2026
+--------------------------------------------------
+SetAMFOptions -> {AMFMode -> {Prescription, Mass, Propagator}, EndingScheme -> {Tradition, Cutkosky, SingleMass, Trivial}, D0 -> 4, WorkingPre -> 100, ExtraWorkingPre -> 0, ChopPre -> 20, XOrder -> 100, ExtraXOrder -> 30, LearnXOrder -> -1, TestXOrder -> 5, RationalizePre -> 100, RunLength -> 1000, UseCache -> False, SkipReduction -> False, RefineBasis -> False, DESolver -> CPP, CacheName -> cache, SplitTarget -> True, RecursionMode -> AMF, DebugMode -> False, FTMode -> {Linear, Branch, All}}
+SetReductionOptions -> {IBPReducer -> FiniteFlow+LiteRed, BlackBoxRank -> 3, BlackBoxDot -> 0, ComplexMode -> True, DeleteBlackBoxDirectory -> False}
+CheckDep: dependencies of current reducer:
+FiniteFlow.m -> False
+fflowmlink.so or fflowmlink.dylib -> False
+LiteIBP.m -> False
+LiteRed.m -> False
+SetReducerOptions -> {MaxPrime -> 200, MaxDegree -> 1000, EMSymmetry -> False}
+--------------------------------------------------
+To start evaluating a family of loop integrals, you need to define:
+ - AMFlowInfo["Family"] as the name of the family (should be a symbol)
+ - AMFlowInfo["Loop"] as a list of loop momenta like {l1, l2}
+ - AMFlowInfo["Leg"] as a list of external legs like {p1, p2, p3}
+ - AMFlowInfo["Conservation"] as a replacement rule of momentum conservation like {p3 -> -p1-p2}
+ - AMFlowInfo["Replacement"] as a list of complete replacement rules for scalar products among external legs like {p1^2 -> 0, p2^2 -> 0, p3^2 -> s} 
+ - AMFlowInfo["Propagator"] as a list of complete inverse propagators like {l1^2-msq, l2^2, (l1+l2+p1)^2, ...}
+ - AMFlowInfo["Numeric"] as a list of replacement rules for involved mass scales like {s -> 100, msq -> 1}
+ - AMFlowInfo["NThread"] as the number of threads in use
+For phase-space integrations, you also need to define:
+ - AMFlowInfo["Prescription"] as a list with the same length as AMFlowInfo["Loop"], each element being 1, -1 or 0 specifying the Feynman prescription of the corresponding loop, where 1 means +i0, -1 means -i0 and 0 means no prescription at all
+ - AMFlowInfo["Cut"] as a list with the same length as AMFlowInfo["Propagator"], each element being 1 or 0 specifying whether the corresponding propagator is on cut or not
+--------------------------------------------------
+Please keep clear of these global variables during computations:
+ - eps, which serves as the dimensional regulator
+ - eta, which serves as the auxiliary mass parameter
+ - j, which serves as the Head of integrals
+--------------------------------------------------
+SetReductionOptions -> {IBPReducer -> Kira, BlackBoxRank -> 3, BlackBoxDot -> 0, ComplexMode -> True, DeleteBlackBoxDirectory -> False}
+CheckDep: dependencies of current reducer:
+Kira executable -> True
+Fermat executable -> True
+Ratracer executable (optional) -> False
+FastRec (optional; private at the moment) -> False
+SetReducerOptions -> {IntegralOrder -> 5, ReductionMode -> Kira, UseMaximalCut -> True, ProbeLevel -> 1}
+SetAMFOptions -> {AMFMode -> {Prescription, Mass, Propagator}, EndingScheme -> {Tradition, Cutkosky, SingleMass, Trivial}, D0 -> 4, WorkingPre -> 100, ExtraWorkingPre -> 0, ChopPre -> 20, XOrder -> 100, ExtraXOrder -> 30, LearnXOrder -> -1, TestXOrder -> 5, RationalizePre -> 100, RunLength -> 1000, UseCache -> False, SkipReduction -> False, RefineBasis -> False, DESolver -> MMA, CacheName -> s06_result/fam/rr102PFR37C/amflow_cache, SplitTarget -> True, RecursionMode -> AMF, DebugMode -> False, FTMode -> {Linear, Branch, All}}
+TOOL 8 masters, precision 30, eps order 4
+SolveIntegrals: please note that the option value of "WorkingPre", "XOrder" and "ExtraXOrder" will not affect this function at all.
+SolveIntegrals: started.
+SolveIntegrals: integrals will be evaluated at 14 eps value(s) {101/1000000000, 51/500000000, 103/1000000000, 13/125000000, 21/200000000, 53/500000000, 107/1000000000, 27/250000000, 109/1000000000, 11/100000000, 111/1000000000, 7/62500000, 113/1000000000, 57/500000000}.
+SolveIntegrals: working precision: 252, truncated order: 504, extra order: 50.
+BlackBoxAMFlow: started.
+BlackBoxAMFlow: target integrals split into 2 parts.
+BlackBoxAMFlow: computing part 1 out of 2.
+BlackBoxAMFlowQuadratic: started.
+BlackBoxAMFlowQuadratic: working directory is "/u/home/r/rushil/polarized_sidis_n3lo/common/s06_result/fam/rr102PFR37C/amflow_cache/rr102PFR37C_amflow".
+BlackBoxAMFlowQuadratic: reducing 6 target integrals.
+BlackBoxAMFlowQuadratic: target integrals reduced to 6 master integrals in 23s.
+BlackBoxAMFlowQuadratic: constructing amflow systems.
+------------------------------
+AMFSystemSetup: setting up system 1.
+Family -> rr102PFR37C
+Loop -> {r1, r2}
+Leg -> {p, q, k1}
+Conservation -> {}
+Replacement -> {p^2 -> 0, k1^2 -> 0, q^2 -> -1, p*q -> (1 + s)/2, k1*q -> (-1 - t)/2, k1*p -> (1 + s + t - w)/2}
+Propagator -> {-eta + k1^2 + 2*k1*r1 + r1^2, r2^2, r1^2, p^2 - 2*p*r1 + r1^2, p^2 + 2*p*q + q^2 - 2*p*r2 - 2*q*r2 + r2^2, k1^2 - 2*k1*p + p^2 - 2*k1*q + 2*p*q + q^2 + 2*k1*r1 - 2*p*r1 - 2*q*r1 + r1^2, k1^2 - 2*k1*p + p^2 - 2*k1*q + 2*p*q + q^2 + 2*k1*r1 - 2*p*r1 - 2*q*r1 + r1^2 + 2*k1*r2 - 2*p*r2 - 2*q*r2 + 2*r1*r2 + r2^2, k1*r2, p*r2}
+Numeric -> {s -> 2, t -> -5/8, w -> 7/8}
+Prescription -> {0, 0}
+Cut -> {0, 1, 1, 0, 0, 0, 1, 0, 0}
+AMFSystemDifferentialEquation: preparing differential equations for system 1.
+AMFSystemDifferentialEquation: differential equations for system 1 prepared with 12 master integrals in 19s.
+AMFSystemBoundaryOrder: determining boundary orders for system 1.
+AMFSystemBoundaryOrder: boundary orders for system 1 determined in 5s.
+AMFSystemBoundaryCondition: preparing boundary integrals for system 1.
+AMFSystemBoundaryCondition: 1 possible integration regions around eta = Infinity.
+AMFSystemBoundaryCondition: region 1 with transformation {r1 -> r1, r2 -> r2}.
+AMFSystemBoundaryCondition: region 1 finished.
+AMFSystemBoundaryCondition: boundary integrals for system 1 prepared in 13s.
+AMFSystemSetup: system 1 set up in 37s.
+------------------------------
+AMFSystemSetup: setting up system 2.
+Family -> rr102PFR37C
+Loop -> {r1, r2}
+Leg -> {p, q, k1}
+Conservation -> {}
+Replacement -> {p^2 -> 0, k1^2 -> 0, q^2 -> -1, p*q -> (1 + s)/2, k1*q -> (-1 - t)/2, k1*p -> (1 + s + t - w)/2}
+Propagator -> {r1^2, -eta + (-p + r1)^2, r2^2, (-p - q + r2)^2, (k1 - p - q + r1 + r2)^2, (r1 + r2)^2, (q + r1)^2, (k1 + r1)^2, (p + r2)^2}
+Numeric -> {s -> 2, t -> -5/8, w -> 7/8}
+Prescription -> {0, 0}
+Cut -> {1, 0, 1, 0, 1, 0, 0, 0, 0}
+AMFSystemDifferentialEquation: preparing differential equations for system 2.
+AMFSystemDifferentialEquation: differential equations for system 2 prepared with 8 master integrals in 17s.
+AMFSystemBoundaryOrder: determining boundary orders for system 2.
+AMFSystemBoundaryOrder: boundary orders for system 2 determined in 4s.
+AMFSystemBoundaryCondition: preparing boundary integrals for system 2.
+AMFSystemBoundaryCondition: 1 possible integration regions around eta = Infinity.
+AMFSystemBoundaryCondition: region 1 with transformation {r1 -> r1, r2 -> r2}.
+AMFSystemBoundaryCondition: region 1 finished.
+AMFSystemBoundaryCondition: boundary integrals for system 2 prepared in 10s.
+AMFSystemSetup: system 2 set up in 29s.
+------------------------------
+AMFSystemSetup: setting up system 3.
+Family -> rr102PFR37C
+Loop -> {r1, r2}
+Leg -> {p, q, k1}
+Conservation -> {}
+Replacement -> {p^2 -> 0, k1^2 -> 0, q^2 -> -1, p*q -> (1 + s)/2, k1*q -> (-1 - t)/2, k1*p -> (1 + s + t - w)/2}
+Propagator -> {r1^2, r2^2, -eta + (-p - q + r2)^2, (k1 - p - q + r1 + r2)^2, (r1 + r2)^2, (p + r1)^2, (q + r1)^2, (k1 + r1)^2, (p + r2)^2}
+Numeric -> {s -> 2, t -> -5/8, w -> 7/8}
+Prescription -> {0, 0}
+Cut -> {1, 1, 0, 1, 0, 0, 0, 0, 0}
+AMFSystemDifferentialEquation: preparing differential equations for system 3.
+AMFSystemDifferentialEquation: differential equations for system 3 prepared with 3 master integrals in 14s.
+AMFSystemBoundaryOrder: determining boundary orders for system 3.
+AMFSystemBoundaryOrder: boundary orders for system 3 determined in 3s.
+AMFSystemBoundaryCondition: preparing boundary integrals for system 3.
+AMFSystemBoundaryCondition: 1 possible integration regions around eta = Infinity.
+AMFSystemBoundaryCondition: region 1 with transformation {r1 -> r1, r2 -> r2}.
+AMFSystemBoundaryCondition: region 1 finished.
+AMFSystemBoundaryCondition: boundary integrals for system 3 prepared in 9s.
+AMFSystemSetup: system 3 set up in 25s.
+------------------------------
+AMFSystemSetup: setting up system 4.
+Family -> rr102PFR37C
+Loop -> {r1, r2}
+Leg -> {p, q, k1}
+Conservation -> {}
+Replacement -> {p^2 -> 0, k1^2 -> 0, q^2 -> -1, p*q -> (1 + s)/2, k1*q -> (-1 - t)/2, k1*p -> (1 + s + t - w)/2}
+Propagator -> {-eta + r1^2, r2^2, (k1 - p - q + r1 + r2)^2, (r1 + r2)^2, (p + r1)^2, (q + r1)^2, (k1 + r1)^2, (p + r2)^2, (q + r2)^2}
+Numeric -> {s -> 2, t -> -5/8, w -> 7/8}
+AMFSystemDifferentialEquation: preparing differential equations for system 4.
+AMFSystemDifferentialEquation: differential equations for system 4 prepared with 2 master integrals in 13s.
+AMFSystemBoundaryOrder: determining boundary orders for system 4.
+AMFSystemBoundaryOrder: boundary orders for system 4 determined in 3s.
+AMFSystemBoundaryCondition: preparing boundary integrals for system 4.
+AMFSystemBoundaryCondition: 1 possible integration regions around eta = Infinity.
+AMFSystemBoundaryCondition: region 1 with transformation {r1 -> Sqrt[eta]*r1, r2 -> Sqrt[eta]*r2}.
+AMFSystemBoundaryCondition: region 1 finished.
+AMFSystemBoundaryCondition: boundary integrals for system 4 prepared in 9s.
+AMFSystemSetup: system 4 set up in 23s.
+------------------------------
+AMFSystemSetup: setting up system 5.
+Family -> rr102PFR37C
+Loop -> {r2}
+Leg -> {r1}
+Conservation -> {}
+Replacement -> {r1^2 -> -1}
+Propagator -> {-eta + r2^2, r1^2 + 2*r1*r2 + r2^2}
+Numeric -> {}
+AMFSystemDifferentialEquation: preparing differential equations for system 5.
+AMFSystemDifferentialEquation: differential equations for system 5 prepared with 2 master integrals in 11s.
+AMFSystemBoundaryOrder: determining boundary orders for system 5.
+AMFSystemBoundaryOrder: boundary orders for system 5 determined in 4s.
+AMFSystemBoundaryCondition: preparing boundary integrals for system 5.
+AMFSystemBoundaryCondition: 1 possible integration regions around eta = Infinity.
+AMFSystemBoundaryCondition: region 1 with transformation {r2 -> Sqrt[eta]*r2}.
+AMFSystemBoundaryCondition: region 1 finished.
+AMFSystemBoundaryCondition: boundary integrals for system 5 prepared in 9s.
+AMFSystemSetup: system 5 set up in 22s.
+------------------------------
+AMFSystemSetup: setting up system 6.
+Family -> rr102PFR37C
+Loop -> {}
+Leg -> {r2}
+Conservation -> {}
+Replacement -> {r2^2 -> -1}
+Propagator -> {}
+Numeric -> {}
+AMFSystemSetup: this is an ending system.
+AMFSystemSetup: system 6 set up in 1s.
+BlackBoxAMFlowQuadratic: amflow systems constructed in 135s.
+BlackBoxAMFlowQuadratic: solving amflow systems.
+AMFSystemSolution: solving system 6.
+AMFSystemSolution: integrals of system 6 are trivial.
+AMFSystemSolution: system 6 solved in 1s.
+AMFSystemSolution: solving system 5.
+AMFSystemSolution: boundary integrals of system 5 read from subsystems {{6}}.
+AMFSystemSolution: system 5 solved in 7s.
+AMFSystemSolution: solving system 4.
+AMFSystemSolution: boundary integrals of system 4 read from subsystems {{5}}.
+AMFSystemSolution: system 4 solved in 7s.
+AMFSystemSolution: solving system 3.
+AMFSystemSolution: boundary integrals of system 3 read from subsystems {{4}}.
+AMFSystemSolution: system 3 solved in 8s.
+AMFSystemSolution: solving system 2.
+AMFSystemSolution: boundary integrals of system 2 read from subsystems {{3}}.
+AMFSystemSolution: system 2 solved in 24s.
+AMFSystemSolution: solving system 1.
+AMFSystemSolution: boundary integrals of system 1 read from subsystems {{2}}.
+AMFSystemSolution: system 1 solved in 37s.
+BlackBoxAMFlowQuadratic: amflow systems solved in 81s.
+BlackBoxAMFlowQuadratic: finished in 238s.
+BlackBoxAMFlow: part 1 out of 2 done.
+BlackBoxAMFlow: computing part 2 out of 2.
+BlackBoxAMFlowQuadratic: started.
+BlackBoxAMFlowQuadratic: working directory is "/u/home/r/rushil/polarized_sidis_n3lo/common/s06_result/fam/rr102PFR37C/amflow_cache/rr102PFR37C_amflow".
+BlackBoxAMFlowQuadratic: reducing 2 target integrals.
+BlackBoxAMFlowQuadratic: target integrals reduced to 6 master integrals in 14s.
+BlackBoxAMFlowQuadratic: constructing amflow systems.
+------------------------------
+AMFSystemSetup: setting up system 7.
+Family -> rr102PFR37C
+Loop -> {r1, r2}
+Leg -> {p, q, k1}
+Conservation -> {}
+Replacement -> {p^2 -> 0, k1^2 -> 0, q^2 -> -1, p*q -> (1 + s)/2, k1*q -> (-1 - t)/2, k1*p -> (1 + s + t - w)/2}
+Propagator -> {k1^2 + 2*k1*r1 + r1^2, r2^2, r1^2, -eta + p^2 - 2*p*r1 + r1^2, p^2 + 2*p*q + q^2 - 2*p*r2 - 2*q*r2 + r2^2, k1^2 - 2*k1*p + p^2 - 2*k1*q + 2*p*q + q^2 + 2*k1*r1 - 2*p*r1 - 2*q*r1 + r1^2, k1^2 - 2*k1*p + p^2 - 2*k1*q + 2*p*q + q^2 + 2*k1*r1 - 2*p*r1 - 2*q*r1 + r1^2 + 2*k1*r2 - 2*p*r2 - 2*q*r2 + 2*r1*r2 + r2^2, k1*r2, p*r2}
+Numeric -> {s -> 2, t -> -5/8, w -> 7/8}
+Prescription -> {0, 0}
+Cut -> {0, 1, 1, 0, 0, 0, 1, 0, 0}
+AMFSystemDifferentialEquation: preparing differential equations for system 7.
+AMFSystemDifferentialEquation: differential equations for system 7 prepared with 10 master integrals in 19s.
+AMFSystemBoundaryOrder: determining boundary orders for system 7.
+AMFSystemBoundaryOrder: boundary orders for system 7 determined in 4s.
+AMFSystemBoundaryCondition: preparing boundary integrals for system 7.
+AMFSystemBoundaryCondition: 1 possible integration regions around eta = Infinity.
+AMFSystemBoundaryCondition: region 1 with transformation {r1 -> r2, r2 -> r1}.
+AMFSystemBoundaryCondition: region 1 finished.
+AMFSystemBoundaryCondition: boundary integrals for system 7 prepared in 10s.
+AMFSystemSetup: system 7 set up in 32s.
+------------------------------
+AMFSystemSetup: setting up system 8.
+Family -> rr102PFR37C
+Loop -> {r1, r2}
+Leg -> {p, q, k1}
+Conservation -> {}
+Replacement -> {p^2 -> 0, k1^2 -> 0, q^2 -> -1, p*q -> (1 + s)/2, k1*q -> (-1 - t)/2, k1*p -> (1 + s + t - w)/2}
+Propagator -> {r1^2, -eta + (-p - q + r1)^2, r2^2, (k1 - p - q + r2)^2, (k1 - p - q + r1 + r2)^2, (r1 + r2)^2, (p + r1)^2, (p + r2)^2, (q + r2)^2}
+Numeric -> {s -> 2, t -> -5/8, w -> 7/8}
+Prescription -> {0, 0}
+Cut -> {1, 0, 1, 0, 1, 0, 0, 0, 0}
+AMFSystemDifferentialEquation: preparing differential equations for system 8.
+AMFSystemDifferentialEquation: differential equations for system 8 prepared with 4 master integrals in 14s.
+AMFSystemBoundaryOrder: determining boundary orders for system 8.
+AMFSystemBoundaryOrder: boundary orders for system 8 determined in 3s.
+AMFSystemBoundaryCondition: preparing boundary integrals for system 8.
+AMFSystemBoundaryCondition: 1 possible integration regions around eta = Infinity.
+AMFSystemBoundaryCondition: region 1 with transformation {r1 -> r1, r2 -> r2}.
+AMFSystemBoundaryCondition: region 1 finished.
+AMFSystemBoundaryCondition: boundary integrals for system 8 prepared in 9s.
+AMFSystemSetup: system 8 set up in 25s.
+------------------------------
+AMFSystemSetup: setting up system 9.
+Family -> rr102PFR37C
+Loop -> {r1, r2}
+Leg -> {p, q, k1}
+Conservation -> {}
+Replacement -> {p^2 -> 0, k1^2 -> 0, q^2 -> -1, p*q -> (1 + s)/2, k1*q -> (-1 - t)/2, k1*p -> (1 + s + t - w)/2}
+Propagator -> {-eta + r1^2, r2^2, (k1 - p - q + r1 + r2)^2, (r1 + r2)^2, (p + r1)^2, (q + r1)^2, (k1 + r1)^2, (p + r2)^2, (q + r2)^2}
+Numeric -> {s -> 2, t -> -5/8, w -> 7/8}
+AMFSystemDifferentialEquation: preparing differential equations for system 9.
+AMFSystemDifferentialEquation: differential equations for system 9 prepared with 2 master integrals in 14s.
+AMFSystemBoundaryOrder: determining boundary orders for system 9.
+AMFSystemBoundaryOrder: boundary orders for system 9 determined in 3s.
+AMFSystemBoundaryCondition: preparing boundary integrals for system 9.
+AMFSystemBoundaryCondition: 1 possible integration regions around eta = Infinity.
+AMFSystemBoundaryCondition: region 1 with transformation {r1 -> Sqrt[eta]*r1, r2 -> Sqrt[eta]*r2}.
+AMFSystemBoundaryCondition: region 1 finished.
+AMFSystemBoundaryCondition: boundary integrals for system 9 prepared in 10s.
+AMFSystemSetup: system 9 set up in 26s.
+------------------------------
+AMFSystemSetup: setting up system 10.
+Family -> rr102PFR37C
+Loop -> {r2}
+Leg -> {r1}
+Conservation -> {}
+Replacement -> {r1^2 -> -1}
+Propagator -> {-eta + r2^2, r1^2 + 2*r1*r2 + r2^2}
+Numeric -> {}
+AMFSystemDifferentialEquation: preparing differential equations for system 10.
+AMFSystemDifferentialEquation: differential equations for system 10 prepared with 2 master integrals in 12s.
+AMFSystemBoundaryOrder: determining boundary orders for system 10.
+AMFSystemBoundaryOrder: boundary orders for system 10 determined in 4s.
+AMFSystemBoundaryCondition: preparing boundary integrals for system 10.
+AMFSystemBoundaryCondition: 1 possible integration regions around eta = Infinity.
+AMFSystemBoundaryCondition: region 1 with transformation {r2 -> Sqrt[eta]*r2}.
+AMFSystemBoundaryCondition: region 1 finished.
+AMFSystemBoundaryCondition: boundary integrals for system 10 prepared in 9s.
+AMFSystemSetup: system 10 set up in 24s.
+------------------------------
+AMFSystemSetup: setting up system 11.
+Family -> rr102PFR37C
+Loop -> {}
+Leg -> {r2}
+Conservation -> {}
+Replacement -> {r2^2 -> -1}
+Propagator -> {}
+Numeric -> {}
+AMFSystemSetup: this is an ending system.
+AMFSystemSetup: system 11 set up in 1s.
+BlackBoxAMFlowQuadratic: amflow systems constructed in 106s.
+BlackBoxAMFlowQuadratic: solving amflow systems.
+AMFSystemSolution: solving system 11.
+AMFSystemSolution: integrals of system 11 are trivial.
+AMFSystemSolution: system 11 solved in 1s.
+AMFSystemSolution: solving system 10.
+AMFSystemSolution: boundary integrals of system 10 read from subsystems {{11}}.
+AMFSystemSolution: system 10 solved in 7s.
+AMFSystemSolution: solving system 9.
+AMFSystemSolution: boundary integrals of system 9 read from subsystems {{10}}.
+AMFSystemSolution: system 9 solved in 7s.
+AMFSystemSolution: solving system 8.
+AMFSystemSolution: boundary integrals of system 8 read from subsystems {{9}}.
+AMFSystemSolution: system 8 solved in 11s.
+AMFSystemSolution: solving system 7.
+AMFSystemSolution: boundary integrals of system 7 read from subsystems {{8}}.
+AMFSystemSolution: system 7 solved in 34s.
+BlackBoxAMFlowQuadratic: amflow systems solved in 59s.
+BlackBoxAMFlowQuadratic: finished in 178s.
+BlackBoxAMFlow: part 2 out of 2 done.
+BlackBoxAMFlow: finished in 416s.
+SolveIntegrals: finished in 416s.
+TOOL AMFlow done in 415.2 s
+GATE all_masters_evaluated FAIL
+  j[rr102PFR37C, 0, 1, 1, 1, 1, 0, 2, 0, 0] = 0.00116708985543757379536356772429308997`12. + 0.00038394683849047010933835777010194868`12./eps^2 + 0.00190629255089499342675509572564801828`12./eps
+  j[rr102PFR37C, 0, 1, 1, 0, 0, 0, 1, 0, 0] = 0.00011023473683222481654831756290036417`12.
+  j[rr102PFR37C, 1, 1, 1, 1, 0, 0, 1, 0, 0] = -0.00246220255462385681928089204799697111`12. - 0.00016797674183958067283553152441960254`12./eps^2 - 0.0010794175986397090498414312684670792`12./eps
+  j[rr102PFR37C, 0, 1, 1, 0, 1, 0, 1, 0, 0] = 0.00014497169164832504336695153023639719`12.
+  j[rr102PFR37C, 0, 1, 1, 1, 1, 0, 1, 0, 0] = 0.00177084301080272452508967910632694448`12. + 0.00018619924610164300324657724378992115`12./eps
+  j[rr102PFR37C, -1, 1, 1, 1, 1, 0, 1, 0, 0] = 0.00058338373963663066674659440090143166`12. + 0.00006233672998277416081743932606316333`12./eps
+  j[rr102PFR37C, 1, 1, 1, 1, 1, 0, 1, 0, 0] = 0.00147034625053925008388691762770746111`12. + 0.00007465632970648029903801401085315669`12./eps^3 + 0.00039757543332670112136902278948684542`12./eps^2 + 0.00087328154047074132754782924831268788`12./eps
+  j[rr102PFR37C, 0, 1, 1, 0, 1, 1, 1, 0, 0] = -0.00237684162706162292113489152907216907`12. - 0.00025690529945358970798611923266630046`12./eps
+  j[rr102PFR37C, 0, 1, 1, 1, 1, 1, 1, 0, 0] = 0.00056875863681448016450907248269838269`12. - 0.00012343357624188468251019555889357003`12./eps^2 - 0.00054336799535132579270938487677194796`12./eps
+  j[rr102PFR37C, 0, 1, 1, 0, 0, 0, 1, 0, 0] = 0.00011023473683222481654831756290036417`12.
+  j[rr102PFR37C, 0, 1, 1, 0, 1, 0, 1, 0, 0] = 0.00014497169164832504336695153023639719`12.
+  j[rr102PFR37C, 0, 1, 1, 1, 1, 0, 1, 0, 0] = 0.00177084301080272452508967910632694448`12. + 0.00018619924610164300324657724378992115`12./eps
+  j[rr102PFR37C, -1, 1, 1, 1, 1, 0, 1, 0, 0] = 0.00058338373963663066674659440090143166`12. + 0.00006233672998277416081743932606316333`12./eps
+ALLCHECKS FAIL
+DONE boundary amflow

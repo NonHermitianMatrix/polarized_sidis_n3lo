@@ -16,6 +16,8 @@ export MATHEMATICA_USERBASE=$T/.tools/wolfram_userbase FERMATPATH=$T/.tools/Ferl
 [ -z "$FAMILY" ] && { echo "FAMILY not set"; exit 1; }
 case $FAMILY in rr*) KIND=RR;; rv*) KIND=RV;; *) echo "unknown kind"; exit 1;; esac
 O=$C/s06_result/fam/$FAMILY; F=$W/s06_ffb/$FAMILY; SRC=$W/s05_kira/$KIND/$FAMILY
+# S06_SUB=<name>: run only the canonical-form steps on the closed subsystem fam/<family>/sub_<name> (s06_subsystem.wls)
+[ -n "$S06_SUB" ] && { O=$O/sub_$S06_SUB; [ -f $O/de_matrix.m ] || { echo "FAILED no subsystem de_matrix.m in $O"; exit 1; }; }
 mkdir -p $O $F/config
 echo "START $FAMILY $(hostname) $(date) slots=$NSLOTS"
 step() { local name=$1; shift
@@ -25,10 +27,19 @@ step() { local name=$1; shift
   if [ $rc -ne 0 ] || grep -qE "GATE .* FAIL|ALLCHECKS FAIL|not set|not in masters|transformation failed|epsilon form failed|malformed|not handled|::failmsg|fatal problem|File not found|FAILED" $O/$name.log \
      || { grep -q "ALLCHECKS" $O/$name.log && ! grep -q "ALLCHECKS PASS" $O/$name.log; }; then return 1; fi
   touch $O/.$name.ok; }
+# DE_ROUTE=ratracer (default): the derivatives are reduced directly by RatRacer and only the DE entries are
+# reconstructed (rv126: identical DE, 35 s instead of 8.6 h); DE_ROUTE=kira: previous route (Kira + DE build).
+DE_ROUTE=${DE_ROUTE:-ratracer}
 run_de() {
   step de_prepare DE_STEP=prepare $M -script $C/s06_de.wls || return 1
-  step de_kira /bin/bash $C/s06_de_kira.sh || return 1
-  step de_matrix DE_MODE=matrix $M -script $C/s06_de_points.wls; }
+  if [ "$DE_ROUTE" = ratracer ]; then
+    step de_amplitudes DE_MODE=amplitudes $M -script $C/s06_de_points.wls || return 1
+    step de_ratracer /bin/bash $C/s06_de_ratracer.sh || return 1
+    step de_matrix $M -script $C/s06_de_ratracer_read.wls
+  else
+    step de_kira /bin/bash $C/s06_de_kira.sh || return 1
+    step de_matrix DE_MODE=matrix $M -script $C/s06_de_points.wls
+  fi; }
 if [ ! -f $F/preferred ]; then          # default basis: Kira's masters of the s05 reduction; kinematics with Q2 -> qq
   cp $SRC/config/integralfamilies.yaml $F/config/
   sed 's/Q2/qq/g' $SRC/config/kinematics.yaml > $F/config/kinematics.yaml
@@ -37,7 +48,7 @@ if [ ! -f $F/preferred ]; then          # default basis: Kira's masters of the s
 fi
 start_ffb() {   # d-factorizing basis search from an empty preferred file (as validated for rr129), fresh resume files
   mkdir -p $O/default_basis; cp $O/de_matrix.log $O/de_letters_matrix.txt $O/default_basis/ 2>/dev/null
-  rm -f $O/.de_prepare.ok $O/.de_kira.ok $O/.de_matrix.ok $O/.fixbasis.ok
+  rm -f $O/.de_prepare.ok $O/.de_kira.ok $O/.de_matrix.ok $O/.fixbasis.ok $O/.de_amplitudes.ok $O/.de_ratracer.ok $O/.de_targets.ok
   (cd $F && rm -f problematicSectors resultsA.m resultsB.m trimBasis core.* && : > preferred)
   step ffb NSLOTS=$NSLOTS $M -script $C/s06_factorized_basis.wls || { echo "FAILED ffb"; exit 1; }
   touch $O/.basis_ffb; }
@@ -48,8 +59,9 @@ de_ok() {        # DE of the current basis; mixed eps-kinematic denominators onl
   run_de && return 0
   only_eps || return 1
   echo "BASIS mixed eps-kinematic denominators -> s06_fix_basis (Smirnov-Smirnov replacements from the DE reductions)"
+  if [ "$DE_ROUTE" = ratracer ]; then step de_targets RT_MODE=targets /bin/bash $C/s06_de_ratracer.sh || return 1; fi
   step fixbasis $M -script $C/s06_fix_basis.wls; }
-if ! de_ok; then
+if [ -z "$S06_SUB" ] && ! de_ok; then
   if [ ! -f $O/.basis_ffb ] && only_eps; then
     echo "BASIS repair failed -> findFactorizedBasis"
     start_ffb

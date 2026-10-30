@@ -97,13 +97,16 @@ Representative family: **rr129** (double real, 29 masters). Steps in order, with
 
 Run one family in ONE job (all steps, timed, resumable):
 
-    qsub -b y -cwd -N s06fam -j y -o common/s06_result/fam/<family>/run.log -l h_data=10G,h_rt=24:00:00 -pe shared 4 \
+    qsub -b y -cwd -N s06fam -j y -o common/s06_result/fam/<family>/run.log -l h_data=6G,h_rt=24:00:00 -pe shared 8 \
          -v FAMILY=<family> /bin/bash /u/home/r/rushil/polarized_sidis_n3lo/common/s06_run_family.sh
 
 | Script | Status | What it does |
 |---|---|---|
-| `s06_run_family.sh` | final | Runner (needed: the job shell is csh): basis (Kira default first; mixed ε-kinematic denominators → `s06_fix_basis.wls`, findFactorizedBasis only if that fails) → derivatives → Kira → DE → ε⁰ removal → Lee → assemble → couplings → end-to-end check. Markers `.<step>.ok` make a rerun resume (R40). `FORCE_FFB=1`: basis search first — use it for families with ≥ 29 masters (decision D14: every such family so far had a non-d-factorizing default basis). A fix to this script reaches only jobs submitted after it (a running bash keeps the old file). |
+| `s06_run_family.sh` | final | Runner (needed: the job shell is csh); DE route `DE_ROUTE=ratracer` (default: amplitudes -> s06_de_ratracer.sh -> reader) or `kira` (Kira + DE build); basis (Kira default first; mixed ε-kinematic denominators → `s06_fix_basis.wls`, findFactorizedBasis only if that fails) → derivatives → Kira → DE → ε⁰ removal → Lee → assemble → couplings → end-to-end check. Markers `.<step>.ok` make a rerun resume (R40). `FORCE_FFB=1`: basis search first — no longer recommended (decision D16: Kira default basis + `s06_fix_basis.wls` repair, 8 min for rv126 vs 84 min search). Kira runs with 8 threads, seeds capped at the targets’ dots and FireFly bunch size 2 (s06_de_kira.sh defaults). A fix to this script reaches only jobs submitted after it (a running bash keeps the old file). |
 | `s06_family.wl` | final | Shared settings from FAMILY: kind, Kira directories, top sector (Kira's b-notation, leftmost digit = propagator 1), results folder `s06_result/fam/<family>/`. |
+| `s06_de_ratracer.sh` | final (default DE route) | RatRacer (arXiv:2211.03572, `.tools/ratracer`): Kira only exports the IBP equations; RatRacer traces their elimination together with `master@k` (our basis) and `dv@j` (one equation per derivative, from `amplitudes_DE`), keeps only the DE entries `CO[dv@j, master@k]` and reconstructs them with FireFly. rv126: identical DE in 35 s instead of 8.6 h (Kira + DE build). `RT_MODE=targets`: reduces the DE targets instead and writes `results/<family>/kira_DETargets.m` for the basis repair. |
+| `s06_de_ratracer_read.wls` | final | Reads `ratracer_A.txt` into `de_matrix.m` (d = 4 - 2ep); gates: basis = map masters, entries complete, eps-factorized denominators, integrability at regular exact points; `DE_REF=<file>` exact entry-by-entry check. |
+| `s06_de_points.wls` `DE_MODE=amplitudes` | final | Writes the derivatives d/dv M_i = sum_t kap_v(i,t) target_t (`amplitudes_DE` + map `amplitudes_DE.m`) for the RatRacer route. |
 | `s06_fix_basis.wls` | final | Repairs a basis whose DE has denominators mixing ε with the kinematics (Smirnov–Smirnov, arXiv:2002.08042): per sector, lowest level first, replaces a master by a same-sector DE target whose reduction coefficient carries the bad factor; A′ = U⁻¹(A U − ∂U) from the existing Kira reductions (no new Kira run). Keeps Kira’s DE as `de_matrix_kira.m`; writes `de_matrix.m` with `replacements` and `U`. Gates: no mixed factors, A U = ∂U + U A_kira at exact points, integrability. rv126: 1 replacement, 471 s. Called by the runner when only `eps_factorized_denominators` fails. |
 | `s06_inspect_mixed.wls` | diagnostic | Where mixed ε-kinematic denominators sit: entries/masters/sectors of A, and the Kira targets whose reductions carry them (with r/s/dots). |
 | `s06_eps0_removal.wls` | final | Square root first (one radicand linear in a variable → that variable from root = u²); then per sector, in an order making the ε⁰ part triangular (topological sort), letter normalizations and algebraic couplings; flags sectors whose log couplings cannot be fixed by ε powers. |
@@ -222,3 +225,18 @@ RationalizeRoot[Sqrt[l]], gate root_rationalized PASS): s06_result/roots.m. Auto
 epsilon-form attempt (s06_canonical.wls, job 15243224): change of variables passes the chain-rule gate, but no
 variable has all denominators linear (Rookie not applicable) and the Kira master basis gives two denominators that
 depend on ep and do not factor -> no automatic epsilon form. s06_result/canonical.m, canonical.log.
+
+## s06 method R42 (2026-10-29): iterated-integral solution (PLAN §13) — FINAL scripts for these steps
+- `s06_boundary_amflow.wls` — AMFlow 2.0 values of a family's Kira masters at one physical point (x^, z^, q_T^2 via
+  AMF_X/AMF_Z/AMF_QT; AMF_PREC digits; AMF_EPSORDER n gives eps^(n-4) for two loop momenta; AMF_OUT file name). Keeps the
+  masters only (AMFlow also returns auxiliary integrals). Output fam/<family>/boundary_amflow*.m.
+- `s06_path_solve.wls` — solution along the straight path X0 → X1: B = T^-1(A T - dT) (T from TRI, default canonical.m),
+  gates B0 strictly lower triangular and path regular, g(X0) from AMFlow, order-by-order block-triangular ODE solved by
+  AMFlow's DESolver (not NDSolve), compared with independent AMFlow values at X1. Output fam/<family>/path_solution.m.
+  rr102PFR37C: 34–39 digits agreement.
+- `s06_sector_initial.wls` — SUPERSEDED for production by R42 (canonical forms optional): INITIAL/FiniteFlow canonical form
+  per sector (seed from the adjoint eps^0 system; roots from half-integer residue eigenvalues; odd letters). Kept: the seed
+  (horizontal-section) solver is reused for eps^0 triangularization. `.v1` = first version (trace-based roots).
+- `s06_inspect_exponents.wls` — diagnostic: residue eigenvalues / diagonalizability of A0 per letter and at infinity.
+- `s06_sector_eps0.wls` — FAILED attempt (eps^0 fundamental matrix; fails with log solutions), kept for the record.
+- `s06_sector_de.sh` — now also CANON_METHOD=initial and a wider CANON_RETRY_DEFERRED (deferred|noRationalT|FAIL).

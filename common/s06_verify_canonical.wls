@@ -11,6 +11,7 @@ $HistoryLength = 0;
 pr[x__] := WriteString["stdout", StringJoin[ToString /@ {x}], "\n"];
 gates = <||>; gate[nm_, t_] := (gates[nm] = TrueQ[t]; pr["GATE ", nm, If[TrueQ[t], " PASS", " FAIL"]]);
 Get["/u/home/r/rushil/polarized_sidis_n3lo/common/s06_family.wl"];   (* famName, out, ... *)
+tStart = AbsoluteTime[]; tm[label_] := pr["TIME ", label, " ", Round[AbsoluteTime[] - tStart, 0.1], " s"];   (* phase timings *)
 vars = {s, t, w};
 Get["/u/home/r/rushil/polarized_sidis_n3lo/.tools/CANONICA/src/CANONICA.m"];   (* before reading results that contain eps *)
 od = Get[FileNameJoin[{out, "offdiag.m"}]];
@@ -44,4 +45,4 @@ If[And @@ Values[gates],
   Put[<|"family" -> famName, "variables" -> yv, "change" -> par, "S" -> Sm, "letters" -> letters, "Ttotal" -> {TasmU, Dinv, Tc, trafo},
      "note" -> "Ttotal = TasmU.Dinv.Tc.trafo; g = Ttotal^-1 M (M = Kira d-factorizing masters, preferred_basis.txt); dg = ep (S_u du + S_t dt + S_w dw) g", "gates" -> gates|>,
     FileNameJoin[{out, "canonical.m"}]]];
-pr[If[And @@ Values[gates], "ALLCHECKS PASS", "ALLCHECKS FAIL"]]; pr["DONE verify canonical"];
+tm["total"]; pr[If[And @@ Values[gates], "ALLCHECKS PASS", "ALLCHECKS FAIL"]]; pr["DONE verify canonical"];
