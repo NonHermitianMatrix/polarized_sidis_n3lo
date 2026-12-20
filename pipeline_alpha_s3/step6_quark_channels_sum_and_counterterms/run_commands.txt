@@ -1,0 +1,71 @@
+Commands used on the Hoffman2 cluster to run the scripts of this folder
+(from the Slurm job records; only jobs that finished without error; script names
+changed to the new names; date = first use of that exact command).
+
+== born_full_colour.wls (1 distinct commands) ==
+2026-12-13  sbatch --parsable -A pi_zkang -p pi_zkang -t 1:00:00 -J x214 -c1 --mem=8G -o logs_x01/x214.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script born_full_colour.wls
+
+== contribution_per_family.wls (3 distinct commands) ==
+2026-12-16  sbatch --parsable -A pi_saltzber -J x316 -c1 --mem=32G -t 2:00:00 -o logs_x01/x316_nf0.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script contribution_per_family.wls 0
+2026-12-16  sbatch --parsable -A pi_saltzber -J x316 -c1 --mem=32G -t 2:00:00 -o logs_x01/x316_nf1.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script contribution_per_family.wls 1
+2026-12-17  sbatch --parsable -A pi_saltzber -J x316 -c1 --mem=32G -t 2:00:00 -d afterok:5431502:5426757 -o logs_x01/x316_nf0_v4.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script contribution_per_family.wls 0
+
+== convert_sum_to_counterterm_units.wls (1 distinct commands) ==
+2026-12-16  sbatch --parsable -A pi_saltzber -J x238c -c1 --mem=16G -t 1:00:00 -o logs_x01/x206h_v3b.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script convert_sum_to_counterterm_units.wls sum206_v3.m sum206_v3_lc.m && WolframKernel -noprompt -script pole_cancellation_check.wls sum206_v3_lc.m > logs_x01/x231c_v3lc.log 2>&1; WolframKernel -noprompt -script quark_channel_hats.wls sum206_v3_lc.m > logs_x01/x238c_v3lc.log 2>&1
+
+== counterterm_full_colour.wls (1 distinct commands) ==
+2026-12-13  sbatch --parsable -A pi_saltzber -J x222c -c1 --mem=32G -t 6:00:00 -o logs_x01/x222c.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script counterterm_full_colour.wls
+
+== counterterm_one_loop_part.wls (1 distinct commands) ==
+2026-12-13  sbatch --parsable -A pi_zkang -p pi_zkang -t 1:00:00 -J x215b -c4 --mem=16G -o logs_x01/x215b.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script counterterm_one_loop_part.wls
+
+== counterterm_one_loop_part_exact.wls (1 distinct commands) ==
+2026-12-13  sbatch --parsable -A pi_saltzber -J x221 -c1 --mem=16G -t 6:00:00 -o logs_x01/x221.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script counterterm_one_loop_part_exact.wls
+
+== ct_input_born_d_dimensions.wls (1 distinct commands) ==
+2026-12-05  sbatch -A pi_saltzber -t 0:20:00 --mem=8G -J m20 run_w.sh ct_input_born_d_dimensions.wls
+
+== ct_input_one_loop_coefficients.wls (1 distinct commands) ==
+2026-12-13  sbatch --parsable -A pi_zkang -p pi_zkang -t 3:00:00 -J x212c -c4 --mem=20G -o logs_x01/x212c.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script ct_input_one_loop_coefficients.wls
+
+== ct_input_run_flavour_sums.sh (1 distinct commands) ==
+2026-12-19  sbatch --parsable -A pi_saltzber -J k1q -c8 --mem=32G -t 6:00:00 -o logs_x01/x427.log ct_input_run_flavour_sums.sh
+
+== ct_input_run_kira_one_loop_families.sh (1 distinct commands) ==
+2026-12-13  sbatch --parsable -A pi_zkang -p pi_zkang -t 3:00:00 -J x211c -c4 --mem=20G -o logs_x01/x211cjob.log ct_input_run_kira_one_loop_families.sh
+
+== ct_input_two_loop_forward_function.wls (1 distinct commands) ==
+2026-12-13  sbatch --parsable -A pi_zkang -p pi_zkang -t 6:00:00 -J x217a -c4 --mem=20G -o logs_x01/x217a2.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script ct_input_two_loop_forward_function.wls
+
+== pole_cancellation_check.wls (3 distinct commands) ==
+2026-12-15  sbatch --parsable -A pi_saltzber -J x231 -c1 --mem=16G -t 1:00:00 --dependency=afterok:5245998 -o logs_x01/x231c_r4.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script pole_cancellation_check.wls sum206.m
+2026-12-15  sbatch --parsable -A pi_saltzber -J x231 -c1 --mem=16G -t 1:00:00 --dependency=afterok:5247605 -o logs_x01/x231c_r.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script pole_cancellation_check.wls sum206_r.m
+2026-12-15  sbatch --parsable -A pi_saltzber -J x231 -c1 --mem=16G -t 1:00:00 --dependency=afterok:5259995 -o logs_x01/x231c_r2.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script pole_cancellation_check.wls sum206_r.m
+
+== quark_channel_hats.wls (2 distinct commands) ==
+2026-12-15  sbatch --parsable -A pi_saltzber -J x238 -c1 --mem=16G -t 1:00:00 --dependency=afterok:5247605 -o logs_x01/x238c_r.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script quark_channel_hats.wls sum206_r.m
+2026-12-15  sbatch --parsable -A pi_saltzber -J x238 -c1 --mem=16G -t 1:00:00 --dependency=afterok:5259995 -o logs_x01/x238c_r2.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script quark_channel_hats.wls sum206_r.m
+
+== run_counterterm_convolution_lines.sh (1 distinct commands) ==
+2026-12-19  sbatch --parsable -A pi_saltzber -J ctlg -c4 --mem=32G -t 10:00:00 --array=1-12 -o logs_x01/x429_%a.log run_counterterm_convolution_lines.sh logs_x01/x269b_tmp/ctlg_a.txt
+
+== run_counterterm_convolution_lines_gluon_channels.sh (1 distinct commands) ==
+2026-12-19  sbatch --parsable -A pi_saltzber -J ctlk -c2 --mem=32G -t 6:00:00 --array=1-12 --export=ALL,X220_SGG=1 -o logs_x01/ctlk_%a.log run_counterterm_convolution_lines_gluon_channels.sh logs_x01/x269b_tmp/ctlg_b.txt
+
+== run_counterterm_one_loop_part_gluon_channels.sh (2 distinct commands) ==
+2026-12-19  sbatch --parsable -A pi_saltzber -J ct1g -c4 --mem=32G -t 12:00:00 -o logs_x01/x428.log run_counterterm_one_loop_part_gluon_channels.sh
+2026-12-19  sbatch --parsable -A pi_saltzber -J ct1g -c4 --mem=32G -t 4:00:00 -o logs_x01/x428.log run_counterterm_one_loop_part_gluon_channels.sh
+
+== run_quark_sum_poles_hats.sh (1 distinct commands) ==
+2026-12-19  sbatch --parsable -A pi_saltzber -J x415 -c1 --mem=48G -t 8:00:00 -d afterok:5697135 -o logs_x01/x415.log run_quark_sum_poles_hats.sh
+
+== sum_families_quark_channels.wls (9 distinct commands) ==
+2026-12-16  sbatch --parsable -A pi_saltzber -J x206g -c1 --mem=48G -t 6:00:00 -o logs_x01/x206g_v.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script sum_families_quark_channels.wls 1/3 sum206_v.m none v240 F21,F37 && module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script pole_cancellation_check.wls sum206_v.m > logs_x01/x231c_v.log 2>&1; module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script quark_channel_hats.wls sum206_v.m > logs_x01/x238c_v.log 2>&1
+2026-12-16  sbatch --parsable -A pi_saltzber -J x206g -c1 --mem=48G -t 6:00:00 -o logs_x01/x206g_v2.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script sum_families_quark_channels.wls 1/3 sum206_v2.m none v240 F21,F37 && module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script pole_cancellation_check.wls sum206_v2.m > logs_x01/x231c_v2.log 2>&1; module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script quark_channel_hats.wls sum206_v2.m > logs_x01/x238c_v2.log 2>&1
+2026-12-16  sbatch --parsable -A pi_saltzber -J x206g -c1 --mem=48G -t 6:00:00 -o logs_x01/x206g_v3.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script sum_families_quark_channels.wls 1/3 sum206_v3.m none v240 F21,F37 && WolframKernel -noprompt -script convert_sum_to_counterterm_units.wls sum206_v3.m sum206_v3_lc.m > logs_x01/x206h_v3.log 2>&1 && WolframKernel -noprompt -script pole_cancellation_check.wls sum206_v3_lc.m > logs_x01/x231c_v3lc.log 2>&1; WolframKernel -noprompt -script quark_channel_hats.wls sum206_v3_lc.m > logs_x01/x238c_v3lc.log 2>&1
+2026-12-17  sbatch --parsable -A pi_saltzber -J x206g -c1 --mem=48G -t 6:00:00 -d afterok:5431502:5426757:5419459:5419461 -o logs_x01/x206g_v4.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script sum_families_quark_channels.wls 1/3 sum206_v4.m none v240 F21,F37 && WolframKernel -noprompt -script convert_sum_to_counterterm_units.wls sum206_v4.m sum206_v4_lc.m > logs_x01/x206h_v4.log 2>&1 && WolframKernel -noprompt -script pole_cancellation_check.wls sum206_v4_lc.m > logs_x01/x231c_v4lc.log 2>&1; WolframKernel -noprompt -script quark_channel_hats.wls sum206_v4_lc.m > logs_x01/x238c_v4lc.log 2>&1
+2026-12-17  sbatch --parsable -A pi_saltzber -J x206g5 -c1 --mem=48G -t 6:00:00 -d afterok:5431502 -o logs_x01/x206g_v5.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script sum_families_quark_channels.wls 1/3 sum206_v5.m none v240 F37 && WolframKernel -noprompt -script convert_sum_to_counterterm_units.wls sum206_v5.m sum206_v5_lc.m > logs_x01/x206h_v5.log 2>&1 && WolframKernel -noprompt -script pole_cancellation_check.wls sum206_v5_lc.m > logs_x01/x231c_v5lc.log 2>&1; WolframKernel -noprompt -script quark_channel_hats.wls sum206_v5_lc.m > logs_x01/x238c_v5lc.log 2>&1
+2026-12-17  sbatch --parsable -A pi_saltzber -J x206g6 -c1 --mem=48G -t 6:00:00 -d afterok:5442998:5442999:5443000 -o logs_x01/x206g_v6.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script sum_families_quark_channels.wls 1/3 sum206_v6.m none v240 F21,F37 && WolframKernel -noprompt -script convert_sum_to_counterterm_units.wls sum206_v6.m sum206_v6_lc.m > logs_x01/x206h_v6.log 2>&1 && WolframKernel -noprompt -script pole_cancellation_check.wls sum206_v6_lc.m > logs_x01/x231c_v6lc.log 2>&1; WolframKernel -noprompt -script quark_channel_hats.wls sum206_v6_lc.m > logs_x01/x238c_v6lc.log 2>&1; WolframKernel -noprompt -script contribution_per_family.wls 0 > logs_x01/x316_nf0_v6.log 2>&1
+2026-12-17  sbatch --parsable -A pi_saltzber -J x206g7 -c1 --mem=48G -t 6:00:00 -d afterok:5444767:5444768 -o logs_x01/x206g_v7.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script sum_families_quark_channels.wls 1/3 sum206_v7.m none v240 F21,F37 && WolframKernel -noprompt -script convert_sum_to_counterterm_units.wls sum206_v7.m sum206_v7_lc.m > logs_x01/x206h_v7.log 2>&1 && WolframKernel -noprompt -script pole_cancellation_check.wls sum206_v7_lc.m > logs_x01/x231c_v7lc.log 2>&1; WolframKernel -noprompt -script quark_channel_hats.wls sum206_v7_lc.m > logs_x01/x238c_v7lc.log 2>&1; WolframKernel -noprompt -script contribution_per_family.wls 0 > logs_x01/x316_nf0_v7.log 2>&1
+2026-12-17  sbatch --parsable -A pi_saltzber -J x206g8 -c1 --mem=48G -t 6:00:00 -o logs_x01/x206g_v8.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script sum_families_quark_channels.wls 1/3 sum206_v8.m none v240 F21,F37 && WolframKernel -noprompt -script convert_sum_to_counterterm_units.wls sum206_v8.m sum206_v8_lc.m > logs_x01/x206h_v8.log 2>&1 && WolframKernel -noprompt -script pole_cancellation_check.wls sum206_v8_lc.m > logs_x01/x231c_v8lc.log 2>&1; WolframKernel -noprompt -script quark_channel_hats.wls sum206_v8_lc.m > logs_x01/x238c_v8lc.log 2>&1; WolframKernel -noprompt -script contribution_per_family.wls 0 > logs_x01/x316_nf0_v8.log 2>&1
+2026-12-17  sbatch --parsable -A pi_saltzber -J x206g9 -c1 --mem=48G -t 6:00:00 -o logs_x01/x206g_v9.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script sum_families_quark_channels.wls 1/3 sum206_v9.m none v240 F21,F37 && WolframKernel -noprompt -script convert_sum_to_counterterm_units.wls sum206_v9.m sum206_v9_lc.m > logs_x01/x206h_v9.log 2>&1 && WolframKernel -noprompt -script pole_cancellation_check.wls sum206_v9_lc.m > logs_x01/x231c_v9lc.log 2>&1; WolframKernel -noprompt -script quark_channel_hats.wls sum206_v9_lc.m > logs_x01/x238c_v9lc.log 2>&1; WolframKernel -noprompt -script contribution_per_family.wls 0 > logs_x01/x316_nf0_v9.log 2>&1

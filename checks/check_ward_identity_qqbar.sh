@@ -1,0 +1,46 @@
+#!/bin/bash
+# check_ward_identity_qqbar.sh = x253_wiy.sh with run_ratracer_reduction_at_point_no_optimize.sh (no "optimize": the optimized trace aborts when s, t, s23 are all set) and claims
+# in logs_x01/x269b_tmp/wiy_claim/ (the directories kf/<fam>_wiy of the aborted run exist).
+# x253_wiy.sh <stage> <list> [workers] (2026-12-18, notes item 246): Ward-identity projection QP of the q qbar channel, reduced with the
+# PRODUCTION IBP system of each family (kf/<fam>/input_kira read through links; the amplitude-only seeds of run_gluon_family_reduction_v1.sh leave
+# pseudo-masters, F7) and at the point s23 = 1/3: omega at y_e = 1/3 needs K only there (x200: K /. s23 -> y_e), so Ratracer
+# reconstructs in d alone (the reconstruction in (s23, d) costs as much as the production one, F2: 252 s against 233 s).
+#   pack  [workers] workers in one job; each takes the next unclaimed family of <list> (one name per line; claim = mkdir kf/<fam>_wiy)
+#   fam   family = line i of <list>: x88g (AMP equations of gch/fs_qqbar_WI) -> Ratracer -> x89g -> Kfam_g/<fam>_wiy_sl.m
+#   om    line i of <list> (fam|suf|transport file|g264|digits): x246y_gK (output _wiyK, certificate at s23 = 1/3) -> x200gch_transport tag=wi
+#   tot   sum over families (sum_ward_identity_over_families.wls)
+R=/u/scratch/r/rushil/detector_test/nnlo; T=logs_x01/x269b_tmp
+module load mathematica/15.0; cd $R || exit 1
+i=${SLURM_ARRAY_TASK_ID:-0}
+export GF_TAG=_wiy GF_FS=gch/fs_qqbar_WI RAT_SET="set s 3 set t -1/2 set s23 1/3" RAT_SUF=_sl
+case $1 in
+pack)
+  L=$2; NP=${3:-4}
+  mkdir -p $T/wiy_claim
+  worker() { while read F; do mkdir $T/wiy_claim/$F 2>/dev/null || continue
+      n=$(grep -n -x "$F" $L | cut -d: -f1)
+      SLURM_ARRAY_TASK_ID=$n SLURM_CPUS_PER_TASK=1 bash $R/check_ward_identity_qqbar.sh fam $L > logs_x01/x253_fam_$n.log 2>&1 < /dev/null; done < $L; }
+  for w in $(seq $NP); do worker & done; wait ;;
+fam)
+  F=$(sed -n "${i}p" $2); [ -n "$F" ] || { echo "no family at line $i"; exit 2; }
+  D=kf/${F}_wiy; mkdir -p $D
+  [ -s allch_e/gch/fs_qqbar_WI/$F.m ] || { echo "$F: no integrals of this channel" | tee $D/none.txt; exit 0; }
+  [ -d kf/$F/input_kira/$F ] && [ -d kf/$F/sectormappings/$F ] || { echo "$F: no production IBP system"; exit 1; }
+  ln -sfn $R/kf/$F/input_kira $D/input_kira; ln -sfn $R/kf/$F/sectormappings $D/sectormappings
+  WolframKernel -noprompt -script write_ratracer_equations_gluon.wls $F > $D/x88.out 2>&1 || { echo "$F: x88g failed"; cat $D/x88.out; exit 1; }
+  bash run_ratracer_reduction_at_point_no_optimize.sh $F; [ -s $D/K_amp_sl.txt ] || { echo "$F: no K_amp"; cat $D/rat_done_amp_sl.txt; exit 1; }
+  WolframKernel -noprompt -script read_amplitude_coefficients_gluon.wls $F > $D/x89.out 2>&1; e=$?; cat $D/x89.out; cat $D/rat_done_amp_sl.txt; exit $e ;;
+om)
+  IFS='|' read F SUF TF G264 DIG < <(sed -n "${i}p" $2)
+  [ -n "$F" ] && [ -n "$TF" ] && [ -n "$DIG" ] || { echo "list line missing"; exit 2; }
+  if [ ! -s Kfam_g/${F}_wiy_sl.m ]; then
+    [ -e kf/${F}_wiy/none.txt ] && { echo "$F: no integrals of this channel"; exit 0; }
+    echo "$F: reduction not finished"; exit 3
+  fi
+  WolframKernel -noprompt -script map_coefficients_to_production_masters.wls $F _wiy _wiyK 1/3 | tee $T/x246y_$F.out
+  tr -d '"' < $T/x246y_$F.out | grep -q 'keys with coefficients on other masters 0;' || { echo "$F: coefficients on masters with a cut outside the production list"; exit 4; }
+  WolframKernel -noprompt -script transport_gluon_channels.wls $F $SUF '{1/3}' 96 $DIG 40 from=$TF kfile=Kfam_g/${F}_wiyK_sl.m tag=wi $G264 ;;
+tot)
+  WolframKernel -noprompt -script sum_ward_identity_over_families.wls $T/wi_tr.txt $T/gcuts.txt $T/wi_cutfams.txt wi_sum.m ;;
+*) echo "unknown stage $1"; exit 2 ;;
+esac

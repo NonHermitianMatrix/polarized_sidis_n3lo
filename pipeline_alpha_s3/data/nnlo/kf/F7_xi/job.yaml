@@ -1,0 +1,78 @@
+jobs:
+  - reduce_sectors:
+      reduce:
+        - {topologies: [F7], sectors: [378], r: 8, s: 4, d: 2}
+        - {topologies: [F7], sectors: [350], r: 8, s: 4, d: 2}
+        - {topologies: [F7], sectors: [346], r: 7, s: 4, d: 2}
+        - {topologies: [F7], sectors: [314], r: 7, s: 3, d: 2}
+        - {topologies: [F7], sectors: [348], r: 7, s: 4, d: 2}
+        - {topologies: [F7], sectors: [344], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [376], r: 6, s: 2, d: 1}
+        - {topologies: [F7], sectors: [332], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [370], r: 7, s: 3, d: 2}
+        - {topologies: [F7], sectors: [330], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [362], r: 7, s: 3, d: 2}
+        - {topologies: [F7], sectors: [122], r: 7, s: 3, d: 2}
+        - {topologies: [F7], sectors: [342], r: 7, s: 3, d: 2}
+        - {topologies: [F7], sectors: [278], r: 6, s: 2, d: 2}
+        - {topologies: [F7], sectors: [334], r: 7, s: 2, d: 2}
+        - {topologies: [F7], sectors: [94], r: 7, s: 2, d: 2}
+        - {topologies: [F7], sectors: [338], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [306], r: 6, s: 2, d: 2}
+        - {topologies: [F7], sectors: [298], r: 6, s: 2, d: 2}
+        - {topologies: [F7], sectors: [282], r: 6, s: 2, d: 2}
+        - {topologies: [F7], sectors: [90], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [58], r: 6, s: 2, d: 2}
+        - {topologies: [F7], sectors: [340], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [92], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [336], r: 5, s: 2, d: 2}
+        - {topologies: [F7], sectors: [328], r: 5, s: 2, d: 2}
+        - {topologies: [F7], sectors: [88], r: 5, s: 2, d: 2}
+        - {topologies: [F7], sectors: [276], r: 5, s: 2, d: 2}
+        - {topologies: [F7], sectors: [368], r: 5, s: 1, d: 1}
+        - {topologies: [F7], sectors: [272], r: 4, s: 1, d: 2}
+        - {topologies: [F7], sectors: [360], r: 5, s: 1, d: 1}
+        - {topologies: [F7], sectors: [312], r: 5, s: 1, d: 1}
+        - {topologies: [F7], sectors: [120], r: 5, s: 1, d: 1}
+        - {topologies: [F7], sectors: [324], r: 5, s: 1, d: 2}
+        - {topologies: [F7], sectors: [274], r: 5, s: 2, d: 2}
+        - {topologies: [F7], sectors: [322], r: 5, s: 1, d: 2}
+        - {topologies: [F7], sectors: [354], r: 6, s: 2, d: 2}
+        - {topologies: [F7], sectors: [106], r: 6, s: 2, d: 2}
+        - {topologies: [F7], sectors: [326], r: 6, s: 1, d: 2}
+        - {topologies: [F7], sectors: [86], r: 6, s: 1, d: 2}
+        - {topologies: [F7], sectors: [290], r: 5, s: 1, d: 2}
+        - {topologies: [F7], sectors: [114], r: 6, s: 1, d: 2}
+        - {topologies: [F7], sectors: [345], r: 7, s: 4, d: 2}
+        - {topologies: [F7], sectors: [341], r: 7, s: 4, d: 2}
+        - {topologies: [F7], sectors: [93], r: 7, s: 4, d: 2}
+        - {topologies: [F7], sectors: [349], r: 8, s: 4, d: 2}
+        - {topologies: [F7], sectors: [337], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [329], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [89], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [325], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [277], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [333], r: 7, s: 3, d: 2}
+        - {topologies: [F7], sectors: [321], r: 5, s: 2, d: 2}
+        - {topologies: [F7], sectors: [273], r: 5, s: 2, d: 2}
+        - {topologies: [F7], sectors: [85], r: 6, s: 2, d: 2}
+        - {topologies: [F7], sectors: [81], r: 5, s: 1, d: 2}
+        - {topologies: [F7], sectors: [331], r: 7, s: 4, d: 2}
+        - {topologies: [F7], sectors: [347], r: 8, s: 5, d: 2}
+        - {topologies: [F7], sectors: [323], r: 6, s: 3, d: 2}
+        - {topologies: [F7], sectors: [339], r: 7, s: 4, d: 2}
+        - {topologies: [F7], sectors: [91], r: 7, s: 3, d: 2}
+        - {topologies: [F7], sectors: [83], r: 6, s: 2, d: 2}
+        - {topologies: [F7], sectors: [275], r: 6, s: 2, d: 2}
+        - {topologies: [F7], sectors: [327], r: 7, s: 2, d: 2}
+        - {topologies: [F7], sectors: [343], r: 8, s: 3, d: 2}
+        - {topologies: [F7], sectors: [279], r: 7, s: 2, d: 2}
+        - {topologies: [F7], sectors: [87], r: 7, s: 1, d: 2}
+        - {topologies: [F7], sectors: [335], r: 8, s: 1, d: 2}
+        - {topologies: [F7], sectors: [351], r: 9, s: 2, d: 2}
+        - {topologies: [F7], sectors: [95], r: 8, s: 1, d: 2}
+      select_integrals:
+        select_mandatory_list:
+          - "targets"
+      run_initiate: input
+      integral_ordering: 2

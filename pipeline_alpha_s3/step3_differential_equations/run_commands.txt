@@ -1,0 +1,362 @@
+Commands used on the Hoffman2 cluster to run the scripts of this folder
+(from the Slurm job records; only jobs that finished without error; script names
+changed to the new names; date = first use of that exact command).
+
+== diagonal_blocks_per_family.wls (1 distinct commands) ==
+2026-12-06  sbatch -A pi_zkang -p pi_zkang -J x92 -c1 --mem=16G -t 01:00:00 -o logs_x01/x92_F9.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script diagonal_blocks_per_family.wls F9 _sl
+
+== discontinuity_subsystem.wls (1 distinct commands) ==
+2026-12-06  sbatch -A pi_zkang -p pi_zkang -J x97 -c1 --mem=8G -t 00:30:00 -o logs_x01/x97_F9.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script discontinuity_subsystem.wls F9 _sl 36,41,42,115
+
+== eps_form_per_block.wls (8 distinct commands) ==
+2026-12-07  sbatch -A pi_saltzber -J x113g -c1 --mem=16G -t 03:00:00 -o logs_x01/x113g_F128.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script eps_form_per_block.wls F128 _sl
+2026-12-07  sbatch -A pi_saltzber -J x113g -c1 --mem=16G -t 03:00:00 -o logs_x01/x113g_F145.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script eps_form_per_block.wls F145 _sl
+2026-12-07  sbatch -A pi_saltzber -J x113g -c1 --mem=16G -t 04:00:00 -o logs_x01/x113g_F103.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script eps_form_per_block.wls F103 _sl
+2026-12-07  sbatch -A pi_saltzber -J x113g -c1 --mem=16G -t 04:00:00 -o logs_x01/x113g_F107.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script eps_form_per_block.wls F107 _sl
+2026-12-07  sbatch -A pi_saltzber -J x113g -c1 --mem=16G -t 04:00:00 -o logs_x01/x113g_F116.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script eps_form_per_block.wls F116 _sl
+2026-12-07  sbatch -A pi_saltzber -J x113g -c1 --mem=16G -t 04:00:00 -o logs_x01/x113g_F120.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script eps_form_per_block.wls F120 _sl
+2026-12-07  sbatch -A pi_saltzber -J x113g -c1 --mem=16G -t 04:00:00 -o logs_x01/x113g_F62.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script eps_form_per_block.wls F62 _sl
+2026-12-07  sbatch -A pi_saltzber -J x113g -c1 --mem=16G -t 04:00:00 -o logs_x01/x113g_F68.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script eps_form_per_block.wls F68 _sl
+
+== finish_fuchsian_form_at_threshold.wls (10 distinct commands) ==
+2026-12-13  sbatch --parsable -A pi_saltzber -J x225 -c1 --mem=64G -t 24:00:00 --dependency=afterok:5074808 -o logs_x01/x225_F65_slnb.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script finish_fuchsian_form_at_threshold.wls F65 _slnb
+2026-12-13  sbatch --parsable -A pi_saltzber -J x225 -c1 --mem=64G -t 24:00:00 -o logs_x01/x225_F64_slnb.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script finish_fuchsian_form_at_threshold.wls F64 _slnb
+2026-12-13  sbatch --parsable -A pi_saltzber -t 24:00:00 -J x225 -c1 --mem=64G --dependency=afterok:5127834 -o logs_x01/x225_F21_sl.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script finish_fuchsian_form_at_threshold.wls F21 _sl
+2026-12-13  sbatch --parsable -A pi_saltzber -t 24:00:00 -J x225 -c1 --mem=64G --dependency=afterok:5127863 -o logs_x01/x225_F24_sl.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script finish_fuchsian_form_at_threshold.wls F24 _sl
+2026-12-13  sbatch --parsable -A pi_saltzber -t 24:00:00 -J x225 -c1 --mem=64G --dependency=afterok:5127914 -o logs_x01/x225_F37_sl.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script finish_fuchsian_form_at_threshold.wls F37 _sl
+2026-12-13  sbatch --parsable -A pi_saltzber -t 24:00:00 -J x225 -c1 --mem=64G --dependency=afterok:5127952 -o logs_x01/x225_F54_sl.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script finish_fuchsian_form_at_threshold.wls F54 _sl
+2026-12-13  sbatch --parsable -A pi_saltzber -t 24:00:00 -J x225 -c1 --mem=64G --dependency=afterok:5127993 -o logs_x01/x225_F39_slnb.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script finish_fuchsian_form_at_threshold.wls F39 _slnb
+2026-12-13  sbatch --parsable -A pi_saltzber -t 24:00:00 -J x225 -c1 --mem=64G --dependency=afterok:5128024 -o logs_x01/x225_F43_slnb.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script finish_fuchsian_form_at_threshold.wls F43 _slnb
+2026-12-16  sbatch --parsable -A pi_saltzber -t 12:00:00 -J x225 -c1 --mem=64G --dependency=afterok:5392883 -o logs_x01/x225_F21_slnb.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script finish_fuchsian_form_at_threshold.wls F21 _slnb
+2026-12-16  sbatch --parsable -A pi_saltzber -t 12:00:00 -J x225 -c1 --mem=64G --dependency=afterok:5392895 -o logs_x01/x225_F37_slnb.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script finish_fuchsian_form_at_threshold.wls F37 _slnb
+
+== remove_apparent_singularities_gauge.wls (8 distinct commands) ==
+2026-12-14  sbatch --parsable -A pi_zkang -p pi_zkang -J x264 -c1 --mem=48G -t 12:00:00 -o logs_x01/x264_F106.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls F106
+2026-12-14  sbatch --parsable -A pi_zkang -p pi_zkang -J x264 -c1 --mem=48G -t 12:00:00 -o logs_x01/x264_F21.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls F21
+2026-12-14  sbatch --parsable -A pi_zkang -p pi_zkang -J x264 -c1 --mem=48G -t 12:00:00 -o logs_x01/x264_F34.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls F34
+2026-12-14  sbatch --parsable -A pi_zkang -p pi_zkang -J x264 -c1 --mem=48G -t 12:00:00 -o logs_x01/x264_F37.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls F37
+2026-12-14  sbatch --parsable -A pi_zkang -p pi_zkang -J x264 -c1 --mem=48G -t 12:00:00 -o logs_x01/x264_F38.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls F38
+2026-12-14  sbatch --parsable -A pi_zkang -p pi_zkang -J x264 -c1 --mem=48G -t 12:00:00 -o logs_x01/x264_F77.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls F77
+2026-12-16  sbatch --parsable -A pi_saltzber -J x264P1 -c1 --mem=16G -t 2:00:00 -o logs_x01/x264_P1.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls P1
+2026-12-17  sbatch --parsable -A pi_saltzber -J x264all -c 12 --mem=96G -t 8:00:00 -o logs_x01/x264_all.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; cat logs_x01/x269b_tmp/x264_todo.txt | xargs -P 6 -I{} sh -c "WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls {} > logs_x01/x264_{}.log 2>&1"; echo alldone
+
+== remove_constant_eps_denominators.wls (5 distinct commands) ==
+2026-12-06  sbatch -A pi_zkang -p pi_zkang -J x98 -c1 --mem=8G -t 00:20:00 -o logs_x01/x98_F9.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script remove_constant_eps_denominators.wls F9 _sl
+2026-12-07  sbatch -A pi_saltzber -J x98 -c1 --mem=16G -t 01:00:00 -o logs_x01/x98_F37.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script remove_constant_eps_denominators.wls F37 _sl
+2026-12-07  sbatch -A pi_saltzber -J x98 -c1 --mem=16G -t 01:00:00 -o logs_x01/x98_F47.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script remove_constant_eps_denominators.wls F47 _sl
+2026-12-07  sbatch -A pi_saltzber -J x98 -c1 --mem=16G -t 01:00:00 -o logs_x01/x98_F52.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script remove_constant_eps_denominators.wls F52 _sl
+2026-12-07  sbatch -A pi_saltzber -J x98 -c1 --mem=16G -t 01:00:00 -o logs_x01/x98_F64.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script remove_constant_eps_denominators.wls F64 _sl
+
+== run_canonical_frame.sh (8 distinct commands) ==
+2026-12-13  sbatch --parsable -A pi_saltzber -t 24:00:00 -J x152g -c1 --mem=128G -o logs_x01/x152gjob_F21_sl.log run_canonical_frame.sh F21 _sl
+2026-12-13  sbatch --parsable -A pi_saltzber -t 24:00:00 -J x152g -c1 --mem=128G -o logs_x01/x152gjob_F24_sl.log run_canonical_frame.sh F24 _sl
+2026-12-13  sbatch --parsable -A pi_saltzber -t 24:00:00 -J x152g -c1 --mem=128G -o logs_x01/x152gjob_F37_sl.log run_canonical_frame.sh F37 _sl
+2026-12-13  sbatch --parsable -A pi_saltzber -t 24:00:00 -J x152g -c1 --mem=128G -o logs_x01/x152gjob_F39_slnb.log run_canonical_frame.sh F39 _slnb
+2026-12-13  sbatch --parsable -A pi_saltzber -t 24:00:00 -J x152g -c1 --mem=128G -o logs_x01/x152gjob_F43_slnb.log run_canonical_frame.sh F43 _slnb
+2026-12-13  sbatch --parsable -A pi_saltzber -t 24:00:00 -J x152g -c1 --mem=128G -o logs_x01/x152gjob_F54_sl.log run_canonical_frame.sh F54 _sl
+2026-12-16  sbatch --parsable -A pi_saltzber -t 23:00:00 -J x152g -c1 --mem=128G --dependency=afterok:5392882 -o logs_x01/x152gjob_F21_slnb.log run_canonical_frame.sh F21 _slnb
+2026-12-16  sbatch --parsable -A pi_saltzber -t 23:00:00 -J x152g -c1 --mem=128G --dependency=afterok:5392894 -o logs_x01/x152gjob_F37_slnb.log run_canonical_frame.sh F37 _slnb
+
+== run_canonical_frame_late_families.sh (4 distinct commands) ==
+2026-12-16  sbatch --parsable -A pi_saltzber -J fgF32 -c1 --mem=64G -t 12:00:00 -o logs_x01/x325_F32.log run_canonical_frame_late_families.sh F32 5407726
+2026-12-16  sbatch --parsable -A pi_saltzber -J fgF33 -c1 --mem=64G -t 12:00:00 -o logs_x01/x325_F33.log run_canonical_frame_late_families.sh F33 5407731
+2026-12-16  sbatch --parsable -A pi_saltzber -J fgF35 -c1 --mem=64G -t 12:00:00 -o logs_x01/x325_F35.log run_canonical_frame_late_families.sh F35 5407737
+2026-12-16  sbatch --parsable -A pi_saltzber -J fgF66 -c1 --mem=64G -t 12:00:00 -o logs_x01/x325_F66.log run_canonical_frame_late_families.sh F66 5407742
+
+== run_canonical_frame_v1.sh (27 distinct commands) ==
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F1.log run_canonical_frame_v1.sh F1
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F12.log run_canonical_frame_v1.sh F12
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F13.log run_canonical_frame_v1.sh F13
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F136.log run_canonical_frame_v1.sh F136
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F17.log run_canonical_frame_v1.sh F17
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F19.log run_canonical_frame_v1.sh F19
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F23.log run_canonical_frame_v1.sh F23
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F28.log run_canonical_frame_v1.sh F28
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F4.log run_canonical_frame_v1.sh F4
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F41.log run_canonical_frame_v1.sh F41
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F44.log run_canonical_frame_v1.sh F44
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F50.log run_canonical_frame_v1.sh F50
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F51.log run_canonical_frame_v1.sh F51
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F55.log run_canonical_frame_v1.sh F55
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F56.log run_canonical_frame_v1.sh F56
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F57.log run_canonical_frame_v1.sh F57
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F58.log run_canonical_frame_v1.sh F58
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F59.log run_canonical_frame_v1.sh F59
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F61.log run_canonical_frame_v1.sh F61
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F64.log run_canonical_frame_v1.sh F64
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F65.log run_canonical_frame_v1.sh F65
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F67.log run_canonical_frame_v1.sh F67
+2026-12-10  sbatch -A pi_saltzber -J x152e -c1 --mem=32G -t 24:00:00 -o logs_x01/x152ej_F70.log run_canonical_frame_v1.sh F70
+2026-12-10  sbatch -A pi_zkang -p pi_zkang -J x152e -c1 --mem=48G -t 4-00:00:00 -o logs_x01/x152ej_F43.log run_canonical_frame_v1.sh F43
+2026-12-12  sbatch -A pi_zkang -p pi_zkang -J x152e -c1 --mem=32G -t 14-00:00:00 -o logs_x01/x152ej2_F34.log run_canonical_frame_v1.sh F34
+2026-12-12  sbatch -A pi_zkang -p pi_zkang -J x152e -c1 --mem=32G -t 14-00:00:00 -o logs_x01/x152ej2_F39.log run_canonical_frame_v1.sh F39
+2026-12-12  sbatch -A pi_zkang -p pi_zkang -J x152e -c1 --mem=32G -t 14-00:00:00 -o logs_x01/x152ej2_F63.log run_canonical_frame_v1.sh F63
+
+== run_census_gluon_only_families.sh (1 distinct commands) ==
+2026-12-19  sbatch --parsable -A pi_saltzber -J cen6 -c4 --mem=48G -t 6:00:00 --dependency=afterok:5711246:5711247:5711248 -o logs_x01/x436.log run_census_gluon_only_families.sh F149 F150 F151
+
+== run_derivative_matrices.sh (3 distinct commands) ==
+2026-12-10  sbatch -A pi_saltzber -J x168 -c8 --mem=24G -t 12:00:00 -o logs_x01/x168_F108.log run_derivative_matrices.sh F108
+2026-12-10  sbatch -A pi_saltzber -J x168 -c8 --mem=24G -t 12:00:00 -o logs_x01/x168_F22.log run_derivative_matrices.sh F22
+2026-12-10  sbatch -A pi_saltzber -J x168 -c8 --mem=24G -t 12:00:00 -o logs_x01/x168_F29.log run_derivative_matrices.sh F29
+
+== run_numerator_basis.sh (50 distinct commands) ==
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F10.log run_numerator_basis.sh F10
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F103.log run_numerator_basis.sh F103
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F104.log run_numerator_basis.sh F104
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F107.log run_numerator_basis.sh F107
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F108.log run_numerator_basis.sh F108
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F11.log run_numerator_basis.sh F11
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F114.log run_numerator_basis.sh F114
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F116.log run_numerator_basis.sh F116
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F12.log run_numerator_basis.sh F12
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F120.log run_numerator_basis.sh F120
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F121.log run_numerator_basis.sh F121
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F124.log run_numerator_basis.sh F124
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F127.log run_numerator_basis.sh F127
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F13.log run_numerator_basis.sh F13
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F14.log run_numerator_basis.sh F14
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F15.log run_numerator_basis.sh F15
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F16.log run_numerator_basis.sh F16
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F17.log run_numerator_basis.sh F17
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F18.log run_numerator_basis.sh F18
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F19.log run_numerator_basis.sh F19
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F2.log run_numerator_basis.sh F2
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F20.log run_numerator_basis.sh F20
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F22.log run_numerator_basis.sh F22
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F28.log run_numerator_basis.sh F28
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F29.log run_numerator_basis.sh F29
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F3.log run_numerator_basis.sh F3
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F39.log run_numerator_basis.sh F39
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F40.log run_numerator_basis.sh F40
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F42.log run_numerator_basis.sh F42
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F43.log run_numerator_basis.sh F43
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F44.log run_numerator_basis.sh F44
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F47.log run_numerator_basis.sh F47
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F48.log run_numerator_basis.sh F48
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F49.log run_numerator_basis.sh F49
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F5.log run_numerator_basis.sh F5
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F50.log run_numerator_basis.sh F50
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F52.log run_numerator_basis.sh F52
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F65.log run_numerator_basis.sh F65
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F68.log run_numerator_basis.sh F68
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F69.log run_numerator_basis.sh F69
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F70.log run_numerator_basis.sh F70
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F76.log run_numerator_basis.sh F76
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F8.log run_numerator_basis.sh F8
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=24G -t 12:00:00 -o logs_x01/x195_F85.log run_numerator_basis.sh F85
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=96G -t 12:00:00 -o logs_x01/x195_F1.log run_numerator_basis.sh F1
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=96G -t 12:00:00 -o logs_x01/x195_F41.log run_numerator_basis.sh F41
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=96G -t 12:00:00 -o logs_x01/x195_F6.log run_numerator_basis.sh F6
+2026-12-12  sbatch --parsable -A pi_saltzber -J x195 -c8 --mem=96G -t 12:00:00 -o logs_x01/x195_F64.log run_numerator_basis.sh F64
+2026-12-16  sbatch --parsable -A pi_saltzber -J x195 -c 8 --mem=64G -t 23:00:00 -o logs_x01/x195_F21.log run_numerator_basis.sh F21
+2026-12-16  sbatch --parsable -A pi_saltzber -J x195 -c 8 --mem=64G -t 23:00:00 -o logs_x01/x195_F37.log run_numerator_basis.sh F37
+
+== run_numerator_basis_blocks.sh (50 distinct commands) ==
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F1.log run_numerator_basis_blocks.sh F1
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F10.log run_numerator_basis_blocks.sh F10
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F103.log run_numerator_basis_blocks.sh F103
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F104.log run_numerator_basis_blocks.sh F104
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F107.log run_numerator_basis_blocks.sh F107
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F108.log run_numerator_basis_blocks.sh F108
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F11.log run_numerator_basis_blocks.sh F11
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F114.log run_numerator_basis_blocks.sh F114
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F116.log run_numerator_basis_blocks.sh F116
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F12.log run_numerator_basis_blocks.sh F12
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F120.log run_numerator_basis_blocks.sh F120
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F121.log run_numerator_basis_blocks.sh F121
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F124.log run_numerator_basis_blocks.sh F124
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F127.log run_numerator_basis_blocks.sh F127
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F13.log run_numerator_basis_blocks.sh F13
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F14.log run_numerator_basis_blocks.sh F14
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F15.log run_numerator_basis_blocks.sh F15
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F16.log run_numerator_basis_blocks.sh F16
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F17.log run_numerator_basis_blocks.sh F17
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F18.log run_numerator_basis_blocks.sh F18
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F19.log run_numerator_basis_blocks.sh F19
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F2.log run_numerator_basis_blocks.sh F2
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F20.log run_numerator_basis_blocks.sh F20
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F22.log run_numerator_basis_blocks.sh F22
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F28.log run_numerator_basis_blocks.sh F28
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F29.log run_numerator_basis_blocks.sh F29
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F3.log run_numerator_basis_blocks.sh F3
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F39.log run_numerator_basis_blocks.sh F39
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F40.log run_numerator_basis_blocks.sh F40
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F41.log run_numerator_basis_blocks.sh F41
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F42.log run_numerator_basis_blocks.sh F42
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F43.log run_numerator_basis_blocks.sh F43
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F44.log run_numerator_basis_blocks.sh F44
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F47.log run_numerator_basis_blocks.sh F47
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F48.log run_numerator_basis_blocks.sh F48
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F49.log run_numerator_basis_blocks.sh F49
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F5.log run_numerator_basis_blocks.sh F5
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F50.log run_numerator_basis_blocks.sh F50
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F52.log run_numerator_basis_blocks.sh F52
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F6.log run_numerator_basis_blocks.sh F6
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F64.log run_numerator_basis_blocks.sh F64
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F65.log run_numerator_basis_blocks.sh F65
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F68.log run_numerator_basis_blocks.sh F68
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F69.log run_numerator_basis_blocks.sh F69
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F70.log run_numerator_basis_blocks.sh F70
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F76.log run_numerator_basis_blocks.sh F76
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F8.log run_numerator_basis_blocks.sh F8
+2026-12-12  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=32G -t 12:00:00 -o logs_x01/x197_F85.log run_numerator_basis_blocks.sh F85
+2026-12-16  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=64G -t 23:00:00 -o logs_x01/x197_F21.log run_numerator_basis_blocks.sh F21
+2026-12-16  sbatch --parsable -A pi_saltzber -J x197 -c1 --mem=64G -t 23:00:00 -o logs_x01/x197_F37.log run_numerator_basis_blocks.sh F37
+
+== run_numerator_basis_frame.sh (46 distinct commands) ==
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F1.log run_numerator_basis_frame.sh F1
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F10.log run_numerator_basis_frame.sh F10
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F103.log run_numerator_basis_frame.sh F103
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F104.log run_numerator_basis_frame.sh F104
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F107.log run_numerator_basis_frame.sh F107
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F108.log run_numerator_basis_frame.sh F108
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F11.log run_numerator_basis_frame.sh F11
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F114.log run_numerator_basis_frame.sh F114
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F116.log run_numerator_basis_frame.sh F116
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F12.log run_numerator_basis_frame.sh F12
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F120.log run_numerator_basis_frame.sh F120
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F121.log run_numerator_basis_frame.sh F121
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F124.log run_numerator_basis_frame.sh F124
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F127.log run_numerator_basis_frame.sh F127
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F13.log run_numerator_basis_frame.sh F13
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F14.log run_numerator_basis_frame.sh F14
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F15.log run_numerator_basis_frame.sh F15
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F16.log run_numerator_basis_frame.sh F16
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F17.log run_numerator_basis_frame.sh F17
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F18.log run_numerator_basis_frame.sh F18
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F19.log run_numerator_basis_frame.sh F19
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F2.log run_numerator_basis_frame.sh F2
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F20.log run_numerator_basis_frame.sh F20
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F22.log run_numerator_basis_frame.sh F22
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F28.log run_numerator_basis_frame.sh F28
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F29.log run_numerator_basis_frame.sh F29
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F3.log run_numerator_basis_frame.sh F3
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F40.log run_numerator_basis_frame.sh F40
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F41.log run_numerator_basis_frame.sh F41
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F42.log run_numerator_basis_frame.sh F42
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F44.log run_numerator_basis_frame.sh F44
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F47.log run_numerator_basis_frame.sh F47
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F48.log run_numerator_basis_frame.sh F48
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F49.log run_numerator_basis_frame.sh F49
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F5.log run_numerator_basis_frame.sh F5
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F50.log run_numerator_basis_frame.sh F50
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F52.log run_numerator_basis_frame.sh F52
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F6.log run_numerator_basis_frame.sh F6
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F64.log run_numerator_basis_frame.sh F64
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F65.log run_numerator_basis_frame.sh F65
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F68.log run_numerator_basis_frame.sh F68
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F69.log run_numerator_basis_frame.sh F69
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F70.log run_numerator_basis_frame.sh F70
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F76.log run_numerator_basis_frame.sh F76
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F8.log run_numerator_basis_frame.sh F8
+2026-12-13  sbatch --parsable -A pi_saltzber -J x201 -c1 --mem=32G -t 24:00:00 -o logs_x01/x201_F85.log run_numerator_basis_frame.sh F85
+
+== run_threshold_data_per_family.sh (104 distinct commands) ==
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F1.log run_threshold_data_per_family.sh F1
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F10.log run_threshold_data_per_family.sh F10
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F100.log run_threshold_data_per_family.sh F100
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F103.log run_threshold_data_per_family.sh F103
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F104.log run_threshold_data_per_family.sh F104
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F106.log run_threshold_data_per_family.sh F106
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F107.log run_threshold_data_per_family.sh F107
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F108.log run_threshold_data_per_family.sh F108
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F11.log run_threshold_data_per_family.sh F11
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F111.log run_threshold_data_per_family.sh F111
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F112.log run_threshold_data_per_family.sh F112
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F113.log run_threshold_data_per_family.sh F113
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F114.log run_threshold_data_per_family.sh F114
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F115.log run_threshold_data_per_family.sh F115
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F116.log run_threshold_data_per_family.sh F116
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F12.log run_threshold_data_per_family.sh F12
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F120.log run_threshold_data_per_family.sh F120
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F121.log run_threshold_data_per_family.sh F121
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F124.log run_threshold_data_per_family.sh F124
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F127.log run_threshold_data_per_family.sh F127
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F128.log run_threshold_data_per_family.sh F128
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F13.log run_threshold_data_per_family.sh F13
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F135.log run_threshold_data_per_family.sh F135
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F136.log run_threshold_data_per_family.sh F136
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F14.log run_threshold_data_per_family.sh F14
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F145.log run_threshold_data_per_family.sh F145
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F15.log run_threshold_data_per_family.sh F15
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F16.log run_threshold_data_per_family.sh F16
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F17.log run_threshold_data_per_family.sh F17
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F18.log run_threshold_data_per_family.sh F18
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F19.log run_threshold_data_per_family.sh F19
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F2.log run_threshold_data_per_family.sh F2
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F20.log run_threshold_data_per_family.sh F20
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F22.log run_threshold_data_per_family.sh F22
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F23.log run_threshold_data_per_family.sh F23
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F24.log run_threshold_data_per_family.sh F24
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F25.log run_threshold_data_per_family.sh F25
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F26.log run_threshold_data_per_family.sh F26
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F28.log run_threshold_data_per_family.sh F28
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F29.log run_threshold_data_per_family.sh F29
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F3.log run_threshold_data_per_family.sh F3
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F36.log run_threshold_data_per_family.sh F36
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F37.log run_threshold_data_per_family.sh F37
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F38.log run_threshold_data_per_family.sh F38
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F39.log run_threshold_data_per_family.sh F39
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F4.log run_threshold_data_per_family.sh F4
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F40.log run_threshold_data_per_family.sh F40
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F41.log run_threshold_data_per_family.sh F41
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F42.log run_threshold_data_per_family.sh F42
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F43.log run_threshold_data_per_family.sh F43
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F44.log run_threshold_data_per_family.sh F44
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F45.log run_threshold_data_per_family.sh F45
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F46.log run_threshold_data_per_family.sh F46
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F47.log run_threshold_data_per_family.sh F47
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F48.log run_threshold_data_per_family.sh F48
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F49.log run_threshold_data_per_family.sh F49
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F50.log run_threshold_data_per_family.sh F50
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F52.log run_threshold_data_per_family.sh F52
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F53.log run_threshold_data_per_family.sh F53
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F54.log run_threshold_data_per_family.sh F54
+2026-12-10  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F55.log run_threshold_data_per_family.sh F55
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F5.log run_threshold_data_per_family.sh F5
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F56.log run_threshold_data_per_family.sh F56
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F57.log run_threshold_data_per_family.sh F57
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F58.log run_threshold_data_per_family.sh F58
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F59.log run_threshold_data_per_family.sh F59
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F61.log run_threshold_data_per_family.sh F61
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F62.log run_threshold_data_per_family.sh F62
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F63.log run_threshold_data_per_family.sh F63
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F65.log run_threshold_data_per_family.sh F65
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F67.log run_threshold_data_per_family.sh F67
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F68.log run_threshold_data_per_family.sh F68
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F69.log run_threshold_data_per_family.sh F69
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F7.log run_threshold_data_per_family.sh F7
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F70.log run_threshold_data_per_family.sh F70
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F71.log run_threshold_data_per_family.sh F71
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F72.log run_threshold_data_per_family.sh F72
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F76.log run_threshold_data_per_family.sh F76
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F77.log run_threshold_data_per_family.sh F77
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F8.log run_threshold_data_per_family.sh F8
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F83.log run_threshold_data_per_family.sh F83
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F84.log run_threshold_data_per_family.sh F84
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F85.log run_threshold_data_per_family.sh F85
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F86.log run_threshold_data_per_family.sh F86
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F87.log run_threshold_data_per_family.sh F87
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F88.log run_threshold_data_per_family.sh F88
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F89.log run_threshold_data_per_family.sh F89
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F9.log run_threshold_data_per_family.sh F9
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F90.log run_threshold_data_per_family.sh F90
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F91.log run_threshold_data_per_family.sh F91
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F92.log run_threshold_data_per_family.sh F92
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F94.log run_threshold_data_per_family.sh F94
+2026-12-11  sbatch -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_F99.log run_threshold_data_per_family.sh F99
+2026-12-15  sbatch --parsable -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_P1.log run_threshold_data_per_family.sh P1
+2026-12-15  sbatch --parsable -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_P2.log run_threshold_data_per_family.sh P2
+2026-12-15  sbatch --parsable -A pi_saltzber -J x170 -c8 --mem=48G -t 24:00:00 -o logs_x01/x170_P3.log run_threshold_data_per_family.sh P3
+2026-12-16  sbatch --parsable -A pi_saltzber -J x170F27 -c4 --mem=120G -t 23:00:00 -o logs_x01/x170_F27.log run_threshold_data_per_family.sh F27
+2026-12-16  sbatch --parsable -A pi_saltzber -J x170F93 -c2 --mem=24G -t 23:00:00 -o logs_x01/x170_F93.log run_threshold_data_per_family.sh F93
+2026-12-17  sbatch --parsable -A pi_saltzber -J x170F30 -c16 --mem=64G -t 23:00:00 -o logs_x01/x170_F30.log run_threshold_data_per_family.sh F30
+2026-12-17  sbatch --parsable -A pi_saltzber -J x170F31 -c16 --mem=64G -t 23:00:00 -o logs_x01/x170_F31.log run_threshold_data_per_family.sh F31
+2026-12-17  sbatch --parsable -A pi_saltzber -J x170F32 -c16 --mem=64G -t 23:00:00 -o logs_x01/x170_F32.log run_threshold_data_per_family.sh F32
+2026-12-17  sbatch --parsable -A pi_saltzber -J x170F33 -c16 --mem=64G -t 23:00:00 -o logs_x01/x170_F33.log run_threshold_data_per_family.sh F33
+2026-12-17  sbatch --parsable -A pi_saltzber -J x170F35 -c16 --mem=64G -t 23:00:00 -o logs_x01/x170_F35.log run_threshold_data_per_family.sh F35
+2026-12-17  sbatch --parsable -A pi_saltzber -J x170F66 -c16 --mem=64G -t 23:00:00 -o logs_x01/x170_F66.log run_threshold_data_per_family.sh F66
+
+== singular_points_per_family.wls (1 distinct commands) ==
+2026-12-06  sbatch -A pi_zkang -p pi_zkang -J x93 -c1 --mem=16G -t 01:00:00 -o logs_x01/x93_F9.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; WolframKernel -noprompt -script singular_points_per_family.wls F9 _sl

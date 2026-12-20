@@ -1,0 +1,12 @@
+in|g<-u|gg|G
+in|g<-u|gg|PP
+out|g<-u|qall|G
+out|g<-u|qall|PP
+in|u<-g|allq|G
+in|u<-g|allq|PP
+out|u<-g|gg|G
+out|u<-g|gg|PP
+in|g<-g|gg|G
+in|g<-g|gg|PP
+out|g<-g|gg|G
+out|g<-g|gg|PP

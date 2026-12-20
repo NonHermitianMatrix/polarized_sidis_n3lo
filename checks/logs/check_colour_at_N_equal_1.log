@@ -1,0 +1,51 @@
+"(a) gg ""G"": (N^2-1) CT/9 at N=1 per eps order, monomials in {Nf, cm1, cm2}:"
+"   eps^"-4": "InputForm[{}]"   denominator of CT: "1
+"   eps^"-3": "InputForm[{}]"   denominator of CT: "SUNN^2
+"   eps^"-2": "InputForm[{}]"   denominator of CT: "SUNN^2
+"   eps^"-1": "InputForm[{}]"   denominator of CT: "SUNN^2
+"   eps^"0": "InputForm[{}]"   denominator of CT: "SUNN^2
+"(a) gg ""PP"": (N^2-1) CT/9 at N=1 per eps order, monomials in {Nf, cm1, cm2}:"
+"   eps^"-4": "InputForm[{}]"   denominator of CT: "1
+"   eps^"-3": "InputForm[{}]"   denominator of CT: "SUNN^2
+"   eps^"-2": "InputForm[{}]"   denominator of CT: "SUNN^2
+"   eps^"-1": "InputForm[{}]"   denominator of CT: "SUNN^2
+"   eps^"0": "InputForm[{}]"   denominator of CT: "SUNN^2
+"(b) sumg.m, gg: per {p, {Nf, cm1, cm2}}: {eps order, |Sum_a Omega'_a|, relative to the largest term}:"
+"   "InputForm[{{"G", {0, 0, 1}}, {{-9, 0, 0}, {-8, 0, 0}, {-7, 0, 0}, {-6, 0, 0}, {-5, 0``37.607511008880884, 0``-262.39248899111914}, {-4, 0``30.414372259387505, 0``-44.38581008786846}, {-3, 0``22.479115481276494, 0``3.371713590785951}, {-2, 0``16.77214416735633, 0``18.88650231958689}, {-1, 0``6.44860435548425, 0``8.648378289844423}, {0, 0``-0.18811583417358668, 0``2.9920581669391098}}}]
+"   "InputForm[{{"G", {0, 0, 0}}, {{-9, 0, 0}, {-8, 0, 0}, {-7, 0, 0}, {-6, 0, 0}, {-5, 0``37.607511008880884, 0``-262.39248899111914}, {-4, 0``30.414372259387505, 0``-44.38581008786846}, {-3, 0``22.47911548126875, 0``3.3717135907782083}, {-2, 0``16.77214416735633, 0``18.88650231958689}, {-1, 0``6.44860435548425, 0``8.648378289844423}, {0, 0``-0.18811583417358668, 0``2.9920581669391098}}}]
+"   "InputForm[{{"PP", {0, 0, 1}}, {{-9, 0, 0}, {-8, 0, 0}, {-7, 0, 0}, {-6, 0, 0}, {-5, 0``37.41537385030478, 0``-262.5846261496952}, {-4, 0``30.546631912193398, 0``-44.02248056339565}, {-3, 0``20.991950320046907, 0``3.2068052089293038}, {-2, 0``13.83574023773666, 0``15.51341403570621}, {-1, 0``5.853186086205146, 0``7.922835635119319}, {0, 0``-0.7876513087276305, 0``2.3591636821581803}}}]
+"   "InputForm[{{"PP", {0, 0, 0}}, {{-9, 0, 0}, {-8, 0, 0}, {-7, 0, 0}, {-6, 0, 0}, {-5, 0``37.41537385030478, 0``-262.5846261496952}, {-4, 0``30.546631912193398, 0``-44.02248056339565}, {-3, 0``20.99195032004689, 0``3.2068052089292864}, {-2, 0``13.83574023773666, 0``15.51341403570621}, {-1, 0``5.853186086205146, 0``7.922835635119319}, {0, 0``-0.7876513087276305, 0``2.3591636821581803}}}]
+"   "InputForm[{{"G", {1, 0, 1}}, {{-4, 0, 0}, {-3, 0, 0}, {-2, 0, 0}, {-1, 0``39.42796052305702, 0``-260.572039476943}, {0, 0``32.25523092070738, 0``31.67697312345375}}}]
+"   "InputForm[{{"G", {1, 0, 0}}, {{-4, 0, 0}, {-3, 0, 0}, {-2, 0, 0}, {-1, 0``39.42796052305702, 0``-260.572039476943}, {0, 0``32.25523092070738, 0``31.67697312345375}}}]
+"   "InputForm[{{"PP", {1, 0, 1}}, {{-4, 0, 0}, {-3, 0, 0}, {-2, 0, 0}, {-1, 0, 0}, {0, 0``33.917146958403315, 0``32.17448630020245}}}]
+"   "InputForm[{{"PP", {1, 0, 0}}, {{-4, 0, 0}, {-3, 0, 0}, {-2, 0, 0}, {-1, 0, 0}, {0, 0``33.917146958403315, 0``32.17448630020245}}}]
+"   "InputForm[{{"G", {0, 2, 0}}, {{-6, 0, 0}, {-5, 0, 0}, {-4, 0, 0}, {-3, 0``33.227934402726326, 0``-266.7720655972737}, {-2, 0``31.752280270223377, 0``9.490530984248851}, {-1, 0``27.377189722347527, 0``8.31964858262135}, {0, 0``25.90137225909951, 0``27.896767234684862}}}]
+"   "InputForm[{{"G", {0, 1, 0}}, {{-6, 0, 0}, {-5, 0, 0}, {-4, 0, 0}, {-3, 0``32.926904407062345, 0``-267.07309559293765}, {-2, 0``31.451250274559396, 0``9.490530984248851}, {-1, 0``27.076159726683546, 0``8.31964858262135}, {0, 0``25.60034226343553, 0``27.896767234684862}}}]
+"   "InputForm[{{"PP", {0, 2, 0}}, {{-6, 0, 0}, {-5, 0, 0}, {-4, 0, 0}, {-3, 0``34.40381784437439, 0``-265.5961821556256}, {-2, 0``32.924359979801466, 0``10.5695738496699}, {-1, 0``28.229649278853728, 0``8.952433600037368}, {0, 0``26.72525497778739, 0``28.27097696899442}}}]
+"   "InputForm[{{"PP", {0, 1, 0}}, {{-6, 0, 0}, {-5, 0, 0}, {-4, 0, 0}, {-3, 0``34.102787848710406, 0``-265.89721215128964}, {-2, 0``32.623329984137484, 0``10.5695738496699}, {-1, 0``27.928619283189747, 0``8.95243360003737}, {0, 0``26.42422498212341, 0``28.27097696899442}}}]
+"(c) per file, raw omega, gg keys with relative N=1 sum > 1e-15 at some order <= 0:"
+
+Keys::invrl: The argument Association[Function[k$, Select[o$1464[k$][ser], #1[[1]] <= 0 & ]][{gg_UU, G, {2, 0, 0, 1}}]] is not a valid Association or a list of rules.
+
+Keys::invrl: The argument Association[Function[k$, Select[o$1464[k$][ser], #1[[1]] <= 0 & ]][{gg_UU, G, {0, 0, 0, 1}}]] is not a valid Association or a list of rules.
+
+Keys::invrl: The argument Association[Function[k$, Select[o$1464[k$][ser], #1[[1]] <= 0 & ]][{gg_UU, G, {-2, 0, 0, 1}}]] is not a valid Association or a list of rules.
+
+General::stop: Further output of Keys::invrl will be suppressed during this calculation.
+
+Lookup::invrl: The argument Association[Function[k$, Select[o$1464[k$][ser], #1[[1]] <= 0 & ]][{gg_UU, G, {2, 0, 0, 1}}]] is not a valid Association or a list of rules.
+
+Lookup::invrl: The argument Association[Function[k$, Select[o$1464[k$][ser], #1[[1]] <= 0 & ]][{gg_UU, G, {0, 0, 0, 1}}]] is not a valid Association or a list of rules.
+
+Lookup::invrl: The argument Association[Function[k$, Select[o$1464[k$][ser], #1[[1]] <= 0 & ]][{gg_UU, G, {-2, 0, 0, 1}}]] is not a valid Association or a list of rules.
+
+General::stop: Further output of Lookup::invrl will be suppressed during this calculation.
+
+Part::partd: Part specification ser[[1]] is longer than depth of object.
+
+Part::partd: Part specification ser[[1]] is longer than depth of object.
+
+Part::partd: Part specification ser[[1]] is longer than depth of object.
+
+General::stop: Further output of Part::partd will be suppressed during this calculation.
+"done"
