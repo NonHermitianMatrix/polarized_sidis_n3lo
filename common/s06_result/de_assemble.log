@@ -1,5 +1,0 @@
-TOOL family=rr129 masters=29
-GATE master_list_complete PASS
-GATE all_targets_reduced PASS
-TOOL coefficient table built {106, 29}
-GATE operator_matrix_rank_6 PASS

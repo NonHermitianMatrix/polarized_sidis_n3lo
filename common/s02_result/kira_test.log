@@ -1,3 +1,0 @@
-Kira version: 3.1 (Git: 3.1)
-Build configuration: release (static); non-MPI; 64 bit weights; with jemalloc;
-with external FireFly with FLINT

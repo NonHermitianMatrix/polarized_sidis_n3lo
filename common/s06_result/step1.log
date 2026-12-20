@@ -1,6 +1,0 @@
-GATE RR_all_masters_parsed PASS
-TOOL RR masters summed=6784 distinct=1626
-GATE RV_all_masters_parsed PASS
-TOOL RV masters summed=2683 distinct=615
-ALLCHECKS PASS
-DONE s06 step1

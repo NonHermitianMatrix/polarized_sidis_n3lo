@@ -1,8 +1,0 @@
-START rr154 n6440 Thu Oct 22 21:35:46 PDT 2026 slots=4
-BASIS default Kira masters: 60
-STEP de_prepare 223 s rc=0
-STEP de_kira 8331 s rc=0
-STEP de_matrix 6171 s rc=0
-BASIS default basis has mixed eps-kinematic denominators -> findFactorizedBasis
-STEP ffb 115 s rc=0
-FAILED ffb

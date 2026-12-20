@@ -1,9 +1,0 @@
-family rv104PFR46C, block {1, 2}, masters {GLI["rv104PFR46C", {1, 1, 0, 0, 0, 2, 1, 0, 0}], GLI["rv104PFR46C", {1, 1, 0, 0, 0, 1, 1, 0, 0}]}
-A0_s = {{-((s + t)/(s^2 + 2*s*t + t^2 + 4*w)), (s + t - 2*w)/((1 + s + t - w)*(s^2 + 2*s*t + t^2 + 4*w))}, {0, 0}}
-  eigenvalues: {0, -((s + t)/(s^2 + 2*s*t + t^2 + 4*w))}
-A0_t = {{-((s + t)/(s^2 + 2*s*t + t^2 + 4*w)), (s + t - 2*w)/((1 + s + t - w)*(s^2 + 2*s*t + t^2 + 4*w))}, {0, 0}}
-  eigenvalues: {0, -((s + t)/(s^2 + 2*s*t + t^2 + 4*w))}
-A0_w = {{-2/(s^2 + 2*s*t + t^2 + 4*w), (2 + s + t)/((1 + s + t - w)*(s^2 + 2*s*t + t^2 + 4*w))}, {0, 0}}
-  eigenvalues: {0, -2/(s^2 + 2*s*t + t^2 + 4*w)}
-  residue of A0_s at s = -1 - t + w: eigenvalues {0, 0}
-DSolve along s: {{(-2*ArcTanh[(1 + s + t - w - Sqrt[s^2 + 2*s*t + t^2 + 4*w])/(1 + w)]*C[1] + C[2] - C[1]*Log[-s - t + Sqrt[s^2 + 2*s*t + t^2 + 4*w]])/Sqrt[s^2 + 2*s*t + t^2 + 4*w], C[1]}}

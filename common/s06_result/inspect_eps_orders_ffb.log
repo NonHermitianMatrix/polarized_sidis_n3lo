@@ -1,5 +1,0 @@
-TOOL exact order-1 normalization exists: False
-TOOL minimal total excess: 75
-TOOL entries above order 1: 56
-TOOL classes of S entries: <|indep -> 228, factor -> 193, mixed -> 160|>
-DONE inspect eps orders
