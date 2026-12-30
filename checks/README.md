@@ -32,3 +32,11 @@ The final sums of the gauge and Ward checks were made by `x399_xisum.wls` and `x
 `run_commands.txt` contains the exact commands that were used on the cluster to run these scripts (taken from the Slurm job records).
 
 To run these scripts, first build the working folder with `tools/setup_workdir.sh` (see the main README). The scripts expect to sit in that folder, not in this one.
+
+## Later checks
+
+| Folder | What it contains |
+|---|---|
+| `small_qT_limit/` | the O(alpha_s^3) hats against the published small-qT limit (independent test of the finite parts) |
+| `published_alpha_s2/` | the O(alpha_s^2) hats against published coefficient functions |
+| `report_examples/` | programs for the worked examples of the report |

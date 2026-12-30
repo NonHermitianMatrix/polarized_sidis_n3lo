@@ -1,0 +1,8 @@
+L22|in|gL<-gL|gg|G
+L22|in|gL<-gL|gg|PP
+L22|out|gL<-gL|gg|G
+L22|out|gL<-gL|gg|PP
+L33|in|gL<-gL|gg|G
+L33|in|gL<-gL|gg|PP
+L33|out|gL<-gL|gg|G
+L33|out|gL<-gL|gg|PP

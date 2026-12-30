@@ -1,0 +1,4 @@
+in|u<-u|qqbar|G
+out|u<-u|qqbar|G
+in|u<-u|qqbar|PP
+out|u<-u|qqbar|PP

@@ -1,0 +1,149 @@
+(* x503_eval (2026-12-23) = x500_eval with real zeros of the denominators on the segment passed on both sides (see the comment at "x503" below);
+   same output file.  usage: x503_eval.wls <F> <s1> <t1> [nn = 64] [digits = 60] [htop = 3] *)
+(* x500_eval (2026-12-23, notes item 245(i)) = x497_eval (straight segment, exact matrices) with the boundary taken in the FRAME.
+   At the base point the masters are f = Dm . ht (x200u: Dm = Ainv diag(1/c) T Bal, exact in eps; ht known through eps^E, E = kmax + shift).
+   Omega(s,t) = K(s,t) U(s,t) Dm ht is linear in ht, so with ht replaced by its known part ht_E (a Laurent polynomial) the error is
+   w . O(eps^(E+1)), w = K U Dm: Omega is exact through E - P, P = pole order of the combined row w - PROVIDED no intermediate series
+   is cut.  x497 cut the masters at eps^(E - pT) and lost further orders in the rescaling.  Here:
+   (1) boundary = Dm . ht_E expanded through every order the transport uses (Dm exact), masters complete through eps^htop;
+   (2) the order E - P is MEASURED by linear response: a second transport with the boundary Dm . (eps^(E+1) r), r a random complex
+       vector (key "hp"); in the assembly the lowest order at which K . hp does not cancel is E + 1 - P.
+   Leading boundary orders that vanish (below 10^-30 of the largest value) are dropped.
+   Output Kfam/<F>_ev500_<pt>.m.  usage: x500_eval.wls <F> <s1> <t1> [nn = 64] [digits = 60] [htop = 3] *)
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/"; $MaxExtraPrecision = 4000; t0 = AbsoluteTime[];
+stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
+args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; {s1, t1} = ToExpression /@ args[[2 ;; 3]];
+{nn, wp, htop} = MapIndexed[If[Length[args] >= 3 + #2[[1]], ToExpression[args[[3 + #2[[1]]]]], #1] &, {64, 60, 3}];
+disc = Get[odir <> "Kfam/" <> fam <> "_sl_disc.m"]; idx = disc["Idx"]; ms = disc["Masters"]; n = Length[idx];
+pos = Association[Thread[ms -> Range[n]]]; rpos = Association[Thread[idx -> Range[n]]];
+pT = StringReplace[ToString[InputForm[s1]] <> "_" <> ToString[InputForm[t1]], {"/" -> "o", "-" -> "m"}];
+ft = odir <> "kf/" <> fam <> "/K_dtE_L" <> pT <> ".txt"; fs = odir <> "kf/" <> fam <> "/K_dsE_L" <> pT <> ".txt";
+If[! FileExistsQ[ft] || ! FileExistsQ[fs], Print["exact matrix file missing: ", {ft, fs}]; Exit[4]];
+(* entry -> <|"lo" -> lowest eps order, "n", "d" -> coefficient lists in eps (polynomials in the leg variable) from the lowest power on|> *)
+readE[file_, rules_] := Module[{tab = ConstantArray[<||>, {n, n}]},
+   Scan[Function[hx, Cases[hx, HoldPattern[Set[CO[DER[d1_, d2_, d3_], m_], e_]] :>
+        With[{ev = e /. rules /. d -> 4 - 2 eps, ri = Lookup[rpos, 100 d1 + 10 d2 + d3, 0], cj = Lookup[pos, m, 0]},
+         If[ev =!= 0 && ri > 0 && cj > 0, Module[{nu = CoefficientList[Expand[Numerator[ev]], eps], de = CoefficientList[Expand[Denominator[ev]], eps], vn, vd},
+            vn = LengthWhile[nu, # === 0 &]; vd = LengthWhile[de, # === 0 &];
+            If[vn < Length[nu], tab[[ri, cj]] = <|"lo" -> vn - vd, "n" -> Drop[nu, vn], "d" -> Drop[de, vd]|>]]]], Infinity]],
+    ReadList[file, Hold[Expression]]]; tab];
+Bt = readE[ft, {s23 -> 1/3}]; Bs = readE[fs, {s23 -> 1/3}];
+stamp[fam, ": ", n, " masters; exact matrices on the segment: d/dt ", Count[Flatten[Bt], _?(# =!= <||> &)], " entries, d/ds ", Count[Flatten[Bs], _?(# =!= <||> &)], " entries"];
+(* boundary: the point transport *)
+(* same pick as the final point sum sum206_v10 (x206g: tag v240, forced _sl for F21, F37): _slnb if a numerator basis exists, then .v240 if present *)
+suf = If[! MemberQ[{"F21", "F37"}, fam] && FileExistsQ[odir <> "Kfam/" <> fam <> "_sl_nb.m"] && FileExistsQ[odir <> "Kfam/" <> fam <> "_slnb_tr200.m"], "_slnb", "_sl"];
+trn = odir <> "Kfam/" <> fam <> suf <> "_tr200.m"; If[FileExistsQ[trn <> ".v240"], trn = trn <> ".v240"];
+If[! FileExistsQ[trn], Print["no point transport ", trn]; Exit[3]];
+trf = Get[trn]; r0 = trf["res"][1/3]; Print["boundary from ", FileNameTake[trn]];
+(* f of x200u is Dm . ht with Ainv in Dm, i.e. the production basis of _sl_disc; the row order must be the same in both disc files *)
+If[suf === "_slnb" && Get[odir <> "Kfam/" <> fam <> "_slnb_disc.m"]["Idx"] =!= idx, Print["_slnb and _sl discontinuity files differ in Idx"]; Exit[2]];
+{hlo, hhi} = {trf["kmin"] + trf["shift"] - r0["pT"], trf["kmax"] + trf["shift"] - r0["pT"]}; fval = r0["f"];
+S = If[suf === "_slnb", Range[n], Get[odir <> "Kfam/" <> fam <> "_sl_gframe.m"]["S"]];
+If[Length[fval] =!= Length[S], Print["boundary rows ", Length[fval], " differ from the subsystem ", Length[S]]; Exit[2]];
+(* the subsystem must be closed under both derivatives *)
+outS = Complement[Range[n], S];
+If[AnyTrue[Flatten[Table[{Bt[[i, j]], Bs[[i, j]]}, {i, S}, {j, outS}]], # =!= <||> &], Print["subsystem S not closed under d/ds, d/dt"]; Exit[2]];
+nS = Length[S]; BtS = Bt[[S, S]]; BsS = Bs[[S, S]];
+(* path check and pieces *)
+d0s = Union[Cases[Flatten[{BtS, BsS}], en_Association /; en =!= <||> :> en["d"][[1]]]];
+facs = Union[Flatten[Map[Function[p, Select[FactorList[p][[All, 1]], ! FreeQ[#, lam] &]], d0s]]];
+onPath = Select[facs, CountRoots[#, {lam, 0, 1}] > 0 &];
+realZ = Union[Flatten[Map[Function[p, lam /. Solve[p == 0 && 0 <= lam <= 1, lam, Reals]], onPath]]];
+If[MemberQ[realZ, 0 | 1], Print["denominator zero at an end point of the segment"]; Exit[5]];
+roots = Flatten[Map[Function[p, lam /. NSolve[p == 0, lam, WorkingPrecision -> 40]], facs]];
+(* x503: a real zero z on the segment is passed on a diamond z - rho -> z + I sg rho -> z + rho (vertices exact dyadic numbers, rho at most
+   half the distance to the other zeros and to the end points): sg = +1 in the main run, sg = -1 in the comparison run, so the difference
+   "err" of the two runs contains the monodromy around every real zero.  err ~ 10^-40: all of them are apparent (no branching of this
+   solution), the value does not depend on the side.  err large: a branch surface is crossed, the target is in another cell. *)
+zN = Sort[N[realZ, 40]];
+rho = Table[2^Floor[Log2[Min[Join[{z, 1 - z}, Select[Abs[roots - z], # > 10^-20 &]]]/2]], {z, zN}];
+zR = Table[Round[zN[[k]], rho[[k]]/1024], {k, Length[zN]}];
+dist[r_, {x_, y_}] := With[{tq = Clip[Re[(r - x) Conjugate[y - x]]/Abs[y - x]^2, {0, 1}]}, Abs[r - (x + tq (y - x))]];
+split[{x_, y_}] := If[roots === {} || Min[dist[#, {x, y}] & /@ roots] >= Abs[y - x] || Abs[y - x] < 2^-14, {{x, y}}, Join[split[{x, (x + y)/2}], split[{(x + y)/2, y}]]];
+path[sg_] := Flatten[split /@ Select[Partition[Join[{0}, Flatten[Table[{zR[[k]] - rho[[k]], zR[[k]] + I sg rho[[k]], zR[[k]] + rho[[k]]}, {k, Length[zN]}]], {1}], 2, 1], #[[1]] =!= #[[2]] &], 1];
+piecesU = path[1]; piecesD = If[zN === {}, piecesU, path[-1]];
+stamp["denominator factors ", Length[facs], ", zeros ", Length[roots], "; real zeros on the segment ", N[zN, 6], " (diamond radii ", N[rho, 3], "), factors ", InputForm[onPath],
+  "; pieces ", Length[piecesU], " (shortest ", N[Min[Abs[#[[2]] - #[[1]]] & /@ piecesU], 3], ")"];
+Bw = {{s1 - 3, BsS}, {t1 + 1/2, BtS}};
+(* rescaling (Bellman-Ford over both legs) *)
+ordm = Table[Min[99, Lookup[BtS[[i, j]], "lo", 99], Lookup[BsS[[i, j]], "lo", 99]], {i, nS}, {j, nS}];
+a = ConstantArray[0, nS]; Do[Do[If[ordm[[i, j]] < 99 && a[[i]] > a[[j]] + ordm[[i, j]], a[[i]] = a[[j]] + ordm[[i, j]]], {i, nS}, {j, nS}], {nS + 1}];
+If[AnyTrue[Flatten[Table[If[ordm[[i, j]] < 99, a[[j]] - a[[i]] + ordm[[i, j]], 0], {i, nS}, {j, nS}]], # < 0 &], Print["negative cycle"]; Exit[1]];
+(* boundary in the frame: f = Dm . ht_E through eps^hB, and the response boundary Dm . (eps^(E+1) r) *)
+kfS[x_] := odir <> "Kfam/" <> fam <> suf <> x; gfr = Get[kfS["_gframe.m"]]; cfq = Get[kfS["_c166q.m"]];
+If[gfr["S"] =!= S, Print["frame subsystem differs from S"]; Exit[2]];
+r3 = {y -> 1/3, s23 -> 1/3};
+Dm = Together[(If[suf === "_slnb", Get[odir <> "Kfam/" <> fam <> "_sl_nb.m"]["Ainv"], IdentityMatrix[nS]] /. r3) . DiagonalMatrix[1/(Get[kfS["_b0.m"]]["c"][[S]] /. r3)] . (gfr["T"] /. r3) . (cfq["Bal"] /. r3)];
+eO = trf["kmin"] + trf["shift"]; eE = trf["kmax"] + trf["shift"]; htv = SetPrecision[r0["ht"], wp + 30];
+If[Dimensions[Dm] =!= {nS, nS} || Length[htv] =!= nS, Print["frame dimensions ", Dimensions[Dm], " ", Length[htv], " differ from ", nS]; Exit[2]];
+hB = htop - Min[a] + Max[a];
+DmN = Map[If[# === 0, 0, N[Normal[Series[#, {eps, 0, hB - eO}]], wp + 30]] &, Dm, {2}];
+bser[v_] := Table[With[{sr = Expand[DmN[[i]] . v]}, Table[Coefficient[sr, eps, o], {o, hlo, hB}]], {i, nS}];
+fT = bser[Table[Sum[eps^(eO + q - 1) htv[[i, q]], {q, Length[htv[[i]]]}], {i, nS}]];
+SeedRandom[Hash[fam]]; fP = bser[eps^(eE + 1) Table[RandomReal[{-1, 1}, WorkingPrecision -> wp] + I RandomReal[{-1, 1}, WorkingPrecision -> wp], {nS}]];
+stamp["frame boundary: ht through eps^", eE, ", eps poles of Dm ", r0["pT"], "; rebuilt masters against the stored ones (orders ", hlo, "..", hhi, "): largest difference ",
+  With[{q = Min[hhi, hB] - hlo + 1}, ScientificForm[N[Max[Abs[Flatten[fT[[All, 1 ;; q]] - fval[[All, 1 ;; q]]]]], 3], 3]], " (largest value ", N[Max[Abs[Flatten[fval]]], 3], ")"];
+hl0 = hlo; hlo = With[{mx = Max[Abs[Flatten[fT]]]}, hl0 + LengthWhile[Range[hB - hl0 + 1], Max[Abs[fT[[All, #]]]] < 10^-30 mx && Max[Abs[fP[[All, #]]]] == 0 &]];
+Kmin = hlo - Max[a]; Kmax = htop - Min[a]; mmax = Kmax - Kmin; exI = Table[Kmax + a[[i]], {i, nS}];
+stamp["h orders ", hlo, "..", htop, " (boundary through ", hB, "); g orders ", Kmin, "..", Kmax, "; masters complete through ", MinMax[exI], "; rescaling ", a];
+(* Chebyshev on tau in [0, 1]: first-kind nodes; cumulative integral matrix Q (from tau = 0) and end weights wE (to tau = 1) *)
+cheb[m_] := Module[{th = N[Pi (2 Range[m] - 1)/(2 m), wp], xn, Cm, Tn, Ib, Q, wE},
+   xn = Cos[th]; Cm = Table[(2/m) Cos[k th], {k, 0, m - 1}]; Cm[[1]] = Cm[[1]]/2;              (* values -> coefficients a_k *)
+   (* integral of Sum a_k T_k from -1: coefficients c_k = (a_(k-1) - a_(k+1))/(2k), constant fixed by c(-1) = 0 *)
+   Ib = ConstantArray[0, {m + 1, m}];
+   Do[If[k - 1 >= 0, Ib[[k + 1, k]] += If[k - 1 == 0, 1, 1/2]/k]; If[k + 1 <= m - 1, Ib[[k + 1, k + 2]] -= 1/(2 k)], {k, 1, m}];
+   Ib[[1]] = -Sum[(-1)^k Ib[[k + 1]], {k, 1, m}];
+   Tn = Table[ChebyshevT[k, xn], {k, 0, m}];
+   Q = Transpose[Tn] . Ib . Cm/2; wE = (Total[Ib] . Cm)/2;                                     (* tau = (1 + x)/2, d tau = dx/2 *)
+   <|"tau" -> (1 + xn)/2, "Q" -> Q, "wE" -> wE|>];
+(* one piece: lam from x0 to x1, weighted exact matrices Bw = {{w, B}, ..}, boundary g0[[i, k - Kmin + 1]]; returns g at x1 *)
+leg[xv_, x0_, x1_, g0_, m_] := Module[{ch = cheb[m], tau, xs, xsH, dx, ser, vB, A, G, units, ord, gr, bOf, lsf, res = ConstantArray[0, {nS, mmax + 1}], rhs},
+   tau = ch["tau"]; dx = ConstantArray[N[x1 - x0, wp], m];
+   xsH = With[{tH = N[(1 + Cos[Pi (2 Range[m] - 1)/(2 m)])/2, wp + 40]}, x0 + (x1 - x0) tH];
+   (* eps series of entry (i, j) of matrix b at the nodes, orders lo .. lo + kk, by division at fixed precision wp + 40 *)
+   ser[b_, i_, j_, kk_] := ser[b, i, j, kk] = With[{en = Bw[[b, 2, i, j]]}, Block[{$MinPrecision = wp + 40, $MaxPrecision = wp + 40},
+       Module[{ev, nv, dv, c = {}},
+        ev[p_] := With[{v = N[p /. xv -> xsH, wp + 40]}, If[ListQ[v], v, ConstantArray[v, m]]];
+        nv = ev /@ PadRight[en["n"], kk + 1]; dv = ev /@ PadRight[en["d"], kk + 1];
+        Do[AppendTo[c, (nv[[k + 1]] - Sum[dv[[q + 1]] c[[k - q + 1]], {q, 1, k}])/dv[[1]]], {k, 0, kk}];
+        c]]];
+   vB[i_, j_, r_] := Module[{tot = None},
+     Do[With[{en = Bw[[b, 2, i, j]]}, If[en =!= <||> && r >= en["lo"],
+        With[{v = Bw[[b, 1]] ser[b, i, j, mmax + a[[i]] - a[[j]] - en["lo"]][[r - en["lo"] + 1]]}, tot = If[tot === None, v, tot + v]]]], {b, Length[Bw]}];
+     If[tot === None, None, SetPrecision[tot, wp]]];
+   (* rescaled matrices B'_mm = [eps^(mm + a_i - a_j)] B_ij, times dlam *)
+   A = Association[Table[mm -> Association[Flatten[Table[With[{v = vB[i, j, mm + a[[i]] - a[[j]]]}, If[v === None, Nothing, {i, j} -> v dx]], {i, nS}, {j, nS}]]], {mm, 0, mmax}]];
+   gr = Graph[Range[nS], Select[DirectedEdge[#[[2]], #[[1]]] & /@ Keys[A[0]], #[[1]] =!= #[[2]] &]];
+   units = ConnectedComponents[gr]; bOf = Association[Flatten[Table[Thread[units[[u]] -> u], {u, Length[units]}]]];
+   ord = TopologicalSort[Graph[Range[Length[units]], Union[(DirectedEdge[bOf[#[[2]]], bOf[#[[1]]]] &) /@ Select[Keys[A[0]], bOf[#[[1]]] =!= bOf[#[[2]]] &]]]];
+   (* the block matrix 1 - Q diag(x' B'_0) does not depend on the eps order: factor once per unit *)
+   (* x469i: the linear algebra at fixed precision wp.  With significance arithmetic the LU factorization of the large coupled blocks
+      (P3, F69, F149) loses all tracked digits (pivots 0., Divide::indet, overflow) although the matrices are regular on the path;
+      the point transport avoided this with 240 digits.  The accuracy is then measured by the node-number difference. *)
+   Block[{$MinPrecision = wp, $MaxPrecision = wp},
+   lsf = Association[Table[u -> With[{b = units[[u]], nb = Length[units[[u]]]}, LinearSolve[N[ArrayFlatten[Table[If[i == j, IdentityMatrix[m], 0] -
+          If[KeyExistsQ[A[0], {b[[i]], b[[j]]}], ch["Q"] . DiagonalMatrix[A[0][{b[[i]], b[[j]]}]], 0], {i, nb}, {j, nb}]], wp]]], {u, Length[units]}]];
+   G = <||>;
+   Do[Module[{F = Association[Table[i -> ConstantArray[0, m], {i, nS}]]},
+      Do[KeyValueMap[Function[{ij, v}, If[k - mm >= Kmin, F[ij[[1]]] += v G[{ij[[2]], k - mm}]]], A[mm]], {mm, 1, Min[mmax, k - Kmin]}];
+      Do[With[{b = units[[u]]}, Module[{nb = Length[b], r, sol},
+         rhs = Flatten[Table[ConstantArray[g0[[i, k - Kmin + 1]], m] + ch["Q"] . (F[i] + Total[Join[{ConstantArray[0, m]},
+               Table[If[! MemberQ[b, j] && KeyExistsQ[A[0], {i, j}], A[0][{i, j}] G[{j, k}], Nothing], {j, nS}]]]), {i, b}]];
+         sol = lsf[u][rhs];
+         Do[G[{b[[p]], k}] = sol[[(p - 1) m + Range[m]]], {p, nb}];
+         (* end value: g(1) = g(0) + wE . integrand *)
+         Do[With[{i = b[[p]]}, res[[i, k - Kmin + 1]] = g0[[i, k - Kmin + 1]] + ch["wE"] . (F[i] + Total[Join[{ConstantArray[0, m]},
+                Table[If[KeyExistsQ[A[0], {i, j}], A[0][{i, j}] G[{j, k}], Nothing], {j, nS}]]])], {p, nb}]]], {u, ord}]], {k, Kmin, Kmax}]];
+   res];
+(* boundary at (3, -1/2): g_i order k = h_i order k + a_i *)
+gB[f_] := Table[With[{o = k + a[[i]]}, If[hlo <= o <= hB, SetPrecision[f[[i, o - hl0 + 1]], wp], 0]], {i, nS}, {k, Kmin, Kmax}];
+run[m_, gb_, pcs_] := Fold[Function[{g, pc}, leg[lam, pc[[1]], pc[[2]], g, m]], gb, pcs];
+r1 = run[nn, gB[fT], piecesU]; stamp["transport at ", nn, " nodes"];
+r2 = run[Round[3 nn/4], gB[fT], piecesD]; stamp["transport at ", Round[3 nn/4], " nodes", If[zN === {}, "", ", other side of the real zeros"]];
+rp = run[Round[3 nn/4], gB[fP], piecesU]; stamp["response transport"];
+err = Max[Abs[Flatten[r1 - r2]]];
+hOut = Association[Flatten[Table[With[{o = k + a[[i]]}, If[hlo <= o, {S[[i]], o} -> r1[[i, k - Kmin + 1]], Nothing]], {i, nS}, {k, Kmin, Kmax}]]];
+hpOut = Association[Flatten[Table[With[{o = k + a[[i]]}, If[hlo <= o && rp[[i, k - Kmin + 1]] != 0, {S[[i]], o} -> rp[[i, k - Kmin + 1]], Nothing]], {i, nS}, {k, Kmin, Kmax}]]];
+Put[<|"fam" -> fam, "s" -> s1, "t" -> t1, "S" -> S, "hlo" -> hlo, "exactTo" -> Min[exI], "exactI" -> Association[Thread[S -> exI]], "exactB" -> True, "path" -> "segment", "pieces" -> Length[piecesU], "realZeros" -> N[zN, 12], "nodes" -> nn, "digits" -> wp, "E" -> eE, "htop" -> htop, "err" -> err, "h" -> hOut, "hp" -> hpOut|>,
+  odir <> "Kfam/" <> fam <> "_ev500_" <> StringReplace[ToString[InputForm[s1]] <> "_" <> ToString[InputForm[t1]], {"/" -> "o", "-" -> "m"}] <> ".m"];
+stamp["done; node-number", If[zN === {}, "", " and side"], " difference ", ScientificForm[err, 3]];

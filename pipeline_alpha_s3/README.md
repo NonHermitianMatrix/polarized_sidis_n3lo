@@ -12,6 +12,7 @@ This folder contains every script of the O(alpha_s^3) calculation, in the order 
 | `step6_quark_channels_sum_and_counterterms/` | Quark channels: sum over families, counterterms, pole check, hats. |
 | `step7_gluon_channels/` | Gluon channels: the same steps. |
 | `step8_final_hats/` | Writes the final hats of all channels. |
+| `step9_any_point_spin_azimuth/` | Evaluates the result at any point s, t, s23 > 0; polarized partons, scales, azimuthal terms, Z and W. |
 | `data/` | Input files and intermediate files that the scripts read. |
 
 Scripts whose name ends in `_v1`, `_v0_...` or similar are earlier versions that were still used for some families; the version without such a suffix is the one used last.

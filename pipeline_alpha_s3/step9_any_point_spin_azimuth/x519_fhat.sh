@@ -1,0 +1,31 @@
+#!/bin/bash
+# x519_fhat.sh <s> <t> <s23> [nn = 64] [digits = 60] (2026-12-23, notes 245(i)): F-hat_1, F-hat_2 at O(alphaS^3), all channels, at a general
+# point.  Run on the login node: it only submits.  Jobs:
+#   (1) per family: matrices on the segment from the base point (x516_pt3.sh fam) and the masters (x517_eval.wls)   [x517_arr.sh]
+#   (2) per amplitude dir: K exact in d at the point (x516_pt3.sh dir), three dirs per task
+#   (3) counterterm at the point: quadrature route of x522 (x471b_K1gg, x471b_ct1x, x471b_ct1g, x520_ctline, x521_ct) with s23 = <s23>
+#   (4) assembly x518_assemble.wls -> hat518_<pt>.m, log logs_x01/pt3/<pt>/assemble.log (pole residuals, hats)
+# nn = Chebyshev nodes per piece, digits = working precision of the transport (accuracy is measured by the node-number difference).
+set -e
+D=/path/to/workdir/detector_test/nnlo; cd $D; S1=$1; T1=$2; Y1=$3; NN=${4:-64}; DG=${5:-60}
+PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g'); LG=logs_x01/pt3/$PT; mkdir -p $LG
+SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"
+NF=$(wc -l < fams_all.txt); ND=$(wc -l < x485_dirs.txt); NK=$(( (ND+2)/3 ))
+je=$($SB -J e3_$PT -c4 --mem=64G -t 12:00:00 --array=1-$NF -o $LG/job_ev_%a.log x517_arr.sh fams_all.txt $S1 $T1 $Y1 $NN $DG)
+jk=$($SB -J k3_$PT -c4 --mem=128G -t 12:00:00 --array=1-$NK -o $LG/amp_%a.log --wrap "cd $D; for i in \$(seq \$(( (SLURM_ARRAY_TASK_ID-1)*3+1 )) \$(( SLURM_ARRAY_TASK_ID*3 ))); do [ \$i -le $ND ] && SLURM_ARRAY_TASK_ID=\$i bash x516_pt3.sh x485_dirs.txt dir $S1 $T1 $Y1; done; true")
+# counterterm (copy of x522_ctpt.sh with the third coordinate)
+P=$D/pt_$PT; O=$D/ctst/$PT; mkdir -p $P/logs $O/ctl $O/logs
+for f in K1fc4.m K1fc_q.m born_fc.m int1fc_gg.m k1fcg x213_kernels.m x213g_kernels.m x217_mpl2.m x221_int.m; do
+  [ -e $P/$f ] || ln -s $D/$f $P/$f; [ -e $P/$f ] || { echo "missing input $f"; exit 1; }; done
+[ -s $P/lines.txt ] || cp $D/pt_7o2_m2o5/lines.txt $P/lines.txt
+ENV="export CTDIR=$P/ CTOUT=$O/ CTPT='$S1,$T1,$Y1' X220_SGG=1"
+W="module load mathematica/15.0; $ENV; cd $P; WolframKernel -noprompt -script $D"
+dep=""; dc=""
+if [ ! -s $P/K1fc_gg_in.m ] || [ ! -s $P/K1fc_gg_out.m ]; then j1=$($SB -J ct3k -c8 --mem=32G -t 2:00:00 -o $P/logs/K1gg.log --wrap "$W/x471b_K1gg.wls"); dep="-d afterok:$j1"; fi
+[ -s $P/ct1x.m ] || { j4=$($SB -J ct3o -c1 --mem=16G -t 2:00:00 -o $P/logs/ct1x.log --wrap "$W/x471b_ct1x.wls"); dc="$dc:$j4"; }
+[ -s $P/ct1g.m ] || { j5=$($SB -J ct3o -c4 --mem=32G -t 2:00:00 -o $P/logs/ct1g.log --wrap "$W/x471b_ct1g.wls"); dc="$dc:$j5"; }
+j6=$($SB -J ct3l -c8 --mem=32G -t 3:00:00 --array=1-36 $dep -o $O/logs/ctl_%a.log \
+  --wrap "set -- \$(sed -n \${SLURM_ARRAY_TASK_ID}p $P/lines.txt | tr '|' ' '); module load mathematica/15.0; $ENV; cd $O; WolframKernel -noprompt -script $D/x520_ctline.wls \$1 \"\$2\" \$3 \$4")
+j7=$($SB -J ct3c -c1 --mem=16G -t 2:00:00 -d afterok:$j6$dc -o $O/logs/ct521.log --wrap "module load mathematica/15.0; $ENV; cd $O; WolframKernel -noprompt -script $D/x521_ct.wls")
+ja=$($SB -J a3_$PT -c8 --mem=64G -t 6:00:00 -d afterany:$je:$jk:$j7 -o $LG/assemble.log --wrap "module load mathematica/15.0; cd $D; WolframKernel -noprompt -script x518_assemble.wls $S1 $T1 $Y1 fams_all.txt logs_x01/x269b_tmp/x419_map_all.txt ctst/$PT 1")
+echo "$(date '+%F %T') point ($S1, $T1, $Y1) nn $NN digits $DG: masters $je, K $jk, counterterm ${j1:-have} ${j4:-have} ${j5:-have} $j6 $j7, assembly $ja -> hat518_$PT.m" | tee -a logs_x01/x519_jobs.txt

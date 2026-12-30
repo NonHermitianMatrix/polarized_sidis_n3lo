@@ -1,0 +1,175 @@
+# x111b_eikrec (2026-12-07, notes item 171): recipes of the eikonal threshold regions (lambda = -3, -4), general routing.
+# lambda = -3: one soft loop momentum l = mom(s) (line s quadratic, ~s23^2) and a bubble (b1, b2) collinear to a lightlike n in {X, k, p}
+#   with momentum P_b = n - rho l (virtuality ~ s23): b1 = m ~ z n, b2 = beta (m - n) + alpha l, rho = alpha/beta.
+#   n = X: bubble -> Delta-line (-s + 2 rho X.l)^(d/2-a_b1-a_b2);  n = k, p: bubble -> eikonal (2 rho n.l)^(d/2-a_b1-a_b2).
+#   Other lines: beta != 0 -> tree in z, E = -(P'^2 + 2 beta z n.P'); beta = 0 -> soft forms (eik, Delta-line P' = +-X, hard).
+# lambda = -4: two soft loop momenta l1 = mom(i), l2 = mom(j); all other lines quad / eik / Delta / hard.  Type N1: K = s1 l1 + s2 l2,
+#   inner bubble (l_x = s1 l1, l_y = s2 l2) with <= 1 eikonal on l_x alone; all other lines on K (quadratic K^2 allowed).
+# Type N3: no third quadratic, eikonals on l1 alone, eikonals/Delta-lines on l2 alone, Delta-lines on l1+l2 couple (iterated J).
+# Only candidates whose line weights are a facet of the LP polytope (x107) are kept; the others are scaleless or not regions.
+# Output allch_e_local/eikb_<fams>.txt: "EIK fam m ix lam k {recipes}" or "EIKNO fam m lam reason".  usage: python -I x111b_eikrec.py F36 F14 ...
+import sys, itertools
+from fractions import Fraction as Fr
+fams_want = sys.argv[1:]; sys.argv = ['x']
+src = open('x107_regions.py').read().split("if __name__ == '__main__':")[0]
+src = src.replace("    nu = np.array(nu, dtype=float); nut = nu.sum(); out = {}", "    nu = np.array(nu, dtype=float); nut = nu.sum(); out = {}; allf = []")
+src = src.replace("        out[ep] = min(ip, out.get(ep, 1e9))", "        out[ep] = min(ip, out.get(ep, 1e9)); allf.append((ep, ip, tuple(round(v, 4) for v in r)))")
+src = src.replace("    return sorted(out.items())", "    return sorted(out.items()), allf")
+ns = {'__name__': 'x111b'}; exec(compile(src, 'x107_regions.py', 'exec'), ns)
+fams = ns['fams']; rows = ns['rows']
+G = [[0, 2, Fr(7, 4)], [2, -1, Fr(-1, 4)], [Fr(7, 4), Fr(-1, 4), 0]]; Xm = [Fr(1), Fr(1), Fr(-1)]
+dot = lambda a, b: sum(a[i] * G[i][j] * b[j] for i in range(3) for j in range(3))
+ms = lambda v: '{' + ','.join(str(x) for x in v) + '}'
+def xg(P):
+    for g in [Fr(1), Fr(-1)]:
+        if all(P[m] == g * Xm[m] for m in range(3)): return g
+    return None
+def decomp(L, i, base):   # mom_i = c1 base1 + c2 base2 + P'  (base = two line indices with independent loop parts)
+    (a1, b1), (a2, b2) = L[base[0]][0], L[base[1]][0]; det = a1 * b2 - a2 * b1
+    a, b = L[i][0]; c1 = Fr(a * b2 - a2 * b, det); c2 = Fr(a1 * b - a * b1, det)
+    P = [Fr(-L[i][1][m]) - c1 * Fr(-L[base[0]][1][m]) - c2 * Fr(-L[base[1]][1][m]) for m in range(3)]
+    return c1, c2, P
+def soft_form(P, a):   # line with momentum t + P', t a soft combination
+    if P == [0, 0, 0]: return ('quad',)
+    g = xg(P)
+    if g is not None: return ('dl', g)
+    if dot(P, P) == 0: return ('eik', P)
+    return ('hard', dot(P, P))
+def cands(F, idx):
+    L = fams[F]; pos = [i for i in range(9) if idx[i] > 0]; allp = [i for i in range(9) if idx[i] != 0]
+    mins, allf = ns['regions']([L[i] for i in pos], [idx[i] for i in pos])
+    facets = {(round(ep), round(ip), tuple(round(x, 4) for x in r)) for ep, ip, r in allf if ep <= -3}
+    out = []
+    indep = lambda i, j: L[i][0][0] * L[j][0][1] - L[j][0][0] * L[i][0][1] != 0
+    # lambda = -3
+    for s in pos:
+        for b1 in pos:
+            if b1 == s or not indep(s, b1): continue
+            dec = {i: decomp(L, i, (s, b1)) for i in allp}
+            for b2 in pos:
+                if b2 in (s, b1): continue
+                al, be, P = dec[b2]
+                if be == 0: continue
+                n = [-x / be for x in P]
+                if n == [0, 0, 0] or dot(n, n) != 0 or al == 0: continue
+                w = {s: 2, b1: 1, b2: 1}; forms = {}; bad = None
+                for i in allp:
+                    if i in (s, b1, b2): continue
+                    a_, b_, P_ = dec[i]
+                    if b_ != 0:
+                        if dot(P_, P_) == 0 and dot(n, P_) == 0: bad = 'line %d coupled' % (i + 1)
+                        forms[i] = ('tree', b_, P_); w[i] = 0
+                    else:
+                        f = soft_form(P_, a_); forms[i] = (f, a_)
+                        w[i] = {'quad': 2, 'dl': 1, 'eik': 1, 'hard': 0}[f[0]]
+                ip = 6 - sum(idx[i] * w[i] for i in allp); wv = [w[i] for i in pos]
+                r = tuple(round(float(max(wv) - x), 4) for x in wv)
+                if (-3, ip, r) in facets: out.append((-3, ip, r, ('S1g', s, b1, b2, al / be, n, forms, bad)))
+    # lambda = -4
+    for i1, i2 in itertools.combinations(pos, 2):
+        if not indep(i1, i2): continue
+        w = {i1: 2, i2: 2}; forms = {}
+        for i in allp:
+            if i in (i1, i2): continue
+            t1, t2, P_ = decomp(L, i, (i1, i2)); f = soft_form(P_, None); forms[i] = (f, (t1, t2))
+            w[i] = {'quad': 2, 'dl': 1, 'eik': 1, 'hard': 0}[f[0]]
+        ip = 8 - sum(idx[i] * w[i] for i in allp); wv = [w[i] for i in pos]
+        r = tuple(round(float(max(wv) - x), 4) for x in wv)
+        if (-4, ip, r) in facets: out.append((-4, ip, r, ('N', i1, i2, forms)))
+    return facets, out
+def recipe(F, idx, c):
+    sgn = (-1) ** sum(idx); L = fams[F]
+    if c[0] == 'S1g':
+        _, s, b1, b2, rho, n, forms, bad = c
+        if bad: return None, bad
+        hard, trees, eiks, dls = [], [], [], []
+        for i, (f, a_) in [(i, v) for i, v in forms.items() if v[0] != 'tree']:
+            if f[0] == 'hard': hard.append((-f[1], idx[i]))
+            elif f[0] == 'eik': eiks.append(([a_ * x for x in f[1]], str(idx[i])))
+            elif f[0] == 'dl': dls.append(([a_ * f[1] * x for x in Xm], idx[i]))   # E = -s - 2 a g X.l -> v3 = a g X
+            else: return None, 'second soft quadratic'
+        for i, v in forms.items():
+            if v[0] == 'tree': trees.append((-dot(v[2], v[2]), -2 * v[1] * dot(n, v[2]), idx[i]))
+        bpow = '%d - (2 - eps)' % (idx[b1] + idx[b2])
+        if xg(n) is not None:   # bubble along X: P_b = n - rho l, E = -s + 2 rho n.l -> v3 = -rho n
+            dls.append(([-rho * x for x in n], bpow))
+        else: eiks.append(([-rho * x for x in n], bpow))
+        v3s = {tuple(v) for v, a in dls}
+        if len(v3s) != 1: return None, '%d Delta-line directions' % len(v3s)
+        rec = '<|"type"->"S1g","sign"->%d,"hard"->{%s},"col"->{%d,%d,{%s}},"a0"->%d,"eik"->{%s},"v3"->%s,"b"->%s|>' % (
+            sgn, ','.join('{%s,%d}' % (e, a) for e, a in hard), idx[b1], idx[b2], ','.join('{%s,%s,%d}' % t for t in trees), idx[s],
+            ','.join('{%s,%s}' % (ms(v), a) for v, a in eiks), ms(list(v3s)[0]), ' + '.join('(%s)' % a for v, a in dls))
+        return rec, None
+    _, i1, i2, forms = c
+    quads = {i: v for i, v in forms.items() if v[0][0] == 'quad'}
+    for s1, s2 in [(1, 1), (1, -1)]:
+        ok = True; inner = []; hard = []; eiks = []; dls = []; kq = 0
+        for i, (f, (t1, t2)) in forms.items():
+            if f[0] == 'hard': hard.append((-f[1], idx[i])); continue
+            onK = (t1 * s1 == t2 * s2) and t1 != 0
+            if f[0] == 'quad':
+                if onK: kq += idx[i]
+                else: ok = False
+            elif onK:
+                tK = t1 * s1   # mom = tK K + P'
+                if f[0] == 'eik': eiks.append(([tK * x for x in f[1]], idx[i]))
+                else: dls.append(([tK * f[1] * x for x in Xm], idx[i]))
+            elif f[0] == 'eik' and (t1 == 0 or t2 == 0):
+                inner.append((i, [(t1 * s1 if t1 != 0 else t2 * s2) * x for x in f[1]], idx[i], 'x' if t1 != 0 else 'y'))
+            else: ok = False
+        if not ok or len(inner) > 1: continue
+        v3s = {tuple(v) for v, a in dls}
+        if len(v3s) != 1: continue
+        ax, ay = idx[i1], idx[i2]; vin = [0, 0, 0]; cin = 0
+        if inner:
+            _, vin, cin, side = inner[0]
+            if side == 'y': ax, ay = ay, ax
+        rec = '<|"type"->"N1g","sign"->%d,"hard"->{%s},"inner"->{%d,%d,%s,%d},"kq"->%d,"eik"->{%s},"v3"->%s,"b"->%d|>' % (
+            sgn, ','.join('{%s,%d}' % (e, a) for e, a in hard), ax, ay, ms(vin), cin, kq, ','.join('{%s,%d}' % (ms(v), a) for v, a in eiks),
+            ms(list(v3s)[0]), sum(a for v, a in dls))
+        return rec, None
+    # N3 (iterated): l1' = s1 l1, l2' = s2 l2; lines on l1' alone: eikonals (hard ok); on l2' alone: eikonals or Delta-lines;
+    # coupling lines on l1' + l2': Delta-lines only, one direction v3.  Inner J over l1' with Delta' = -s - 2 v3.l2' -> outer J over l2'.
+    if len(quads) == 0:
+        for s1, s2 in [(1, 1), (1, -1), (-1, 1), (-1, -1)]:
+            ok = True; hard = []; e1 = []; e2 = []; dl2 = []; dlc = []
+            for i, (f, (t1, t2)) in forms.items():
+                if f[0] == 'hard': hard.append((-f[1], idx[i])); continue
+                u1, u2 = t1 * s1, t2 * s2
+                if u2 == 0 and f[0] == 'eik': e1.append(([u1 * x for x in f[1]], idx[i]))
+                elif u1 == 0 and f[0] == 'eik': e2.append(([u2 * x for x in f[1]], idx[i]))
+                elif u1 == 0 and f[0] == 'dl': dl2.append(([u2 * f[1] * x for x in Xm], idx[i]))
+                elif u1 == u2 and f[0] == 'dl': dlc.append(([u1 * f[1] * x for x in Xm], idx[i]))
+                else: ok = False
+            v3s = {tuple(v) for v, a in dl2 + dlc}
+            if not ok or not dlc or len(v3s) != 1: continue
+            rec = '<|"type"->"N3","sign"->%d,"hard"->{%s},"a1"->%d,"eik1"->{%s},"a2"->%d,"eik2"->{%s},"v3"->%s,"bc"->%d,"b2"->%d|>' % (
+                sgn, ','.join('{%s,%d}' % (e, a) for e, a in hard), idx[i1], ','.join('{%s,%d}' % (ms(v), a) for v, a in e1), idx[i2],
+                ','.join('{%s,%d}' % (ms(v), a) for v, a in e2), ms(list(v3s)[0]), sum(a for v, a in dlc), sum(a for v, a in dl2))
+            return rec, None
+    return None, 'not N1/N3'
+if __name__ == '__main__':
+    regS = {}
+    for l in open('allch_e_local/regions_S.txt'):
+        p = l.split()
+        if p[0] == 'REG' and p[1] in fams_want and p[3] != 'NA':
+            regS[(p[1], p[2])] = {round(float(a.split(':')[0])): round(float(a.split(':')[1])) for a in p[3].split(',')}
+    fn = 'allch_e_local/eikb_%s.txt' % '_'.join(fams_want)
+    with open(fn, 'w') as fo:
+        for f, i, ix in rows:
+            if f not in fams_want or (f, i) not in regS: continue
+            cen = regS[(f, i)]
+            if not any(l <= -3 for l in cen): continue
+            idx = list(map(int, ix.split(',')))
+            facets, cs = cands(f, idx)
+            for lam in [l for l in cen if l <= -3]:
+                kmin = cen[lam]; fs = {x[2] for x in facets if x[0] == lam and x[1] == kmin}
+                recs = {}; whys = []
+                for c in cs:
+                    if c[0] != lam or c[1] != kmin or c[2] in recs: continue
+                    rc, why = recipe(f, idx, c[3])
+                    if rc is None: whys.append(why)
+                    else: recs[c[2]] = rc
+                if set(recs) != fs: fo.write('EIKNO %s %s %d %d of %d facets; %s\n' % (f, i, lam, len(recs), len(fs), '; '.join(sorted(set(whys))))); continue
+                fo.write('EIK %s %s %s %d %d {%s}\n' % (f, i, ix, lam, kmin, ','.join(recs.values())))
+    print(open(fn).read())

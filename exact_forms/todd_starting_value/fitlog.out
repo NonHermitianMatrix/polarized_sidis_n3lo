@@ -1,0 +1,88 @@
+FIT (-3, 9, -2) W 0 basis 1 maxint 2 digits 110 chance log10 -109.4
+FIT (-3, 14, -2) W 0 basis 1 maxint 8 digits 110 chance log10 -107.7
+FIT (-3, 16, -2) W 0 basis 1 maxint 24 digits 109 chance log10 -106.2
+FIT (-3, 21, -2) W 0 basis 1 maxint 8 digits 110 chance log10 -107.5
+FIT (-3, 22, -2) W 0 basis 1 maxint 8 digits 120 chance log10 -117.5
+FIT (-3, 11, -1) W 0 basis 1 maxint 2 digits 110 chance log10 -109.4
+FIT (-3, 5, -1) W 0 basis 1 maxint 2 digits 110 chance log10 -109.4
+FIT (-3, 9, -1) W 1 basis 4 maxint 13 digits 109 chance log10 -102.4
+FIT (-3, 14, -1) W 1 basis 4 maxint 52 digits 120 chance log10 -109.9
+FIT (-3, 16, -1) W 1 basis 4 maxint 156 digits 120 chance log10 -107.5
+FIT (-3, 21, -1) W 1 basis 4 maxint 52 digits 108 chance log10 -98.9
+FIT (-3, 22, -1) W 1 basis 4 maxint 52 digits 108 chance log10 -98.9
+FIT (-3, 11, 0) W 1 basis 4 maxint 9 digits 120 chance log10 -113.6
+FIT (-3, 5, 0) W 1 basis 4 maxint 9 digits 109 chance log10 -103.5
+FIT (-3, 9, 0) W 2 basis 12 maxint 27 digits 120 chance log10 -97.4
+FIT (-3, 14, 0) W 2 basis 12 maxint 108 digits 108 chance log10 -78.0
+FIT (-3, 16, 0) W 2 basis 12 maxint 324 digits 107 chance log10 -71.0
+FIT (-3, 21, 0) W 2 basis 12 maxint 108 digits 108 chance log10 -78.6
+FIT (-3, 22, 0) W 2 basis 12 maxint 108 digits 120 chance log10 -89.6
+FIT (-3, 11, 1) W 2 basis 12 maxint 18 digits 109 chance log10 -88.9
+FIT (-3, 5, 1) W 2 basis 12 maxint 18 digits 109 chance log10 -88.9
+   no fit, new constant c6 (-3, 9, 1) -243.11418751137255163492959461
+   no fit, new constant c7 (-3, 14, 1) 972.456750045490206539718378438
+   no fit, new constant c8 (-3, 16, 1) -2917.37025013647061961915513531
+   no fit, new constant c9 (-3, 21, 1) 324.152250015163402179906126146
+   no fit, new constant c10 (-3, 22, 1) -972.456750045490206539718378438
+class -3 done; elements 1591
+FIT (-1, 0, 0) W 0 basis 1 maxint 2 digits 120 chance log10 -118.6
+FIT (-1, 0, 1) W 1 basis 4 maxint 3 digits 110 chance log10 -106.0
+FIT (-1, 0, 2) W 2 basis 12 maxint 3 digits 110 chance log10 -99.2
+   no fit, new constant c11 (-1, 0, 3) 5.99327724228302034755065194055
+FIT (-1, 1, 0) W 0 basis 1 maxint 2 digits 120 chance log10 -118.6
+FIT (-1, 1, 1) W 1 basis 4 maxint 5 digits 110 chance log10 -105.0
+FIT (-1, 1, 2) W 2 basis 12 maxint 5 digits 120 chance log10 -106.5
+   no fit, new constant c12 (-1, 1, 3) 13.6139867168648661778732685788
+FIT (-1, 7, -2) W 0 basis 1 maxint 4 digits 110 chance log10 -108.6
+FIT (-1, 9, -2) W 0 basis 1 maxint 2 digits 110 chance log10 -109.4
+FIT (-1, 10, -2) W 0 basis 1 maxint 4 digits 110 chance log10 -108.6
+FIT (-1, 14, -2) W 0 basis 1 maxint 8 digits 110 chance log10 -107.7
+FIT (-1, 20, -2) W 0 basis 1 maxint 12 digits 109 chance log10 -107.1
+FIT (-1, 21, -2) W 0 basis 1 maxint 32 digits 120 chance log10 -116.4
+FIT (-1, 22, -2) W 0 basis 1 maxint 8 digits 120 chance log10 -117.5
+FIT (-1, 11, -1) W 0 basis 1 maxint 6 digits 110 chance log10 -107.9
+FIT (-1, 2, -1) W 0 basis 1 maxint 4 digits 120 chance log10 -118.1
+FIT (-1, 5, -1) W 0 basis 1 maxint 2 digits 110 chance log10 -109.4
+FIT (-1, 8, -1) W 0 basis 1 maxint 8 digits 110 chance log10 -108.0
+FIT (-1, 12, -1) W 0 basis 1 maxint 8 digits 110 chance log10 -107.7
+FIT (-1, 4, -1) W 1 basis 4 maxint 12 digits 110 chance log10 -103.6
+FIT (-1, 7, -1) W 1 basis 4 maxint 26 digits 109 chance log10 -100.7
+FIT (-1, 9, -1) W 1 basis 4 maxint 13 digits 109 chance log10 -102.7
+FIT (-1, 10, -1) W 1 basis 4 maxint 26 digits 120 chance log10 -111.4
+FIT (-1, 14, -1) W 1 basis 4 maxint 52 digits 109 chance log10 -99.2
+FIT (-1, 20, -1) W 1 basis 4 maxint 78 digits 108 chance log10 -98.0
+FIT (-1, 21, -1) W 1 basis 4 maxint 208 digits 120 chance log10 -106.9
+FIT (-1, 22, -1) W 1 basis 4 maxint 52 digits 109 chance log10 -99.2
+FIT (-1, 11, 0) W 1 basis 4 maxint 27 digits 120 chance log10 -111.3
+FIT (-1, 2, 0) W 1 basis 4 maxint 96 digits 120 chance log10 -108.6
+FIT (-1, 3, 0) W 2 basis 12 maxint 2 digits 120 chance log10 -110.9
+FIT (-1, 5, 0) W 1 basis 4 maxint 9 digits 109 chance log10 -103.2
+FIT (-1, 8, 0) W 1 basis 4 maxint 36 digits 109 chance log10 -100.6
+FIT (-1, 12, 0) W 1 basis 4 maxint 36 digits 120 chance log10 -110.7
+FIT (-1, 4, 0) W 2 basis 12 maxint 78 digits 109 chance log10 -81.2
+FIT (-1, 6, 0) W 2 basis 12 maxint 36 digits 120 chance log10 -95.8
+FIT (-1, 7, 0) W 2 basis 12 maxint 54 digits 108 chance log10 -82.5
+FIT (-1, 9, 0) W 2 basis 12 maxint 27 digits 109 chance log10 -86.6
+FIT (-1, 10, 0) W 2 basis 12 maxint 78 digits 108 chance log10 -80.4
+FIT (-1, 14, 0) W 2 basis 12 maxint 312 digits 108 chance log10 -71.8
+FIT (-1, 20, 0) W 2 basis 12 maxint 162 digits 108 chance log10 -75.7
+FIT (-1, 17, 0) W 2 basis 12 maxint 90 digits 109 chance log10 -80.0
+FIT (-1, 21, 0) W 2 basis 12 maxint 1248 digits 120 chance log10 -75.8
+FIT (-1, 22, 0) W 2 basis 12 maxint 312 digits 108 chance log10 -72.0
+FIT (-1, 11, 1) W 2 basis 12 maxint 27 digits 108 chance log10 -86.0
+FIT (-1, 2, 1) W 2 basis 12 maxint 336 digits 108 chance log10 -71.3
+   no fit, new constant c13 (-1, 3, 1) 15.3819772035267321627085737512
+FIT (-1, 5, 1) W 2 basis 12 maxint 9 digits 109 chance log10 -93.0
+FIT (-1, 8, 1) W 2 basis 12 maxint 108 digits 120 chance log10 -89.6
+FIT (-1, 12, 1) W 2 basis 12 maxint 36 digits 108 chance log10 -84.7
+   no fit, new constant c14 (-1, 4, 1) 4.79942336809573164287581233015
+   no fit, new constant c15 (-1, 6, 1) 56.1233354106755420351623224344
+   no fit, new constant c16 (-1, 7, 1) 148.343348975272546673864703546
+   no fit, new constant c17 (-1, 9, 1) 137.667803322974084919999615628
+   no fit, new constant c18 (-1, 10, 1) -157.079212385830044181206453576
+   no fit, new constant c19 (-1, 14, 1) -509.85522620578786664580732291
+   no fit, new constant c20 (-1, 20, 1) -439.367640232087942600308423677
+   no fit, new constant c21 (-1, 17, 1) 46.7694461755629516959686020287
+   no fit, new constant c22 (-1, 21, 1) -679.80696827438382219440976388
+   no fit, new constant c23 (-1, 22, 1) 509.85522620578786664580732291
+class -1 done; elements 2919
