@@ -192,6 +192,8 @@ The scripts read the output of steps 1 to 8 (reductions, differential equations,
 | `x528_ctline.wls` | x520_ctline (2026-12-24, notes 245(i)): the line convolution of x220k (= x471b_ctline) without the expansion into words. |
 | `x529_dump.wls` | x529_dump (2026-12-31): the integrand of one counterterm line as exact rational functions of y, for the closed-form integration in Python (ct_exact/). |
 | `x529_run.sh` | x529_run.sh: dump of the 36 counterterm lines at (61/20,-13/25,3/10) |
+| `x530_gen.py` | writes the export scripts `x530/x530_<set>.wls` for the subtraction lines of all other sets: `x529_dump.wls` with the kernel block of the line script of the set |
+| `x530_list.sh`, `x530_run.sh`, `x530_cmp.sh` | list of the 396 lines, their export, and the comparison of the closed form with the numerical integration |
 | `x84_pfmap.wls` | x84_pfmap (2026-12-06, item 158): raw diagram (x81) -> family integrals, no FeynCalc. |
 | `x84b_pfmap.wls` | x84b_pfmap (2026-12-23) = x84_pfmap with a stride selection of the diagrams (see the comment at the file list). |
 | `x84c_pfmap.wls` | x84c_pfmap (2026-12-23) = x84b_pfmap with compressed, pre-bucketed output and completion markers (see the comment at the output loop); |

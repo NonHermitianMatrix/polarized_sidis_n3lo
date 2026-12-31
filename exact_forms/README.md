@@ -10,10 +10,29 @@ The collinear subtraction terms are integrals of the O(alpha_s^2) function along
 |---|---|
 | `ctline.py` | the closed form of one line integral |
 | `cmp.py` | compares it with the numerical integration: `python3 cmp.py ctx/61o20_m13o25_3o10/dump/in_g_u_gq_PP.txt` (1 to 3 minutes) |
-| `cmp2.log` | output for the integrals: relative difference below 2e-42, the accuracy of the numerical integration |
+| `cmp2.log`, `cmp3.log` | output for the integrals: relative difference below 2e-42, the accuracy of the numerical integration |
 | `ctx/`, `ctst/` | input (integrand of each line) and the numerical values, at s = 61/20, t = -13/25, s23 = 3/10 |
 
-Done for the 36 line integrals of qq, q qbar, qg, gq, gg without polarization. For q -> q', q -> qbar' and polarized partons the same steps apply, but they have not been run.
+Done for all subtraction lines, at the point s = 61/20, t = -13/25, s23 = 3/10:
+
+| Lines | Number | Largest relative difference to the numerical integration |
+|---|---|---|
+| qq, q qbar, qg, gq, gg without polarization (`cmp2.log`) | 36 | 2e-42 |
+| all other sets (`cmp3.log`) | 396 | 5.1e-43 |
+
+The folders `ctx/61o20_m13o25_3o10.<set>/` and `ctst/61o20_m13o25_3o10.<set>/` belong to the other sets. The names of the sets are:
+
+| Set | Meaning |
+|---|---|
+| `qo` | q -> q' and q -> qbar' (another flavour), unpolarized |
+| `HH`, `HHqo` | both partons longitudinally polarized; `HHqo` for q -> q', q -> qbar' |
+| `xx`, `xb` | transversity, qq and q qbar |
+| `LI`, `LO`, `L22`, `L33` | linearly polarized gluon: incoming, detected, both |
+| `UUz`, `HHz`, `XXz`, `LIz`, `LOz`, `L2z`, `L3z` | the same spin states, for the terms with cos(phi) and cos(2 phi) |
+| `EI`, `EO` | polarized lepton (or parity violation), with a polarized incoming or detected parton |
+| `UUg` | extra flavour structure of Z and W exchange, unpolarized |
+
+The subtraction term of the T-odd terms has no line integral. The lines were exported by `x530_gen.py` and `x530_run.sh` in `pipeline_alpha_s3/step9_any_point_spin_azimuth/`. One line needs about 1.5 GB of memory.
 
 ## `todd_starting_value/`: the extra function of the T-odd terms
 

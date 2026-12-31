@@ -344,13 +344,14 @@ def line(fn, verbose=True):
     v = one([x0, 1]); iv = v.inv(); c = lambda x: one([x])
     if ln == 'in': kin = (v.scale(s+1)+c(-1), c(t), v.scale(m-t)+c(t)); lvC = 0
     else: kin = (c(s), iv.scale(t+1)+c(-1), c(s)+iv.scale(-(s-m))); lvC = 3
-    e = (0 if d['proj'] == 'G' else -2)-1 if ln == 'in' else -2
+    e = d['wexp'] if 'wexp' in d else (0 if d['proj'] == 'G' else -2)-1 if ln == 'in' else -2
     wr = Rat([Q(1)], {})
     for _ in range(-e): wr = wr*iv
     kern = d['kern']; sun = kern == 'g<-g'       # colour C_A of the g<-g kernel: r, A carry one power of SUNN, B = b0
     A = {'u<-u': 2, 'g<-g': 4}.get(kern, 0)
     kr = {'u<-u': v.scale(-1)+c(-1), 'g<-u': iv.scale(2)+c(-2)+v, 'u<-g': c(1)+v.scale(-2)+(v*v).scale(2),
-          'g<-g': (iv+c(-2)+v+(v*v).scale(-1)).scale(4)}[kern]
+          'g<-g': (iv+c(-2)+v+(v*v).scale(-1)).scale(4)}.get(kern)
+    if 'reg' in d: kr, A, sun = Rat.make([Q(x) for x in d['reg'][0]], [Q(x) for x in d['reg'][1]]), Q(d['A']), bool(d['sun'])   # kernel from the export (x530)
     ker = kr+Rat.make([Q(A)], [Y, Q(-1)]) if A else kr
     rat = {}
     for key, ser in d['K'].items():
@@ -462,9 +463,9 @@ def line(fn, verbose=True):
             if g3 and I is I3: ty3[(mo, n)] = ty3.get((mo, n), 0)+x
     if A and g3:
         sx = evalw(I3(SX, {(): mpf(1)}), X3)
-        for (mo, n), x in ty3.items(): total[mo][n] -= A*x*sx
+        for (mo, n), x in ty3.items(): total[mo][n] -= num(A)*x*sx
     info = dict(words=sum(len(x) for x in allw.values()), letters=len(LET), maxw=max([len(w) for x in allw.values() for w in x]))
-    lA = A*log(1-num(x0))
+    A = num(A); lA = A*log(1-num(x0))
     for mo in monos:
         for n in range(-3, 2): total[mo][n] += lA*TY[mo][n]
     # colour of the g<-g kernel: everything above carries SUNN; B = b0 = 11/3 SUNN - 2/3 Nf
@@ -477,7 +478,7 @@ def line(fn, verbose=True):
             else: put(mo, n, x+(mpf(3)/2*y if kern == 'u<-u' else 0))
     for n, o in zip(range(-3, 2), d['delta']):
         for mo, x in o.items(): put(mo, n, mpf(x.strip()))
-    if kern in ('u<-u', 'g<-u'):                 # overall 2 C_F = SUNN - 1/SUNN
+    if d.get('cf2', kern in ('u<-u', 'g<-u')):                 # overall 2 C_F = SUNN - 1/SUNN
         r2 = {}
         for mo, f in res.items():
             for n, x in f.items():

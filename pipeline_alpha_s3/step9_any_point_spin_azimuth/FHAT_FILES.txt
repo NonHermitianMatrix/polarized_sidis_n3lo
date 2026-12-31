@@ -250,3 +250,4 @@ EXACT FORMS (2026-12-31)
   todd_exact/F12_y1top_base.exact.m   starting value of the extra T-odd function at (3,-1/2,1/3), exact (Pi, Log, PolyLog[2]); the programs still read the number Kfam/F12_y1top_base.hz100.m
   todd_exact/  solve2.py (23 masters), top.py (one more integration), li2form.py, simp.py (dilogarithm form), fitlog.py (list of recognized constants)
   ct_exact/ctline.py <dump file> [digits]   one counterterm line integral as a finite sum of G words of weight <= 3; ct_exact/cmp.py compares with ctst/<pt>/ctl; dumps from x529_dump.wls (x529_run.sh)
+  x530_gen.py, x530/   the same for the 396 lines of all other sets (q->q', polarized, Z/W): exports ct_exact/ctx/<pt>.<set>/dump, comparison ct_exact/cmp3.log (x530_cmp.sh on the cluster, 1.5 GB per line)
