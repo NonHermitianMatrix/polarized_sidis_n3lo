@@ -168,10 +168,10 @@ Two kinds of tests must be kept apart.
 \emph{Tests against something independent.}
 \begin{itemize}\itemsep2pt
 \item At NLO everything agrees with a separate calculation. The hats integrated over the transverse momentum also agree with published functions (Sec.~\ref{sec:pubnlo}).
-\item At NNLO there are three tests. (i) For small transverse momentum the finite parts of all channels agree with the prediction of transverse-momentum factorization, colour factor by colour factor (Sec.~\ref{sec:tmd}). (ii) At leading colour the terms at $s_{23}=0$ agree between two separate routes, to 13 digits (Sec.~\ref{sec:thrnnlo}). (iii) The $N_f^2$ terms agree with a derivation on paper (Sec.~\ref{sec:nf}).
+\item At NNLO there are four tests. (i) For small transverse momentum the finite parts of all channels agree with the prediction of transverse-momentum factorization, colour factor by colour factor (Sec.~\ref{sec:tmd}). (ii) At leading colour the terms at $s_{23}=0$ agree between two separate routes, to 13 digits (Sec.~\ref{sec:thrnnlo}). (iii) The $N_f^2$ terms agree with a derivation on paper (Sec.~\ref{sec:nf}). (iv) The longitudinal structure function, integrated over all transverse momenta at one pair $(x,z)$, agrees with the published $\alpha_s^3$ result of Ref.~\cite{AhmedHasan} in all seven channels and all charge factors (Sec.~\ref{sec:FL3}).
 \end{itemize}
 
-\emph{Not tested independently.} The finite NNLO part away from small transverse momentum has not been compared with a separate calculation. Some structures vanish in the limit of test (i) and are therefore not covered by it: \texttt{cm1} in all channels, \texttt{cm2} in $qq$, $N_f$ in $q\bar q$ and $gg$, and the interference $e_qe_{q'}$ in $qq'$ and $q\bar q'$ (the symbols are explained in Sec.~\ref{sec:colour}). With polarization, test (i) was done for two longitudinally polarized partons, and for a polarized lepton with one polarized parton. It was not done for $\cos\phi$ and $\cos2\phi$, transversely polarized quarks, linearly polarized gluons, and the terms that are odd under time reversal.
+\emph{Not tested independently.} Test (iv) reaches large transverse momentum, but it is one integral for each structure at one pair $(x,z)$, and only in the combination $F_L$. The transverse function $F_T$ at large $q_T$, and the shape of the $q_T$ dependence there, have not been compared with a separate calculation. Some structures vanish in the limit of test (i), and only test (iv) covers them: \texttt{cm1} in all channels, \texttt{cm2} in $qq$, $N_f$ in $q\bar q$ and $gg$, and the interference $e_qe_{q'}$ in $qq'$ and $q\bar q'$ (the symbols are explained in Sec.~\ref{sec:colour}). With polarization, test (i) was done for two longitudinally polarized partons, and for a polarized lepton with one polarized parton. It was not done for $\cos\phi$ and $\cos2\phi$, transversely polarized quarks, linearly polarized gluons, and the terms that are odd under time reversal.
 
 \subsection{How to read this report}
 \begin{itemize}\itemsep2pt
@@ -2155,7 +2155,8 @@ coefficient functions at $\alpha_s^2$, unpolarized~\cite{BGS} & comparison & agr
 coefficient functions at $\alpha_s^2$, polarized~\cite{BGLSS2510} & comparison & agree in the channels compared (Table~\ref{tab:pubpol})\\
 two-loop TMD functions~\cite{LYZZ,ZhuHel} & comparison at $\alpha_s^3$, small $q_T$ & agree in all channels (Sec.~\ref{sec:tmd})\\
 $\alpha_s^3$ results for hadrons~\cite{DongNNLO2602,DongPol} & not compared & they are given as figures after the convolution with parton distributions and fragmentation functions\\
-$\alpha_s^3$ coefficient functions, integrated over $q_T$~\cite{AhmedHasan,Dong2D} & not compared & a direct test is possible, Sec.~\ref{sec:compare}\\
+$\alpha_s^3$ coefficient functions, integrated over $q_T$~\cite{AhmedHasan} & comparison at $\alpha_s^3$, $F_L$ at one $(x,z)$ & agree in all channels (Table~\ref{tab:FL3})\\
+the same functions, from a numerical subtraction method~\cite{Dong2D} & not compared & numerical only\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2374,7 +2375,7 @@ three-loop virtual part at $q_T=0$ & yes & no\\
 scales & $\mu_R,\mu_F,\mu_D$ independent & $\mu_R$, and one $\mu_F$ for $f$ and $D$\\
 real emission & each final state separately & one discontinuity for all final states\\
 starting values & 146 masters with at least one constant from a numerical evaluation & exact numbers built from polylogarithms\\
-independent test of finite terms at $\alpha_s^3$ & momentum sum rule, soft limit, comparison with Ref.~\cite{Dong2D} & small-$q_T$ limit\\
+independent test of finite terms at $\alpha_s^3$ & momentum sum rule, soft limit, comparison with Ref.~\cite{Dong2D} & small-$q_T$ limit; $F_L$ of Ref.~\cite{AhmedHasan} at one $(x,z)$\\
 measured cross sections & predictions for the EIC, COMPASS & no\\
 \bottomrule
 \end{tabular}
@@ -2382,13 +2383,69 @@ measured cross sections & predictions for the EIC, COMPASS & no\\
 
 \emph{What is gained here.} The hats contain more detail: the complete $q_T$ dependence and all spin states. One can choose bins in $q_T$ and look at angular and spin asymmetries. This cannot be recovered from functions that are already integrated. Also, no starting value is left as a decimal number. (For the T-odd function some rational coefficients were recognized from 110 digits and not derived, Sec.~\ref{sec:odd}.)
 
-\emph{What Ref.~\cite{AhmedHasan} has and this work does not.} It contains the point $q_T=0$ with the three-loop virtual part, so it gives the total rate at given $x$ and $z$. It gives functions for all $x,z$ and predictions for experiments. And its finite terms are tested by the momentum sum rule, which is sensitive to all transverse momenta. My test at small $q_T$ is not.
+\emph{What Ref.~\cite{AhmedHasan} has and this work does not.} It contains the point $q_T=0$ with the three-loop virtual part, so it gives the total rate at given $x$ and $z$. It gives functions for all $x,z$ and predictions for experiments. And its finite terms are tested by the momentum sum rule, for all $z$ at once.
 
-\emph{A possible direct test.} For $x,z<1$ the integral of my hats over $q_T$ must reproduce $C^{(3)}(x,z)$. The simplest case is $C_L^{(3)}$. $F_L$ is integrable at $q_T\to0$, so no subtraction and no function from another source is needed:
+\subsection{Direct comparison of \texorpdfstring{$F_L$}{F\_L} at order \texorpdfstring{$\alpha_s^3$}{alpha\_s**3}}\label{sec:FL3}
+For $x,z<1$ the integral of my hats over $q_T$ must reproduce $C^{(3)}(x,z)$. The simplest case is $C_L^{(3)}$. $F_L$ is integrable at $q_T\to0$, so no subtraction and no function from another source is needed:
 \begin{equation}
 C_L^{(3)}(x,z)\;\propto\;\int_0^{(1-z)s}\!\dd s_{23}\,\Big(\frac{\widehat F_2}x-2\widehat F_1\Big)_{\alpha_s^3},\qquad s=\frac{1-x}x,\quad t=s_{23}-\frac{1-z}{x} .
 \end{equation}
-At order $\alpha_s^2$ exactly this comparison works (Sec.~\ref{sec:pubnlo}). At order $\alpha_s^3$ it has not been done. It needs the hats at 12 to 20 values of $s_{23}$. It would be the first test of the finite $\alpha_s^3$ terms at large $q_T$.
+At order $\alpha_s^2$ this comparison was made in Sec.~\ref{sec:pubnlo}. Here it is made at order $\alpha_s^3$.
+
+\emph{The point.} I take $s=\frac{61}{20}$ and $t=s_{23}-\frac{41}{50}$, i.e.\ $x=\frac{20}{81}$ and $z=\frac{323}{405}$. Then $0<s_{23}<Y=\frac{2501}{4050}$, and $q_T^2=(Y-s_{23})/z$ runs from $0$ to $0.77\,Q^2$. The point $(\frac{61}{20},-\frac{13}{25},\frac3{10})$ of Table~\ref{tab:as3gen} lies on this line. The hats were computed at 20 more values of $s_{23}$, from $1/12071$ to $92/149$. All these points lie on one line in $(s,t,s_{23})$, so one solution of the differential equations along that line gives the master integrals at all of them. At every value the poles cancel, with a remainder of at most $4\times10^{-6}$ at the smallest $s_{23}$ and below $10^{-8}$ for $s_{23}\ge\frac1{23}$.
+
+\emph{The integral.} In $q\to q$, $q\to g$ and $g\to q$ the hats contain $\delta(s_{23})$ and $L_n(s_{23})$, $n\le3$. Their coefficients are known in closed form (Sec.~\ref{sec:thrnnlo}). In $g\to g$ there is one term with $\delta(s_{23})$, with the charge factor $(\sum e_f)^2$. With the upper end $Y$ of the plus distributions
+\begin{equation}
+\int_0^{Y}\!\dd s_{23}\,F_L=\Delta+\int_0^Y\!\dd y\,\Big[F_L(y)-\sum_{n=0}^3\frac{c_n}{y}\ln^n\frac yY\Big] .
+\end{equation}
+The bracket has only integrable logarithms at both ends. The integral is a weighted sum over the computed values. The 21 weights are fixed by requiring that 21 chosen functions are integrated exactly: powers of $s_{23}$ and $Y-s_{23}$ times powers of their logarithms, and functions with a pole just beyond the upper end. The hats are not used to fix them.
+
+\emph{The normalization.} It is not adjusted. The factor follows from the order-$\alpha_s$ function $C_{L,qq}^{(1)}=4C_Fxz$, as in Sec.~\ref{sec:pubnlo}, and is the same for all channels. The published functions are given as series solutions of a system of differential equations for 9153 functions~\cite{AhmedHasan}. I solved that system at the point $(x,z)$ with a separate program.
+
+\begin{table}[h]
+\caption{$F_L$ at order $\alpha_s^3$, $x=\frac{20}{81}$, $z=\frac{323}{405}$, $\mu=Q$, $N=3$: integral of the hats of this work against Ref.~\cite{AhmedHasan}, in units of $(\alpha_s/4\pi)^3$. Fifth column: (this work)/(published)$\,-1$. Last column: relative change of my value if 17 instead of 21 values of $s_{23}$ are used.}\label{tab:FL3}
+\footnotesize
+\begin{tabular}{llllll}
+\toprule
+channel & factor & this work & published & difference & 17 values\\\midrule
+$q\to q$ & $e_q^2$ & $-1823.90028$ & $-1823.88273$ & $1\times10^{-5}$ & $-1\times10^{-4}$\\
+ & $e_q^2$$\,N_f$ & $280.059928$ & $280.059996$ & $-2\times10^{-7}$ & $-7\times10^{-7}$\\
+ & $e_q^2$$\,N_f^2$ & $-10.3989201$ & $-10.3989202$ & $-1\times10^{-8}$ & $-2\times10^{-6}$\\
+ & $\sum e_f^2$ & $14.9402311$ & $14.9402315$ & $-3\times10^{-8}$ & $3\times10^{-6}$\\
+ & $\sum e_f^2$$\,N_f$ & $-0.0785877503$ & $-0.0785877646$ & $-2\times10^{-7}$ & $7\times10^{-6}$\\
+ & $e_q\sum e_f$ & $3.14109053$ & $3.14109099$ & $-1\times10^{-7}$ & $-7\times10^{-6}$\\
+$q\to\bar q$ & $e_q^2$ & $-468.837140$ & $-468.822379$ & $3\times10^{-5}$ & $-4\times10^{-4}$\\
+ & $e_q^2$$\,N_f$ & $53.8542202$ & $53.8541863$ & $6\times10^{-7}$ & $3\times10^{-6}$\\
+$q\to q'$ & $e_q^2$ & $7.64119020$ & $7.64120031$ & $-1\times10^{-6}$ & $-5\times10^{-5}$\\
+ & $e_q^2$$\,N_f$ & $-0.272111351$ & $-0.272111356$ & $-2\times10^{-8}$ & $7\times10^{-6}$\\
+ & $e_{q'}^2$ & $-515.857946$ & $-515.842747$ & $3\times10^{-5}$ & $-3\times10^{-4}$\\
+ & $e_{q'}^2$$\,N_f$ & $56.1058069$ & $56.1057723$ & $6\times10^{-7}$ & $2\times10^{-6}$\\
+ & $e_qe_{q'}$ & $-81.6113948$ & $-81.6113206$ & $9\times10^{-7}$ & $-4\times10^{-7}$\\
+ & $e_qe_{q'}$$\,N_f$ & $4.26674771$ & $4.26674703$ & $2\times10^{-7}$ & $-4\times10^{-6}$\\
+$q\to\bar q'$ & $e_q^2$ & $11.2191458$ & $11.2191557$ & $-9\times10^{-7}$ & $-4\times10^{-5}$\\
+ & $e_q^2$$\,N_f$ & $-0.272111351$ & $-0.272111356$ & $-2\times10^{-8}$ & $7\times10^{-6}$\\
+ & $e_{q'}^2$ & $-502.944621$ & $-502.929472$ & $3\times10^{-5}$ & $-4\times10^{-4}$\\
+ & $e_{q'}^2$$\,N_f$ & $56.1058069$ & $56.1057723$ & $6\times10^{-7}$ & $2\times10^{-6}$\\
+ & $e_qe_{q'}$ & $93.0651132$ & $93.0650605$ & $6\times10^{-7}$ & $9\times10^{-7}$\\
+ & $e_qe_{q'}$$\,N_f$ & $-4.26674771$ & $-4.26674703$ & $2\times10^{-7}$ & $-4\times10^{-6}$\\
+$q\to g$ & $e_q^2$ & $-398.291586$ & $-398.291548$ & $1\times10^{-7}$ & $1\times10^{-5}$\\
+ & $e_q^2$$\,N_f$ & $-16.3221943$ & $-16.3221906$ & $2\times10^{-7}$ & $6\times10^{-6}$\\
+ & $\sum e_f^2$ & $100.158504$ & $100.160177$ & $-2\times10^{-5}$ & $2\times10^{-5}$\\
+ & $e_q\sum e_f$ & $1.12196949$ & $1.12196432$ & $5\times10^{-6}$ & $3\times10^{-5}$\\
+$g\to q$ & $e_q^2$ & $-1970.68568$ & $-1970.64926$ & $2\times10^{-5}$ & $-2\times10^{-4}$\\
+ & $e_q^2$$\,N_f$ & $170.471897$ & $170.471832$ & $4\times10^{-7}$ & $-4\times10^{-6}$\\
+ & $\sum e_f^2$ & $0.726383991$ & $0.726390360$ & $-9\times10^{-6}$ & $-2\times10^{-5}$\\
+ & $e_q\sum e_f$ & $3.76497734$ & $3.76497783$ & $-1\times10^{-7}$ & $5\times10^{-6}$\\
+$g\to g$ & $\sum e_f^2$ & $202.597446$ & $202.601443$ & $-2\times10^{-5}$ & $-2\times10^{-5}$\\
+ & $\sum e_f^2$$\,N_f$ & $0.00756153152$ & $0.00756152597$ & $7\times10^{-7}$ & $2\times10^{-5}$\\
+ & $(\sum e_f)^2$ & $0.762599350$ & $0.762599368$ & $-2\times10^{-8}$ & $1\times10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Result.} All 31 structures agree (Table~\ref{tab:FL3}). The largest relative difference is $3.1\times10^{-5}$. This is the accuracy of the integration rule: with fewer or other values of $s_{23}$ the largest entries move by $10^{-4}$ to $4\times10^{-4}$, and on test functions with a known integral the rule with 21 values is off by up to $3\times10^{-5}$.
+
+\emph{What this tests.} The finite parts of all seven channels, unpolarized, over the whole range of $q_T$. The region of small $q_T$ is not enhanced in $F_L$, so large transverse momenta contribute fully. \emph{What it does not test.} It is one number for each structure, at one pair $(x,z)$. A local error that integrates to zero would not be seen. $F_T$, polarized partons, the azimuthal terms, the axial couplings and the T-odd terms are not touched by it.
 
 \subsection{Other work at order \texorpdfstring{$\alpha_s^3$}{alpha\_s**3}}
 \begin{itemize}\itemsep3pt
@@ -2397,7 +2454,7 @@ At order $\alpha_s^2$ exactly this comparison works (Sec.~\ref{sec:pubnlo}). At 
 \end{itemize}
 
 \begin{keep}
-Reference~\cite{AhmedHasan} answers: how many hadrons at given $x$ and $z$? This work answers: how are they distributed in transverse momentum, in angle and in spin? The integral of the second must give the first. This is a test for the future.
+Reference~\cite{AhmedHasan} answers: how many hadrons at given $x$ and $z$? This work answers: how are they distributed in transverse momentum, in angle and in spin? The integral of the second must give the first. For $F_L$ at one pair $(x,z)$ it does.
 \end{keep}
 
 %======================================================================
@@ -2440,7 +2497,7 @@ The power is that of the lowest order, Eq.~\eqref{eq:LO}: $f_r$ is dimensionless
 %======================================================================
 \section{Summary and open points}\label{sec:summary}
 
-The main result is the NNLO ($\alpha_s^3$) partonic cross section of SIDIS at large transverse momentum, for all channels and all colour factors, unpolarized and polarized. For $s_{23}>0$ it is a function of $s,t,s_{23}$ that can be evaluated to any number of digits. For $s_{23}=0$ it is given by explicit formulas, Eq.~\eqref{eq:Lnnlo} and Table~\ref{tab:thr}. The dependence on both scales, the terms with $\cos\phi$ and $\cos2\phi$, a polarized lepton, and $Z$ and $W$ exchange are included. All poles cancel. In the limit of small transverse momentum the finite parts agree with an independent prediction in all channels.
+The main result is the NNLO ($\alpha_s^3$) partonic cross section of SIDIS at large transverse momentum, for all channels and all colour factors, unpolarized and polarized. For $s_{23}>0$ it is a function of $s,t,s_{23}$ that can be evaluated to any number of digits. For $s_{23}=0$ it is given by explicit formulas, Eq.~\eqref{eq:Lnnlo} and Table~\ref{tab:thr}. The dependence on both scales, the terms with $\cos\phi$ and $\cos2\phi$, a polarized lepton, and $Z$ and $W$ exchange are included. All poles cancel. In the limit of small transverse momentum the finite parts agree with an independent prediction in all channels. The longitudinal function, integrated over all transverse momenta, agrees with the published result of Ref.~\cite{AhmedHasan} at the one point compared, in all channels.
 
 The formalism rests on one principle: the squared amplitude, summed over the undetected partons, is the discontinuity in $s_{23}$ of a forward loop amplitude. At NNLO this replaces three kinds of phase-space integrals by
 \begin{enumerate}\itemsep1pt
@@ -2453,7 +2510,7 @@ Nothing in this principle is special to SIDIS. It applies when one parton is det
 
 Open points:
 \begin{itemize}\itemsep2pt
-\item \emph{Large transverse momentum.} The finite NNLO part has no independent test there yet. The most direct one is the comparison with Ref.~\cite{AhmedHasan} described in Sec.~\ref{sec:compare}. Another is the sum over all detected partons of $\int\dd z\,z\int\dd q_T^2\,F_L$, which must give the known inclusive longitudinal function~\cite{VVM}. Each new point costs $700$ to $900$ core hours.
+\item \emph{Large transverse momentum.} Only the integral of $F_L$ over $q_T$ at one pair $(x,z)$ has been compared there (Sec.~\ref{sec:FL3}). The same can be done for $F_T$, after subtraction of the small-$q_T$ terms, and at other points. Another test is the sum over all detected partons of $\int\dd z\,z\int\dd q_T^2\,F_L$, which must give the known inclusive longitudinal function~\cite{VVM}. Each new point costs $700$ to $900$ core hours.
 \item \emph{Structures without an independent test at $\alpha_s^3$:} $\cos\phi$ and $\cos2\phi$, transversely polarized quarks, linearly polarized gluons, the T-odd terms, and the axial couplings of $Z$ and $W$. They are tested only inside the calculation.
 \item \emph{Not included:} the mass of the top quark in closed loops; transversely polarized quarks and linearly polarized gluons together with $Z$ or $W$ exchange.
 \item \emph{Names for the functions.} Beyond leading colour the $h_F$ are defined by differential equations and not by formulas with standard functions. Another choice of masters might remove some of the square roots. I have not studied this.

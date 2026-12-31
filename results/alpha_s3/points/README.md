@@ -1,4 +1,4 @@
-# O(alpha_s^3) results at two more points
+# O(alpha_s^3) results at more points
 
 Q = mu = 1 (except where scales are kept), units alpha_s^3 e_q^2, Mathematica expressions. N (SUNN), Nf, cm1 and cm2 are symbols.
 
@@ -6,6 +6,7 @@ Q = mu = 1 (except where scales are kept), units alpha_s^3 e_q^2, Mathematica ex
 |---|---|---|
 | `s23_3o10/` | s = 61/20, t = -13/25, s23 = 3/10 | qT^2 = 0.40 |
 | `s23_317o200/` | s = 61/20, t = -13/25, s23 = 317/200 | qT^2 = 0.00051, used for the comparison with the small-qT limit |
+| `line_x20o81_z323o405/` | s = 61/20, t = s23 - 41/50, 20 values of s23 from 1/12071 to 92/149 | qT^2 from 0.774 down to 0.0001; unpolarized only (`hat518_*`, `hatqo_*`; `fhat_*.txt` lists the first as numbers for N = 3); used for the comparison of F_L in `checks/published_alpha_s3_FL/` |
 
 | File | What it contains |
 |---|---|

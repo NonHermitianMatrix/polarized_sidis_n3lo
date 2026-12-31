@@ -38,5 +38,6 @@ To run these scripts, first build the working folder with `tools/setup_workdir.s
 | Folder | What it contains |
 |---|---|
 | `small_qT_limit/` | the O(alpha_s^3) hats against the published small-qT limit (independent test of the finite parts) |
+| `published_alpha_s3_FL/` | the O(alpha_s^3) hats integrated over qT against the published F_L of arXiv:2612.41861 at one point (x, z), all channels |
 | `published_alpha_s2/` | the O(alpha_s^2) hats against published coefficient functions |
 | `report_examples/` | programs for the worked examples of the report |

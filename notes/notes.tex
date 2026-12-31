@@ -11396,6 +11396,50 @@ The integration constants of the 23 masters (rational combinations of $1,\ln2,\l
 \item \emph{Counterterms in closed form, all other sets (2026-12-31).} Read first: the line scripts \texttt{y182} ($qq'$, $q\bar q'$), \texttt{y188} and \texttt{y37} (helicity), \texttt{y09b}, \texttt{y10b} (transversity), \texttt{y23} (linear gluons) and \texttt{z\_ctline} ($Z/W$ and azimuthal sets). All contain the integral of the previous item; a set changes only $r(v)$, $A$, $B$, the power of $v$ in $w$ and the file of the $K_j$. So \texttt{ctline.py} now reads $r$, $A$, the colour type and the power from the export (\texttt{x530\_gen.py} builds one export script per set from \texttt{x529\_dump} and the kernel block of the set's own script). 396 lines at $(61/20,-13/25,3/10)$: $qq'$, $q\bar q'$ 8; HH 48; HHqo 16; xx, xb 8; LI, LO 24; L22, L33 8; UUz 52; UUg 8; EI 66; EO 54; HHz 64; LIz, LOz 24; L2z, L3z 8; XXz 8. All colour monomials, $\eps^{-3}$ to $\eps^1$: total difference to the quadrature $\le2.7\cdot10^{-40}$ for coefficients up to $4.8\cdot10^4$, relative $\le5.1\cdot10^{-43}$; $\omega_2$ to $5\cdot10^{-97}$; 462 to 1739 words, 22 to 31 letters, at most 2 min per line (log \texttt{ct\_exact/cmp3.log}, cluster job 6785349). The T-odd counterterm (\texttt{y56c\_ctT}) has no line integral, since $\omega_2^T\propto\delta(s_{23})$. So no counterterm of any set contains a numerical integral any more. Compared at one point only; the production programs still use the quadrature.
 \item \emph{arXiv:2612.41861 (Ahmed, Hasan), read in full (2026-12-31).} $\alpha_s^3$ coefficient functions $C_{T,L}^{(3)}(x,z)$ of unpolarized SIDIS, photon exchange, seven channels, integrated over $q_T$ and $\phi$; same power of $\alpha_s$ as our hats, called N$^3$LO there and NNLO here. Theirs, not ours: $q_T=0$ with the three-loop virtual part, all $x,z$, hadron-level predictions, momentum sum rule as test of the finite terms. Ours, not theirs: $q_T$ dependence, $\cos\phi$, $\cos2\phi$, polarized partons and lepton, $Z/W$, T-odd terms, no starting value left as a decimal (146 of their masters have at least one). Test that would be possible: $\int\dd s_{23}\,(\widehat F_2/x-2\widehat F_1)$ at fixed $(x,z)$ against $C_L^{(3)}$, 12 to 20 nodes; not started. Report rewritten for a graduate student (sources \texttt{report\_src/}, \texttt{build.py}; old version \texttt{report\_v2026-12-30.tex}).
 \item \emph{A published test at $\alpha_s^3$ away from small $q_T$ that would be possible.} The momentum sum over the detected parton, $\sum_b\int\dd z\,z\int\dd q_T^2\,F_L$ at fixed $x$, must give the inclusive $C_L^{(3)}(x)$ (hep-ph/0504242). $F_L$ has no term at $q_T=0$ at leading power. It needs the hats on a two-dimensional grid. Measured cost of one new point: $700$ to $900$ core hours, of which more than $95\%$ is the transport of the masters. Not started.
+\item \textbf{$F_L$ at $\mathcal O(\alpha_s^3)$ against arXiv:2612.41861 at one point $(x,z)$} (31 December 2026 to 1 January 2027; scripts \texttt{y200b}--\texttt{y226}).
+\begin{itemize}
+\item \emph{What is compared.} $x=\frac{20}{81}$, $z=\frac{323}{405}$, i.e.\ $s=\frac{61}{20}$, $t=s_{23}-\frac{41}{50}$, $0<s_{23}<Y=\frac{2501}{4050}$, $q_T^2=(Y-s_{23})/z\le0.77$. The point $(\frac{61}{20},-\frac{13}{25},\frac3{10})$ is on this line. Published component $=2x\,(4\pi)^3K\,[\Delta+Y\sum_iw_i\,(F_L(y_i)-\sum_nc_n\ln^n(y_i/Y)/y_i)]$, $F_L=\widehat F_2/x-2\widehat F_1$, $K=8C_Fxz/(4\pi\,\widehat F_L^{\rm LO})$ from the order-$\alpha_s$ function. No free factor.
+\item \emph{One transport for all points.} All points lie on one line, so one solution of the differential equations serves all of them; inside a piece of the path the value is read from the Chebyshev polynomial. Matrices of one leg serve the others after a rescaling of the line variable.
+\item \emph{Integration rule} (\texttt{line\_weightsT.json}): 21 values of $s_{23}$, exact for 21 chosen functions (powers and logarithms at both ends, poles just beyond the upper end). On other test functions it is off by up to $3\cdot10^{-5}$. The hats are not used to build it.
+\item \emph{Published values.} The 18 components are sums over functions of a system of 9153 differential equations; solved at the point with \texttt{y213b\_solve.c} (exact integer kernels \texttt{y214\_kern.c}, two rounds of correction) and assembled by \texttt{y212\_pub.py}.
+\item \emph{Two faults on the way, both mine.} (i) F13, F21, F43 were run with 18 nodes per piece to save time. The error falls like $5.83^{-n}$, so $10^{-14}$ relative; F21 reaches $5\cdot10^{19}$ at the smallest $s_{23}$, and the poles did not cancel there (remainders up to $1.7\cdot10^4$). With 30 nodes the largest remainder is $4\cdot10^{-6}$ (at $s_{23}=1/12071$). For F21 and F13 the pieces were shared by 16 processes: the factorisation of a piece does not need the start value (\texttt{y200f\_line.wls}, 11 and 13 minutes instead of hours). (ii) At $s_{23}>\frac3{10}$ the test of the independence of the unknown boundary order stopped at F13. The ratio fell from $5\cdot10^{-10}$ (14 nodes) to $1.7\cdot10^{-15}$ (22 nodes), so it is numerical noise; the limit $10^{-15}$ in the assembly was set to $10^{-12}$ (\texttt{y225\_assemble.wls}).
+\item \emph{Result.} All seven channels, 31 structures: largest relative difference $3.1\cdot10^{-5}$ with the 21-point rule, the accuracy of the rule. The other rules (17 points; 21 points with other functions) move the largest entries by $10^{-4}$ to $4\cdot10^{-4}$. Table: 21-point rule; last column the change with 17 points. Files: \texttt{checks/published\_alpha\_s3\_FL/} and \texttt{results/alpha\_s3/points/line\_x20o81\_z323o405/}.
+\begin{center}\footnotesize\begin{tabular}{llllll}
+channel & factor & this work & published & ratio $-1$ & 17 values\\\hline
+$q\to q$ & $e_q^2$ & $-1823.90028$ & $-1823.88273$ & $1\times10^{-5}$ & $-1\times10^{-4}$\\
+ & $e_q^2$$\,N_f$ & $280.059928$ & $280.059996$ & $-2\times10^{-7}$ & $-7\times10^{-7}$\\
+ & $e_q^2$$\,N_f^2$ & $-10.3989201$ & $-10.3989202$ & $-1\times10^{-8}$ & $-2\times10^{-6}$\\
+ & $\sum e_f^2$ & $14.9402311$ & $14.9402315$ & $-3\times10^{-8}$ & $3\times10^{-6}$\\
+ & $\sum e_f^2$$\,N_f$ & $-0.0785877503$ & $-0.0785877646$ & $-2\times10^{-7}$ & $7\times10^{-6}$\\
+ & $e_q\sum e_f$ & $3.14109053$ & $3.14109099$ & $-1\times10^{-7}$ & $-7\times10^{-6}$\\
+$q\to\bar q$ & $e_q^2$ & $-468.837140$ & $-468.822379$ & $3\times10^{-5}$ & $-4\times10^{-4}$\\
+ & $e_q^2$$\,N_f$ & $53.8542202$ & $53.8541863$ & $6\times10^{-7}$ & $3\times10^{-6}$\\
+$q\to q'$ & $e_q^2$ & $7.64119020$ & $7.64120031$ & $-1\times10^{-6}$ & $-5\times10^{-5}$\\
+ & $e_q^2$$\,N_f$ & $-0.272111351$ & $-0.272111356$ & $-2\times10^{-8}$ & $7\times10^{-6}$\\
+ & $e_{q'}^2$ & $-515.857946$ & $-515.842747$ & $3\times10^{-5}$ & $-3\times10^{-4}$\\
+ & $e_{q'}^2$$\,N_f$ & $56.1058069$ & $56.1057723$ & $6\times10^{-7}$ & $2\times10^{-6}$\\
+ & $e_qe_{q'}$ & $-81.6113948$ & $-81.6113206$ & $9\times10^{-7}$ & $-4\times10^{-7}$\\
+ & $e_qe_{q'}$$\,N_f$ & $4.26674771$ & $4.26674703$ & $2\times10^{-7}$ & $-4\times10^{-6}$\\
+$q\to\bar q'$ & $e_q^2$ & $11.2191458$ & $11.2191557$ & $-9\times10^{-7}$ & $-4\times10^{-5}$\\
+ & $e_q^2$$\,N_f$ & $-0.272111351$ & $-0.272111356$ & $-2\times10^{-8}$ & $7\times10^{-6}$\\
+ & $e_{q'}^2$ & $-502.944621$ & $-502.929472$ & $3\times10^{-5}$ & $-4\times10^{-4}$\\
+ & $e_{q'}^2$$\,N_f$ & $56.1058069$ & $56.1057723$ & $6\times10^{-7}$ & $2\times10^{-6}$\\
+ & $e_qe_{q'}$ & $93.0651132$ & $93.0650605$ & $6\times10^{-7}$ & $9\times10^{-7}$\\
+ & $e_qe_{q'}$$\,N_f$ & $-4.26674771$ & $-4.26674703$ & $2\times10^{-7}$ & $-4\times10^{-6}$\\
+$q\to g$ & $e_q^2$ & $-398.291586$ & $-398.291548$ & $1\times10^{-7}$ & $1\times10^{-5}$\\
+ & $e_q^2$$\,N_f$ & $-16.3221943$ & $-16.3221906$ & $2\times10^{-7}$ & $6\times10^{-6}$\\
+ & $\sum e_f^2$ & $100.158504$ & $100.160177$ & $-2\times10^{-5}$ & $2\times10^{-5}$\\
+ & $e_q\sum e_f$ & $1.12196949$ & $1.12196432$ & $5\times10^{-6}$ & $3\times10^{-5}$\\
+$g\to q$ & $e_q^2$ & $-1970.68568$ & $-1970.64926$ & $2\times10^{-5}$ & $-2\times10^{-4}$\\
+ & $e_q^2$$\,N_f$ & $170.471897$ & $170.471832$ & $4\times10^{-7}$ & $-4\times10^{-6}$\\
+ & $\sum e_f^2$ & $0.726383991$ & $0.726390360$ & $-9\times10^{-6}$ & $-2\times10^{-5}$\\
+ & $e_q\sum e_f$ & $3.76497734$ & $3.76497783$ & $-1\times10^{-7}$ & $5\times10^{-6}$\\
+$g\to g$ & $\sum e_f^2$ & $202.597446$ & $202.601443$ & $-2\times10^{-5}$ & $-2\times10^{-5}$\\
+ & $\sum e_f^2$$\,N_f$ & $0.00756153152$ & $0.00756152597$ & $7\times10^{-7}$ & $2\times10^{-5}$\\
+ & $(\sum e_f)^2$ & $0.762599350$ & $0.762599368$ & $-2\times10^{-8}$ & $1\times10^{-5}$\\
+\end{tabular}\end{center}
+\item \emph{What it tests and what not.} It is the first outside test of the finite $\alpha_s^3$ parts that includes large $q_T$, and the first of the structures without a leading term at small $q_T$ (\texttt{cm1} everywhere, \texttt{cm2} in $qq$, $N_f$ in $q\bar q$ and $gg$, $e_qe_{q'}$). It is one integral per structure at one $(x,z)$; $F_T$ at large $q_T$, polarized partons, azimuthal terms, axial couplings and T-odd terms are not touched.
+\end{itemize}
 \end{itemize}
 \item \emph{Faster final evaluation} (\texttt{x432b}). x432 called \texttt{gN} once per $\eps$ order and channel, and each call ran \texttt{gEval} on all its words at 300 digits (30 calls for largely the same words, about 1 h per channel and projection). x432b builds all counterterms exactly, collects the distinct words once, evaluates them once and substitutes; \texttt{Expand} of each counterterm once.
 \end{itemize}

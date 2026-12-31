@@ -100,9 +100,10 @@ The O(alpha_s^2) scripts (`pipeline_alpha_s2/`) also need the integrands of the 
 
 | Limit of small transverse momentum at O(alpha_s^3), against published TMD functions (independent of this calculation) | agrees in every channel, colour factor by colour factor; also for a polarized lepton and for two longitudinally polarized partons |
 | O(alpha_s^2) hats integrated over qT, against published coefficient functions (arXiv:2401.16281, arXiv:2510.00100) | agree in all channels compared |
+| F_L at O(alpha_s^3), integrated over all qT at x = 20/81, z = 323/405, against arXiv:2612.41861 (independent of this calculation; no fitted factor) | agrees in all seven channels and all 31 charge and Nf structures, largest relative difference 3.1e-5, the accuracy of the integration over 21 values of s23 |
 | Cancellation of the poles at s = 61/20, t = -13/25, s23 = 3/10, high-precision data | to about 40 digits |
 
-**Not tested independently:** the finite O(alpha_s^3) part away from small transverse momentum; the terms with cos(phi) and cos(2 phi), transversity, linearly polarized gluons, T-odd terms, and the axial couplings of Z and W at O(alpha_s^3). These are tested only inside the calculation. The top-quark mass in closed loops is not included.
+**Not tested independently:** F_T at O(alpha_s^3) away from small transverse momentum, and F_L there beyond the one integral at one pair (x, z); polarized partons away from small transverse momentum; the terms with cos(phi) and cos(2 phi), transversity, linearly polarized gluons, T-odd terms, and the axial couplings of Z and W at O(alpha_s^3). These are tested only inside the calculation. The top-quark mass in closed loops is not included.
 
 Details are in the report, in `checks/README.md` and in the notes.
 
