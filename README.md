@@ -1,4 +1,4 @@
-# Large-pT SIDIS partonic cross sections at O(alpha_s^3)
+# Partonic structure functions for polarized semi-inclusive deep-inelastic scattering at large transverse momentum at O(alpha_s^3)
 
 This github repo contains the scripts and the results of a calculation of the partonic cross sections ("hats") of semi-inclusive deep-inelastic scattering (SIDIS) at large transverse momentum, at third order in the strong coupling, O(alpha_s^3).
 

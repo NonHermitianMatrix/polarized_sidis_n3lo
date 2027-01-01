@@ -29,13 +29,13 @@
 \raggedbottom
 \begin{document}
 
-\title{Semi-inclusive deep-inelastic scattering at large transverse momentum\\ at order $\alpha_s^3$: partonic structure functions for all channels and polarizations}
+\title{Partonic structure functions for polarized semi-inclusive deep-inelastic scattering\\ at large transverse momentum at $\mathcal{O}(\alpha_s^3)$}
 \author{Rushil Saraswat}
 \affiliation{Department of Physics and Astronomy, University of California, Los Angeles, California 90095, USA}
 \date{January 1, 2027}
 
 \begin{abstract}
-We compute the partonic structure functions of semi-inclusive deep-inelastic scattering at nonzero transverse momentum at order $\alpha_s^3$, which is next-to-next-to-leading order for this observable. All quark and gluon channels are included, for unpolarized and polarized partons, for an unpolarized and a longitudinally polarized lepton, with the $\cos\phi$ and $\cos2\phi$ modulations, and with photon, $Z$ and $W$ exchange. The structure functions depend on three partonic invariants $s$, $t$ and $s_{23}$, where $s_{23}$ is the squared mass of the undetected system. We show that the squared amplitude, summed over all undetected partons, is the discontinuity in $s_{23}$ of a single two-loop forward amplitude. Final states with one, two and three undetected partons are therefore treated together, and no phase-space integral has to be done at a general point. The discontinuity obeys linear differential equations with rational coefficients. Their initial conditions are taken at $s_{23}\to0$, where all undetected partons are collinear or soft. We derive a counting rule that selects the physical solution there, and we express the initial conditions and the collinear subtraction terms through polylogarithms. All infrared poles cancel. The finite parts reproduce the limit of small transverse momentum predicted by transverse-momentum-dependent factorization and the limit $s_{23}\to0$ predicted by threshold factorization. The longitudinal structure function, integrated over the transverse momentum at one value of the two scaling variables, agrees with the published result at the same order in all seven channels.
+We compute the partonic structure functions of semi-inclusive deep-inelastic scattering at nonzero transverse momentum at order $\alpha_s^3$, which is next-to-next-to-leading order for this observable. All quark and gluon channels are included, for unpolarized and polarized partons, for an unpolarized and a longitudinally polarized lepton, with the $\cos\phi$ and $\cos2\phi$ modulations, and with photon, $Z$ and $W$ exchange. The structure functions depend on three partonic invariants $s$, $t$ and $s_{23}$, where $s_{23}$ is the squared mass of the undetected system. We show that the squared amplitude, summed over all undetected partons, is the discontinuity in $s_{23}$ of a single two-loop forward amplitude. Final states with one, two and three undetected partons are therefore treated together, and no phase-space integral has to be done at a general point. This discontinuity obeys linear differential equations with rational coefficients, for which the initial conditions are taken at $s_{23}\to0$, where all undetected partons are collinear or soft. We derive a counting rule that selects the physical solution there, and we express the initial conditions and the collinear subtraction terms through polylogarithms. All infrared poles cancel. The finite parts reproduce the limit of small transverse momentum predicted by transverse-momentum-dependent factorization and the limit $s_{23}\to0$ predicted by threshold factorization. The longitudinal structure function, integrated over the transverse momentum at one value of the two scaling variables, agrees with the published result at the same order in all seven channels.
 \end{abstract}
 
 \maketitle
@@ -47,22 +47,22 @@ In deep-inelastic scattering (DIS) a lepton emits a virtual photon, and the phot
 
 The transverse momentum of the hadron, measured relative to the direction of the photon, separates two kinds of physics. When it is small, it reflects the motion of quarks inside the nucleon and inside the jet that forms the hadron. This region is described by transverse-momentum-dependent (TMD) distributions~\cite{CollinsBook,TMDhandbook}. When the transverse momentum is comparable to the virtuality of the photon, it must come from a hard recoil against at least one energetic quark or gluon. This recoil can be computed in perturbative quantum chromodynamics (QCD). The large-momentum region is needed for its own sake, as a test of QCD and as a probe of the gluon, and also to control where the TMD description ends.
 
-Perturbation theory gives the cross section as a series in the strong coupling $\alpha_s$. At nonzero transverse momentum the series starts at order $\alpha_s$, because one parton must recoil~\cite{GeorgiPolitzer,Mendez}. The next order, $\alpha_s^2$, was computed in Refs.~\cite{Daleo,Kniehl,WGRS2019}. It is large, comparable to the first order in parts of the phase space~\cite{Daleo,Kniehl}. A third order is therefore needed to judge the convergence of the series. For this observable, order $\alpha_s^3$ is the next-to-next-to-leading order (NNLO).
+Perturbation theory gives the cross section as a series in the strong coupling $\alpha_s$. At nonzero transverse momentum the series starts at order $\alpha_s$, because one parton must recoil~\cite{GeorgiPolitzer,Mendez}. The next order, $\alpha_s^2$, which was computed in Refs.~\cite{Daleo,Kniehl,WGRS2019}, is large and comparable to the first order in parts of the phase space~\cite{Daleo,Kniehl}. A third order is therefore needed to judge the convergence of the series. For this observable, order $\alpha_s^3$ is the next-to-next-to-leading order (NNLO).
 
 Several results at order $\alpha_s^2$ and $\alpha_s^3$ are known for related quantities. When the transverse momentum is integrated over, the coefficient functions are known at order $\alpha_s^2$ without~\cite{BGS,Goyal} and with polarization~\cite{BGLSS2510}, and at order $\alpha_s^3$ without polarization~\cite{Dong2D,AhmedHasan}. At nonzero transverse momentum, results at order $\alpha_s^3$ have been published for hadrons, that is, after numerical integration with parton distributions and fragmentation functions~\cite{DongNNLO2602,DongPol}. What has been missing are the underlying partonic functions themselves, differential in all kinematic variables and with all spin states resolved.
 
 In this paper we compute these functions. The result covers all seven combinations of incoming and detected partons. It includes longitudinally and transversely polarized quarks, circularly and linearly polarized gluons, a longitudinally polarized lepton, the dependence on the azimuthal angle, and the exchange of $Z$ and $W$ bosons. The dependence on the number of colors, on the number of flavors, on the quark charges and on the renormalization and factorization scales is explicit.
 
-The main difficulty at order $\alpha_s^3$ is the sum over undetected partons. There can be three of them, or two together with one loop, or one together with two loops. Each of these contributions is infinite, and only their sum is meaningful. The standard approach computes them one by one. We proceed in a different way. We use unitarity to write the complete sum as the discontinuity of one forward amplitude in the squared mass $s_{23}$ of the undetected system. The discontinuity satisfies linear differential equations. Their initial conditions are needed only in the limit $s_{23}\to0$, in which the undetected partons are collinear or soft and the integrals simplify strongly. This method is the second main subject of the paper, and we develop it step by step, with examples that can be followed with pencil and paper.
+The main difficulty at order $\alpha_s^3$ is the sum over undetected partons. There can be three of them, or two together with one loop, or one together with two loops. Each of these contributions is infinite, and only their sum is meaningful. Instead of computing these contributions one by one, as in the standard approach, we use unitarity to write the complete sum as the discontinuity of one forward amplitude in the squared mass $s_{23}$ of the undetected system. This discontinuity satisfies linear differential equations, for which the initial conditions are needed only in the limit $s_{23}\to0$, where the undetected partons are collinear or soft and the integrals simplify strongly. This method is the second main subject of the paper, and we develop it step by step, with examples that can be followed with pencil and paper.
 
 We have tried to write the paper for a reader who knows the Feynman rules, Dirac traces and one-loop integrals at the level of an introductory course on quantum field theory~\cite{PeskinSchroeder}. Everything beyond that level is either derived here or taken from a cited source.
 
-The paper is organized as follows. In Sec.~\ref{sec:setup} we define the process, its variables and its structure functions, and we explain how infinities arise and where they go. Section~\ref{sec:lo} gives the lowest order. In Sec.~\ref{sec:disc} we derive the relation between the cross section and the discontinuity of a forward amplitude, and we use it for a first exact result at order $\alpha_s^3$. Sections~\ref{sec:de}--\ref{sec:general} develop the method: differential equations, initial conditions at $s_{23}\to0$, and the solution at general kinematics. Section~\ref{sec:mf} treats renormalization and mass factorization. Section~\ref{sec:spin} extends the calculation to polarized partons, polarized leptons, azimuthal modulations and weak bosons. We present the results in Sec.~\ref{sec:results} and test them in Sec.~\ref{sec:tests}. Section~\ref{sec:discussion} compares with other calculations and lists the limitations, and Sec.~\ref{sec:summary} summarizes. Longer derivations and numerical tables are given in the appendices.
+The paper is organized as follows. In Sec.~\ref{sec:setup} we define the process, its variables and its structure functions, and we explain how infinities arise and where they go. Section~\ref{sec:lo} gives the lowest order. In Sec.~\ref{sec:disc} we derive the relation between the cross section and the discontinuity of a forward amplitude, and we use it for a first exact result at order $\alpha_s^3$. Sections~\ref{sec:de}--\ref{sec:general} develop the method: differential equations, initial conditions at $s_{23}\to0$, and the solution at general kinematics. Section~\ref{sec:mf} treats renormalization and mass factorization. Section~\ref{sec:spin} extends the calculation to polarized partons, polarized leptons, azimuthal modulations and weak bosons. The results are presented in Sec.~\ref{sec:results}, and the checks on them in Sec.~\ref{sec:tests}. Section~\ref{sec:discussion} compares with other calculations and lists the limitations, and Sec.~\ref{sec:summary} summarizes. Longer derivations and numerical tables are given in the appendices.
 
 %=====================================================================
 \section{Process, kinematics and structure functions}\label{sec:setup}
 
-This section fixes the notation. We first describe the process for hadrons and its relation to a process for partons. We then introduce the partonic variables and the structure functions, and show that two scalar quantities determine the latter.
+In this section we fix the notation. We first describe the process for hadrons and its relation to a process for partons. We then introduce the partonic variables and the structure functions, and show that two scalar quantities determine the latter.
 
 \subsection{From hadrons to partons}\label{sec:factorization}
 
@@ -194,7 +194,7 @@ The region is shown in Fig.~\ref{fig:region}. Two of its edges are special. At $
 
 \subsection{Structure functions and two scalar contractions}\label{sec:proj}
 
-A virtual photon can be polarized longitudinally or transversely. In the Breit frame the polarization vectors are
+For the decomposition of $W^{\mu\nu}$ into structure functions we use the longitudinal and transverse polarization vectors of the virtual photon, which in the Breit frame are
 \begin{equation}\label{eq:pol}
 e_L=(1,0,0,0),\qquad e_X=(0,1,0,0),\qquad e_Y=(0,0,1,0).
 \end{equation}
@@ -245,7 +245,7 @@ We expand the structure functions in the strong coupling,
 \end{equation}
 The three terms are called leading order (LO), next-to-leading order (NLO) and NNLO. The term $\Fh_r^{(3)}$ is the main result of this work.
 
-There are seven channels. With $q$ a quark, $q'$ a quark of a different flavor, and $g$ a gluon, they are $qq$, $q\bar q$, $qq'$, $q\bar q'$, $qg$, $gq$ and $gg$, where the first letter is the incoming and the second the detected parton. Channels with an incoming antiquark follow by charge conjugation.
+With $q$ a quark, $q'$ a quark of a different flavor, and $g$ a gluon, the seven channels are $qq$, $q\bar q$, $qq'$, $q\bar q'$, $qg$, $gq$ and $gg$, where the first letter is the incoming and the second the detected parton. Channels with an incoming antiquark follow by charge conjugation.
 
 We keep the number of colors $N$ as a symbol, with $C_F=(N^2-1)/(2N)$, $C_A=N$ and $T_F=\frac12$. The number of quark flavors is $N_f$. The charge of a quark $q$ in units of the elementary charge is $e_q$. In channels with a quark line that connects $p$ and $k_1$, or that is attached to one of them, $e_q$ is the charge of this quark, and we factor out $e_q^2$. The photon can also couple to a closed quark loop, in which all flavors run. This produces the two sums
 \begin{equation}\label{eq:cm}
@@ -263,7 +263,7 @@ It is infinite when the gluon is soft, $E_k\to0$, or collinear, $\theta\to0$. In
 
 We regulate both by working in $D=4-2\eps$ dimensions~\cite{tHV}, where the integrals are defined by analytic continuation. In Eq.~\eqref{eq:W} every factor of 4 in $\dd^4$ and $\delta^{(4)}$ is replaced by $D$, except for the prefactor $(2\pi)^{-4}$. Each divergence then appears as a pole $1/\eps$, and a gluon that is soft and collinear at the same time gives $1/\eps^2$. Two properties are used throughout~\cite{Weinzierl}. First, an integral without any scale vanishes, for example $\int\dd^Dk\,(k^2)^{-a}=0$: the substitution $k\to ck$ multiplies it by $c^{D-2a}$ but cannot change its value. Second, the integral of a total derivative vanishes.
 
-The poles disappear in three ways. Ultraviolet poles are absorbed in the definition of the coupling. Most infrared poles cancel between final states with different numbers of partons, because a parton and the same parton accompanied by a soft gluon, or split into two collinear partons, cannot be distinguished~\cite{Kinoshita,LeeNauenberg}. This cancellation is incomplete for partons that are collinear to $p$ or to $k_1$, because these two momenta are held fixed and not summed over. The remaining poles describe long-distance physics, and they are absorbed in the parton distributions and fragmentation functions. After this the structure functions are finite. That all poles cancel is a strong test of a calculation.
+The above poles are removed from the physical result in three ways. Ultraviolet poles are absorbed in the definition of the coupling. Most infrared poles cancel between final states with different numbers of partons, because a parton and the same parton accompanied by a soft gluon, or split into two collinear partons, cannot be distinguished~\cite{Kinoshita,LeeNauenberg}. This cancellation is incomplete for partons that are collinear to $p$ or to $k_1$, because these two momenta are held fixed and not summed over. The remaining poles describe long-distance physics, and they are absorbed in the parton distributions and fragmentation functions. After this the structure functions are finite. That all poles cancel is a strong test of a calculation.
 
 We use the metric $(+,-,-,-)$, propagators $1/(k^2+i0)$, the normalization $\int\dd^Dk/(i\pi^{D/2})$ for each loop, and $g_s^2=4\pi\alpha_s$. In perturbative formulas we also use
 \begin{equation}
@@ -273,7 +273,7 @@ a_s\equiv\frac{\alpha_s}{4\pi}.
 %=====================================================================
 \section{The lowest order}\label{sec:lo}
 
-At order $\alpha_s$ the undetected system is a single parton, so $s_{23}=0$. This case can be computed completely by hand, and it is the reference for the higher orders. We describe the channel $qq$, in which the undetected parton is a gluon of momentum $K=P$.
+At order $\alpha_s$ the undetected system is a single parton, so $s_{23}=0$. For this case the above structure functions can be computed completely by hand, and they serve as the reference for the higher orders. We describe the channel $qq$, in which the undetected parton is a gluon of momentum $K=P$.
 
 The gluon is emitted after or before the photon is absorbed. With $n\equiv k_1-q=p-K$ the amplitude is, up to a phase,
 \begin{equation}\label{eq:loamp}
@@ -281,7 +281,7 @@ The gluon is emitted after or before the photon is absorbed. With $n\equiv k_1-q
 \end{equation}
 where $T^c$ is a color matrix, $c$ and $\rho$ are the color and Lorentz index of the gluon, and the denominators are $(p+q)^2=s$ and $n^2=t$. The average over the $N$ colors of the quark gives $\frac1N\tr(T^cT^c)=C_F$.
 
-The sum over the two physical polarizations of the gluon may be replaced by $-g_{\rho\sigma}$ if the amplitude vanishes when contracted with $K_\rho$. This is easily checked. In the first term write $\slashed K=(\slashed p+\slashed q)-\slashed k_1$ and use $\bar u(k_1)\slashed k_1=0$ and $(\slashed p+\slashed q)^2=s$. The term becomes $\bar u\gamma^\mu u$. In the second write $\slashed K=\slashed p-\slashed n$ and use $\slashed p\,u(p)=0$. It becomes $-\bar u\gamma^\mu u$. The sum is zero. Note that $K^2=0$ was not used, which will be important in Sec.~\ref{sec:nf}.
+The sum over the two physical polarizations of the gluon may be replaced by $-g_{\rho\sigma}$ if the amplitude vanishes when contracted with $K_\rho$. To verify this for the above amplitude, in the first term we write $\slashed K=(\slashed p+\slashed q)-\slashed k_1$ and use $\bar u(k_1)\slashed k_1=0$ and $(\slashed p+\slashed q)^2=s$, so that the term becomes $\bar u\gamma^\mu u$. In the second term we write $\slashed K=\slashed p-\slashed n$ and use $\slashed p\,u(p)=0$, so that it becomes $-\bar u\gamma^\mu u$, and the sum of the two vanishes. Note that $K^2=0$ was not used, which will be important in Sec.~\ref{sec:nf}.
 
 The traces are worked out in Appendix~\ref{app:lo}. In units of $e_q^2g_s^2C_F$, before the average over the quark spin, they give
 \begin{align}
@@ -327,7 +327,7 @@ The two factors in the denominator show the physics. The function grows when the
 %=====================================================================
 \section{The cross section as a discontinuity}\label{sec:disc}
 
-The sum over the undetected partons $X$ in Eq.~\eqref{eq:W} is difficult because the momenta of all partons in $X$ are integrated under the constraint that their total momentum is $P$. In this section we replace the sum by an operation on a single function. The argument has three steps. A delta function is a difference of two propagators. Unitarity turns a sum over final states into a discontinuity. Mueller's theorem extends this to a process in which one particle is detected. We then discuss one subtle point, the signs of $i0$ in products of loops, and give a first application.
+The sum over the undetected partons $X$ in Eq.~\eqref{eq:W} is difficult because the momenta of all partons in $X$ are integrated under the constraint that their total momentum is $P$. In this section we replace this sum by an operation on a single function, in three steps. A delta function is a difference of two propagators. Unitarity turns a sum over final states into a discontinuity. Mueller's theorem extends this to a process in which one particle is detected. We then discuss one subtle point, the signs of $i0$ in products of loops, and give a first application.
 
 \subsection{Delta functions as differences of propagators}\label{sec:delta}
 For a real number $x$ and a small $\eta>0$,
@@ -403,7 +403,7 @@ $\alpha_s^3$ & two loops & three partons; two partons and one loop; one parton a
 The phase-space problem at order $\alpha_s^3$ has become a problem of two-loop integrals with forward kinematics. Poles that cancel between different final states never appear separately.
 
 \subsection{Signs of \texorpdfstring{$i0$}{i0}}\label{sec:sumcuts}
-There is one subtlety. In the forward function every loop has the Feynman prescription $+i0$. In the product $\mathcal M\mathcal M^*$ the loops in $\mathcal M^*$ have $-i0$. We must therefore check, for each type of final state, that the discontinuity gives the physical product. Let $M_n$ be the amplitude with $n$ loops. At order $\alpha_s^3$ there are three types: three partons in $X$ with the weight $|M_0|^2$ (double real), two partons with $2\Real(M_1M_0^*)$ (real-virtual), and one parton with $2\Real(M_2M_0^*)+M_1M_1^*$ (double virtual).
+For the above result to be useful, one point remains to be checked. In the forward function every loop has the Feynman prescription $+i0$. In the product $\mathcal M\mathcal M^*$ the loops in $\mathcal M^*$ have $-i0$. We must therefore check, for each type of final state, that the discontinuity gives the physical product. Let $M_n$ be the amplitude with $n$ loops. At order $\alpha_s^3$ there are three types: three partons in $X$ with the weight $|M_0|^2$ (double real), two partons with $2\Real(M_1M_0^*)$ (real-virtual), and one parton with $2\Real(M_2M_0^*)+M_1M_1^*$ (double virtual).
 
 \emph{Double real.} The tree amplitude $M_0$ is real, and there is nothing to check.
 
@@ -453,7 +453,7 @@ Terms with $k^\mu k^\nu$ do not contribute, because the lowest-order amplitude s
 \rho(y)&=-\frac1{\pi y}\Imag\Big[1+\kappa(\ell-i\pi)+\kappa^2(\ell-i\pi)^2+\dots\Big]\nonumber\\
 &=\frac1y\Big[\kappa+2\kappa^2\ell+\dots\Big].\label{eq:rho}
 \end{align}
-The first term is the probability density for the gluon to turn into a quark pair of squared mass $y$. The second is its first correction.
+The first term is the probability density for the gluon to turn into a quark pair of squared mass $y$, and the second is its first correction.
 
 \emph{Result.} The rest of the diagram is the lowest-order trace with an off-shell gluon, $K^2=y$. Repeating the calculation of Sec.~\ref{sec:lo} for $K^2\ne0$ gives, at $D=4$,
 \begin{align}
@@ -468,15 +468,15 @@ The second term of Eq.~\eqref{eq:rho} gives the $N_f^2$ term of order $\alpha_s^
 \begin{equation}\label{eq:nfsq}
 \Fh_r^{qq}\big[\alpha_s^3N_f^2\big]=\Fh_r^{qq}\big[\alpha_s^2N_f\big]\cdot\frac{\alpha_s}{3\pi}\Big(\ln\frac{s_{23}}{\mu^2}-\frac53\Big).
 \end{equation}
-This is an exact statement about the result of order $\alpha_s^3$. We use it as a test of the full calculation in Sec.~\ref{sec:tests}. In the full calculation the same principle is applied to complete two-loop diagrams.
+This is an exact statement about the result of order $\alpha_s^3$. It serves as a check on the full calculation in Sec.~\ref{sec:tests}. In the full calculation the same principle is applied to complete two-loop diagrams.
 
 %=====================================================================
 \section{Loop integrals and their differential equations}\label{sec:de}
 
-The forward function is a sum of many two-loop integrals. We do not integrate them one by one. In this section we explain how they are expressed through a small number of master integrals, and why the master integrals satisfy linear differential equations. Two one-loop examples are worked out in full.
+The forward function of the previous section is a sum of many two-loop integrals. Instead of integrating them one by one, we explain in this section how they are expressed through a small number of master integrals, and why the master integrals satisfy linear differential equations. Two one-loop examples are worked out in full.
 
 \subsection{Integral families and eight points}\label{sec:cube}
-The traces of a diagram give scalar products in the numerator and propagators in the denominator. At two loops there are two loop momenta $l_1,l_2$ and three external momenta $p,q,k_1$. Six scalar products contain one loop momentum and one external momentum, and three are $l_1^2$, $l_2^2$ and $l_1\cdot l_2$. An integral family is a set of nine propagators $D_1,\dots,D_9$ such that each of these nine scalar products is a linear combination of them. Every integral of the family is then labeled by nine integers,
+The traces of a diagram give scalar products in the numerator and propagators in the denominator. At two loops there are two loop momenta $l_1,l_2$ and three external momenta $p,q,k_1$. Of the scalar products that involve a loop momentum, six contain one loop momentum and one external momentum, and three are $l_1^2$, $l_2^2$ and $l_1\cdot l_2$. An integral family is a set of nine propagators $D_1,\dots,D_9$ such that each of these nine scalar products is a linear combination of them. Every integral of the family is then labeled by nine integers,
 \begin{equation}
 I[a_1,\dots,a_9]=\int\frac{\dd^Dl_1}{i\pi^{D/2}}\frac{\dd^Dl_2}{i\pi^{D/2}}\;\frac1{D_1^{a_1}\cdots D_9^{a_9}} .
 \end{equation}
@@ -503,7 +503,7 @@ An integral with four propagators has become a sum of integrals with three. In g
 is independent of $l$. Any five points in a three-dimensional space satisfy such a relation, so one loop momentum never needs more than four propagators of this type. Repeating the step maps all diagrams to a short list of families, which are the possible choices of such points for $l_1$, $l_2$ and $l_1\pm l_2$.
 
 \subsection{Integration by parts}
-The integral of a total derivative vanishes:
+To relate the integrals of a family to each other, we use that the integral of a total derivative vanishes:
 \begin{equation}
 \int\dd^Dl_1\dd^Dl_2\;\frac{\partial}{\partial l_i^\mu}\Big[w^\mu\,\frac1{D_1^{a_1}\cdots D_9^{a_9}}\Big]=0,\qquad w\in\{l_1,l_2,p,q,k_1\}.
 \end{equation}
@@ -520,7 +520,7 @@ Solving these relations systematically~\cite{Laporta} expresses every integral o
 where $F$ runs over the families and the $K_{F,j}$ are rational. It is useful to add all diagrams of a family before this step, because large intermediate terms then cancel early.
 
 \subsection{Differential equations}
-The masters depend on $s_{23}$ through the external momenta. A derivative at fixed $s,t,Q^2$ is a combination of derivatives with respect to these momenta,
+The masters obtained in this way depend on $s_{23}$ through the external momenta. A derivative at fixed $s,t,Q^2$ is a combination of derivatives with respect to these momenta,
 \begin{equation}\label{eq:deriv}
 \frac\partial{\partial s_{23}}=\sum_{i,j}c_{ij}\,p_i\cdot\frac\partial{\partial p_j},\qquad p_i,p_j\in\{p,q,k_1\}.
 \end{equation}
@@ -537,7 +537,7 @@ h\equiv\Disc_{s_{23}}\vec M,\qquad\partial_{s_{23}}h=B\,h .
 Many masters have no discontinuity in $s_{23}$ and drop out of this system. At order $\alpha_s^3$, 113 families with a discontinuity remain.
 
 \subsection{Example: the bubble}
-There is one master, Eq.~\eqref{eq:bubble} with $k\to P$ and $P^2=y$. It is proportional to $(-y)^{-\eps}$, so
+As a first example of the above equations we take the bubble. It has one master, Eq.~\eqref{eq:bubble} with $k\to P$ and $P^2=y$. It is proportional to $(-y)^{-\eps}$, so
 \begin{equation}
 \partial_yB=-\frac\eps y\,B .
 \end{equation}
@@ -557,7 +557,7 @@ and therefore
 The two expressions are equal by the duplication formula of the Gamma function. The discontinuity of the loop integral thus contains the complete two-particle phase space.
 
 \subsection{Example: the triangle}\label{sec:triangle}
-We add a third propagator $(r-w)^2$ with the external invariants $w^2=X_{13}$ and $(P-w)^2=X_{23}$, both negative. This integral appears at order $\alpha_s^2$. The cut sets $r^2=(P-r)^2=0$. In the rest frame of $P$ let $r=\frac{\sqrt y}2(1,\hat n)$, and let $c$ be the cosine of the angle between $\hat n$ and $\vec w$. Then
+As a second example we add to the bubble a third propagator $(r-w)^2$ with the external invariants $w^2=X_{13}$ and $(P-w)^2=X_{23}$, both negative. This integral appears at order $\alpha_s^2$. The cut sets $r^2=(P-r)^2=0$. In the rest frame of $P$ let $r=\frac{\sqrt y}2(1,\hat n)$, and let $c$ be the cosine of the angle between $\hat n$ and $\vec w$. Then
 \begin{align}
 (r-w)^2&=X_{13}-2r\cdot w=X_{13}-\sqrt y\,\big(w^0-|\vec w|\,c\big),\qquad 2\sqrt y\,w^0=2P\cdot w=y+X_{13}-X_{23}\nonumber\\
 \Rightarrow\quad(r-w)^2&=A+Rc,\qquad A=\tfrac12(X_{13}+X_{23}-y),\qquad R=\sqrt y\,|\vec w|=\sqrt{A^2-X_{13}X_{23}} .
@@ -594,21 +594,21 @@ This equation shows the pattern of all differential equations in this work. The 
 %=====================================================================
 \section{The limit \texorpdfstring{$s_{23}\to0$}{s23 to 0}}\label{sec:threshold}
 
-A differential equation needs an initial condition. We impose it at $s_{23}=0$, which is called the threshold. There the undetected system has no mass, and its partons can only be collinear to each other or soft. In this section we determine which powers of $s_{23}$ can occur near the threshold, derive a counting rule for them, and compute the constants that multiply them.
+For the initial condition of the above differential equations we use the point $s_{23}=0$, which is called the threshold, because the undetected system has no mass there and its partons can only be collinear to each other or soft. In this section we determine which powers of $s_{23}$ can occur near the threshold, derive a counting rule for them, and compute the constants that multiply them.
 
 \subsection{Powers of \texorpdfstring{$s_{23}$}{s23}}\label{sec:classes}
-In a suitable basis the matrix $B$ has a simple pole at $y=s_{23}=0$, $B=\mathcal R/y+\mathcal O(1)$, with a matrix $\mathcal R$ that does not depend on $y$. The solutions then behave like powers of $y$, and the exponents are the eigenvalues of $\mathcal R$~\cite{Coddington}. For a single equation this is obvious: $M'=\frac ry M$ gives $M=c\,y^r$. For our integrals the exponents are integers plus integer multiples of $\eps$, so
+To find the possible powers of $s_{23}$ we study the above differential equation near $y=0$. In a suitable basis its matrix $B$ has a simple pole at $y=s_{23}=0$, $B=\mathcal R/y+\mathcal O(1)$, with a matrix $\mathcal R$ that does not depend on $y$. The solutions then behave like powers of $y$, and the exponents are the eigenvalues of $\mathcal R$~\cite{Coddington}. For a single equation this is obvious: $M'=\frac ry M$ gives $M=c\,y^r$. For our integrals the exponents are integers plus integer multiples of $\eps$, so
 \begin{equation}\label{eq:classes}
 \vec M(y)=\sum_\lambda(-y-i0)^{\lambda\eps}\,\vec M^{[\lambda]}(y),
 \end{equation}
-where $\vec M^{[\lambda]}$ is a power series in $y$, possibly with a few negative integer powers. We call the integer $\lambda$ the class. Only the factors $(-y)^{\lambda\eps}$ have a discontinuity. With $(-y\mp i0)^{\lambda\eps}=y^{\lambda\eps}e^{\mp i\pi\lambda\eps}$,
+where $\vec M^{[\lambda]}$ is a power series in $y$, possibly with a few negative integer powers. In the following we call the integer $\lambda$ the class of a solution. In the above sum only the factors $(-y)^{\lambda\eps}$ have a discontinuity. With $(-y\mp i0)^{\lambda\eps}=y^{\lambda\eps}e^{\mp i\pi\lambda\eps}$,
 \begin{equation}\label{eq:disc}
 \Disc\vec M=\sum_{\lambda\ne0}\big(-2i\sin(\pi\lambda\eps)\big)\,y^{\lambda\eps}\,\vec M^{[\lambda]}(y).
 \end{equation}
 The discontinuity is thus the function itself, with each class multiplied by a known factor. The class $\lambda=0$ has no discontinuity. The bubble has $\lambda=-1$, and Eq.~\eqref{eq:disc} reduces to Eq.~\eqref{eq:discB}.
 
 \subsection{A counting rule for the classes}\label{sec:exprule}
-The value of $\lambda$ has a physical meaning. We derive it in two ways, from the loop momenta and from the final state.
+The above classes have a direct physical meaning, which we derive in two ways, from the loop momenta and from the final state.
 
 \emph{Loop momenta.} For $s_{23}\to0$ the momentum $P$ becomes light-like. Let $y=\lambda_0^2Q^2$ with $\lambda_0\ll1$. A loop momentum $k$ collinear to $P$ has components along $P$, opposite to $P$, and transverse to $P$ that scale as $(1,\lambda_0^2,\lambda_0)$. Then $k^2\sim y$, and the measure is $\dd^Dk\sim\lambda_0^D\sim y^{2-\eps}$. A soft loop momentum has all components of order $\lambda_0^2$, so that $2k\cdot P\sim y$, and the measure is $\dd^Dk\sim\lambda_0^{2D}\sim y^{4-2\eps}$. A hard loop, with $k\sim Q$, does not depend on $y$ at leading power. Propagators contribute integer powers of $y$. Each collinear loop therefore gives $y^{-\eps}$ and each soft loop $y^{-2\eps}$, up to integer powers:
 \begin{equation}\label{eq:modes}
@@ -630,7 +630,7 @@ A loop inside the amplitude adds $y^0$ if it is hard, $y^{-\eps}$ if it is colli
 \end{equation}
 and $\lambda=0$ corresponds to the double-virtual term. This structure is known from the factorization of cross sections near threshold into hard, jet and soft functions~\cite{Sterman87,CataniTrentadue,LOS}.
 
-The counting rule is a selection rule. The differential equation has many solutions, for example solutions that behave like $y^{+\eps}$. The physical function contains only the allowed powers, and the coefficients of all others vanish. The same argument holds at other surfaces on which the cut partons are forced to be collinear or soft: the exponent is an integer minus $k\eps$ with an integer $k\ge0$. This yields equations for unknown constants without doing an integral. An example is given in Appendix~\ref{app:threepart}.
+The above counting rule acts as a selection rule among the many solutions of the differential equation, which include, for example, solutions that behave like $y^{+\eps}$. The physical function contains only the allowed powers, and the coefficients of all others vanish. The same argument holds at other surfaces on which the cut partons are forced to be collinear or soft: the exponent is an integer minus $k\eps$ with an integer $k\ge0$. In this way one obtains equations for unknown constants without doing an integral, and an example is given in Appendix~\ref{app:threepart}.
 
 \emph{Which classes occur in a given integral} is decided with Feynman parameters~\cite{Weinzierl}. For $L$ loops, propagator powers $\nu_i$ and $\nu=\sum_i\nu_i$,
 \begin{equation}
@@ -643,7 +643,7 @@ y^{\;\sum_ir_i\nu_i\;+\;h_{\mathcal U}\,(\nu-(L+1)D/2)\;-\;h_{\mathcal F}\,(\nu-
 The possible vectors $r$ are given by the lower facets of the Newton polytope of $\mathcal U\mathcal F$~\cite{BenekeSmirnov,PakSmirnov,RegionsStatus}. For the triangle of Sec.~\ref{sec:triangle}, $\mathcal U=x_1+x_2+x_3$ and $\mathcal F=-yx_1x_2-X_{13}x_1x_3-X_{23}x_2x_3$. The collinear region is $r=(-1,-1,0)$ with $h_{\mathcal U}=h_{\mathcal F}=-1$, and Eq.~\eqref{eq:regpower} gives $-2-(3-D)+(3-\frac D2)=-\eps$. For a box with the lines $l^2$, $(l-P)^2$ and two lines that differ from $l$ by a light-like external momentum, the soft region is $r=(-2,-1,-1,-1)$ with $h_{\mathcal U}=h_{\mathcal F}=-2$, and the exponent is $-5-2(4-D)+2(4-\frac D2)=-1-2\eps$. Both agree with Eq.~\eqref{eq:modes}.
 
 \subsection{Solution near the threshold}
-We insert $h=y^{\lambda\eps}\sum_{n\ge0}y^nw_n$ and $B=\mathcal R/y+\sum_{m\ge0}B_my^m$ in Eq.~\eqref{eq:deh} and compare powers of $y$ (Frobenius method~\cite{Coddington}):
+To solve the equation in each of these classes we insert $h=y^{\lambda\eps}\sum_{n\ge0}y^nw_n$ and $B=\mathcal R/y+\sum_{m\ge0}B_my^m$ in Eq.~\eqref{eq:deh} and compare powers of $y$ (Frobenius method~\cite{Coddington}):
 \begin{align}
 y^{\lambda\eps-1}:&\qquad(\mathcal R-\lambda\eps)\,w_0=0,\label{eq:frob0}\\
 y^{\lambda\eps+n-1}:&\qquad(n+\lambda\eps-\mathcal R)\,w_n=\sum_{m=0}^{n-1}B_m\,w_{n-1-m}\qquad(n\ge1).\label{eq:frob}
@@ -659,7 +659,7 @@ These constants are the only unknowns of the calculation at $s_{23}>0$. Each of 
 \begin{equation}\label{eq:collK}
 J(0)=-2\cdot4^{-\eps}\int_0^1\dd x\,\frac{[x(1-x)]^{-\eps}}{ax+b(1-x)} .
 \end{equation}
-Here $x$ is the momentum fraction of one of the two collinear partons, and the third propagator is linear in $x$. This is a general feature. At threshold every collinear constant is an integral over momentum fractions of powers of linear functions, and its expansion in $\eps$ gives logarithms and polylogarithms. At $\eps=0$ the integral in Eq.~\eqref{eq:collK} is $\ln(a/b)/(a-b)$.
+Here $x$ is the momentum fraction of one of the two collinear partons, and the third propagator is linear in $x$. This is a general feature, since at threshold every collinear constant is an integral over momentum fractions of powers of linear functions, and its expansion in $\eps$ gives logarithms and polylogarithms. At $\eps=0$ the integral in Eq.~\eqref{eq:collK} is $\ln(a/b)/(a-b)$.
 
 \emph{A soft constant.} Consider the box with the lines $l^2$, $(l-P)^2$ and two more, with the invariants $X_{12}=y$, $X_{23}=\bar s$, $X_{24}=\bar t$, $X_{34}=w$ and $X_{13}=X_{14}=0$, where $X_{ij}$ is the squared difference of the momenta that flow through lines $i$ and $j$. We write $Y=-y$, $S=-\bar s$, $T=-\bar t$, $W=-w$ and take all four positive. The physical values follow by analytic continuation. In the soft region $x_1\gg x_2,x_3,x_4$, so $\mathcal U\to x_1$, and we can set $x_1=1$:
 \begin{equation}
@@ -680,7 +680,7 @@ It is exact in $\eps$, and it has the power $y^{-1-2\eps}$ predicted by Eq.~\eqr
 
 \emph{Two loops.} At order $\alpha_s^3$ the constants fall into three types.
 
-(i) One collinear mode, $\lambda=-1$. The other loop is hard. It is a one-loop bubble, triangle or box whose invariants are linear in the momentum fraction $x$ of the collinear parton. The constant is an integral over $x$ of this known one-loop function. We solve this type once in general, with the positions of the singular points as parameters, in Appendix~\ref{app:words}. In total 1870 integrals are covered by 16 sets of parameters.
+(i) One collinear mode, $\lambda=-1$. The other loop is then hard, and it is a one-loop bubble, triangle or box whose invariants are linear in the momentum fraction $x$ of the collinear parton. The constant is an integral over $x$ of this known one-loop function. We solve this type once in general, with the positions of the singular points as parameters, in Appendix~\ref{app:words}. In total 1870 integrals are covered by 16 sets of parameters.
 
 (ii) Two collinear modes, $\lambda=-2$. Three collinear partons share the momentum $P$ with fractions $z_1+z_2+z_3=1$. The constant is an integral of $(z_1z_2z_3)^{-\eps}$ times powers of linear functions of the $z_i$. A complete example, with the result
 \begin{equation}\label{eq:Omega}
@@ -695,10 +695,10 @@ All constants are finite sums of polylogarithms at each order in $\eps$, so the 
 %=====================================================================
 \section{Solution at general kinematics}\label{sec:general}
 
-We now carry the solution from the threshold to an arbitrary point $(s,t,s_{23})$. We first describe the functions that appear, then the solution in $s_{23}$ and in all three variables. At the end of the section we assemble the formula for the structure functions and discuss the terms at $s_{23}=0$.
+With the constants at the threshold known, we now carry the solution to an arbitrary point $(s,t,s_{23})$. We first describe the functions that appear, then the solution in $s_{23}$ and in all three variables. At the end of the section we assemble the formula for the structure functions and discuss the terms at $s_{23}=0$.
 
 \subsection{Multiple polylogarithms}\label{sec:gpl}
-The simplest differential equations have rational coefficients with simple poles. Their solutions are built by repeating the step $f(t')\to\int_0^x\frac{\dd t'}{t'-a}f(t')$. This defines the multiple polylogarithms~\cite{Goncharov},
+When the coefficients of the above differential equations are rational with simple poles, the solutions are built by repeating the step $f(t')\to\int_0^x\frac{\dd t'}{t'-a}f(t')$. This defines the multiple polylogarithms~\cite{Goncharov},
 \begin{equation}\label{eq:GPL}
 G(a_1,\dots,a_n;x)=\int_0^x\frac{\dd t'}{t'-a_1}\,G(a_2,\dots,a_n;t'),\qquad G(;x)=1 .
 \end{equation}
@@ -730,7 +730,7 @@ Each order in $\eps$ requires one more integration. At $\eps=0$ the result agree
 which are called iterated or Chen integrals~\cite{Chen}. Rational forms $\omega_i$ give multiple polylogarithms, after a change of basis that leaves only simple poles~\cite{LeeAlg,Libra}. Forms that contain the square root of a polynomial of degree three or four give elliptic polylogarithms~\cite{BDDT}. In some families several different square roots occur in one nested integral. Then there is no standard name for the function, but Eq.~\eqref{eq:chen} still defines it exactly.
 
 \subsection{Solution in all three variables}\label{sec:flat}
-The masters obey one equation for each variable,
+To move in $s$ and $t$ as well, we use that the masters obey one equation for each variable,
 \begin{equation}
 \partial_xh_F=B^F_x\,h_F,\qquad x\in\{s,t,s_{23}\},
 \end{equation}
@@ -755,14 +755,14 @@ h_F(s,t,s_{23})=\mathcal P\exp\Big[\int_0^1\Big((s-3)B^F_s+(t+\tfrac12)B^F_t+(s_
 \end{equation}
 The symbol $\mathcal P\exp$ denotes the sum of nested integrals~\eqref{eq:chen} in which matrices at larger $\tau$ stand to the left. Two points need care. First, the path must stay on the correct side of branch points. For $s>0$ the physical function has $s+i0$, and the phases come from factors $(-s-i0)^{-n\eps}$ only. Second, the matrices $B_x^F$ have poles on some surfaces on which the physical function is regular. If such a pole lies on the path, the path goes around it in the complex $\tau$ plane. Inside the physical region this happens on the surface $f\equiv st+s_{23}(s+Q^2-s_{23})=0$.
 
-We show that nothing singular happens there. In all 113 families $f$ appears in the equation of one integral only, a two-loop integral with six propagators. Near $f=0$ this integral behaves like a regular function plus $C\,f^{D-5}$ with a constant $C$. Its cuts in $s_{23}$ are of two kinds. One is a tree factor times a one-loop triangle with two space-like masses $t$ and $m^2$, which is proportional to $[(-t)^{-\eps}-(-m^2)^{-\eps}]/(t-m^2)$. At $f=0$ the case $m^2=t$ can occur, and there this expression is finite. The other is a three-particle cut whose denominators have no zero in the phase space. Both converge for $4<D<5$ and are continuous at $f=0$, whereas $f^{D-5}$ is unbounded there. Therefore $C=0$.
+To show that the solution is regular there, we note that in all 113 families $f$ appears in the equation of one integral only, a two-loop integral with six propagators. Near $f=0$ this integral behaves like a regular function plus $C\,f^{D-5}$ with a constant $C$. Its cuts in $s_{23}$ are of two kinds. One is a tree factor times a one-loop triangle with two space-like masses $t$ and $m^2$, which is proportional to $[(-t)^{-\eps}-(-m^2)^{-\eps}]/(t-m^2)$. At $f=0$ the case $m^2=t$ can occur, and there this expression is finite. The other is a three-particle cut whose denominators have no zero in the phase space. Both converge for $4<D<5$ and are continuous at $f=0$, whereas $f^{D-5}$ is unbounded there. Therefore $C=0$.
 
 \subsection{The structure functions}\label{sec:form}
-Combining Eqs.~\eqref{eq:reduced}, \eqref{eq:thrvec} and \eqref{eq:general} gives the structure functions for $s_{23}>0$:
+Combining the above results, Eqs.~\eqref{eq:reduced}, \eqref{eq:thrvec} and \eqref{eq:general} gives the structure functions for $s_{23}>0$:
 \begin{equation}\label{eq:oneformula}
 \Fh_r=\lim_{\eps\to0}\Big\{\sum_FK_F(s,t,s_{23})\cdot\mathcal P\exp\Big[\int_b^{(s,t,s_{23})}\!\!B^F\Big]\;\sum_{\lambda,i}y_b^{\lambda\eps}\,c^F_{\lambda i}\,U^F_{\lambda i}(y_b)\;+\;\mathcal S_r(s,t,s_{23})\Big\},
 \end{equation}
-up to the overall normalization and the projections of Eq.~\eqref{eq:proj4}. Here $y_b=\frac13$ is the value of $s_{23}$ at the base point. The formula is read from right to left. The term $\mathcal S_r$ contains the subtractions of Sec.~\ref{sec:mf}. The $U^F_{\lambda i}$ are the solutions that start at $s_{23}=0$ with the power $s_{23}^{\lambda\eps}$. The $c^F_{\lambda i}$ are the threshold constants. The path-ordered exponential moves the result from the base point to $(s,t,s_{23})$. The $K_F$ are the rational coefficients of the reduction. No phase-space integral over the undetected partons appears at a general point.
+up to the overall normalization and the projections of Eq.~\eqref{eq:proj4}. Here $y_b=\frac13$ is the value of $s_{23}$ at the base point. Reading the above formula from right to left, the term $\mathcal S_r$ contains the subtractions of Sec.~\ref{sec:mf}, the $U^F_{\lambda i}$ are the solutions that start at $s_{23}=0$ with the power $s_{23}^{\lambda\eps}$, and the $c^F_{\lambda i}$ are the threshold constants. The path-ordered exponential moves the result from the base point to $(s,t,s_{23})$, and the $K_F$ are the rational coefficients of the reduction. No phase-space integral over the undetected partons appears at a general point.
 
 Equation~\eqref{eq:oneformula} gives the structure functions as exact functions of $s$, $t$ and $s_{23}$, in the following sense. The coefficients $K_F$, the matrices $B^F$ and the constants $c^F_{\lambda i}$ are known exactly, and the subtractions are finite sums of polylogarithms. The functions $h_F$ are defined by their linear differential equations and exact initial conditions, in the same way in which the logarithm is defined by $f'=1/x$ and $f(1)=0$. In 14 families the transport from the threshold to the base point gives multiple polylogarithms, and in two families elliptic ones. In the others several square roots mix, and we do not have an expression in terms of functions with standard names. Numerical values follow from a numerical solution of the differential equation, and there is no limit of principle on the number of digits.
 
@@ -774,7 +774,7 @@ p^2&=0,&q^2&=-Q^2,&k_1^2&=0,&P^2&=s_{23},&(p+q)^2&=s,&(q-k_1)^2&=t .\label{eq:du
 The first four are the sides of a closed polygon and the last two its diagonals. This is the kinematics of a scattering amplitude of four particles with two massless legs, two legs with squared masses $-Q^2$ and $s_{23}$, and the two channels $s$ and $t$. The cross section of order $\alpha_s^3$ at leading color is therefore the discontinuity, in one external mass, of planar two-loop four-point functions with two massive legs. These functions are known~\cite{HMS1402}. We checked the statement on the integrand: all 649 leading-color diagrams map to a single family, with the propagators $(l_1-R)^2$ and $(l_2-R)^2$ for the four points $R$, and $(l_1-l_2)^2$. The leading-color result is given entirely by multiple polylogarithms of weight up to three, with letters formed from $s$, $t$, $s+Q^2$, $t+Q^2$, $s+t$, $v$ and the integration variable.
 
 \subsection{Elliptic curves}\label{sec:elliptic}
-Some three-parton integrals contain the square root of a polynomial of degree four in the last integration variable. Such a root defines an elliptic curve. Two observations limit its role.
+For some of the three-parton integrals, polylogarithms are not sufficient, because they contain the square root of a polynomial of degree four in the last integration variable. Such a root defines an elliptic curve, whose role is limited by two observations.
 
 First, consider the valence terms, in which the photon couples, in $\mathcal M$ and in $\mathcal M^*$, to the quark line that runs from $p$ to $k_1$. Cutting any propagator of this line separates $p$ from $k_1$. Besides undetected partons, the propagator then carries $p$ or $p+q$ or, counted from the other end, $-k_1$ or $q-k_1$. A propagator outside the line has $p$, $q$ and $k_1$ on the same side and carries $P$ or nothing. The point $R=q$ alone never occurs. Our classification of the three-parton integrals shows that every elliptic one contains a propagator $(k_i-q)^2$, with $k_i$ the momentum of an undetected parton. The valence terms therefore contain no elliptic curve, for any color factor.
 
@@ -796,7 +796,7 @@ The singular point $y=0$ produces a pole times a delta function. This is the inf
 %=====================================================================
 \section{Renormalization and mass factorization}\label{sec:mf}
 
-The discontinuity of the forward function still contains poles in $\eps$. Ultraviolet poles are absorbed in the coupling, and collinear poles in the parton distributions and fragmentation functions. In this section we derive the subtraction terms, show that they are integrals along two lines in the space of $s,t,s_{23}$, and obtain the dependence on the scales.
+The structure functions of Eq.~\eqref{eq:oneformula} before subtraction still contain poles in $\eps$. Ultraviolet poles are absorbed in the coupling, and collinear poles in the parton distributions and fragmentation functions. In this section we derive the subtraction terms, show that they are integrals along two lines in the space of $s,t,s_{23}$, and obtain the dependence on the scales.
 
 \subsection{Renormalization of the coupling}
 Ultraviolet poles are removed by expressing the bare coupling through the renormalized one, $a_s^{\rm bare}=a_s\,\mu^{2\eps}S_\eps^{-1}Z(a_s)$, where $\mu$ is the renormalization scale and $S_\eps=(4\pi)^\eps e^{-\gamma_E\eps}$ defines the $\MSbar$ scheme~\cite{BBDM}. In $D$ dimensions the running of the coupling is~\cite{GrossWilczek,Politzer,Caswell}
@@ -810,7 +810,7 @@ a_s^3:&\quad\eps z_2-3\eps z_2-2\beta_0z_1-\beta_1=0&&\Rightarrow z_2=\frac{\bet
 \end{align}
 
 \subsection{Mass factorization}
-A parton radiated parallel to $p$ or $k_1$ gives a pole $1/\eps$. It describes physics at long distances that belongs to the functions $f$ and $D$ of Eq.~\eqref{eq:factW}. Factorization~\cite{CollinsBook} states that the bare partonic function $\hat\sigma$, which stands for $\GG$ or $\PP$, has the form
+The poles that remain after renormalization come from partons radiated parallel to $p$ or $k_1$. They describe physics at long distances that belongs to the functions $f$ and $D$ of Eq.~\eqref{eq:factW}. Factorization~\cite{CollinsBook} states that the bare partonic function $\hat\sigma$, which stands for $\GG$ or $\PP$, has the form
 \begin{equation}\label{eq:mfdef}
 \hat\sigma=\Gamma^T\otimes\sigma\otimes\Gamma ,
 \end{equation}
@@ -835,7 +835,7 @@ We expand Eq.~\eqref{eq:mfdef} with $\sigma=a_s\sigma^{(0)}+a_s^2\sigma^{(1)}+a_
 Because $\Gamma_1$ has a pole, the lower orders are needed beyond $\eps^0$, namely $\sigma^{(0)}$ through order $\eps^2$ and $\sigma^{(1)}$ through order $\eps^1$.
 
 \subsection{Convolutions as integrals along lines}\label{sec:lines}
-A convolution on the incoming leg replaces $p$ by $\xi p$. The invariants change to
+For the convolutions in the above formulas we note that a convolution on the incoming leg replaces $p$ by $\xi p$, so that the invariants change to
 \begin{align}
 s'&=(\xi p+q)^2=\xi(s+Q^2)-Q^2,\qquad t'=t,\nonumber\\
 s_{23}'&=(q-k_1)^2+2\xi p\cdot(q-k_1)=t+\xi(s_{23}-t)=s_{23}-(1-\xi)(s_{23}-t).\label{eq:linein}
@@ -875,7 +875,7 @@ For the coefficients of $\delta(y)$ and $L_n(y)$ it is easier to use the cumulan
 The last step uses $(\ell+\ln(1-\eta))^m-\ell^m=\sum_{j\ge1}\binom mj\ell^{m-j}\ln^j(1-\eta)$ and $\int_0^1\ln^j(1-\eta)\,\dd\eta/\eta=(-1)^jj!\,\zeta_{j+1}$.
 
 \subsection{Dependence on the scales}\label{sec:scales}
-Our numerical results are given for $\mu=Q$. Results at other scales follow from lower orders without a new integral. There are two scales, the factorization scale $\mu_F$ in $f$ and $D$ and the renormalization scale $\mu_R$ in $\alpha_s$.
+Our numerical results are given for $\mu=Q$, and results at other scales follow from lower orders without a new integral. For this purpose we distinguish two scales, the factorization scale $\mu_F$ in $f$ and $D$ and the renormalization scale $\mu_R$ in $\alpha_s$.
 
 First let $\mu_R=\mu_F=\mu$. The bare function $\hat\sigma$ in Eq.~\eqref{eq:mfdef} does not depend on $\mu$, so
 \begin{equation}
@@ -912,7 +912,7 @@ In the squared amplitude an unpolarized quark with momentum $r$ is represented b
 \end{itemize}
 
 \subsection{Helicity in \texorpdfstring{$D$}{D} dimensions}\label{sec:scheme2}
-Helicity requires the matrix $\gamma_5$, which has to be defined for $D\ne4$. We use the scheme of Refs.~\cite{tHV,BM}, in which $\gamma_5$ anticommutes only with the four-dimensional $\gamma$ matrices. In this scheme the helicity of a massless quark is not conserved for $D\ne4$. This is an artifact, and it is removed by a finite change of the polarized parton distributions~\cite{Matiounine,StratmannVogelsang1997},
+For the matrix $\gamma_5$ in the above helicity states a definition for $D\ne4$ is needed, and we use the scheme of Refs.~\cite{tHV,BM}, in which $\gamma_5$ anticommutes only with the four-dimensional $\gamma$ matrices. In this scheme the helicity of a massless quark is not conserved for $D\ne4$. This is an artifact of the scheme, which is removed by a finite change of the polarized parton distributions~\cite{Matiounine,StratmannVogelsang1997},
 \begin{equation}
 \Delta f^{\overline{\rm MS}}=Z\otimes\Delta f^{\rm HV},\qquad Z=1+a_sz_1+a_s^2z_2,\qquad z_1(\xi)=-8C_F(1-\xi).
 \end{equation}
@@ -948,7 +948,7 @@ p_\mu k_{1\nu}W^{\mu\nu}&=\frac{b\,W_{TT}+k_TW_{TX}}{2\xh},\nonumber\\
 k_{1\mu}k_{1\nu}W^{\mu\nu}&=b^2W_{TT}+2bk_TW_{TX}+k_T^2W_{XX},\nonumber\\
 g_{\mu\nu}W^{\mu\nu}&=W_{TT}-W_{XX}-W_{YY}.\label{eq:fourcontr}
 \end{align}
-These equations are solved from top to bottom. The first and the last contraction are $\PP$ and $\GG$. The other two are new.
+These equations are solved from top to bottom. The first and the last contraction are $\PP$ and $\GG$ of the previous sections, while the other two are new.
 
 \emph{The lepton.} The lepton tensor is Eq.~\eqref{eq:lepton} with $l'=l-q$ and $2\,l\cdot l'=Q^2=1$. In a product with $W^{\mu\nu}$ one can replace $l'$ by $l$ because of current conservation. A massless lepton with $2l\cdot q=-1$ has the momentum
 \begin{equation}
@@ -1007,12 +1007,12 @@ v\,v'\,B[h_p,h_k]+\eta\,a\,a'\,B[h_p{+}1,h_k{+}1]-a\,v'\,B[h_p{+}1,h_k]-\eta\,v\
 \end{equation}
 where $h$ is counted modulo 2, and $\eta=-1$ if $k_1$ is an antiquark and $\eta=1$ otherwise, because the helicity of an antiquark is minus its chirality. The tensor of the boson must be symmetric if $h_p+h_k$ is even and antisymmetric if it is odd. The four blocks $B[0,0]$, $B[1,1]$, $B[1,0]$ and $B[0,1]$ therefore contain everything for these lines. For the interference of photon and $Z$ boson, every product $xy$ of couplings is replaced by $x^\gamma y^Z+x^Zy^\gamma$.
 
-The $W$ boson changes the flavor. If $p$ and $k_1$ are on one quark line, it matters whether the two $W$ vertices are on different sides of $k_1$, in which case the detected flavor differs from the incoming one, or on the same side, in which case it does not. We compute the two groups of diagrams separately.
+For the $W$ boson we have to take into account that it changes the flavor. If $p$ and $k_1$ are on one quark line, it matters whether the two $W$ vertices are on different sides of $k_1$, in which case the detected flavor differs from the incoming one, or on the same side, in which case it does not. We compute the two groups of diagrams separately.
 
 If both bosons couple to a closed quark loop, the part with one axial coupling cannot be moved to an external line and needs a separate trace. By charge conjugation it does not vanish only if three gluons are attached, with the color factor $d^{abc}d^{abc}$. It appears for the first time at order $\alpha_s^3$ and therefore has no poles. If only one boson couples to a closed loop, by its axial coupling, the sum over a complete quark doublet vanishes, because $a_u=-a_d$. For the third generation this cancellation is incomplete below the threshold for top quarks. We do not include this effect of the top-quark mass.
 
 \subsection{Terms that are odd under time reversal}\label{sec:todd}
-Some spin combinations, for example a quark with helicity and a linearly polarized gluon, are proportional to an imaginary part of the amplitude. They are called odd under time reversal, or T-odd. They require one function that is not contained in the masters, a two-loop integral $Y$ in which one particular pair of partons is cut. In units $Q=1$ it obeys
+Some spin combinations, for example a quark with helicity and a linearly polarized gluon, are proportional to an imaginary part of the amplitude. They are called odd under time reversal, or T-odd. For these terms we need one function that is not contained in the above masters, a two-loop integral $Y$ in which one particular pair of partons is cut. In units $Q=1$ it obeys
 \begin{equation}\label{eq:Ydef}
 Y=\mathsf h\,g,\qquad\mathsf h=\frac{\big[s_{23}(s-s_{23})\big]^{-1-\eps}}{(st+s_{23})(1+s+t-s_{23})},\qquad\dd g=\frac1{\mathsf h}\sum_j\beta_jY_j .
 \end{equation}
@@ -1059,7 +1059,7 @@ $gg$ & $\Fh_1$ & $(1+\Eb)(0.202045390597-0.000281038893713\,N_f)-0.0129602382587
 \end{equation}
 and similarly for $q\bar q'$. Values are given in Table~\ref{tab:qqp}. There are no terms with $\delta(s_{23})$ or $L_n$ in these channels. A singular term at $s_{23}=0$ requires that $X$ originates from a single parton by collinear splittings and soft emission. Here $X$ carries the flavors of $q$ and of $\bar q'$ (or $q'$), and no single parton has both.
 
-\emph{Size of the third order.} Table~\ref{tab:size} compares the coefficients of order $\alpha_s^2$ and $\alpha_s^3$ for an incoming up quark and five flavors. For $\alpha_s=0.2$ the term of order $\alpha_s^3$ is about $20\%$ of the term of order $\alpha_s^2$ in $qq$ and about $-50\%$ in $qg$. In $gq$ and $gg$ it is $-67\%$ and $-41\%$. These numbers are not corrections to a measured cross section. They refer to one point with $s_{23}>0$. The terms at $s_{23}=0$ must be added, and everything must be integrated with parton distributions and fragmentation functions.
+\emph{Size of the third order.} Table~\ref{tab:size} compares the coefficients of order $\alpha_s^2$ and $\alpha_s^3$ for an incoming up quark and five flavors. For $\alpha_s=0.2$ the term of order $\alpha_s^3$ is about $20\%$ of the term of order $\alpha_s^2$ in $qq$ and about $-50\%$ in $qg$. In $gq$ and $gg$ it is $-67\%$ and $-41\%$. These numbers should not be read as corrections to a measured cross section, because they refer to one point with $s_{23}>0$. For a cross section the terms at $s_{23}=0$ must be added, and the sum must be integrated with parton distributions and fragmentation functions.
 
 \begin{table}[h]
 \caption{Coefficients of $\alpha_s^2e_u^2$ (NLO) and $\alpha_s^3e_u^2$ (NNLO) at $s=3$, $t=-\frac12$, $s_{23}=\frac13$, $Q=\mu=1$, $N=3$, $N_f=5$.}\label{tab:size}
@@ -1081,7 +1081,7 @@ At fixed $\xh$ and $\zh$ the structure functions depend on one remaining variabl
 \begin{equation}\label{eq:line}
 t=s_{23}-\frac{1-\zh}{\xh},\qquad q_T^2=\frac{Y_0-s_{23}}{\zh},\qquad Y_0=(1-\zh)\,s .
 \end{equation}
-The second relation follows from $-(st+s_{23})=(1+s)(Y_0-s_{23})$. At fixed $\xh,\zh$ the transverse momentum is thus a linear function of $s_{23}$. It is largest at $s_{23}=0$ and vanishes at $s_{23}=Y_0$.
+The second relation follows from $-(st+s_{23})=(1+s)(Y_0-s_{23})$. At fixed $\xh,\zh$ the transverse momentum is thus a linear function of $s_{23}$, which is largest at $s_{23}=0$ and vanishes at $s_{23}=Y_0$.
 
 Figure~\ref{fig:qt} shows $q_T^2\Fh_1$ at order $\alpha_s^3$ for $\xh=\frac{20}{81}$ and $\zh=\frac{323}{405}$, computed at 21 values of $s_{23}$. At small $q_T$ the functions grow like $\ln^k(Q^2/q_T^2)/q_T^2$ with $k\le3$. The curves are the prediction of TMD factorization, which is derived in Sec.~\ref{sec:tmd} and contains no information from our calculation. At large $q_T$ the prediction fails, as it must, since it neglects powers of $q_T/Q$. The deviation is already large at $q_T^2\approx0.2\,Q^2$, that is, $q_T\approx0.45\,Q$. This shows that the fixed-order functions of this paper are needed at transverse momenta well below $Q$.
 
@@ -1200,7 +1200,7 @@ One order lower the same steps give the coefficient $2A_2a_sH_0=4\kappa a_sH_0$ 
 \begin{equation}
 \Fh_r\big|_{L_1}=\frac{\alpha_s}\pi\,\big(2C_a+2C_b-C_X\big)\;\frac{\alpha_se_q^2c}{2\pi^2}f_r(s,t),
 \end{equation}
-with $f_r$ and $c$ from Eq.~\eqref{eq:LO}. The color factor shows the physics. The two observed partons radiate soft gluons freely, while the radiation of the recoiling parton is restricted by the small mass of $X$.
+with $f_r$ and $c$ from Eq.~\eqref{eq:LO}. The color factor in the above result has a simple interpretation. The two observed partons radiate soft gluons freely, while the radiation of the recoiling parton is restricted by the small mass of $X$.
 
 Equation~\eqref{eq:Lnnlo} holds for every spin combination, because the spin enters only through $H_0$ and $H_1$. The coefficient of $\delta(s_{23})$ requires in addition $H_2$ and the two-loop constants $c_2^J$, $c_2^S$~\cite{BNjet,BBjet,BBM}. $H_2$ is the two-loop amplitude for $\gamma^*\to q\bar qg$, which we take from Refs.~\cite{GPT2211,GJMST2306} and continue to $q^2<0$ with one parton incoming. In $gg$ there is only a term with $\delta(s_{23})$, the square of the finite one-loop amplitude $\gamma^*g\to gg$. Table~\ref{tab:thr} in Appendix~\ref{app:numbers} gives numerical values.
 
@@ -1213,7 +1213,7 @@ qq:&\quad\Fh_1=-5.39718019691+0.6801934488\,N_f,&\Fh_2&=-2.98074495274+0.3173683
 q\bar q:&\quad\Fh_1=0.069725552610-0.00245100085\,N_f,&\Fh_2&=0.050189623023-0.00237256694\,N_f .
 \end{align}
 
-Table~\ref{tab:todd} gives the T-odd functions at two values of $s_{23}$. There is no term with $N_f$ in any channel. From the first to the second value $1/q_T^2$ increases by a factor of about 800. The unpolarized functions grow accordingly, but the T-odd functions do not. This is expected. At leading power in $q_T/Q$ the hard function is real for $q^2<0$, and the TMD functions generated by a single collinear parton have no T-odd part, so the factorized form of Sec.~\ref{sec:tmd} has no term of this kind.
+Table~\ref{tab:todd} gives the T-odd functions at two values of $s_{23}$. There is no term with $N_f$ in any channel. From the first to the second value $1/q_T^2$ increases by a factor of about 800. The unpolarized functions grow accordingly, but the T-odd functions do not. This behavior is expected. At leading power in $q_T/Q$ the hard function is real for $q^2<0$, and the TMD functions generated by a single collinear parton have no T-odd part, so the factorized form of Sec.~\ref{sec:tmd} has no term of this kind.
 
 \begin{table}[t]
 \caption{T-odd structure functions at order $\alpha_s^3$ for $s=\frac{61}{20}$, $t=-\frac{13}{25}$, $N=3$, $Q=\mu=1$, in units of $\alpha_s^3e_q^2$, without terms in $\Ea$ and $\Eb$. ``Linear'' denotes a gluon with linear polarization at $45^\circ$ to the plane of the partons. The transverse momentum is $q_T^2=0.40$ for $s_{23}=\frac3{10}$ and $q_T^2=5.1\times10^{-4}$ for $s_{23}=\frac{317}{200}$.}\label{tab:todd}
@@ -1294,12 +1294,12 @@ $gq$ & $4.9369$ & $3.0031$ & $3.2401$ & $1.2616$ & $0.77047$ & $0.82938$\\
 \end{table}
 
 %=====================================================================
-\section{Tests of the results}\label{sec:tests}
+\section{Checks on the results}\label{sec:tests}
 
-The calculation contains many steps, and we test it in several independent ways. We first discuss internal tests, then limits in which the result is predicted by other methods, and finally direct comparisons with published results at orders $\alpha_s^2$ and $\alpha_s^3$.
+The results of the previous section were checked in several independent ways. We first discuss internal checks, then limits in which the result is predicted by other methods, and finally direct comparisons with published results at orders $\alpha_s^2$ and $\alpha_s^3$.
 
 \subsection{Cancellation of poles}\label{sec:poles}
-Both the sum over families and the subtraction terms in Eq.~\eqref{eq:oneformula} have poles up to $\eps^{-4}$. They must cancel separately for every channel, for $\GG$ and $\PP$, and for every power of $N$, $N_f$, $\Ea$ and $\Eb$. Table~\ref{tab:poles} lists the largest remainders relative to the size of the terms that cancel. The cancellation tests the reduction, the differential equations, the threshold constants, the phases, the one-loop functions in $D$ dimensions and the two-loop splitting functions at the same time. It does not test every contribution to the finite part.
+As a first check we use the cancellation of the poles. Both the sum over families and the subtraction terms in Eq.~\eqref{eq:oneformula} have poles up to $\eps^{-4}$. They must cancel separately for every channel, for $\GG$ and $\PP$, and for every power of $N$, $N_f$, $\Ea$ and $\Eb$. Table~\ref{tab:poles} lists the largest remainders relative to the size of the terms that cancel. The cancellation tests the reduction, the differential equations, the threshold constants, the phases, the one-loop functions in $D$ dimensions and the two-loop splitting functions at the same time. However, not every contribution to the finite part is tested in this way.
 
 \begin{table}[t]
 \caption{Largest relative remainder of a pole at $s=\frac{61}{20}$, $t=-\frac{13}{25}$, $s_{23}=\frac3{10}$. The remainders reflect the number of digits kept in the numerical solution of the differential equations.}\label{tab:poles}
@@ -1339,13 +1339,13 @@ For $\bar q'$ the same holds with $q\bar q$. Both sides agree to 13 digits for e
 \emph{Helicity conservation.} For diagrams in which $p$ and $k_1$ are on the same quark line, two factors $\gamma_5$ cancel. The helicity functions of these diagrams must be equal to the unpolarized ones for $qq$, and equal up to the sign for $q\bar q$. These diagrams are the difference of $qq$ and $qq'$ at equal charges. At the point of Table~\ref{tab:as3gen} the two sides differ by $0.022$ in $qq$ and by $0.009$ in $q\bar q$ if the second-order term of Eq.~\eqref{eq:z2} is omitted. With this term the difference is below $5\times10^{-18}$ in both. The same argument relates $F_{LL}$ for a polarized incoming and a polarized detected quark. These are two calculations with different traces, reductions and subtractions. All coefficients agree, with a largest difference of $3\times10^{-38}$ for coefficients up to $2031$. These comparisons also test finite parts.
 
 \subsection{Order \texorpdfstring{$\alpha_s^2$}{alpha\_s**2} against published results}\label{sec:pubnlo}
-At order $\alpha_s^2$ we obtained the structure functions in two ways, by the method of this paper for the unpolarized channel $qq$, and by direct integration over the phase space of two partons for all channels. In the second way, partial fractions leave at most two denominators that depend on the angles~\cite{vanNeerven}, and the remaining angular integrals~\cite{Somogyi,HaugWunder} and one-loop functions~\cite{BDKpentagon} are known. The two ways agree. We compare the result with the coefficient functions of SIDIS integrated over the transverse momentum, which are known at this order~\cite{BGS}.
+At order $\alpha_s^2$ we obtained the structure functions in two ways, by the method of this paper for the unpolarized channel $qq$, and by direct integration over the phase space of two partons for all channels. In the second way, partial fractions leave at most two denominators that depend on the angles~\cite{vanNeerven}, and the remaining angular integrals~\cite{Somogyi,HaugWunder} and one-loop functions~\cite{BDKpentagon} are known. Having found agreement between the two, we compare the result with the coefficient functions of SIDIS integrated over the transverse momentum, which are known at this order~\cite{BGS}.
 
 By Eq.~\eqref{eq:line} the integral over $q_T^2$ at fixed $\xh=x$ and $\zh=z$ is an integral over $s_{23}$:
 \begin{equation}\label{eq:CTL}
 C_{T}(x,z)\propto\int_0^{Y_0}\!\dd s_{23}\;2\Fh_1,\qquad C_{L}(x,z)\propto\int_0^{Y_0}\!\dd s_{23}\Big(\frac{\Fh_2}{x}-2\Fh_1\Big).
 \end{equation}
-One constant of proportionality is common to all channels and both functions. We fix it once from the function $C_{L,qq}=4C_Fxz$ at order $\alpha_s$. The function $F_L$ is integrable at $q_T\to0$. The function $F_T$ behaves like $\ln^k(q_T^2)/q_T^2$, and the published function contains the terms at $q_T=0$. In this case we subtract the leading term of Eq.~\eqref{eq:tmd2} and add its integral, for which we use the published TMD functions~\cite{LYZZ}. The comparison of $F_L$ thus tests our result alone, and the comparison of $F_T$ tests it together with those functions.
+One constant of proportionality is common to all channels and both functions. For its value we use the function $C_{L,qq}=4C_Fxz$ at order $\alpha_s$. While the function $F_L$ is integrable at $q_T\to0$, the function $F_T$ behaves like $\ln^k(q_T^2)/q_T^2$, and the published function contains the terms at $q_T=0$. In this case we subtract the leading term of Eq.~\eqref{eq:tmd2} and add its integral, for which we use the published TMD functions~\cite{LYZZ}. The comparison of $F_L$ thus tests our result alone, and the comparison of $F_T$ tests it together with those functions.
 
 All channels and all charge structures agree (Table~\ref{tab:pubnlo}). The differences are due to the numerical integration.
 
@@ -1411,7 +1411,7 @@ $gq$ & $1$ & $-317.345163$ & $-317.337327$ & $3.6\times10^{-4}$ & $2.5\times10^{
 \end{table}
 
 \subsection{The limit of small transverse momentum}\label{sec:tmd}
-A second limit with an independent prediction is $q_T\to0$. It is reached at $\delta\to0$ for fixed $s$ and $t$, where
+For a second check against an independent prediction we use the limit $q_T\to0$, which is reached at $\delta\to0$ for fixed $s$ and $t$, where
 \begin{equation}
 \delta\equiv-(st+Q^2s_{23})\ge0 .
 \end{equation}
@@ -1447,7 +1447,7 @@ Their product and Eq.~\eqref{eq:FTtable} give
 \begin{equation}\label{eq:tmd2}
 \Fh_1^{qq}\simeq\frac{2e_q^2a_s^2}{\pi\zh\,q_T^2}\Big\{-2p(\xh)p(\zh)\ln\frac{Q^2}{q_T^2}+2p(\xh)\big[p(\zh)\ln\zh+C_F(1-\zh)\big]+2C_F(1-\xh)\,p(\zh)\Big\}.
 \end{equation}
-The full result of order $\alpha_s^2$ approaches this expression. At $s=\frac{61}{20}$, $t=-\frac{13}{25}$, $N=3$ and $N_f=0$ the relative difference is $3.5\times10^{-3}$, $3.0\times10^{-4}$, $2.5\times10^{-6}$ and $2.3\times10^{-8}$ for $\delta=10^{-2}$, $10^{-3}$, $10^{-5}$ and $10^{-7}$. It vanishes roughly in proportion to $\delta$.
+The full result of order $\alpha_s^2$ approaches this expression. At $s=\frac{61}{20}$, $t=-\frac{13}{25}$, $N=3$ and $N_f=0$ the relative difference is $3.5\times10^{-3}$, $3.0\times10^{-4}$, $2.5\times10^{-6}$ and $2.3\times10^{-8}$ for $\delta=10^{-2}$, $10^{-3}$, $10^{-5}$ and $10^{-7}$. As expected, the difference vanishes roughly in proportion to $\delta$.
 
 \emph{Order $\alpha_s^3$.} Table~\ref{tab:pred} compares our result with Eq.~\eqref{eq:tmd} at the same $(s,t)$ for $\delta=10^{-3}$ and $10^{-5}$.\footnote{Our first evaluation of the prediction misread the index convention of the harmonic polylogarithms in the files of Ref.~\cite{LYZZ} and disagreed with our result in some terms at the level of $10^{-4}$ to $10^{-3}$, and by 6\% in one small term. Only the prediction was corrected.} All structures agree, and the differences decrease strongly with $\delta$, as corrections of relative order $\delta\ln^n\delta$ must. The other structures, which are $N_f^2$, $\Ea$ and $\Eb$ in $qq$, $N_f$ in $q\bar q$ and $gg$, and $\Ea$ in $qg$ and $gq$, are predicted to have no term $1/q_T^2$. In them $\delta\,\Fh_r$ goes to zero. The small term with $(1+\Ea)^2$ in $gg$ is excluded from this test, because its numerical accuracy is insufficient at $\delta=10^{-5}$.
 
@@ -1540,7 +1540,7 @@ $g\to g$ & $\sum e_f^2$ & $202.597446$ & $202.601443$ & $-2\times10^{-5}$ & $-2\
 
 Table~\ref{tab:FL3} shows the result. All 31 structures in all seven channels agree, with a largest relative difference of $3.1\times10^{-5}$. This is the accuracy of the integration. With fewer or other values of $s_{23}$ the largest entries change by $10^{-4}$ to $4\times10^{-4}$, and on test functions with known integrals the rule with 21 values is accurate to $3\times10^{-5}$.
 
-This comparison tests the finite parts of all unpolarized channels over the whole range of transverse momenta. Small $q_T$ is not enhanced in $F_L$, so large transverse momenta contribute fully. It is one number for each structure at one pair $(x,z)$. A local error that integrates to zero would not be detected, and $F_T$, polarized partons, angular modulations, axial couplings and T-odd terms are not tested by it.
+This comparison tests the finite parts of all unpolarized channels over the whole range of transverse momenta. Small $q_T$ is not enhanced in $F_L$, so large transverse momenta contribute fully. However, since the check provides one number for each structure at one pair $(x,z)$, a local error that integrates to zero would not be detected, and $F_T$, polarized partons, angular modulations, axial couplings and T-odd terms are not tested by it.
 
 %=====================================================================
 \section{Discussion}\label{sec:discussion}
@@ -1548,7 +1548,7 @@ This comparison tests the finite parts of all unpolarized channels over the whol
 \subsection{Relation to other calculations}
 The same power of $\alpha_s$ has different names for different observables. For SIDIS integrated over $q_T$ the series starts at order $\alpha_s^0$, and order $\alpha_s^3$ is called N$^3$LO. At fixed $q_T>0$ the series starts at order $\alpha_s$, and order $\alpha_s^3$ is called NNLO. Apart from terms at $q_T=0$, the two contain the same diagrams.
 
-Reference~\cite{AhmedHasan} gives the unpolarized functions $C_T^{(3)}(x,z)$ and $C_L^{(3)}(x,z)$ for photon exchange in all seven channels. Table~\ref{tab:AH} compares it with the present work. The two calculations answer different questions. The functions of Ref.~\cite{AhmedHasan} include the point $q_T=0$ with the three-loop virtual part, so they determine the total rate at given $x$ and $z$. Our functions describe how the hadrons are distributed in transverse momentum, angle and spin, which cannot be recovered from functions that are already integrated. The integral of the latter must give the former. For $F_L$ at the point of Sec.~\ref{sec:FL3} it does.
+Reference~\cite{AhmedHasan} gives the unpolarized functions $C_T^{(3)}(x,z)$ and $C_L^{(3)}(x,z)$ for photon exchange in all seven channels. Table~\ref{tab:AH} compares it with the present work. The two calculations address different questions. The functions of Ref.~\cite{AhmedHasan} include the point $q_T=0$ with the three-loop virtual part, so they determine the total rate at given $x$ and $z$. Our functions describe how the hadrons are distributed in transverse momentum, angle and spin, which cannot be recovered from functions that are already integrated. The integral of our functions over $q_T$ must reproduce those of Ref.~\cite{AhmedHasan}, and for $F_L$ we have verified this at the point of Sec.~\ref{sec:FL3}.
 
 \begin{table}[t]
 \caption{This work and the coefficient functions of Ref.~\cite{AhmedHasan}. Both are of order $\alpha_s^3$.}\label{tab:AH}
@@ -1583,14 +1583,14 @@ The following points define the range in which the results can be used, and indi
 
 \emph{Form of the result.} Beyond leading color most of the functions $h_F$ are given by differential equations with exact initial conditions and not by functions with standard names. A different choice of masters may remove some of the square roots.
 
-\emph{Measured cross sections.} Predictions for hadrons require the integrals~\eqref{eq:factF} with parton distributions and fragmentation functions, including the terms at $s_{23}=0$. This has not been done here.
+\emph{Measured cross sections.} Predictions for hadrons require the integrals~\eqref{eq:factF} with parton distributions and fragmentation functions, including the terms at $s_{23}=0$, which we leave for future work.
 
 %=====================================================================
 \section{Summary}\label{sec:summary}
 
 We have computed the partonic structure functions of semi-inclusive deep-inelastic scattering at nonzero transverse momentum at order $\alpha_s^3$. The result covers all quark and gluon channels, unpolarized and polarized partons, a longitudinally polarized lepton, the $\cos\phi$ and $\cos2\phi$ modulations, and the exchange of photons, $Z$ and $W$ bosons. For $s_{23}>0$ it is a function of the three partonic invariants given by exact rational coefficients, exact initial conditions and linear differential equations, which can be evaluated with any number of digits. At $s_{23}=0$ the coefficients of the distributions are given by explicit formulas.
 
-The method rests on one principle. The squared amplitude, summed over all undetected partons, is the discontinuity in $s_{23}$ of a forward loop amplitude. At order $\alpha_s^3$ this replaces the separate integrals over final states with one, two and three undetected partons by a single system of linear differential equations. The initial conditions are imposed at $s_{23}=0$. A counting rule for powers of $s_{23}$ selects the physical solution, and the constants that remain reduce to a few types of integrals that we solved in terms of polylogarithms. The subtraction of collinear poles is an integral of the lower-order function along two lines, and it is a finite sum of polylogarithms as well. Nothing in this principle is special to SIDIS. It applies whenever one parton is detected and all others are summed over.
+The method rests on the observation that the squared amplitude, summed over all undetected partons, is the discontinuity in $s_{23}$ of a forward loop amplitude. At order $\alpha_s^3$ this replaces the separate integrals over final states with one, two and three undetected partons by a single system of linear differential equations. For the initial conditions of these equations we use the limit $s_{23}\to0$, where a counting rule for powers of $s_{23}$ selects the physical solution, and the constants that remain reduce to a few types of integrals that we solved in terms of polylogarithms. The subtraction of collinear poles is an integral of the lower-order function along two lines, and it is a finite sum of polylogarithms as well. Since none of these steps is special to SIDIS, the method applies whenever one parton is detected and all others are summed over.
 
 All poles cancel. The finite parts have the correct limits at small transverse momentum and at small $s_{23}$, both of which are predicted by independent factorization theorems. The longitudinal structure function integrated over the transverse momentum agrees with the published result in all seven channels at the point compared. The third order is not small: for $\alpha_s=0.2$ it amounts to $20\%$ to $70\%$ of the second order in the main channels at the point we studied. The next step is the convolution with parton distributions and fragmentation functions, which will give predictions for the transverse-momentum spectra, angular modulations and spin asymmetries at the Electron-Ion Collider.
 
@@ -1825,13 +1825,13 @@ We evaluated the closed form for all integrals of this type at $s=\frac{61}{20}$
 %=====================================================================
 \section{The constant of the T-odd function}\label{app:odd}
 
-The function $g$ of Eq.~\eqref{eq:Ydef} requires an initial value at the base point. Its calculation is a compact example of the method of this paper. We work on the line $s=3$, $t=-\frac12$ with $0<y=s_{23}<\frac13$ and $Q=1$.
+For the initial value of the function $g$ of Eq.~\eqref{eq:Ydef} at the base point we follow the method of this paper, of which this calculation is a compact example. We work on the line $s=3$, $t=-\frac12$ with $0<y=s_{23}<\frac13$ and $Q=1$.
 
 \emph{Source.} The functions $Y_j$ belong to a closed system of 23 masters. On this line its matrix has poles only at the zeros of
 \begin{equation}\label{eq:toddletters}
 y,\qquad y-3,\qquad y-\tfrac32,\qquad y-\tfrac72,\qquad y+\tfrac12,\qquad 2y^2-y+3,\qquad 2y^2-15y+24,
 \end{equation}
-which are, up to factors, $s_{23}$, $s_{23}-s$, $s_{23}+st$, $s_{23}-1-s-t$, $s_{23}-t$, $y^2-y(1+t)-st$ and $y^2-y(2s+t+2)+s(1+s)$, and at one more point, $y=-\frac{21}2$, that drops out. After a rational change of basis the system is integrated order by order in $\eps$. All 23 functions are polylogarithms with these letters. Their integration constants are combinations of $1$, $\ln2$, $\ln3$, $\ln7$, $\pi^2$ and $\Li_2(-\frac17)$ with rational coefficients. We did not derive these rational numbers. We identified them from values of the functions with 110 digits by a search for integer relations. The integers are at most 1248 and the relations hold to at least 107 digits, so an accidental match is practically excluded.
+which are, up to factors, $s_{23}$, $s_{23}-s$, $s_{23}+st$, $s_{23}-1-s-t$, $s_{23}-t$, $y^2-y(1+t)-st$ and $y^2-y(2s+t+2)+s(1+s)$, and at one more point, $y=-\frac{21}2$, that drops out. After a rational change of basis the system is integrated order by order in $\eps$. All 23 functions are polylogarithms with these letters. Their integration constants are combinations of $1$, $\ln2$, $\ln3$, $\ln7$, $\pi^2$ and $\Li_2(-\frac17)$ with rational coefficients. We did not derive these rational numbers, but identified them from values of the functions with 110 digits by a search for integer relations. The integers are at most 1248 and the relations hold to at least 107 digits, so an accidental match is practically excluded.
 
 \emph{Integration.} In the class $\lambda$ the derivative $\dd g_\lambda/\dd y$ is a rational function of $y$ times these polylogarithms. Partial fractions and Eq.~\eqref{eq:lower} give $g_\lambda(y)$ up to a constant. Only $\lambda=-1$ and $\lambda=-3$ occur.
 
