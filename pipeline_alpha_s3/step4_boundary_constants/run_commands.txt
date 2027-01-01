@@ -1,4 +1,4 @@
-Commands used on the Hoffman2 cluster to run the scripts of this folder
+Commands used on the cluster to run the scripts of this folder
 (from the Slurm job records; only jobs that finished without error; script names
 changed to the new names; date = first use of that exact command).
 
@@ -326,15 +326,15 @@ changed to the new names; date = first use of that exact command).
 2026-12-12  sbatch -A YOUR_ACCOUNT -J x176d -c16 --mem=54G -t 24:00:00 -o logs_x176/packd_7.log run_fill_region_store_many.sh keyval/packd_7.txt 16
 2026-12-12  sbatch -A YOUR_ACCOUNT -J x176d -c16 --mem=54G -t 24:00:00 -o logs_x176/packd_8.log run_fill_region_store_many.sh keyval/packd_8.txt 16
 2026-12-12  sbatch -A YOUR_ACCOUNT -J x176d -c16 --mem=54G -t 24:00:00 -o logs_x176/packd_9.log run_fill_region_store_many.sh keyval/packd_9.txt 16
-2026-12-15  sbatch --parsable -A YOUR_ACCOUNT -J x176d -c18 --mem=120G -t 24:00:00 -o logs_x176/pack_P.log run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_P_list.txt 18
-2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF27 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F27.log run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F27.txt 6
-2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF30 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F30.log run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F30.txt 6
-2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF31 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F31.log run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F31.txt 6
-2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF32 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F32.log run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F32.txt 6
-2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF33 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F33.log run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F33.txt 6
-2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF35 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F35.log run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F35.txt 6
-2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF66 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F66.log run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F66.txt 6
-2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF93 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F93.log run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F93.txt 6
+2026-12-15  sbatch --parsable -A YOUR_ACCOUNT -J x176d -c18 --mem=120G -t 24:00:00 -o logs_x176/pack_P.log run_fill_region_store_many.sh logs_x01/family_lists/x176d_P_list.txt 18
+2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF27 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F27.log run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F27.txt 6
+2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF30 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F30.log run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F30.txt 6
+2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF31 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F31.log run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F31.txt 6
+2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF32 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F32.log run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F32.txt 6
+2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF33 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F33.log run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F33.txt 6
+2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF35 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F35.log run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F35.txt 6
+2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF66 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F66.log run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F66.txt 6
+2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J stF93 -c6 --mem=36G -t 23:00:00 -o logs_x176/pack_C5_F93.log run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F93.txt 6
 
 == run_fill_store_gluon_only_families.sh (1 distinct commands) ==
 2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J st6 -c18 --mem=150G -t 12:00:00 -o logs_x176/pack_C6.log run_fill_store_gluon_only_families.sh

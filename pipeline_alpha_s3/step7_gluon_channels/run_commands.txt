@@ -1,4 +1,4 @@
-Commands used on the Hoffman2 cluster to run the scripts of this folder
+Commands used on the cluster to run the scripts of this folder
 (from the Slurm job records; only jobs that finished without error; script names
 changed to the new names; date = first use of that exact command).
 
@@ -17,21 +17,21 @@ changed to the new names; date = first use of that exact command).
 2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J f93g -c4 --mem=48G -t 4:00:00 --dependency=afterok:5710332 -o logs_x01/x435.log rerun_gluon_transport_F93.sh
 
 == run_gluon_transport.sh (5 distinct commands) ==
-2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gom19 -c4 --mem=64G -t 6:00:00 --array=1 -o logs_x01/gom/gom_F19.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_F19.txt _g1,_g2s
-2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gom6 -c4 --mem=64G -t 6:00:00 --array=1 -o logs_x01/gom/gom_F6.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_F6.txt _g1,_g2s
-2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gomfix -c1 --mem=32G -t 4:00:00 --array=1-9 -o logs_x01/gom/gomfix_%a.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_fix.txt _g1,_g2
-2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gomfix -c1 --mem=32G -t 4:00:00 --array=10-14 -o logs_x01/gom/gomfix_%a.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_fix.txt _g1,_g2
-2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gomfix -c1 --mem=32G -t 4:00:00 --array=2 -o logs_x01/gom/gomfix_%a.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_fix.txt _g1,_g2
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gom19 -c4 --mem=64G -t 6:00:00 --array=1 -o logs_x01/gom/gom_F19.log run_gluon_transport.sh logs_x01/family_lists/gomega_F19.txt _g1,_g2s
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gom6 -c4 --mem=64G -t 6:00:00 --array=1 -o logs_x01/gom/gom_F6.log run_gluon_transport.sh logs_x01/family_lists/gomega_F6.txt _g1,_g2s
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gomfix -c1 --mem=32G -t 4:00:00 --array=1-9 -o logs_x01/gom/gomfix_%a.log run_gluon_transport.sh logs_x01/family_lists/gluon_transport_more_digits.txt _g1,_g2
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gomfix -c1 --mem=32G -t 4:00:00 --array=10-14 -o logs_x01/gom/gomfix_%a.log run_gluon_transport.sh logs_x01/family_lists/gluon_transport_more_digits.txt _g1,_g2
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gomfix -c1 --mem=32G -t 4:00:00 --array=2 -o logs_x01/gom/gomfix_%a.log run_gluon_transport.sh logs_x01/family_lists/gluon_transport_more_digits.txt _g1,_g2
 
 == run_gluon_transport_production_masters.sh (1 distinct commands) ==
-2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gomd -c1 --mem=32G -t 4:00:00 --array=1-7 -o logs_x01/gom/gomd_%a.log run_gluon_transport_production_masters.sh logs_x01/x269b_tmp/gomega_d.txt
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gomd -c1 --mem=32G -t 4:00:00 --array=1-7 -o logs_x01/gom/gomd_%a.log run_gluon_transport_production_masters.sh logs_x01/family_lists/gluon_transport_F93.txt
 
 == run_gluon_transport_v1.sh (2 distinct commands) ==
-2026-12-17  sbatch --parsable -A YOUR_ACCOUNT -J gomt -c 1 --mem=64G -t 4:00:00 --array=1 -o logs_x01/x246_gomega_test_%a.log run_gluon_transport_v1.sh logs_x01/x269b_tmp/gomega_test.txt _g1
-2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gom -c1 --mem=32G -t 4:00:00 --array=1-110%40 -o logs_x01/gom/gom_%a.log run_gluon_transport_v1.sh logs_x01/x269b_tmp/gomega_all.txt _g1,_g2
+2026-12-17  sbatch --parsable -A YOUR_ACCOUNT -J gomt -c 1 --mem=64G -t 4:00:00 --array=1 -o logs_x01/x246_gomega_test_%a.log run_gluon_transport_v1.sh logs_x01/family_lists/gomega_test.txt _g1
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gom -c1 --mem=32G -t 4:00:00 --array=1-110%40 -o logs_x01/gom/gom_%a.log run_gluon_transport_v1.sh logs_x01/family_lists/gluon_transport_all.txt _g1,_g2
 
 == run_move_gluon_coefficients.sh (1 distinct commands) ==
-2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gplug -c1 --mem=32G -t 6:00:00 --array=1-9 -o logs_x01/gom/gplug_%a.log run_move_gluon_coefficients.sh logs_x01/x269b_tmp/x419_map_all.txt
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gplug -c1 --mem=32G -t 6:00:00 --array=1-9 -o logs_x01/gom/gplug_%a.log run_move_gluon_coefficients.sh logs_x01/family_lists/shared_masters.txt
 
 == sum_families_gluon_channels.wls (1 distinct commands) ==
 2026-12-20  sbatch --parsable -A YOUR_ACCOUNT -J gfin2 -c2 --mem=64G -t 4:00:00 -o logs_x01/x432b_fin2.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script sum_families_gluon_channels.wls sumg2.m > logs_x01/x431b_fin2.log 2>&1 && WolframKernel -noprompt -script gluon_counterterms_and_hats.wls sumg2.m 1 && WolframKernel -noprompt -script final_hats_all_channels.wls > logs_x01/x459b_fin2.log 2>&1

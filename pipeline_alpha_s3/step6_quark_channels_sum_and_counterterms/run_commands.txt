@@ -1,4 +1,4 @@
-Commands used on the Hoffman2 cluster to run the scripts of this folder
+Commands used on the cluster to run the scripts of this folder
 (from the Slurm job records; only jobs that finished without error; script names
 changed to the new names; date = first use of that exact command).
 
@@ -47,10 +47,10 @@ changed to the new names; date = first use of that exact command).
 2026-12-15  sbatch --parsable -A YOUR_ACCOUNT -J x238 -c1 --mem=16G -t 1:00:00 --dependency=afterok:5259995 -o logs_x01/x238c_r2.log --wrap module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo; WolframKernel -noprompt -script quark_channel_hats.wls sum206_r.m
 
 == run_counterterm_convolution_lines.sh (1 distinct commands) ==
-2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J ctlg -c4 --mem=32G -t 10:00:00 --array=1-12 -o logs_x01/x429_%a.log run_counterterm_convolution_lines.sh logs_x01/x269b_tmp/ctlg_a.txt
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J ctlg -c4 --mem=32G -t 10:00:00 --array=1-12 -o logs_x01/x429_%a.log run_counterterm_convolution_lines.sh logs_x01/family_lists/subtraction_lines_gluon_a.txt
 
 == run_counterterm_convolution_lines_gluon_channels.sh (1 distinct commands) ==
-2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J ctlk -c2 --mem=32G -t 6:00:00 --array=1-12 --export=ALL,X220_SGG=1 -o logs_x01/ctlk_%a.log run_counterterm_convolution_lines_gluon_channels.sh logs_x01/x269b_tmp/ctlg_b.txt
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J ctlk -c2 --mem=32G -t 6:00:00 --array=1-12 --export=ALL,X220_SGG=1 -o logs_x01/ctlk_%a.log run_counterterm_convolution_lines_gluon_channels.sh logs_x01/family_lists/subtraction_lines_gluon_b.txt
 
 == run_counterterm_one_loop_part_gluon_channels.sh (2 distinct commands) ==
 2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J ct1g -c4 --mem=32G -t 12:00:00 -o logs_x01/x428.log run_counterterm_one_loop_part_gluon_channels.sh

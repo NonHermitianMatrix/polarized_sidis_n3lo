@@ -1,0 +1,10 @@
+Commands used on the cluster to run the scripts of this folder
+(from the Slurm job records; only jobs that finished without error; script names
+changed to the new names; date = first use of that exact command).
+
+== check_colour_at_N_equal_1.wls (1 distinct commands) ==
+2026-12-20  sbatch --parsable -A YOUR_ACCOUNT -J chk2 -c1 --mem=48G -t 1:00:00 -o c02.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script check_colour_at_N_equal_1.wls
+
+== check_nf_bubble.wls (1 distinct commands) ==
+2026-12-20  sbatch --parsable -A YOUR_ACCOUNT -J chk1 -c1 --mem=8G -t 0:20:00 -o c01.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script check_nf_bubble.wls
+

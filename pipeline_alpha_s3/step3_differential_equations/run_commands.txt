@@ -1,4 +1,4 @@
-Commands used on the Hoffman2 cluster to run the scripts of this folder
+Commands used on the cluster to run the scripts of this folder
 (from the Slurm job records; only jobs that finished without error; script names
 changed to the new names; date = first use of that exact command).
 
@@ -38,7 +38,7 @@ changed to the new names; date = first use of that exact command).
 2026-12-14  sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -J x264 -c1 --mem=48G -t 12:00:00 -o logs_x01/x264_F38.log --wrap module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo; WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls F38
 2026-12-14  sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -J x264 -c1 --mem=48G -t 12:00:00 -o logs_x01/x264_F77.log --wrap module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo; WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls F77
 2026-12-16  sbatch --parsable -A YOUR_ACCOUNT -J x264P1 -c1 --mem=16G -t 2:00:00 -o logs_x01/x264_P1.log --wrap module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo; WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls P1
-2026-12-17  sbatch --parsable -A YOUR_ACCOUNT -J x264all -c 12 --mem=96G -t 8:00:00 -o logs_x01/x264_all.log --wrap module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo; cat logs_x01/x269b_tmp/x264_todo.txt | xargs -P 6 -I{} sh -c "WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls {} > logs_x01/x264_{}.log 2>&1"; echo alldone
+2026-12-17  sbatch --parsable -A YOUR_ACCOUNT -J x264all -c 12 --mem=96G -t 8:00:00 -o logs_x01/x264_all.log --wrap module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo; cat logs_x01/family_lists/x264_todo.txt | xargs -P 6 -I{} sh -c "WolframKernel -noprompt -script remove_apparent_singularities_gauge.wls {} > logs_x01/x264_{}.log 2>&1"; echo alldone
 
 == remove_constant_eps_denominators.wls (5 distinct commands) ==
 2026-12-06  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -J x98 -c1 --mem=8G -t 00:20:00 -o logs_x01/x98_F9.log --wrap module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo; WolframKernel -noprompt -script remove_constant_eps_denominators.wls F9 _sl

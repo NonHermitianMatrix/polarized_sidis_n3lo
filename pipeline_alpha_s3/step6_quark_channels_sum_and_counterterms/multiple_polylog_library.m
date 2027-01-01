@@ -27,7 +27,7 @@ lineInt[poles_, al0_, al1_, lm_, n_] := Module[{t, Eh, E1, cs, ct},
    Expand[gReg[intPoles[cs, Eh, t] + ct E1/(al1 eps)
       - ct (Eh /. G[w_, t] :> G[Prepend[w, 1], 1]) + ct E1 Sum[(al1 eps)^k G[ConstantArray[1, k + 1], 1], {k, 0, n}]]]];
 epsTrunc[e_, n1_, n2_] := Table[Coefficient[Expand[e], eps, k], {k, n1, n2}];
-(* corner data (Q2 = 1, t = (q-k)^2), as in x216_cuts.m *)
+(* corner data (Q2 = 1, t = (q-k)^2), as in one_loop_cut_integrals.m *)
 cubeV = {{0, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, 0, -1}, {1, 1, 0}, {1, 0, -1}, {0, 1, -1}, {1, 1, -1}}; PvC = cubeV[[8]];
 gramK[{s_, t_, s23_}] := {{0, (1 + s)/2, (1 + s - s23 + t)/2}, {(1 + s)/2, -1, -(1 + t)/2}, {(1 + s - s23 + t)/2, -(1 + t)/2, 0}};
 cdat[i_, kin_] := Module[{g = gramK[kin], X = cubeV[[i]], X2, PX2, XP},

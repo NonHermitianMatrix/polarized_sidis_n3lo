@@ -79,7 +79,7 @@ F6	2026-12-17T07:37	step5	transport_quark_channels.wls F6 _slnb '{1/3}' 96 240 4
 F6	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F6 _slnb '{1/3}' 96 240 40 tag=col from=F6_slnb_tr200.m.v240 
 F6	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F6 _slnb '{1/10}' 96 240 40 tag=y10 
 F6	2026-12-19T06:40	step2	run_gluon_reduction_at_point.sh F6 g2 _g2 _g2s
-F6	2026-12-19T08:32	step7	run_gluon_transport.sh logs_x01/x269b_tmp/gomega_F6.txt _g1,_g2s
+F6	2026-12-19T08:32	step7	run_gluon_transport.sh logs_x01/family_lists/gomega_F6.txt _g1,_g2s
 F7	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
 F7	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F7
 F7	2026-12-13T23:18	step5	./run_threshold_residues_v1.sh 1 F7
@@ -272,7 +272,7 @@ F19	2026-12-17T07:37	step5	transport_quark_channels.wls F19 _slnb '{1/3}' 96 240
 F19	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F19 _slnb '{1/3}' 96 240 40 tag=col from=F19_slnb_tr200.m.v240 
 F19	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F19 _slnb '{1/10}' 96 240 40 tag=y10 
 F19	2026-12-19T04:29	step2	run_gluon_reduction_at_point.sh F19 g2 _g2 _g2s
-F19	2026-12-19T09:55	step7	run_gluon_transport.sh logs_x01/x269b_tmp/gomega_F19.txt _g1,_g2s
+F19	2026-12-19T09:55	step7	run_gluon_transport.sh logs_x01/family_lists/gomega_F19.txt _g1,_g2s
 F20	2026-12-08T07:15	step4	master_list_for_regions.wls F10 F14 F16 F18 F2 F20 F5 F91 F92 
 F20	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F20
 F20	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F20 3 gen lazy=0 cons=40 storecost
@@ -360,7 +360,7 @@ F26	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F26 _sl '{1/
 F26	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F26 _sl '{1/10}' 96 240 40 tag=y10 
 F26	2026-12-19T02:05	step4	install_fixed_constants_F12_F16_F26.sh F26 _sl
 F27	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
-F27	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F27.txt 6
+F27	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F27.txt 6
 F27	2026-12-16T18:28	step3	run_threshold_data_per_family.sh F27
 F27	2026-12-16T22:53	step4	run_boundary_constants.sh F27
 F27	2026-12-16T22:53	step5	run_gauge_and_transport.sh F27
@@ -396,21 +396,21 @@ F29	2026-12-17T07:37	step5	transport_quark_channels.wls F29 _slnb '{1/3}' 96 240
 F29	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F29 _slnb '{1/3}' 96 240 40 tag=col from=F29_slnb_tr200.m.v240 
 F29	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F29 _slnb '{1/10}' 96 240 40 tag=y10 
 F30	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
-F30	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F30.txt 6
+F30	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F30.txt 6
 F30	2026-12-16T21:58	step5	run_gauge_and_transport.sh F30
 F30	2026-12-17T07:37	step5	transport_quark_channels.wls F30 _sl '{1/3}' 96 240 40 tag=g264x g264
 F30	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F30 _sl '{1/3}' 96 240 40 tag=col from=F30_sl_tr200.m g264
 F30	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F30 _sl '{1/10}' 96 240 40 tag=y10 g264
 F30	2026-12-17T17:32	step3	run_threshold_data_per_family.sh F30
 F31	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
-F31	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F31.txt 6
+F31	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F31.txt 6
 F31	2026-12-16T20:45	step5	run_gauge_and_transport.sh F31
 F31	2026-12-17T07:37	step5	transport_quark_channels.wls F31 _sl '{1/3}' 96 240 40 tag=g264x g264
 F31	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F31 _sl '{1/3}' 96 240 40 tag=col from=F31_sl_tr200.m g264
 F31	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F31 _sl '{1/10}' 96 240 40 tag=y10 g264
 F31	2026-12-17T17:32	step3	run_threshold_data_per_family.sh F31
 F32	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
-F32	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F32.txt 6
+F32	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F32.txt 6
 F32	2026-12-16T20:45	step5	run_gauge_and_transport.sh F32
 F32	2026-12-16T21:59	step3	run_canonical_frame_late_families.sh F32 5407726
 F32	2026-12-17T07:37	step5	transport_quark_channels.wls F32 _sl '{1/3}' 96 240 40 tag=g264x g264
@@ -418,7 +418,7 @@ F32	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F32 _sl '{1/
 F32	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F32 _sl '{1/10}' 96 240 40 tag=y10 g264
 F32	2026-12-17T17:32	step3	run_threshold_data_per_family.sh F32
 F33	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
-F33	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F33.txt 6
+F33	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F33.txt 6
 F33	2026-12-16T20:45	step5	run_gauge_and_transport.sh F33
 F33	2026-12-16T21:59	step3	run_canonical_frame_late_families.sh F33 5407731
 F33	2026-12-17T07:37	step5	transport_quark_channels.wls F33 _sl '{1/3}' 96 240 40 tag=g264x g264
@@ -435,7 +435,7 @@ F34	2026-12-17T07:59	step5	transport_quark_channels.wls F34 _sl '{1/3}' 96 240 4
 F34	2026-12-17T09:07	step5	transport_from_stored_class_matrices.wls F34 _sl '{1/3}' 96 240 40 tag=col from=F34_sl_tr200.m.g264x g264
 F34	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F34 _sl '{1/10}' 96 240 40 tag=y10 g264
 F35	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
-F35	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F35.txt 6
+F35	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F35.txt 6
 F35	2026-12-16T20:45	step5	run_gauge_and_transport.sh F35
 F35	2026-12-16T21:59	step3	run_canonical_frame_late_families.sh F35 5407737
 F35	2026-12-17T07:37	step5	transport_quark_channels.wls F35 _sl '{1/3}' 96 240 40 tag=g264x g264
@@ -812,7 +812,7 @@ F65	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F65 _slnb {1/3} 96 24
 F65	2026-12-17T07:37	step5	transport_quark_channels.wls F65 _slnb '{1/3}' 96 240 40 tag=v240x 
 F65	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F65 _slnb '{1/3}' 96 240 40 tag=col from=F65_slnb_tr200.m.v240 
 F66	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
-F66	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F66.txt 6
+F66	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F66.txt 6
 F66	2026-12-16T20:45	step5	run_gauge_and_transport.sh F66
 F66	2026-12-16T21:59	step3	run_canonical_frame_late_families.sh F66 5407742
 F66	2026-12-17T06:37	step5	transport_quark_channels_v1.wls F66 _sl '{1/1000}' 96 240 40 tag=y1000 g264
@@ -832,7 +832,7 @@ F67	2026-12-17T06:37	step5	transport_quark_channels_v1.wls F67 _sl '{1/30}' 96 2
 F67	2026-12-17T06:52	step5	transport_vs_frobenius_series_check.wls F67 _sl F67_sl_tr200.m.y1000
 F67	2026-12-17T07:30	step5	transport_quark_channels.wls F67 _sl '{1/1000}' 96 240 40 tag=y1000x && transport_vs_frobenius_series_check.wls F67 _sl F67_sl_tr200.m.y1000x > logs_x01/x343b_F67_y1000x.log 2>&1
 F67	2026-12-17T07:30	step5	transport_quark_channels.wls F67 _sl '{1/3}' 96 240 40 tag=v240x
-F67	2026-12-17T08:26	step5	transport_from_stored_class_matrices.wls F67 _sl '{1/3}' 96 240 40 tag=col from=F67_sl_tr200.m.v240 && x350_colexp.wls logs_x01/x269b_tmp/x350_test.txt logs_x01/x350 > logs_x01/x350/test.log 2>&1
+F67	2026-12-17T08:26	step5	transport_from_stored_class_matrices.wls F67 _sl '{1/3}' 96 240 40 tag=col from=F67_sl_tr200.m.v240 && x350_colexp.wls logs_x01/family_lists/x350_test.txt logs_x01/x350 > logs_x01/x350/test.log 2>&1
 F68	2026-12-07T04:58	step3	eps_form_per_block.wls F68 _sl
 F68	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
 F68	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F68
@@ -998,7 +998,7 @@ F92	2026-12-17T07:37	step5	transport_quark_channels.wls F92 _sl '{1/3}' 96 240 4
 F92	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F92 _sl '{1/3}' 96 240 40 tag=col from=F92_sl_tr200.m.v240 
 F93	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
 F93	2026-12-16T17:51	step3	run_threshold_data_per_family.sh F93
-F93	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F93.txt 6
+F93	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/family_lists/x176d_C5_F93.txt 6
 F93	2026-12-16T20:45	step5	run_gauge_and_transport.sh F93
 F93	2026-12-17T07:37	step5	transport_quark_channels.wls F93 _sl '{1/3}' 96 240 40 tag=g264x g264
 F93	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F93 _sl '{1/3}' 96 240 40 tag=col from=F93_sl_tr200.m g264

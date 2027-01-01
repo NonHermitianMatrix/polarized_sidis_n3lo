@@ -11,15 +11,15 @@ This folder contains every script of the O(alpha_s^3) calculation, in the order 
 | `step5_transport_to_physical_point/` | Solves the differential equation from s23 = 0 to s23 = 1/3. |
 | `step6_quark_channels_sum_and_counterterms/` | Quark channels: sum over families, counterterms, pole check, hats. |
 | `step7_gluon_channels/` | Gluon channels: the same steps. |
-| `step8_final_hats/` | Writes the final hats of all channels. |
+| `step8_final_hats/` | Writes the final hats of all channels, and the terms at s23 = 0. |
 | `step9_any_point_spin_azimuth/` | Evaluates the result at any point s, t, s23 > 0; polarized partons, scales, azimuthal terms, Z and W. |
-| `data/` | Input files and intermediate files that the scripts read. |
+| `data/` | Lists and tables that the scripts read. |
 | `run_one_family.sh` | Steps 2 to 5 for one integral family. |
 | `run_region_census.sh` | The regions of all integrals at s23 = 0 (Python only). |
 | `run_sums_and_hats.sh` | Steps 6 to 8 at the base point. |
 | `commands_per_family.tsv` | For each of the 113 families, the commands that were used in steps 2 to 7, in order of time. |
 
-Scripts whose name ends in `_v1`, `_v0_...` or similar are earlier versions that were still used for some families; the version without such a suffix is the one used last.
+The main scripts of a step are directly in its folder. Scripts for single families, repairs and older versions are in the subfolder `special_cases/`.
 Every script starts with a comment that says what it does, what it reads and what it writes. Many of these comments use the old file names (see `file_map.tsv` in the main folder).
 
 ## From nothing to the result
@@ -51,26 +51,27 @@ The base point is s = 3, t = -1/2, s23 = 1/3, Q = 1. Steps 2 to 8 work on the li
 
 This makes the reduction, the differential equation, the constants at s23 = 0 and the integrals at s23 = 1/3 (`Kfam/F66_sl_tr200.m`). The families are independent of each other. They are listed in `fams_all.txt` in the working folder (113 families).
 
-- **The regions at s23 = 0** are in the repo (`allch_e/regions_*.txt` and the related tables). To make them again, run `run_region_census.sh blocks` after the block search of step 3 for all families, and `run_region_census.sh masters` after `master_list_for_regions.wls`. This needs Python with numpy, scipy and sympy, and no cluster.
+- **The regions at s23 = 0** are in `data/region_tables/` (in the working folder: `allch_e/`). To make them again, run `run_region_census.sh blocks` after the block search of step 3 for all families, and `run_region_census.sh masters` after `master_list_for_regions.wls`. This needs Python with numpy, scipy and sympy, and no cluster.
 - **Numerator basis.** For 50 families the differential equation has a better form if some integrals with dots are replaced by integrals with numerators. For these families run, after step 3, `run_numerator_basis.sh`, `run_numerator_basis_blocks.sh`, `run_numerator_basis_frame.sh`, and after step 4 `carry_constants_to_numerator_basis.wls`; the files then have the ending `_slnb` in place of `_sl`.
+- **The list of master integrals.** The region tables are numbered by the master integrals of the original run (`allch_e/masters_g.txt`). The reduction can give another list, for example if one more relation is found. Both lists are correct, but the tables do not fit then. `run_one_family.sh` compares the lists and stops if they differ. In this case, run step 2 again with `KIRA_KEEP=1` (this keeps the equations of all passes, as in many of the original runs), or make the region tables again for this family.
 - **Special cases.** Some families needed larger seeds in the reduction, a greater depth in eps, or a later version of a script. `commands_per_family.tsv` gives the commands of every family in order of time. If a result was computed more than once, the last command counts.
 
 ### Step 6: counterterms of the quark channels
 
-The finished counterterms are in the repo (`ctfc.m`, `ct1x.m`, `w2G.m`, `born_fc.m`, `K1fc4.m`), so this step can be skipped. To make them again, run in this order: `run_one_loop_diagrams_and_integrands.sh` for each channel; `ct_input_one_loop_integrands_quark_channels.wls`, `ct_input_run_kira_one_loop_families.sh`, `ct_input_one_loop_coefficients.wls` (one-loop forward functions); `born_full_colour.wls`, `counterterm_one_loop_part_exact.wls`, `ct_input_two_loop_forward_function.wls`; `counterterm_convolution_lines.wls` (one job per line); `counterterm_full_colour.wls`.
+Run in this order: `run_one_loop_diagrams_and_integrands.sh` for each channel; `ct_input_born_d_dimensions.wls`, `ct_input_fermion_chain_types.wls`; `ct_input_one_loop_integrands_quark_channels.wls`, `ct_input_run_kira_one_loop_families.sh`, `ct_input_one_loop_coefficients.wls` (one-loop forward functions); `born_full_colour.wls`, `counterterm_one_loop_part_exact.wls`, `ct_input_two_loop_forward_function.wls`; `counterterm_convolution_lines.wls` (one job per line); `counterterm_full_colour.wls`.
 
 These one-loop scripts also give the O(alpha_s^2) functions. So the lower order that enters the O(alpha_s^3) result is computed here as well and is not taken from another calculation.
 
 ### Step 7: gluon channels
 
     sbatch --array=1-163 -c 8 --mem=128G run_gluon_reduction_qg_gq.sh     # reduction; the same for run_gluon_reduction_gg.sh
-    sbatch --array=1-110 run_gluon_transport_v1.sh logs_x01/x269b_tmp/gomega_all.txt _g1,_g2
-    sbatch --array=1-14 run_gluon_transport.sh logs_x01/x269b_tmp/gomega_fix.txt _g1,_g2    # families that need more digits
-    sbatch --array=1-9 run_move_gluon_coefficients.sh logs_x01/x269b_tmp/x419_map_all.txt
-    sbatch --array=1-12 run_counterterm_convolution_lines.sh logs_x01/x269b_tmp/ctlg_a.txt
-    sbatch --array=1-12 --export=ALL,X220_SGG=1 run_counterterm_convolution_lines_gluon_channels.sh logs_x01/x269b_tmp/ctlg_b.txt
+    sbatch --array=1-110 run_gluon_transport_v1.sh logs_x01/family_lists/gluon_transport_all.txt _g1,_g2
+    sbatch --array=1-14 run_gluon_transport.sh logs_x01/family_lists/gluon_transport_more_digits.txt _g1,_g2    # families that need more digits
+    sbatch --array=1-9 run_move_gluon_coefficients.sh logs_x01/family_lists/shared_masters.txt
+    sbatch --array=1-12 run_counterterm_convolution_lines.sh logs_x01/family_lists/subtraction_lines_gluon_a.txt
+    sbatch --array=1-12 --export=ALL,X220_SGG=1 run_counterterm_convolution_lines_gluon_channels.sh logs_x01/family_lists/subtraction_lines_gluon_b.txt
 
-The master integrals are the same as in the quark channels, so only the coefficients are new.
+The master integrals are the same as in the quark channels, so only the coefficients are new. The one-loop input of the counterterms comes from step 6: `ct_input_run_flavour_sums.sh`, `ct_input_run_kira_one_loop_gg.sh`, `ct_input_one_loop_coefficients_gg.wls`, `ct_input_two_loop_forward_function_gluon_channels.wls`, `run_counterterm_one_loop_part_gluon_channels.sh`.
 
 ### Steps 6 to 8: sums and hats
 
@@ -80,8 +81,8 @@ The script adds up the families, checks that the poles in eps cancel against the
 
 ### Step 9: any other point, spin, scales, azimuth, Z and W
 
-    bash fhat.sh 61/20 -13/25 3/10
+    bash evaluate_unpolarized.sh 61/20 -13/25 3/10
 
 See the README of `step9_any_point_spin_azimuth/`.
 
-To run these scripts, first build the working folder with `tools/setup_workdir.sh` (see the main README). The scripts expect to sit in that folder, not in this one.
+To run these scripts, first build the working folder with `tools/setup_workdir.sh` (see the main README). The scripts expect to sit together in that folder, not in the folders of this repo.

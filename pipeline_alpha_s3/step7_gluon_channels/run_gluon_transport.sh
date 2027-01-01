@@ -14,7 +14,7 @@ for g in ${TAGS//,/ }; do
   [ -e kf/$F$g/x87.out ] && [ ! -s kf/$F$g/targets ] && { echo "$F$g: no integrals"; continue; }
   echo "$F$g: reduction not finished"; exit 3
 done
-WolframKernel -noprompt -script gluon_amplitude_coefficients.wls $F $TAGS | tee logs_x01/x269b_tmp/x246_gK_$F.out
-tr -d '"' < logs_x01/x269b_tmp/x246_gK_$F.out | grep -q 'keys with coefficients on other masters 0;' || { echo "$F: masters outside the production list"; exit 4; }
+WolframKernel -noprompt -script gluon_amplitude_coefficients.wls $F $TAGS | tee logs_x01/family_lists/x246_gK_$F.out
+tr -d '"' < logs_x01/family_lists/x246_gK_$F.out | grep -q 'keys with coefficients on other masters 0;' || { echo "$F: masters outside the production list"; exit 4; }
 G264=; [ "$GF" = g264 ] && G264=g264
 WolframKernel -noprompt -script transport_gluon_channels.wls $F $SUF '{1/3}' 96 $WP 40 from=$TF kfile=Kfam_g/${F}_sl.m tag=gch $G264

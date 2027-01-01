@@ -2,7 +2,7 @@
 
 This github repo contains the scripts and the results of a calculation of the partonic cross sections ("hats") of semi-inclusive deep-inelastic scattering (SIDIS) at large transverse momentum, at third order in the strong coupling, O(alpha_s^3).
 
-**Start with the paper:** [`report/report.pdf`](report/report.pdf). 
+**Start with the paper:** [`report/report.pdf`](report/report.pdf). It is written for a reader who has had a first course in quantum field theory. It defines every variable, derives the method, and gives all results and tests.
 
 ## Use the results
 
@@ -12,6 +12,7 @@ Python 3 is enough (the O(alpha_s^2) program also needs `mpmath`):
     python3 evaluate_alpha_s3.py                                       # list of the points and tables
     python3 evaluate_alpha_s3.py base_point qq_UU Nf=5                 # F1, F2 of q -> q at O(alpha_s^3)
     python3 evaluate_alpha_s3.py s23_3o10_hats UU/qg Nf=5 muF2=4 muR2=4   # with other scales
+    python3 evaluate_alpha_s3.py s23_3o10_photon_Z_W "Z/qq u/hp0 hk0"      # Z exchange
     python3 evaluate_alpha_s2.py qg 61/20 -13/25 3/10 Nf=5             # O(alpha_s^2), any point, closed form
 
 What is there:
@@ -19,12 +20,12 @@ What is there:
 | Result | Where | Form |
 |---|---|---|
 | F1, F2 at O(alpha_s^3), unpolarized, all channels (qq, q qbar, qg, gq, gg, q -> q', q -> qbar') | `results/alpha_s3/` | numbers at 23 points, as polynomials in N, Nf, cm1, cm2 |
-| the same for polarized partons, a polarized lepton, cos(phi), cos(2 phi), T-odd terms, scale dependence | `results/alpha_s3/tables/`, `results/alpha_s3/points/` | numbers at 2 points; Z and W exchange in `points/` (`hatew_*`) |
+| the same for polarized partons, a polarized lepton, cos(phi), cos(2 phi), T-odd terms, scale dependence, Z and W exchange | `results/alpha_s3/tables/` | numbers at 2 points |
 | coefficients of the distributions L0 ... L3 at s23 = 0 | `results/alpha_s3/threshold_distributions.m` | closed formula in s, t |
 | starting values of all 113 families of integrals | `results/alpha_s3/starting_values/` | 50 digits |
 | F1, F2 at O(alpha_s^2), all channels and spin states | `results/alpha_s2/` | closed formula in s, t, s23, Q |
 | subtraction terms at O(alpha_s^3) | `exact_forms/` | closed formula |
-| F1, F2 at O(alpha_s^3) at another point | `pipeline_alpha_s3/step9_any_point_spin_azimuth/` | `fhat.sh s t s23`, on a cluster, after steps 1 to 8 |
+| F1, F2 at O(alpha_s^3) at another point | `pipeline_alpha_s3/step9_any_point_spin_azimuth/` | `evaluate_unpolarized.sh s t s23`, on a cluster, after steps 1 to 8 |
 
 Variables: s = (p+q)^2, t = (q-k1)^2, s23 = (p+q-k1)^2, where p is the incoming parton, q the photon and k1 the detected parton; Q^2 = -q^2. All numbers are for Q = 1. The physical region is 0 < s23 < s, s23 - 1 - s < t < -s23/s.
 
@@ -61,12 +62,12 @@ To get numbers one inserts s, t, s23 and solves the equations to the wanted numb
 | `report/` | **The paper**: physics, method, results, tests, comparison with other work. |
 | `results/` | The final results as tables and Mathematica files, and two small programs that evaluate them. |
 | `exact_forms/` | Closed form of the subtraction terms, and the exact starting value of the T-odd terms. |
-| `pipeline_alpha_s3/` | All scripts of the O(alpha_s^3) calculation, in nine step folders, plus the input data they read. |
+| `pipeline_alpha_s3/` | All scripts of the O(alpha_s^3) calculation, in nine step folders, plus the lists and tables they read (`data/`). |
 | `pipeline_alpha_s2/` | All scripts of the O(alpha_s^2) calculation. |
 | `checks/` | Independent checks of the results, with their output. |
 | `notes/` | The research notes (`notes.pdf`): physics, method, every step and every check. |
 | `tools/` | `setup_workdir.sh`, which builds the working folder that the scripts expect. |
-| `archive/` | Every original script under its original name, and the list of all commands in order of time. |
+| `archive/` | History: every script under its first name, and the list of all commands in order of time. You do not need it to follow the calculation. |
 | `file_map.tsv` | Table of the files: original name and place, and place in this repo. |
 
 Every folder has its own README that lists its files and says what each one does.
@@ -118,26 +119,26 @@ The reductions and the starting values need many core-hours and up to 180 GB of 
 | 2 to 5 | `run_one_family.sh <family>` for each of the 113 families | `Kfam/<family>_*_tr200.m`: integrals at the base point |
 | 6, 7 | the counterterm scripts, and the reduction and transport of the gluon channels | counterterms, `Kfam/*_tr200.m.gch` |
 | 6 to 8 | `run_sums_and_hats.sh` | `hats_as3_all_clean.m` = `results/alpha_s3/final_hats_alpha_s3_all_channels.m` |
-| 9 | `fhat.sh s t s23` | the result at any other point |
+| 9 | `evaluate_unpolarized.sh s t s23` | the result at any other point |
 
 Each step folder has a `README.md` with one line for every script and a `run_commands.txt` with the exact commands that were used. `pipeline_alpha_s3/commands_per_family.tsv` lists the commands for each family, because some families needed special options.
 
 `archive/all_commands.tsv.gz` lists every command of the whole project in order of time, from the first diagram to the last table, with the original script names. Use it when you want to know what was run before or after a given command.
 
-**3. Intermediate files.** Large ones are not in this repo: the traces of the diagrams (45 GB), the reduction output of each family (54 GB), the matrices of the differential equations in s and t (16 GB), the files of each family (40 GB) and the store of region integrals. The scripts make them again. Smaller ones are in `pipeline_alpha_s3/data/`.
+**3. Intermediate files** are not in this repo: the traces of the diagrams (45 GB), the reductions (54 GB), the matrices of the differential equations (16 GB), the files of each family (40 GB). The scripts make them again.
 
-**4. A quick test without a cluster.** `final_hats_all_channels.wls` (step 8) needs only files of this repo. The programs in `results/` and most programs in `checks/` also run directly.
+**4. Without a cluster** you can run the programs in `results/`, the terms at s23 = 0 in `pipeline_alpha_s3/step8_final_hats/threshold_terms/`, and most Python programs in `checks/`.
 
 **The lower order.** The O(alpha_s^3) scripts do not need any earlier calculation: they make the one-loop and O(alpha_s^2) functions they use themselves (step 6). Only the separate folder `pipeline_alpha_s2/` starts from integrands of an earlier, unpublished O(alpha_s^2) calculation (`REFERENCE_DIR`), which are not part of this repo. It was used for the closed forms in `results/alpha_s2/`.
 
-**What was tested from this copy.** Each test started from a new clone and a new working folder.
+**What was tested from this copy.** Each test started from a new clone and a new working folder. They were made before the files were sorted into the present folders; after that the names and the syntax of all scripts were checked, and several of the small Python programs were run again.
 
 | Test | Result |
 |---|---|
 | `tools/setup_workdir.sh` | all files in place, no placeholder left in the scripts |
 | Programs in `results/` and the Python checks | run without errors |
-| Step 1, q qbar: all 1504 two-loop diagrams generated again | same amplitudes; only the numbering of summation indices and a label for the order of work differ |
-| Step 2, families F66 and F93: reduction with Kira and Ratracer | closes in the second pass, which the driver script starts by itself |
+| Step 1, q qbar: all 1504 two-loop diagrams generated again | all 1504 integrands identical; in the amplitudes only the numbering of summation indices and a label for the order of work differ |
+| Step 2, families F66 and F93: reduction with Kira and Ratracer | closes in the second pass; for F66 the differential equation is identical to the original one |
 | Region census, all families: diagonal blocks (2152 lines) and all master integrals (8579 lines) | identical to the stored tables |
 | Region census: regions with soft momenta (2079 entries) | 2064 agree; in the other 15 the program now recognizes a type that is marked as not recognized in the stored table |
 | Steps 6 to 8 for all channels, from the integrals of step 5 and the stored counterterm lines | file with F1 and F2 identical to `results/alpha_s3/final_hats_alpha_s3_all_channels.m`; poles cancel to 6e-18 (relative); 1 h 21 min |
@@ -167,4 +168,4 @@ Details are in the paper, in `checks/README.md` and in the notes.
 
 ## File names
 
-The scripts were renamed for this repo so that their names say what they do. The notes, the archive and the comments inside the scripts still use the original names (for example `x166y22_bdry_reg.wls`, now `boundary_constants_from_regions.wls`). `file_map.tsv` translates between the two. The scripts of step 9 and of `exact_forms/` keep their original names. Data files keep their original names, because the scripts build those paths by name.
+The names of the files say what they do. During the calculation the scripts had short names (for example `x166y22_bdry_reg.wls`, now `boundary_constants_from_regions.wls`). The research notes, the archive and some comments inside the scripts still use these. `file_map.tsv` translates between the two: working place, place in this repo, first name.

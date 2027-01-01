@@ -5,7 +5,7 @@
 # This script rebuilds that layout in <work directory>/detector_test:
 #   1. all original scripts of archive/original_scripts.tar.gz, under their original names;
 #   2. every file of this repo that is listed in file_map.tsv (renamed scripts keep their new names,
-#      data files get back their original names);
+#      data files get the names under which the scripts read them);
 #   3. the placeholders /path/to/... and YOUR_... inside the scripts are replaced by your values.
 #
 # Set these before running; a value that is not set stays a placeholder:
@@ -26,6 +26,13 @@ grep -v '^#' "$REPO/file_map.tsv" | while IFS=$'\t' read -r orig new old kind; d
   if [ "$kind" = code ]; then dest="$W/$(dirname "$orig")/$(basename "$new")"; else dest="$W/$orig"; fi
   mkdir -p "$(dirname "$dest")"; rm -f "$dest"; cp "$REPO/$new" "$dest"
 done
+
+# folders into which the scripts write
+cd "$W/nnlo"
+mkdir -p Kfam kf allch_e/logs keyval ctst asm_parts orient cl3 logs_x01/family_lists logs_x01/z/fin \
+  logs_x01/{pt3,y01,y12e,y20,y24,y26,y30,y52,y85,y86,y124,y142,y147,y157,y185,gom,ev469,ev493,ev497,ev500,ev507}
+[ -e logs_x01/z/rowsets.txt ] || [ ! -e rowsets.txt ] || cp rowsets.txt logs_x01/z/
+cd "$REPO"
 
 ED=(-e "s#/path/to/workdir#$TOP#g" -e "s#/path/to/project#$TOP#g")
 [ -n "$TOOLS_DIR" ] && ED+=(-e "s#/path/to/tools#$TOOLS_DIR#g")

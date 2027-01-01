@@ -5,7 +5,6 @@ This folder contains the scripts that bring the differential equation of each fa
 | File | What it does |
 |---|---|
 | `canonical_frame_per_family.wls` | Builds the rational frame (change of basis) of one family that brings it to Fuchsian form. |
-| `canonical_frame_per_family_v1.wls` | Earlier version of the same. |
 | `choose_numerator_basis.wls` | Chooses numerator masters in place of dotted masters that have moving singular points. |
 | `diagonal_blocks_per_family.wls` | Finds the diagonal blocks of the differential equation of a family. |
 | `discontinuity_subsystem.wls` | Selects the part of the differential equation that carries the discontinuity in s23. |
@@ -21,17 +20,25 @@ This folder contains the scripts that bring the differential equation of each fa
 | `remove_constant_eps_denominators.wls` | Rescales the masters so that the system has no constant eps denominators. |
 | `restrict_connection_to_threshold.wls` | Restricts the differential equation to the threshold s23 = 0 and finds the solution space there. |
 | `run_canonical_frame.sh` | Runs the frame construction for one family. |
-| `run_canonical_frame_late_families.sh` | Runs the frame construction for families that were added late. |
-| `run_canonical_frame_v1.sh` | Runs the earlier frame construction, then starts the boundary step. |
-| `run_census_gluon_only_families.sh` | Runs blocks, letters and export for the gluon-only families. |
 | `run_derivative_matrices.sh` | Computes the derivative matrices of one family in t and s23. |
-| `run_frame_gluon_only_families.sh` | Builds the frame and the needed eps depth for a gluon-only family. |
 | `run_numerator_basis.sh` | Reduces candidate numerator masters and picks a new basis. |
 | `run_numerator_basis_blocks.sh` | Runs the block chain on the numerator basis. |
 | `run_numerator_basis_frame.sh` | Builds the frame of the numerator basis. |
 | `run_threshold_data_per_family.sh` | Runs the threshold analysis for one family in one job. |
 | `singular_points_per_family.wls` | Finds the singular points (letters) of the differential equation of a family. |
 | `write_derivative_equations.wls` | Writes d/d(variable) of every master of a family as equations for Ratracer. |
+
+## Special cases and older versions: `special_cases/`
+
+These scripts were used only for single families, for repairs or for tests. They are needed only if you meet the same problem.
+
+| File | What it does |
+|---|---|
+| `canonical_frame_per_family_v1.wls` | Earlier version of the same. |
+| `run_canonical_frame_late_families.sh` | Runs the frame construction for families that were added late. |
+| `run_canonical_frame_v1.sh` | Runs the earlier frame construction, then starts the boundary step. |
+| `run_census_gluon_only_families.sh` | Runs blocks, letters and export for the gluon-only families. |
+| `run_frame_gluon_only_families.sh` | Builds the frame and the needed eps depth for a gluon-only family. |
 
 `run_commands.txt` contains the exact commands that were used on the cluster to run these scripts (taken from the Slurm job records).
 

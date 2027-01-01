@@ -1,4 +1,4 @@
-Commands used on the Hoffman2 cluster to run the scripts of this folder
+Commands used on the cluster to run the scripts of this folder
 (from the Slurm job records; only jobs that finished without error; script names
 changed to the new names; date = first use of that exact command).
 

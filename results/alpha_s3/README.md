@@ -2,20 +2,15 @@
 
 | Folder | What it contains |
 |---|---|
-| `tables/` | the results at 23 points as plain tables (JSON), read by `../evaluate_alpha_s3.py` |
-| `points/` | the same as Mathematica files, and Z and W exchange |
+| `tables/` | all results at 23 points as plain tables (JSON): every spin state, scales, structure functions, photon, Z and W exchange, read by `../evaluate_alpha_s3.py` |
 | `starting_values/` | starting values of the integrals of all 113 families |
 | `threshold_distributions.m` | closed formulas for the coefficients of the distributions L0 ... L3 at s23 = 0 (the header of the file explains the notation) |
 
-The files below contain F1 and F2 at the base point s = 3, t = -1/2, s23 = 1/3, with Q = mu = 1, in units of alpha_s^3 e_q^2. In this repo "hat" means a partonic structure function, F1-hat or F2-hat.
+The file below contains F1 and F2 at the base point s = 3, t = -1/2, s23 = 1/3, with Q = mu = 1, in units of alpha_s^3 e_q^2. In this repo "hat" means a partonic structure function, F1-hat or F2-hat.
 
 | File | What it contains |
 |---|---|
 | `final_hats_alpha_s3_all_channels.m` | **The final result.** For every channel (qq, q qbar, qg, gq, gg) and for F1 and F2: N^3 (N^2 - 1) times the hat as a polynomial in N, Nf, cm1, cm2 (key `DtimesF`), and the value at N = 3 (key `atN3`), 12 significant digits. |
-| `hats_alpha_s3_quark_channels_full_form.m` | Quark-channel hats (qq, q qbar) before clean-up, as written by `quark_channel_hats.wls`. |
-| `hats_alpha_s3_gluon_channels_full_form.m` | Gluon-channel hats (qg, gq, gg) before clean-up, as written by `gluon_counterterms_and_hats.wls`. |
-| `family_sum_quark_channels.m` | Sum over all integral families of the cut amplitude, quark channels (input of the hats). |
-| `family_sum_gluon_channels.m` | The same for the gluon channels. |
 
 Nf is the number of light flavours. cm1 and cm2 come from closed quark loops attached to one or two photons (charge moments divided by e_q^2; a loop without a photon gives Nf). N is the number of colours (SUNN in the files).
 

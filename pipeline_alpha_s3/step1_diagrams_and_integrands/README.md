@@ -20,7 +20,14 @@ This folder contains the scripts that generate all Feynman diagrams and turn the
 | `sum_integrands_per_family_gluon_channels.wls` | Same for the gluon channels. |
 | `sum_integrands_per_family_quark_channels.wls` | Adds up, family by family, the integrands of all diagrams (quark channels). |
 | `two_loop_integrand_per_diagram.wls` | Turns each two-loop diagram into its loop integrand (Dirac traces with FORM), one diagram at a time. |
-| `two_loop_integrand_per_diagram_v3e.wls` | Later version of the integrand script; the one-loop script below is built on it. |
+
+## Special cases and older versions: `special_cases/`
+
+These scripts were used only for single families, for repairs or for tests. They are needed only if you meet the same problem.
+
+| File | What it does |
+|---|---|
+| `two_loop_integrand_per_diagram_v3e.wls` | Later version of the integrand script; the one-loop script is built on it. |
 
 `run_commands.txt` contains the exact commands that were used on the cluster to run these scripts (taken from the Slurm job records).
 

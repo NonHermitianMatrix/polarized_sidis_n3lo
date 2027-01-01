@@ -5,7 +5,6 @@ This folder contains the scripts that add up the results of all families for the
 | File | What it does |
 |---|---|
 | `born_full_colour.wls` | Born forward functions of the channels in the same normalization. |
-| `contribution_per_family.wls` | Shows the contribution of each family to keys that fail the pole check (used to find errors). |
 | `convert_sum_to_counterterm_units.wls` | Puts the family sum in the same units as the counterterm. |
 | `counterterm_convolution_lines.wls` | Convolutions of the kernels with the lower-order results (one line of the counterterm per run). |
 | `counterterm_convolution_lines_gluon_channels.wls` | Counterterm convolution lines for the gluon channels (writes ctl/). |
@@ -18,7 +17,6 @@ This folder contains the scripts that add up the results of all families for the
 | `ct_input_one_loop_coefficients.wls` | Counterterm input: reads the one-loop reductions and writes the one-loop forward functions (K1fc4.m). |
 | `ct_input_one_loop_coefficients_flavour_sums.wls` | Counterterm input: their coefficients (K1fc_q.m). |
 | `ct_input_one_loop_coefficients_gg.wls` | Counterterm input: gg one-loop coefficients only where they are needed (at the point and on the convolution lines). |
-| `ct_input_one_loop_coefficients_gg_v1.wls` | Counterterm input: gg one-loop coefficients (first version). |
 | `ct_input_one_loop_coefficients_v1.wls` | Counterterm input: reads the one-loop reductions (first version, called by the Kira driver). |
 | `ct_input_one_loop_integrands_flavour_sums.wls` | Counterterm input: flavour-summed one-loop integrands for the gluon-channel counterterms. |
 | `ct_input_one_loop_integrands_gg.wls` | Counterterm input: the same one-loop integrands for gg. |
@@ -38,8 +36,17 @@ This folder contains the scripts that add up the results of all families for the
 | `splitting_kernels.m` | Library: splitting kernels per flavour. |
 | `splitting_kernels_with_gluon_nlo.m` | Library: splitting kernels including the NLO kernels of the gluon channels. |
 | `sum_families_quark_channels.wls` | Adds up the cut amplitudes of all families for the quark channels. |
-| `sum_families_quark_channels_v1.wls` | Earlier version of the family sum. |
 | `word_integrator.m` | Library: integrates words of polylogarithms (used by the counterterms). |
+
+## Special cases and older versions: `special_cases/`
+
+These scripts were used only for single families, for repairs or for tests. They are needed only if you meet the same problem.
+
+| File | What it does |
+|---|---|
+| `contribution_per_family.wls` | Shows the contribution of each family to keys that fail the pole check (used to find errors). |
+| `ct_input_one_loop_coefficients_gg_v1.wls` | Counterterm input: gg one-loop coefficients (first version). |
+| `sum_families_quark_channels_v1.wls` | Earlier version of the family sum. |
 
 `run_commands.txt` contains the exact commands that were used on the cluster to run these scripts (taken from the Slurm job records).
 
