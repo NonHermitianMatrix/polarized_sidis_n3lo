@@ -136,8 +136,11 @@ Each step folder has a `README.md` with one line for every script and a `run_com
 |---|---|
 | `tools/setup_workdir.sh` | all files in place, no placeholder left in the scripts |
 | Programs in `results/` and the Python checks | run without errors |
-| Region census, all families: powers of s23 of every diagonal block | identical to the stored table (2152 lines) |
-| Steps 6 to 8 for the quark channels, from the integrals of step 5 | poles cancel to 3e-18 (relative); F1 and F2 computed |
+| Step 1, q qbar: all 1504 two-loop diagrams generated again | same amplitudes; only the numbering of summation indices and a label for the order of work differ |
+| Step 2, families F66 and F93: reduction with Kira and Ratracer | closes in the second pass, which the driver script starts by itself |
+| Region census, all families: diagonal blocks (2152 lines) and all master integrals (8579 lines) | identical to the stored tables |
+| Region census: regions with soft momenta (2079 entries) | 2064 agree; in the other 15 the program now recognizes a type that is marked as not recognized in the stored table |
+| Steps 6 to 8 for all channels, from the integrals of step 5 and the stored counterterm lines | file with F1 and F2 identical to `results/alpha_s3/final_hats_alpha_s3_all_channels.m`; poles cancel to 6e-18 (relative); 1 h 21 min |
 
 The whole chain for all 113 families was run once, on the original cluster, with the scripts under their original names. It was not repeated from this copy, so small changes of paths or job options may be needed.
 

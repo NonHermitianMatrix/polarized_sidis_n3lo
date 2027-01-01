@@ -41,6 +41,7 @@ The base point is s = 3, t = -1/2, s23 = 1/3, Q = 1. Steps 2 to 8 work on the li
 
 - "UU" means unpolarized, "XX" two transversely polarized quarks. Number of diagrams: 4000 (qq), 1504 (q qbar), 3613 (qg and gq), 3348 (gg).
 - Several jobs can work on one channel at the same time; each takes the next free diagram.
+- Set `XX_TSTOP` (in seconds) below the time limit of the job; after this time a job starts no new diagram. If a job is stopped in the middle of a diagram, delete the folder `raw_<channel>_<spin>/lock` when no job is running and start the jobs again; finished diagrams are kept.
 - The list of integral families `allch_e/families.m` is in the repo. To make it again, run `collect_propagator_sets.wls raw_qq_UU raw_qq_XX raw_qqbar_UU raw_qg_UU raw_gq_UU raw_gg_UU` and then `build_integral_families.wls`, before the mapping. Families F149, F150, F151 occur in the gluon channels only.
 - Result: `allch_e/fs_qq_UU/<family>.m`, `allch_e/fs_qqbar_UU/`, `allch_e/gch/fs_qg_UU/`, and so on.
 
