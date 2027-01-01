@@ -1,0 +1,1272 @@
+# family	date	step	command (without the Slurm options; run in the folder nnlo/)
+F1	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F1
+F1	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F1	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F1
+F1	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F1 3 gen lazy=0 cons=40 storecost rowvec
+F1	2026-12-12T22:40	step3	run_numerator_basis.sh F1
+F1	2026-12-12T22:52	step3	run_numerator_basis_blocks.sh F1
+F1	2026-12-13T01:09	step3	run_numerator_basis_frame.sh F1
+F1	2026-12-13T01:37	step4	boundary_constants_from_regions_v0_first_pass.wls F1 8 gen lazy=0 cons=40 storecost rowvec 
+F1	2026-12-13T01:37	step4	carry_constants_to_numerator_basis.wls F1
+F1	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F1
+F1	2026-12-14T18:20	step5	./run_threshold_residues.sh 1 F1
+F1	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F1 _slnb {1/3} 96 240 40 tag=v240
+F1	2026-12-17T07:37	step5	transport_quark_channels.wls F1 _slnb '{1/3}' 96 240 40 tag=v240x 
+F1	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F1 _slnb '{1/3}' 96 240 40 tag=col from=F1_slnb_tr200.m.v240 
+F1	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F1 _slnb '{1/10}' 96 240 40 tag=y10 
+F2	2026-12-08T07:15	step4	master_list_for_regions.wls F10 F14 F16 F18 F2 F20 F5 F91 F92 
+F2	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F2
+F2	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F2 3 gen lazy=0 cons=40 storecost
+F2	2026-12-12T22:35	step3	run_numerator_basis.sh F2
+F2	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F2
+F2	2026-12-13T01:09	step3	run_numerator_basis_frame.sh F2
+F2	2026-12-13T01:26	step4	boundary_constants_from_regions_v0_first_pass.wls F2 7 gen lazy=0 cons=40 storecost 
+F2	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F2
+F2	2026-12-14T18:21	step5	./run_threshold_residues.sh 1 F2
+F2	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F2 _slnb {1/3} 96 240 40 tag=v240
+F2	2026-12-17T07:37	step5	transport_quark_channels.wls F2 _slnb '{1/3}' 96 240 40 tag=v240x 
+F2	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F2 _slnb '{1/3}' 96 240 40 tag=col from=F2_slnb_tr200.m.v240 
+F2	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F2 _slnb '{1/10}' 96 240 40 tag=y10 
+F3	2026-12-08T10:26	step4	master_list_for_regions.wls F3 F47 F69 
+F3	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F3
+F3	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F3 3 gen lazy=0 cons=40 storecost
+F3	2026-12-12T22:35	step3	run_numerator_basis.sh F3
+F3	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F3
+F3	2026-12-13T01:09	step3	run_numerator_basis_frame.sh F3
+F3	2026-12-13T03:09	step4	boundary_constants_from_regions_v0_first_pass.wls F3 8 gen lazy=0 cons=40 storecost 
+F3	2026-12-13T03:09	step4	carry_constants_to_numerator_basis.wls F3
+F3	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F3
+F3	2026-12-14T18:32	step5	./run_threshold_residues.sh 1 F3
+F3	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F3 _slnb {1/3} 96 240 40 tag=v240
+F3	2026-12-17T07:37	step5	transport_quark_channels.wls F3 _slnb '{1/3}' 96 240 40 tag=v240x 
+F3	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F3 _slnb '{1/3}' 96 240 40 tag=col from=F3_slnb_tr200.m.v240 
+F3	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F3 _slnb '{1/10}' 96 240 40 tag=y10 
+F4	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F4
+F4	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F4	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F4
+F4	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F4 3 gen lazy=0 cons=40 storecost
+F4	2026-12-12T23:41	step4	boundary_constants_from_regions_v0_first_pass.wls F4 5 gen lazy=0 cons=40 storecost
+F4	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F4
+F4	2026-12-14T18:21	step5	./run_threshold_residues.sh 1 F4
+F4	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F4 _sl {1/3} 96 240 40 tag=v240
+F4	2026-12-17T07:37	step5	transport_quark_channels.wls F4 _sl '{1/3}' 96 240 40 tag=v240x 
+F4	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F4 _sl '{1/3}' 96 240 40 tag=col from=F4_sl_tr200.m.v240 
+F4	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F4 _sl '{1/10}' 96 240 40 tag=y10 
+F5	2026-12-08T07:15	step4	master_list_for_regions.wls F10 F14 F16 F18 F2 F20 F5 F91 F92 
+F5	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F5
+F5	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F5 3 gen lazy=0 cons=40 storecost
+F5	2026-12-12T22:35	step3	run_numerator_basis.sh F5
+F5	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F5
+F5	2026-12-13T01:09	step3	run_numerator_basis_frame.sh F5
+F5	2026-12-13T01:37	step4	boundary_constants_from_regions_v0_first_pass.wls F5 7 gen lazy=0 cons=40 storecost 
+F5	2026-12-13T01:37	step4	carry_constants_to_numerator_basis.wls F5
+F5	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F5
+F5	2026-12-14T18:44	step5	./run_threshold_residues.sh 1 F5
+F5	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F5 _slnb {1/3} 96 240 40 tag=v240
+F5	2026-12-17T07:37	step5	transport_quark_channels.wls F5 _slnb '{1/3}' 96 240 40 tag=v240x 
+F5	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F5 _slnb '{1/3}' 96 240 40 tag=col from=F5_slnb_tr200.m.v240 
+F5	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F5 _slnb '{1/10}' 96 240 40 tag=y10 
+F6	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F6	2026-12-12T22:40	step3	run_numerator_basis.sh F6
+F6	2026-12-12T22:52	step3	run_numerator_basis_blocks.sh F6
+F6	2026-12-13T01:09	step3	run_numerator_basis_frame.sh F6
+F6	2026-12-13T01:30	step4	boundary_constants_from_regions_numerator_basis.wls F6 3 gen lazy=0 cons=40 storecost suf=_slnb
+F6	2026-12-13T01:37	step4	boundary_constants_from_regions_numerator_basis.wls F6 6 gen lazy=0 cons=40 storecost suf=_slnb
+F6	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F6
+F6	2026-12-14T18:44	step5	./run_threshold_residues.sh 1 F6
+F6	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F6 _slnb {1/3} 96 240 40 tag=v240
+F6	2026-12-17T07:37	step5	transport_quark_channels.wls F6 _slnb '{1/3}' 96 240 40 tag=v240x 
+F6	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F6 _slnb '{1/3}' 96 240 40 tag=col from=F6_slnb_tr200.m.v240 
+F6	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F6 _slnb '{1/10}' 96 240 40 tag=y10 
+F6	2026-12-19T06:40	step2	run_gluon_reduction_at_point.sh F6 g2 _g2 _g2s
+F6	2026-12-19T08:32	step7	run_gluon_transport.sh logs_x01/x269b_tmp/gomega_F6.txt _g1,_g2s
+F7	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F7	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F7
+F7	2026-12-13T23:18	step5	./run_threshold_residues_v1.sh 1 F7
+F7	2026-12-14T18:32	step5	./run_threshold_residues.sh 1 F7
+F7	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F7 _sl {1/3} 96 240 40 tag=v240
+F7	2026-12-17T07:37	step5	transport_quark_channels.wls F7 _sl '{1/3}' 96 240 40 tag=v240x 
+F7	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F7 _sl '{1/3}' 96 240 40 tag=col from=F7_sl_tr200.m.v240 
+F8	2026-12-08T08:44	step4	master_list_for_regions.wls F36 F8 
+F8	2026-12-10T16:57	step3	run_threshold_data_per_family.sh F8
+F8	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F8 3 gen lazy=0 cons=40 storecost
+F8	2026-12-12T22:35	step3	run_numerator_basis.sh F8
+F8	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F8
+F8	2026-12-13T01:09	step3	run_numerator_basis_frame.sh F8
+F8	2026-12-13T02:18	step4	boundary_constants_from_regions_v0_first_pass.wls F8 8 gen lazy=0 cons=40 storecost 
+F8	2026-12-13T02:18	step4	carry_constants_to_numerator_basis.wls F8
+F8	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F8
+F8	2026-12-14T18:32	step5	./run_threshold_residues.sh 1 F8
+F8	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F8 _slnb {1/3} 96 240 40 tag=v240
+F8	2026-12-17T07:37	step5	transport_quark_channels.wls F8 _slnb '{1/3}' 96 240 40 tag=v240x 
+F8	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F8 _slnb '{1/3}' 96 240 40 tag=col from=F8_slnb_tr200.m.v240 
+F9	2026-12-06T08:31	step2	RAT_SET="set s 3 set t -1/2" RAT_SUF=_sl bash run_ratracer_amplitude_reduction_quark.sh F9
+F9	2026-12-06T08:51	step2	3 set t -1/2,RAT_SUF=_sl run_family_reduction_stages.sh famred F9
+F9	2026-12-06T09:08	step3	diagonal_blocks_per_family.wls F9 _sl
+F9	2026-12-06T09:13	step3	singular_points_per_family.wls F9 _sl
+F9	2026-12-06T09:31	step3	discontinuity_subsystem.wls F9 _sl 36,41,42,115
+F9	2026-12-06T09:37	step3	remove_constant_eps_denominators.wls F9 _sl
+F9	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F9	2026-12-10T16:57	step3	run_threshold_data_per_family.sh F9
+F9	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F9
+F9	2026-12-14T18:32	step5	./run_threshold_residues.sh 1 F9
+F9	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F9 _sl {1/3} 96 240 40 tag=v240
+F9	2026-12-17T07:37	step5	transport_quark_channels.wls F9 _sl '{1/3}' 96 240 40 tag=v240x 
+F9	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F9 _sl '{1/3}' 96 240 40 tag=col from=F9_sl_tr200.m.v240 
+F10	2026-12-08T07:15	step4	master_list_for_regions.wls F10 F14 F16 F18 F2 F20 F5 F91 F92 
+F10	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F10
+F10	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F10 3 gen lazy=0 cons=40 storecost
+F10	2026-12-12T22:35	step3	run_numerator_basis.sh F10
+F10	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F10
+F10	2026-12-13T01:09	step3	run_numerator_basis_frame.sh F10
+F10	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F10
+F10	2026-12-14T18:32	step5	./run_threshold_residues.sh 1 F10
+F10	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F10 _slnb {1/3} 96 240 40 tag=v240
+F10	2026-12-17T07:37	step5	transport_quark_channels.wls F10 _slnb '{1/3}' 96 240 40 tag=v240x 
+F10	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F10 _slnb '{1/3}' 96 240 40 tag=col from=F10_slnb_tr200.m.v240 
+F10	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F10 _slnb '{1/10}' 96 240 40 tag=y10 
+F11	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F11	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F11
+F11	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F11 3 gen lazy=0 cons=40 storecost
+F11	2026-12-12T22:35	step3	run_numerator_basis.sh F11
+F11	2026-12-12T22:52	step3	run_numerator_basis_blocks.sh F11
+F11	2026-12-13T01:09	step3	run_numerator_basis_frame.sh F11
+F11	2026-12-13T18:36	step4	boundary_constants_from_regions_deeper_orders.wls F11 5 gen lazy=0 cons=40 storecost
+F11	2026-12-13T18:36	step4	carry_constants_to_numerator_basis.wls F11
+F11	2026-12-14T18:44	step5	./run_threshold_residues.sh 1 F11
+F11	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F11 _slnb {1/3} 96 240 40 tag=v240
+F11	2026-12-17T07:37	step5	transport_quark_channels.wls F11 _slnb '{1/3}' 96 240 40 tag=v240x 
+F11	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F11 _slnb '{1/3}' 96 240 40 tag=col from=F11_slnb_tr200.m.v240 
+F11	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F11 _slnb '{1/10}' 96 240 40 tag=y10 
+F12	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F12
+F12	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F12	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F12
+F12	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F12 3 gen lazy=0 cons=40 storecost
+F12	2026-12-12T22:35	step3	run_numerator_basis.sh F12
+F12	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F12
+F12	2026-12-13T01:09	step3	run_numerator_basis_frame.sh F12
+F12	2026-12-13T01:28	step4	carry_constants_to_numerator_basis.wls F12
+F12	2026-12-13T18:36	step4	boundary_constants_from_regions_deeper_orders.wls F12 5 gen lazy=0 cons=40 storecost
+F12	2026-12-14T09:25	step5	./run_threshold_residues.sh 1 F12
+F12	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F12 _slnb {1/3} 96 240 40 tag=v240
+F12	2026-12-17T07:37	step5	transport_quark_channels.wls F12 _slnb '{1/3}' 96 240 40 tag=v240x 
+F12	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F12 _slnb '{1/3}' 96 240 40 tag=col from=F12_slnb_tr200.m.v240 
+F12	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F12 _slnb '{1/10}' 96 240 40 tag=y10 
+F13	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F13
+F13	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F13	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F13
+F13	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F13 3 gen lazy=0 cons=40 storecost
+F13	2026-12-12T22:35	step3	run_numerator_basis.sh F13
+F13	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F13
+F13	2026-12-13T01:09	step3	run_numerator_basis_frame.sh F13
+F13	2026-12-13T18:37	step4	boundary_constants_from_regions_deeper_orders.wls F13 5 gen lazy=0 cons=40 storecost
+F13	2026-12-13T18:37	step4	carry_constants_to_numerator_basis.wls F13
+F13	2026-12-13T18:37	step5	transport_exact_order.wls F13 _slnb "{1/3}" 96 80 40
+F13	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F13
+F13	2026-12-14T17:31	step5	./run_threshold_residues.sh 1 F13
+F13	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F13 _slnb {1/3} 96 240 40 tag=v240
+F13	2026-12-17T07:37	step5	transport_quark_channels.wls F13 _slnb '{1/3}' 96 240 40 tag=v240x 
+F13	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F13 _slnb '{1/3}' 96 240 40 tag=col from=F13_slnb_tr200.m.v240 
+F14	2026-12-08T07:15	step4	master_list_for_regions.wls F10 F14 F16 F18 F2 F20 F5 F91 F92 
+F14	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F14
+F14	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F14 3 gen lazy=0 cons=40 storecost
+F14	2026-12-12T22:35	step3	run_numerator_basis.sh F14
+F14	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F14
+F14	2026-12-13T01:09	step3	run_numerator_basis_frame.sh F14
+F14	2026-12-13T18:37	step4	boundary_constants_from_regions_deeper_orders.wls F14 5 gen lazy=0 cons=40 storecost
+F14	2026-12-13T18:37	step4	carry_constants_to_numerator_basis.wls F14
+F14	2026-12-13T18:37	step5	transport_exact_order.wls F14 _slnb "{1/3}" 96 80 40
+F14	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F14
+F14	2026-12-14T18:44	step5	./run_threshold_residues.sh 1 F14
+F14	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F14 _slnb {1/3} 96 240 40 tag=v240
+F14	2026-12-17T07:37	step5	transport_quark_channels.wls F14 _slnb '{1/3}' 96 240 40 tag=v240x 
+F14	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F14 _slnb '{1/3}' 96 240 40 tag=col from=F14_slnb_tr200.m.v240 
+F14	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F14 _slnb '{1/10}' 96 240 40 tag=y10 
+F15	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F15	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F15
+F15	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F15 3 gen lazy=0 cons=40 storecost
+F15	2026-12-12T22:35	step3	run_numerator_basis.sh F15
+F15	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F15
+F15	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F15
+F15	2026-12-14T00:40	step4	carry_constants_to_numerator_basis.wls F15
+F15	2026-12-14T18:44	step5	./run_threshold_residues.sh 1 F15
+F15	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F15 _slnb {1/3} 96 240 40 tag=v240
+F15	2026-12-17T03:00	step4	./rerun_boundary_box_rows.sh F15 nb 5 gen lazy=0 cons=40 storecost
+F15	2026-12-17T04:11	step4	canonical_logarithms_in_constants.wls F15 && carry_constants_to_numerator_basis.wls F15 > logs_x01/x202b_F15_b1inv2.log 2>&1 && mv -n Kfam/F15_slnb_tr200.m.v240 Kfam/F15_slnb_tr200.m.v240_hiddenzero && transport_quark_channels_v1.wls F15 _slnb "{1/3}" 96 240 40 tag=v240 > logs_x01/x200v_F15_b1inv2.log 2>&1; echo chain-done
+F15	2026-12-17T05:32	step4	fix_transport_coefficient_poles.wls F15_sl F15wb_sl && cp Kfam/F15_sl_c166q.m Kfam/F15_sl_c166q.m.nobox_hj && x337b_ccmp2.wls F15wb_sl_c166q.m F15_sl_c166q.m F15_sl_c166q.m.pre_b1inv F15_sl_c166q.m F17_sl_c166q.m.withbox F17_sl_c166q.m F17_sl_c166q.m.pre_b1inv F17_sl_c166q.m > logs_x01/x337b_F15.log 2>&1; carry_constants_to_numerator_basis.wls F15 > logs_x01/x202b_F15_nobox.log 2>&1 && transport_quark_channels_v1.wls F15 _slnb "{1/3}" 96 240 40 tag=v240 > logs_x01/x200v_F15_nobox.log 2>&1; echo chain-done
+F15	2026-12-17T07:37	step5	transport_quark_channels.wls F15 _slnb '{1/3}' 96 240 40 tag=v240x 
+F15	2026-12-17T09:07	step5	transport_from_stored_class_matrices.wls F15 _slnb '{1/3}' 96 240 40 tag=col from=F15_slnb_tr200.m.v240x 
+F15	2026-12-19T20:55	step5	compare_two_transport_results.wls F15_slnb_tr200.m.gch F15_slnb_tr200.m.gch2 F15_slnb_tr200.m.v240 F15_slnb_tr200.m.q80
+F16	2026-12-08T07:15	step4	master_list_for_regions.wls F10 F14 F16 F18 F2 F20 F5 F91 F92 
+F16	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F16
+F16	2026-12-12T22:21	step4	boundary_constants_from_regions_v0_first_pass.wls F16 3 gen lazy=0 cons=40 storecost
+F16	2026-12-12T22:35	step3	run_numerator_basis.sh F16
+F16	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F16
+F16	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F16
+F16	2026-12-13T01:32	step4	carry_constants_to_numerator_basis.wls F16
+F16	2026-12-14T02:34	step4	run_expensive_rows.sh F16 6 106:-1 gen lazy=0 cons=40 storecost nob1
+F16	2026-12-14T02:34	step4	run_expensive_rows.sh F16 6 128:-1 gen lazy=0 cons=40 storecost nob1
+F16	2026-12-14T02:34	step4	run_expensive_rows.sh F16 6 59:-1 gen lazy=0 cons=40 storecost nob1
+F16	2026-12-14T02:34	step4	run_expensive_rows.sh F16 6 60:-1 gen lazy=0 cons=40 storecost nob1
+F16	2026-12-14T02:34	step4	run_expensive_rows.sh F16 6 61:-1 gen lazy=0 cons=40 storecost nob1
+F16	2026-12-14T02:34	step4	run_expensive_rows.sh F16 6 126:-1 gen lazy=0 cons=40 storecost nob1
+F16	2026-12-14T02:34	step4	run_expensive_rows.sh F16 6 139:-1 gen lazy=0 cons=40 storecost nob1
+F16	2026-12-14T02:34	step4	run_expensive_rows.sh F16 6 29:-2n gen lazy=0 cons=40 storecost nob1
+F16	2026-12-14T02:34	step4	run_expensive_rows.sh F16 6 68:-1 gen lazy=0 cons=40 storecost nob1
+F16	2026-12-14T02:34	step4	run_expensive_rows.sh F16 6 79:-1 gen lazy=0 cons=40 storecost nob1
+F16	2026-12-14T02:34	step4	run_expensive_rows.sh F16 6 85:-1 gen lazy=0 cons=40 storecost nob1
+F16	2026-12-14T08:03	step5	./run_threshold_residues.sh 1 F16
+F16	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F16 _slnb {1/3} 96 240 40 tag=v240
+F16	2026-12-17T07:37	step5	transport_quark_channels.wls F16 _slnb '{1/3}' 96 240 40 tag=v240x 
+F16	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F16 _slnb '{1/3}' 96 240 40 tag=col from=F16_slnb_tr200.m.v240 
+F16	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F16 _slnb '{1/10}' 96 240 40 tag=y10 
+F16	2026-12-19T03:25	step4	install_fixed_constants_F12_F16_F26.sh F16 _slnb
+F17	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F17
+F17	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F17	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F17
+F17	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F17 3 gen lazy=0 cons=40 storecost
+F17	2026-12-12T22:35	step3	run_numerator_basis.sh F17
+F17	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F17
+F17	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F17
+F17	2026-12-14T02:34	step4	run_expensive_rows.sh F17 5 39:-2n gen lazy=0 cons=40 storecost nob1
+F17	2026-12-14T06:11	step4	carry_constants_to_numerator_basis.wls F17
+F17	2026-12-14T06:41	step5	./run_threshold_residues.sh 1 F17
+F17	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F17 _slnb {1/3} 96 240 40 tag=v240
+F17	2026-12-17T03:00	step4	./rerun_boundary_box_rows.sh F17 nb 5 gen lazy=0 cons=40 storecost factor
+F17	2026-12-17T05:00	step4	./rerun_boundary_box_rows.sh F17 nb 5 gen lazy=0 cons=40 storecost factor excl=5:-1
+F17	2026-12-17T05:32	step4	fix_transport_coefficient_poles.wls F15_sl F15wb_sl && cp Kfam/F15_sl_c166q.m Kfam/F15_sl_c166q.m.nobox_hj && x337b_ccmp2.wls F15wb_sl_c166q.m F15_sl_c166q.m F15_sl_c166q.m.pre_b1inv F15_sl_c166q.m F17_sl_c166q.m.withbox F17_sl_c166q.m F17_sl_c166q.m.pre_b1inv F17_sl_c166q.m > logs_x01/x337b_F15.log 2>&1; carry_constants_to_numerator_basis.wls F15 > logs_x01/x202b_F15_nobox.log 2>&1 && transport_quark_channels_v1.wls F15 _slnb "{1/3}" 96 240 40 tag=v240 > logs_x01/x200v_F15_nobox.log 2>&1; echo chain-done
+F17	2026-12-17T07:37	step5	transport_quark_channels.wls F17 _slnb '{1/3}' 96 240 40 tag=v240x 
+F17	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F17 _slnb '{1/3}' 96 240 40 tag=col from=F17_slnb_tr200.m.v240 
+F17	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F17 _slnb '{1/10}' 96 240 40 tag=y10 
+F18	2026-12-08T07:15	step4	master_list_for_regions.wls F10 F14 F16 F18 F2 F20 F5 F91 F92 
+F18	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F18
+F18	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F18 3 gen lazy=0 cons=40 storecost
+F18	2026-12-12T22:35	step3	run_numerator_basis.sh F18
+F18	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F18
+F18	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F18
+F18	2026-12-13T01:28	step4	carry_constants_to_numerator_basis.wls F18
+F18	2026-12-14T01:59	step4	boundary_constants_single_rows.wls F18 5 gen lazy=0 cons=40 storecost b1chk
+F18	2026-12-14T02:34	step4	run_expensive_rows.sh F18 5 123:-1 gen lazy=0 cons=40 storecost nob1
+F18	2026-12-14T02:34	step4	run_expensive_rows.sh F18 5 69:-1 gen lazy=0 cons=40 storecost nob1
+F18	2026-12-14T02:34	step4	run_expensive_rows.sh F18 5 125:-1 gen lazy=0 cons=40 storecost nob1
+F18	2026-12-14T02:34	step4	run_expensive_rows.sh F18 5 70:-1 gen lazy=0 cons=40 storecost nob1
+F18	2026-12-14T06:31	step5	./run_threshold_residues.sh 1 F18
+F18	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F18 _slnb {1/3} 96 240 40 tag=v240
+F18	2026-12-17T07:37	step5	transport_quark_channels.wls F18 _slnb '{1/3}' 96 240 40 tag=v240x 
+F18	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F18 _slnb '{1/3}' 96 240 40 tag=col from=F18_slnb_tr200.m.v240 
+F18	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F18 _slnb '{1/10}' 96 240 40 tag=y10 
+F19	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F19
+F19	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F19	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F19
+F19	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F19 3 gen lazy=0 cons=40 storecost
+F19	2026-12-12T22:35	step3	run_numerator_basis.sh F19
+F19	2026-12-12T22:52	step3	run_numerator_basis_blocks.sh F19
+F19	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F19
+F19	2026-12-13T18:37	step4	boundary_constants_from_regions_deeper_orders.wls F19 5 gen lazy=0 cons=40 storecost
+F19	2026-12-13T18:37	step4	carry_constants_to_numerator_basis.wls F19
+F19	2026-12-13T18:37	step5	transport_exact_order.wls F19 _slnb "{1/3}" 96 80 40
+F19	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F19
+F19	2026-12-14T18:44	step5	./run_threshold_residues.sh 1 F19
+F19	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F19 _slnb {1/3} 96 240 40 tag=v240
+F19	2026-12-17T07:37	step5	transport_quark_channels.wls F19 _slnb '{1/3}' 96 240 40 tag=v240x 
+F19	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F19 _slnb '{1/3}' 96 240 40 tag=col from=F19_slnb_tr200.m.v240 
+F19	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F19 _slnb '{1/10}' 96 240 40 tag=y10 
+F19	2026-12-19T04:29	step2	run_gluon_reduction_at_point.sh F19 g2 _g2 _g2s
+F19	2026-12-19T09:55	step7	run_gluon_transport.sh logs_x01/x269b_tmp/gomega_F19.txt _g1,_g2s
+F20	2026-12-08T07:15	step4	master_list_for_regions.wls F10 F14 F16 F18 F2 F20 F5 F91 F92 
+F20	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F20
+F20	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F20 3 gen lazy=0 cons=40 storecost
+F20	2026-12-12T22:35	step3	run_numerator_basis.sh F20
+F20	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F20
+F20	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F20
+F20	2026-12-13T01:28	step4	carry_constants_to_numerator_basis.wls F20
+F20	2026-12-13T18:37	step4	boundary_constants_from_regions_deeper_orders.wls F20 5 gen lazy=0 cons=40 storecost
+F20	2026-12-14T05:20	step5	./run_threshold_residues.sh 1 F20
+F20	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F20 _slnb {1/3} 96 240 40 tag=v240
+F20	2026-12-17T07:37	step5	transport_quark_channels.wls F20 _slnb '{1/3}' 96 240 40 tag=v240x 
+F20	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F20 _slnb '{1/3}' 96 240 40 tag=col from=F20_slnb_tr200.m.v240 
+F20	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F20 _slnb '{1/10}' 96 240 40 tag=y10 
+F21	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F21	2026-12-13T20:03	step3	run_canonical_frame.sh F21 _sl
+F21	2026-12-13T20:04	step3	finish_fuchsian_form_at_threshold.wls F21 _sl
+F21	2026-12-14T02:34	step4	run_expensive_rows.sh F21 4 104:-1 gen lazy=0 cons=40 storecost nob1
+F21	2026-12-14T06:41	step5	./run_threshold_residues.sh 1 F21
+F21	2026-12-14T13:34	step3	remove_apparent_singularities_gauge.wls F21
+F21	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F21 _sl {1/3} 96 240 40 tag=v240
+F21	2026-12-16T14:47	step3	run_numerator_basis.sh F21
+F21	2026-12-16T15:13	step3	finish_fuchsian_form_at_threshold.wls F21 _slnb
+F21	2026-12-16T15:13	step3	run_numerator_basis_blocks.sh F21
+F21	2026-12-16T15:13	step4	carry_constants_to_numerator_basis.wls F21
+F21	2026-12-16T15:13	step5	transport_quark_channels_v1.wls F21 _slnb {1/3} 96 240 40 tag=v240
+F21	2026-12-17T05:29	step4	fix_transport_coefficient_poles.wls F21_sl
+F21	2026-12-17T07:59	step5	transport_quark_channels.wls F21 _sl '{1/3}' 96 240 40 tag=g264x g264
+F21	2026-12-19T06:01	step5	transport_gluon_channels.wls F21 _sl {1/3} 96 240 40 from=F21_sl_tr200.m.g264x kfile=Kfam_g/F21_fromF151_sl.m tag=gch_F151 g264
+F22	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F22	2026-12-10T14:38	step3	run_derivative_matrices.sh F22
+F22	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F22
+F22	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F22 3 gen lazy=0 cons=40 storecost
+F22	2026-12-12T22:35	step3	run_numerator_basis.sh F22
+F22	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F22
+F22	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F22
+F22	2026-12-13T07:02	step4	carry_constants_to_numerator_basis.wls F22
+F22	2026-12-14T02:09	step5	transport_exact_order.wls F22 _slnb "{1/3}" 96 80 40
+F22	2026-12-14T18:32	step5	./run_threshold_residues.sh 1 F22
+F22	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F22 _slnb {1/3} 96 240 40 tag=v240
+F22	2026-12-17T07:37	step5	transport_quark_channels.wls F22 _slnb '{1/3}' 96 240 40 tag=v240x 
+F22	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F22 _slnb '{1/3}' 96 240 40 tag=col from=F22_slnb_tr200.m.v240 
+F22	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F22 _slnb '{1/10}' 96 240 40 tag=y10 
+F23	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F23
+F23	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F23	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F23
+F23	2026-12-12T17:01	step4	boundary_constants_from_regions_v0_first_pass.wls F23 3 gen lazy=0 cons=40 storecost
+F23	2026-12-13T18:38	step5	transport_exact_order.wls F23 _sl "{1/3}" 96 80 40
+F23	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F23
+F23	2026-12-14T18:07	step5	./run_threshold_residues.sh 1 F23
+F23	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F23 _sl {1/3} 96 240 40 tag=v240
+F23	2026-12-17T07:37	step5	transport_quark_channels.wls F23 _sl '{1/3}' 96 240 40 tag=v240x 
+F23	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F23 _sl '{1/3}' 96 240 40 tag=col from=F23_sl_tr200.m.v240 
+F23	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F23 _sl '{1/10}' 96 240 40 tag=y10 
+F24	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F24	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F24
+F24	2026-12-13T20:04	step3	run_canonical_frame.sh F24 _sl
+F24	2026-12-13T20:05	step3	finish_fuchsian_form_at_threshold.wls F24 _sl
+F24	2026-12-14T06:31	step5	./run_threshold_residues.sh 1 F24
+F24	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F24 _sl {1/3} 96 240 40 tag=v240
+F24	2026-12-17T07:37	step5	transport_quark_channels.wls F24 _sl '{1/3}' 96 240 40 tag=v240x 
+F24	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F24 _sl '{1/3}' 96 240 40 tag=col from=F24_sl_tr200.m.v240 
+F24	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F24 _sl '{1/10}' 96 240 40 tag=y10 
+F25	2026-12-08T11:53	step4	master_list_for_regions.wls F25 
+F25	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F25
+F25	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F25 3 gen lazy=0 cons=40 storecost
+F25	2026-12-13T18:38	step5	transport_exact_order.wls F25 _sl "{1/3}" 96 80 40
+F25	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F25
+F25	2026-12-14T18:33	step5	./run_threshold_residues.sh 1 F25
+F25	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F25 _sl {1/3} 96 240 40 tag=v240
+F25	2026-12-17T02:44	step4	boundary_constants_from_regions.wls F25 3 gen cons=40 storecost b1chk b1only=11,24
+F25	2026-12-17T03:00	step4	./rerun_boundary_box_rows.sh F25 sl 3 gen cons=40 storecost
+F25	2026-12-17T04:11	step4	canonical_logarithms_in_constants.wls F25 && mv -n Kfam/F25_sl_tr200.m.v240 Kfam/F25_sl_tr200.m.v240_hiddenzero && transport_quark_channels_v1.wls F25 _sl "{1/3}" 96 240 40 tag=v240 > logs_x01/x200v_F25_b1inv2.log 2>&1; echo chain-done
+F25	2026-12-17T05:00	step4	./rerun_boundary_box_rows.sh F25 sl 3 gen cons=40 storecost excl=11:-1:24:-1
+F25	2026-12-17T06:00	step4	x338_precscan.wls F25_sl_c166q.m; fix_transport_coefficient_poles.wls F25wb_sl; x337b_ccmp2.wls F25wb_sl_c166q.m F25_sl_c166q.m; x337b_ccmp2.wls F25_sl_c166q.m.pre_b1inv F25_sl_c166q.m
+F25	2026-12-17T07:37	step5	transport_quark_channels.wls F25 _sl '{1/3}' 96 240 40 tag=v240x 
+F25	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F25 _sl '{1/3}' 96 240 40 tag=col from=F25_sl_tr200.m.v240 
+F25	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F25 _sl '{1/10}' 96 240 40 tag=y10 
+F26	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F26	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F26
+F26	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F26
+F26	2026-12-14T18:33	step5	./run_threshold_residues.sh 1 F26
+F26	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F26 _sl {1/3} 96 240 40 tag=v240
+F26	2026-12-17T07:37	step5	transport_quark_channels.wls F26 _sl '{1/3}' 96 240 40 tag=v240x 
+F26	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F26 _sl '{1/3}' 96 240 40 tag=col from=F26_sl_tr200.m.v240 
+F26	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F26 _sl '{1/10}' 96 240 40 tag=y10 
+F26	2026-12-19T02:05	step4	install_fixed_constants_F12_F16_F26.sh F26 _sl
+F27	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
+F27	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F27.txt 6
+F27	2026-12-16T18:28	step3	run_threshold_data_per_family.sh F27
+F27	2026-12-16T22:53	step4	run_boundary_constants.sh F27
+F27	2026-12-16T22:53	step5	run_gauge_and_transport.sh F27
+F27	2026-12-17T07:37	step5	transport_quark_channels.wls F27 _sl '{1/3}' 96 240 40 tag=g264x g264
+F27	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F27 _sl '{1/3}' 96 240 40 tag=col from=F27_sl_tr200.m g264
+F27	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F27 _sl '{1/10}' 96 240 40 tag=y10 g264
+F28	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F28
+F28	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F28	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F28
+F28	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F28 3 gen lazy=0 cons=40 storecost
+F28	2026-12-12T22:35	step3	run_numerator_basis.sh F28
+F28	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F28
+F28	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F28
+F28	2026-12-14T02:34	step4	run_expensive_rows.sh F28 5 86:-1 gen lazy=0 cons=40 storecost nob1
+F28	2026-12-14T05:31	step4	carry_constants_to_numerator_basis.wls F28
+F28	2026-12-14T06:31	step5	./run_threshold_residues.sh 1 F28
+F28	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F28 _slnb {1/3} 96 240 40 tag=v240
+F28	2026-12-17T07:37	step5	transport_quark_channels.wls F28 _slnb '{1/3}' 96 240 40 tag=v240x 
+F28	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F28 _slnb '{1/3}' 96 240 40 tag=col from=F28_slnb_tr200.m.v240 
+F28	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F28 _slnb '{1/10}' 96 240 40 tag=y10 
+F29	2026-12-08T09:27	step4	master_list_for_regions.wls F29 
+F29	2026-12-10T14:38	step3	run_derivative_matrices.sh F29
+F29	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F29
+F29	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F29 3 gen lazy=0 cons=40 storecost
+F29	2026-12-12T22:35	step3	run_numerator_basis.sh F29
+F29	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F29
+F29	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F29
+F29	2026-12-13T07:02	step4	carry_constants_to_numerator_basis.wls F29
+F29	2026-12-14T02:20	step5	transport_exact_order.wls F29 _slnb "{1/3}" 96 80 40
+F29	2026-12-14T18:44	step5	./run_threshold_residues.sh 1 F29
+F29	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F29 _slnb {1/3} 96 240 40 tag=v240
+F29	2026-12-17T07:37	step5	transport_quark_channels.wls F29 _slnb '{1/3}' 96 240 40 tag=v240x 
+F29	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F29 _slnb '{1/3}' 96 240 40 tag=col from=F29_slnb_tr200.m.v240 
+F29	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F29 _slnb '{1/10}' 96 240 40 tag=y10 
+F30	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
+F30	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F30.txt 6
+F30	2026-12-16T21:58	step5	run_gauge_and_transport.sh F30
+F30	2026-12-17T07:37	step5	transport_quark_channels.wls F30 _sl '{1/3}' 96 240 40 tag=g264x g264
+F30	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F30 _sl '{1/3}' 96 240 40 tag=col from=F30_sl_tr200.m g264
+F30	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F30 _sl '{1/10}' 96 240 40 tag=y10 g264
+F30	2026-12-17T17:32	step3	run_threshold_data_per_family.sh F30
+F31	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
+F31	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F31.txt 6
+F31	2026-12-16T20:45	step5	run_gauge_and_transport.sh F31
+F31	2026-12-17T07:37	step5	transport_quark_channels.wls F31 _sl '{1/3}' 96 240 40 tag=g264x g264
+F31	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F31 _sl '{1/3}' 96 240 40 tag=col from=F31_sl_tr200.m g264
+F31	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F31 _sl '{1/10}' 96 240 40 tag=y10 g264
+F31	2026-12-17T17:32	step3	run_threshold_data_per_family.sh F31
+F32	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
+F32	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F32.txt 6
+F32	2026-12-16T20:45	step5	run_gauge_and_transport.sh F32
+F32	2026-12-16T21:59	step3	run_canonical_frame_late_families.sh F32 5407726
+F32	2026-12-17T07:37	step5	transport_quark_channels.wls F32 _sl '{1/3}' 96 240 40 tag=g264x g264
+F32	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F32 _sl '{1/3}' 96 240 40 tag=col from=F32_sl_tr200.m g264
+F32	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F32 _sl '{1/10}' 96 240 40 tag=y10 g264
+F32	2026-12-17T17:32	step3	run_threshold_data_per_family.sh F32
+F33	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
+F33	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F33.txt 6
+F33	2026-12-16T20:45	step5	run_gauge_and_transport.sh F33
+F33	2026-12-16T21:59	step3	run_canonical_frame_late_families.sh F33 5407731
+F33	2026-12-17T07:37	step5	transport_quark_channels.wls F33 _sl '{1/3}' 96 240 40 tag=g264x g264
+F33	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F33 _sl '{1/3}' 96 240 40 tag=col from=F33_sl_tr200.m g264
+F33	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F33 _sl '{1/10}' 96 240 40 tag=y10 g264
+F33	2026-12-17T17:32	step3	run_threshold_data_per_family.sh F33
+F34	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F34	2026-12-11T23:00	step3	run_canonical_frame_v1.sh F34
+F34	2026-12-13T20:51	step5	transport_exact_order.wls F34 _sl "{1/3}" 96 80 40
+F34	2026-12-14T13:34	step3	remove_apparent_singularities_gauge.wls F34
+F34	2026-12-14T14:14	step5	./run_threshold_residues.sh 1 F34
+F34	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F34 _sl {1/3} 96 240 40 tag=v240
+F34	2026-12-17T07:59	step5	transport_quark_channels.wls F34 _sl '{1/3}' 96 240 40 tag=g264x g264
+F34	2026-12-17T09:07	step5	transport_from_stored_class_matrices.wls F34 _sl '{1/3}' 96 240 40 tag=col from=F34_sl_tr200.m.g264x g264
+F34	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F34 _sl '{1/10}' 96 240 40 tag=y10 g264
+F35	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
+F35	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F35.txt 6
+F35	2026-12-16T20:45	step5	run_gauge_and_transport.sh F35
+F35	2026-12-16T21:59	step3	run_canonical_frame_late_families.sh F35 5407737
+F35	2026-12-17T07:37	step5	transport_quark_channels.wls F35 _sl '{1/3}' 96 240 40 tag=g264x g264
+F35	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F35 _sl '{1/3}' 96 240 40 tag=col from=F35_sl_tr200.m g264
+F35	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F35 _sl '{1/10}' 96 240 40 tag=y10 g264
+F35	2026-12-17T17:32	step3	run_threshold_data_per_family.sh F35
+F36	2026-12-08T08:44	step4	master_list_for_regions.wls F36 F8 
+F36	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F36
+F36	2026-12-14T07:12	step5	./run_threshold_residues.sh 1 F36
+F36	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F36 _sl {1/3} 96 240 40 tag=v240
+F36	2026-12-17T07:37	step5	transport_quark_channels.wls F36 _sl '{1/3}' 96 240 40 tag=v240x 
+F36	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F36 _sl '{1/3}' 96 240 40 tag=col from=F36_sl_tr200.m.v240 
+F36	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F36 _sl '{1/10}' 96 240 40 tag=y10 
+F37	2026-12-07T05:19	step3	remove_constant_eps_denominators.wls F37 _sl
+F37	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F37	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F37
+F37	2026-12-13T20:06	step3	run_canonical_frame.sh F37 _sl
+F37	2026-12-13T20:06	step3	finish_fuchsian_form_at_threshold.wls F37 _sl
+F37	2026-12-14T02:34	step4	run_expensive_rows.sh F37 4 113:-1 gen lazy=0 cons=40 storecost nob1
+F37	2026-12-14T02:34	step4	run_expensive_rows.sh F37 4 159:-1 gen lazy=0 cons=40 storecost nob1
+F37	2026-12-14T09:12	step5	./run_threshold_residues.sh 1 F37
+F37	2026-12-14T13:34	step3	remove_apparent_singularities_gauge.wls F37
+F37	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F37 _sl {1/3} 96 240 40 tag=v240
+F37	2026-12-16T14:47	step3	run_numerator_basis.sh F37
+F37	2026-12-16T15:13	step3	run_numerator_basis_blocks.sh F37
+F37	2026-12-16T15:13	step3	finish_fuchsian_form_at_threshold.wls F37 _slnb
+F37	2026-12-17T07:59	step5	transport_quark_channels.wls F37 _sl '{1/3}' 96 240 40 tag=g264x g264
+F38	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F38	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F38
+F38	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F38
+F38	2026-12-14T11:25	step5	./run_threshold_residues.sh 1 F38
+F38	2026-12-14T13:33	step3	remove_apparent_singularities_gauge.wls F38
+F38	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F38 _sl {1/3} 96 240 40 tag=v240
+F38	2026-12-17T07:59	step5	transport_quark_channels.wls F38 _sl '{1/3}' 96 240 40 tag=g264x g264
+F38	2026-12-17T09:07	step5	transport_from_stored_class_matrices.wls F38 _sl '{1/3}' 96 240 40 tag=col from=F38_sl_tr200.m.g264x g264
+F38	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F38 _sl '{1/10}' 96 240 40 tag=y10 g264
+F39	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F39	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F39
+F39	2026-12-11T23:00	step3	run_canonical_frame_v1.sh F39
+F39	2026-12-12T22:35	step3	run_numerator_basis.sh F39
+F39	2026-12-12T22:52	step3	run_numerator_basis_blocks.sh F39
+F39	2026-12-13T20:08	step3	run_canonical_frame.sh F39 _slnb
+F39	2026-12-13T20:08	step3	finish_fuchsian_form_at_threshold.wls F39 _slnb
+F39	2026-12-13T20:08	step4	boundary_constants_from_regions_deeper_orders.wls F39 4 gen lazy=0 cons=40 storecost suf=_slnb
+F39	2026-12-13T20:09	step5	transport_exact_order.wls F39 _slnb "{1/3}" 96 80 40
+F39	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F39
+F39	2026-12-14T18:44	step5	./run_threshold_residues.sh 1 F39
+F39	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F39 _slnb {1/3} 96 240 40 tag=v240
+F39	2026-12-17T07:37	step5	transport_quark_channels.wls F39 _slnb '{1/3}' 96 240 40 tag=v240x 
+F39	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F39 _slnb '{1/3}' 96 240 40 tag=col from=F39_slnb_tr200.m.v240 
+F39	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F39 _slnb '{1/10}' 96 240 40 tag=y10 
+F40	2026-12-08T09:03	step4	master_list_for_regions.wls F104 F40 F48 
+F40	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F40
+F40	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F40 3 gen lazy=0 cons=40 storecost
+F40	2026-12-12T22:35	step3	run_numerator_basis.sh F40
+F40	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F40
+F40	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F40
+F40	2026-12-13T18:37	step4	boundary_constants_from_regions_deeper_orders.wls F40 5 gen lazy=0 cons=40 storecost
+F40	2026-12-13T18:37	step4	carry_constants_to_numerator_basis.wls F40
+F40	2026-12-14T18:44	step5	./run_threshold_residues.sh 1 F40
+F40	2026-12-15T09:35	step5	transport_quark_channels_v1.wls F40 _slnb '{1/3}' 96 120 40 tag=v
+F40	2026-12-15T10:54	step5	transport_quark_channels_v1.wls F40 _slnb {1/3} 96 240 40 tag=v240
+F40	2026-12-17T07:37	step5	transport_quark_channels.wls F40 _slnb '{1/3}' 96 240 40 tag=v240x 
+F40	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F40 _slnb '{1/3}' 96 240 40 tag=col from=F40_slnb_tr200.m.v240 
+F40	2026-12-23T13:17	step5	transport_gluon_channels_high_precision.wls F40 _slnb "{1/3}" 96 240 80 from=F40_slnb_tr200.m.v240 tag=hp100 pgall; echo exit $?
+F41	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F41
+F41	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F41	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F41
+F41	2026-12-12T22:40	step3	run_numerator_basis.sh F41
+F41	2026-12-12T22:52	step3	run_numerator_basis_blocks.sh F41
+F41	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F41
+F41	2026-12-14T02:34	step4	run_expensive_rows.sh F41 5 135:-1 gen lazy=0 cons=40 storecost nob1
+F41	2026-12-14T02:34	step4	run_expensive_rows.sh F41 5 155:-2 gen lazy=0 cons=40 storecost nob1
+F41	2026-12-14T02:34	step4	run_expensive_rows.sh F41 5 131:-1 gen lazy=0 cons=40 storecost nob1
+F41	2026-12-14T02:34	step4	run_expensive_rows.sh F41 5 136:-1 gen lazy=0 cons=40 storecost nob1
+F41	2026-12-14T02:34	step4	run_expensive_rows.sh F41 5 140:-1 gen lazy=0 cons=40 storecost nob1
+F41	2026-12-14T02:34	step4	run_expensive_rows.sh F41 5 142:-2n gen lazy=0 cons=40 storecost nob1
+F41	2026-12-14T02:34	step4	run_expensive_rows.sh F41 5 156:-1 gen lazy=0 cons=40 storecost nob1
+F41	2026-12-14T02:34	step4	run_expensive_rows.sh F41 5 159:-1 gen lazy=0 cons=40 storecost nob1
+F41	2026-12-14T02:34	step4	run_expensive_rows.sh F41 5 162:-1 gen lazy=0 cons=40 storecost nob1
+F41	2026-12-14T06:57	step4	carry_constants_to_numerator_basis.wls F41
+F41	2026-12-14T08:33	step5	./run_threshold_residues.sh 1 F41
+F41	2026-12-15T09:35	step5	transport_quark_channels_v1.wls F41 _slnb '{1/3}' 96 120 40 tag=v
+F41	2026-12-15T10:54	step5	transport_quark_channels_v1.wls F41 _slnb {1/3} 96 240 40 tag=v240
+F41	2026-12-17T07:37	step5	transport_quark_channels.wls F41 _slnb '{1/3}' 96 240 40 tag=v240x 
+F41	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F41 _slnb '{1/3}' 96 240 40 tag=col from=F41_slnb_tr200.m.v240 
+F42	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F42	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F42
+F42	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F42 3 gen lazy=0 cons=40 storecost
+F42	2026-12-12T22:35	step3	run_numerator_basis.sh F42
+F42	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F42
+F42	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F42
+F42	2026-12-13T01:32	step4	carry_constants_to_numerator_basis.wls F42
+F42	2026-12-14T06:21	step5	./run_threshold_residues.sh 1 F42
+F42	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F42 _slnb {1/3} 96 240 40 tag=v240
+F42	2026-12-17T07:37	step5	transport_quark_channels.wls F42 _slnb '{1/3}' 96 240 40 tag=v240x 
+F42	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F42 _slnb '{1/3}' 96 240 40 tag=col from=F42_slnb_tr200.m.v240 
+F42	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F42 _slnb '{1/10}' 96 240 40 tag=y10 
+F43	2026-12-10T13:44	step3	run_canonical_frame_v1.sh F43
+F43	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F43	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F43
+F43	2026-12-12T22:35	step3	run_numerator_basis.sh F43
+F43	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F43
+F43	2026-12-13T20:09	step3	finish_fuchsian_form_at_threshold.wls F43 _slnb
+F43	2026-12-13T20:09	step4	boundary_constants_from_regions_deeper_orders.wls F43 4 gen lazy=0 cons=40 storecost suf=_slnb
+F43	2026-12-13T20:09	step5	transport_exact_order.wls F43 _slnb "{1/3}" 96 80 40
+F43	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F43
+F43	2026-12-14T18:44	step5	./run_threshold_residues.sh 1 F43
+F43	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F43 _slnb {1/3} 96 240 40 tag=v240
+F43	2026-12-17T07:37	step5	transport_quark_channels.wls F43 _slnb '{1/3}' 96 240 40 tag=v240x 
+F43	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F43 _slnb '{1/3}' 96 240 40 tag=col from=F43_slnb_tr200.m.v240 
+F44	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F44
+F44	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F44	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F44
+F44	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F44 3 gen lazy=0 cons=40 storecost
+F44	2026-12-12T22:35	step3	run_numerator_basis.sh F44
+F44	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F44
+F44	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F44
+F44	2026-12-14T02:34	step4	run_expensive_rows.sh F44 5 102:-1 gen lazy=0 cons=40 storecost nob1
+F44	2026-12-14T06:52	step4	carry_constants_to_numerator_basis.wls F44
+F44	2026-12-14T07:22	step5	./run_threshold_residues.sh 1 F44
+F44	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F44 _slnb {1/3} 96 240 40 tag=v240
+F44	2026-12-17T07:37	step5	transport_quark_channels.wls F44 _slnb '{1/3}' 96 240 40 tag=v240x 
+F44	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F44 _slnb '{1/3}' 96 240 40 tag=col from=F44_slnb_tr200.m.v240 
+F44	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F44 _slnb '{1/10}' 96 240 40 tag=y10 
+F45	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F45	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F45
+F45	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F45
+F45	2026-12-14T18:33	step5	./run_threshold_residues.sh 1 F45
+F45	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F45 _sl {1/3} 96 240 40 tag=v240
+F45	2026-12-17T07:37	step5	transport_quark_channels.wls F45 _sl '{1/3}' 96 240 40 tag=v240x 
+F45	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F45 _sl '{1/3}' 96 240 40 tag=col from=F45_sl_tr200.m.v240 
+F45	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F45 _sl '{1/10}' 96 240 40 tag=y10 
+F46	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F46	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F46
+F46	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F46
+F46	2026-12-14T18:34	step5	./run_threshold_residues.sh 1 F46
+F46	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F46 _sl {1/3} 96 240 40 tag=v240
+F46	2026-12-17T07:37	step5	transport_quark_channels.wls F46 _sl '{1/3}' 96 240 40 tag=v240x 
+F46	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F46 _sl '{1/3}' 96 240 40 tag=col from=F46_sl_tr200.m.v240 
+F46	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F46 _sl '{1/10}' 96 240 40 tag=y10 
+F47	2026-12-07T05:19	step3	remove_constant_eps_denominators.wls F47 _sl
+F47	2026-12-08T10:26	step4	master_list_for_regions.wls F3 F47 F69 
+F47	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F47
+F47	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F47 3 gen lazy=0 cons=40 storecost
+F47	2026-12-12T22:35	step3	run_numerator_basis.sh F47
+F47	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F47
+F47	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F47
+F47	2026-12-13T02:38	step4	boundary_constants_from_regions_v0_first_pass.wls F47 8 gen lazy=0 cons=40 storecost 
+F47	2026-12-13T02:38	step4	carry_constants_to_numerator_basis.wls F47
+F47	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F47
+F47	2026-12-14T17:32	step5	./run_threshold_residues.sh 1 F47
+F47	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F47 _slnb {1/3} 96 240 40 tag=v240
+F47	2026-12-17T07:37	step5	transport_quark_channels.wls F47 _slnb '{1/3}' 96 240 40 tag=v240x 
+F47	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F47 _slnb '{1/3}' 96 240 40 tag=col from=F47_slnb_tr200.m.v240 
+F47	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F47 _slnb '{1/10}' 96 240 40 tag=y10 
+F48	2026-12-08T09:03	step4	master_list_for_regions.wls F104 F40 F48 
+F48	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F48
+F48	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F48 3 gen lazy=0 cons=40 storecost
+F48	2026-12-12T22:35	step3	run_numerator_basis.sh F48
+F48	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F48
+F48	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F48
+F48	2026-12-13T02:18	step4	boundary_constants_from_regions_v0_first_pass.wls F48 8 gen lazy=0 cons=40 storecost 
+F48	2026-12-13T02:18	step4	carry_constants_to_numerator_basis.wls F48
+F48	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F48
+F48	2026-12-14T18:08	step5	./run_threshold_residues.sh 1 F48
+F48	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F48 _slnb {1/3} 96 240 40 tag=v240
+F48	2026-12-17T07:37	step5	transport_quark_channels.wls F48 _slnb '{1/3}' 96 240 40 tag=v240x 
+F48	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F48 _slnb '{1/3}' 96 240 40 tag=col from=F48_slnb_tr200.m.v240 
+F48	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F48 _slnb '{1/10}' 96 240 40 tag=y10 
+F49	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F49	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F49
+F49	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F49 3 gen lazy=0 cons=40 storecost
+F49	2026-12-12T22:35	step3	run_numerator_basis.sh F49
+F49	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F49
+F49	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F49
+F49	2026-12-13T01:37	step4	boundary_constants_from_regions_v0_first_pass.wls F49 8 gen lazy=0 cons=40 storecost 
+F49	2026-12-13T01:37	step4	carry_constants_to_numerator_basis.wls F49
+F49	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F49
+F49	2026-12-14T18:45	step5	./run_threshold_residues.sh 1 F49
+F49	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F49 _slnb {1/3} 96 240 40 tag=v240
+F49	2026-12-17T07:37	step5	transport_quark_channels.wls F49 _slnb '{1/3}' 96 240 40 tag=v240x 
+F49	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F49 _slnb '{1/3}' 96 240 40 tag=col from=F49_slnb_tr200.m.v240 
+F49	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F49 _slnb '{1/10}' 96 240 40 tag=y10 
+F50	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F50
+F50	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F50	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F50
+F50	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F50 3 gen lazy=0 cons=40 storecost
+F50	2026-12-12T22:35	step3	run_numerator_basis.sh F50
+F50	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F50
+F50	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F50
+F50	2026-12-13T01:37	step4	boundary_constants_from_regions_v0_first_pass.wls F50 8 gen lazy=0 cons=40 storecost 
+F50	2026-12-13T01:37	step4	carry_constants_to_numerator_basis.wls F50
+F50	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F50
+F50	2026-12-14T18:45	step4	boundary_constants_from_regions_deeper_orders.wls F50 0 gen lazy=0 cons=40 storecost
+F50	2026-12-14T18:45	step5	transport_exact_order.wls F50 _slnb "{1/3}" 96 80 40
+F50	2026-12-14T22:30	step4	boundary_constants_from_regions_v0_first_pass.wls F50 8 gen lazy=0 cons=40 storecost
+F50	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F50 _slnb {1/3} 96 240 40 tag=v240
+F50	2026-12-17T07:37	step5	transport_quark_channels.wls F50 _slnb '{1/3}' 96 240 40 tag=v240x 
+F50	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F50 _slnb '{1/3}' 96 240 40 tag=col from=F50_slnb_tr200.m.v240 
+F50	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F50 _slnb '{1/10}' 96 240 40 tag=y10 
+F51	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F51
+F51	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F51	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F51 3 gen lazy=0 cons=40 storecost
+F51	2026-12-13T00:32	step4	boundary_constants_from_regions_v0_first_pass.wls F51 6 gen lazy=0 cons=40 storecost
+F51	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F51
+F51	2026-12-14T18:45	step5	./run_threshold_residues.sh 1 F51
+F51	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F51 _sl {1/3} 96 240 40 tag=v240
+F51	2026-12-17T07:37	step5	transport_quark_channels.wls F51 _sl '{1/3}' 96 240 40 tag=v240x 
+F51	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F51 _sl '{1/3}' 96 240 40 tag=col from=F51_sl_tr200.m.v240 
+F51	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F51 _sl '{1/10}' 96 240 40 tag=y10 
+F52	2026-12-07T05:19	step3	remove_constant_eps_denominators.wls F52 _sl
+F52	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F52	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F52
+F52	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F52 3 gen lazy=0 cons=40 storecost
+F52	2026-12-12T22:35	step3	run_numerator_basis.sh F52
+F52	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F52
+F52	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F52
+F52	2026-12-13T13:18	step4	boundary_constants_from_regions_v0_first_pass.wls F52 8 gen lazy=0 cons=40 storecost 
+F52	2026-12-13T13:18	step4	carry_constants_to_numerator_basis.wls F52
+F52	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F52
+F52	2026-12-14T18:08	step5	./run_threshold_residues.sh 1 F52
+F52	2026-12-14T18:45	step4	boundary_constants_from_regions_deeper_orders.wls F52 0 gen lazy=0 cons=40 storecost
+F52	2026-12-14T18:45	step5	transport_exact_order.wls F52 _slnb "{1/3}" 96 80 40
+F52	2026-12-14T22:30	step4	boundary_constants_from_regions_v0_first_pass.wls F52 8 gen lazy=0 cons=40 storecost
+F52	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F52 _slnb {1/3} 96 240 40 tag=v240
+F52	2026-12-17T07:37	step5	transport_quark_channels.wls F52 _slnb '{1/3}' 96 240 40 tag=v240x 
+F52	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F52 _slnb '{1/3}' 96 240 40 tag=col from=F52_slnb_tr200.m.v240 
+F53	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F53	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F53
+F53	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F53
+F53	2026-12-14T18:45	step4	boundary_constants_from_regions_deeper_orders.wls F53 0 tw
+F53	2026-12-14T18:45	step5	transport_exact_order.wls F53 _sl "{1/3}" 96 80 40
+F53	2026-12-14T18:58	step5	./run_threshold_residues.sh 1 F53
+F53	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F53 _sl {1/3} 96 240 40 tag=v240
+F53	2026-12-17T07:37	step5	transport_quark_channels.wls F53 _sl '{1/3}' 96 240 40 tag=v240x 
+F53	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F53 _sl '{1/3}' 96 240 40 tag=col from=F53_sl_tr200.m.v240 
+F53	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F53 _sl '{1/10}' 96 240 40 tag=y10 
+F54	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F54	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F54
+F54	2026-12-13T20:06	step3	run_canonical_frame.sh F54 _sl
+F54	2026-12-13T20:07	step3	finish_fuchsian_form_at_threshold.wls F54 _sl
+F54	2026-12-13T20:07	step4	boundary_constants_from_regions_deeper_orders.wls F54 4 gen lazy=0 cons=40 storecost 
+F54	2026-12-13T20:07	step5	transport_exact_order.wls F54 _sl "{1/3}" 96 80 40
+F54	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F54
+F54	2026-12-14T14:49	step5	./run_threshold_residues.sh 1 F54
+F54	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F54 _sl {1/3} 96 240 40 tag=v240
+F54	2026-12-17T07:37	step5	transport_quark_channels.wls F54 _sl '{1/3}' 96 240 40 tag=v240x 
+F54	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F54 _sl '{1/3}' 96 240 40 tag=col from=F54_sl_tr200.m.v240 
+F54	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F54 _sl '{1/10}' 96 240 40 tag=y10 
+F55	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F55
+F55	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F55	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F55
+F55	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F55 3 gen lazy=0 cons=40 storecost
+F55	2026-12-13T00:32	step4	boundary_constants_from_regions_v0_first_pass.wls F55 5 gen lazy=0 cons=40 storecost
+F55	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F55
+F55	2026-12-14T18:45	step4	boundary_constants_from_regions_deeper_orders.wls F55 0 gen lazy=0 cons=40 storecost
+F55	2026-12-14T18:45	step5	transport_exact_order.wls F55 _sl "{1/3}" 96 80 40
+F55	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F55 _sl {1/3} 96 240 40 tag=v240
+F55	2026-12-17T07:37	step5	transport_quark_channels.wls F55 _sl '{1/3}' 96 240 40 tag=v240x 
+F55	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F55 _sl '{1/3}' 96 240 40 tag=col from=F55_sl_tr200.m.v240 
+F55	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F55 _sl '{1/10}' 96 240 40 tag=y10 
+F56	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F56
+F56	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F56	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F56
+F56	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F56 3 gen lazy=0 cons=40 storecost
+F56	2026-12-13T00:32	step4	boundary_constants_from_regions_v0_first_pass.wls F56 7 gen lazy=0 cons=40 storecost
+F56	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F56
+F56	2026-12-14T18:45	step4	boundary_constants_from_regions_deeper_orders.wls F56 0 gen lazy=0 cons=40 storecost
+F56	2026-12-14T18:45	step5	transport_exact_order.wls F56 _sl "{1/3}" 96 80 40
+F56	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F56 _sl {1/3} 96 240 40 tag=v240
+F56	2026-12-17T07:37	step5	transport_quark_channels.wls F56 _sl '{1/3}' 96 240 40 tag=v240x 
+F56	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F56 _sl '{1/3}' 96 240 40 tag=col from=F56_sl_tr200.m.v240 
+F56	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F56 _sl '{1/10}' 96 240 40 tag=y10 
+F57	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F57
+F57	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F57	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F57
+F57	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F57 3 gen lazy=0 cons=40 storecost
+F57	2026-12-12T23:41	step4	boundary_constants_from_regions_v0_first_pass.wls F57 5 gen lazy=0 cons=40 storecost
+F57	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F57
+F57	2026-12-14T18:58	step5	./run_threshold_residues.sh 1 F57
+F57	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F57 _sl {1/3} 96 240 40 tag=v240
+F57	2026-12-17T07:37	step5	transport_quark_channels.wls F57 _sl '{1/3}' 96 240 40 tag=v240x 
+F57	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F57 _sl '{1/3}' 96 240 40 tag=col from=F57_sl_tr200.m.v240 
+F57	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F57 _sl '{1/10}' 96 240 40 tag=y10 
+F58	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F58
+F58	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F58	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F58
+F58	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F58 3 gen lazy=0 cons=40 storecost
+F58	2026-12-13T00:32	step4	boundary_constants_from_regions_v0_first_pass.wls F58 5 gen lazy=0 cons=40 storecost
+F58	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F58
+F58	2026-12-14T18:45	step5	./run_threshold_residues.sh 1 F58
+F58	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F58 _sl {1/3} 96 240 40 tag=v240
+F58	2026-12-17T07:37	step5	transport_quark_channels.wls F58 _sl '{1/3}' 96 240 40 tag=v240x 
+F58	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F58 _sl '{1/3}' 96 240 40 tag=col from=F58_sl_tr200.m.v240 
+F58	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F58 _sl '{1/10}' 96 240 40 tag=y10 
+F59	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F59
+F59	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F59	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F59
+F59	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F59 3 gen lazy=0 cons=40 storecost
+F59	2026-12-13T00:32	step4	boundary_constants_from_regions_v0_first_pass.wls F59 5 gen lazy=0 cons=40 storecost
+F59	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F59
+F59	2026-12-14T18:45	step4	boundary_constants_from_regions_deeper_orders.wls F59 0 gen lazy=0 cons=40 storecost
+F59	2026-12-14T18:46	step5	transport_exact_order.wls F59 _sl "{1/3}" 96 80 40
+F59	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F59 _sl {1/3} 96 240 40 tag=v240
+F59	2026-12-17T07:37	step5	transport_quark_channels.wls F59 _sl '{1/3}' 96 240 40 tag=v240x 
+F59	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F59 _sl '{1/3}' 96 240 40 tag=col from=F59_sl_tr200.m.v240 
+F59	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F59 _sl '{1/10}' 96 240 40 tag=y10 
+F60	2026-12-08T03:44	step4	rm -f allch_e/masters_g.txt; master_list_for_regions.wls F60 F88 F89
+F60	2026-12-10T13:44	step4	boundary_constants_from_regions_v0_after_frame.wls F60 3 gen lazy=2 cons=40
+F60	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F60 3 gen lazy=0 cons=40 storecost
+F60	2026-12-13T00:32	step4	boundary_constants_from_regions_v0_first_pass.wls F60 7 gen lazy=0 cons=40 storecost
+F60	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F60
+F60	2026-12-14T18:46	step5	./run_threshold_residues.sh 1 F60
+F60	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F60 _sl {1/3} 96 240 40 tag=v240
+F60	2026-12-17T07:37	step5	transport_quark_channels.wls F60 _sl '{1/3}' 96 240 40 tag=v240x 
+F60	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F60 _sl '{1/3}' 96 240 40 tag=col from=F60_sl_tr200.m.v240 
+F60	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F60 _sl '{1/10}' 96 240 40 tag=y10 
+F61	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F61
+F61	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F61	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F61
+F61	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F61 3 gen lazy=0 cons=40 storecost
+F61	2026-12-13T00:32	step4	boundary_constants_from_regions_v0_first_pass.wls F61 5 gen lazy=0 cons=40 storecost
+F61	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F61
+F61	2026-12-14T18:58	step5	./run_threshold_residues.sh 1 F61
+F61	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F61 _sl {1/3} 96 240 40 tag=v240
+F61	2026-12-17T07:37	step5	transport_quark_channels.wls F61 _sl '{1/3}' 96 240 40 tag=v240x 
+F61	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F61 _sl '{1/3}' 96 240 40 tag=col from=F61_sl_tr200.m.v240 
+F61	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F61 _sl '{1/10}' 96 240 40 tag=y10 
+F62	2026-12-07T04:58	step3	eps_form_per_block.wls F62 _sl
+F62	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F62	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F62
+F62	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F62
+F62	2026-12-14T18:58	step5	./run_threshold_residues.sh 1 F62
+F62	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F62 _sl {1/3} 96 240 40 tag=v240
+F62	2026-12-17T07:37	step5	transport_quark_channels.wls F62 _sl '{1/3}' 96 240 40 tag=v240x 
+F62	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F62 _sl '{1/3}' 96 240 40 tag=col from=F62_sl_tr200.m.v240 
+F62	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F62 _sl '{1/10}' 96 240 40 tag=y10 
+F63	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F63	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F63
+F63	2026-12-11T23:01	step3	run_canonical_frame_v1.sh F63
+F63	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F63
+F63	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F63 _sl {1/3} 96 240 40 tag=v240
+F63	2026-12-17T07:37	step5	transport_quark_channels.wls F63 _sl '{1/3}' 96 240 40 tag=v240x 
+F63	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F63 _sl '{1/3}' 96 240 40 tag=col from=F63_sl_tr200.m.v240 
+F63	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F63 _sl '{1/10}' 96 240 40 tag=y10 
+F64	2026-12-07T05:19	step3	remove_constant_eps_denominators.wls F64 _sl
+F64	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F64
+F64	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F64	2026-12-12T22:40	step3	run_numerator_basis.sh F64
+F64	2026-12-12T22:52	step3	run_numerator_basis_blocks.sh F64
+F64	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F64
+F64	2026-12-13T12:43	step3	finish_fuchsian_form_at_threshold.wls F64 _slnb
+F64	2026-12-13T12:43	step4	boundary_constants_from_regions_numerator_basis.wls F64 3 gen lazy=0 cons=40 storecost suf=_slnb
+F64	2026-12-13T16:22	step4	boundary_constants_from_regions_numerator_basis.wls F64 7 gen lazy=0 cons=40 storecost suf=_slnb
+F64	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F64
+F64	2026-12-14T18:58	step4	boundary_constants_from_regions_deeper_orders.wls F64 0 gen lazy=0 cons=40 storecost suf=_slnb
+F64	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F64 _slnb {1/3} 96 240 40 tag=v240
+F64	2026-12-17T07:37	step5	transport_quark_channels.wls F64 _slnb '{1/3}' 96 240 40 tag=v240x 
+F64	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F64 _slnb '{1/3}' 96 240 40 tag=col from=F64_slnb_tr200.m.v240 
+F65	2026-12-10T13:43	step3	run_canonical_frame_v1.sh F65
+F65	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F65	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F65
+F65	2026-12-12T22:35	step3	run_numerator_basis.sh F65
+F65	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F65
+F65	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F65
+F65	2026-12-13T01:30	step4	boundary_constants_from_regions_numerator_basis.wls F65 3 gen lazy=0 cons=40 storecost suf=_slnb
+F65	2026-12-13T12:46	step3	finish_fuchsian_form_at_threshold.wls F65 _slnb
+F65	2026-12-13T17:27	step4	boundary_constants_from_regions_numerator_basis.wls F65 6 gen lazy=0 cons=40 storecost suf=_slnb
+F65	2026-12-13T18:49	step5	transport_exact_order.wls F65 _slnb "{1/3}" 96 80 40
+F65	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F65
+F65	2026-12-14T18:58	step5	./run_threshold_residues.sh 1 F65
+F65	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F65 _slnb {1/3} 96 240 40 tag=v240
+F65	2026-12-17T07:37	step5	transport_quark_channels.wls F65 _slnb '{1/3}' 96 240 40 tag=v240x 
+F65	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F65 _slnb '{1/3}' 96 240 40 tag=col from=F65_slnb_tr200.m.v240 
+F66	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
+F66	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F66.txt 6
+F66	2026-12-16T20:45	step5	run_gauge_and_transport.sh F66
+F66	2026-12-16T21:59	step3	run_canonical_frame_late_families.sh F66 5407742
+F66	2026-12-17T06:37	step5	transport_quark_channels_v1.wls F66 _sl '{1/1000}' 96 240 40 tag=y1000 g264
+F66	2026-12-17T06:37	step5	transport_quark_channels_v1.wls F66 _sl '{1/30}' 96 240 40 tag=y30 g264
+F66	2026-12-17T07:37	step5	transport_quark_channels.wls F66 _sl '{1/3}' 96 240 40 tag=g264x g264
+F66	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F66 _sl '{1/3}' 96 240 40 tag=col from=F66_sl_tr200.m g264
+F66	2026-12-17T17:32	step3	run_threshold_data_per_family.sh F66
+F67	2026-12-10T13:44	step3	run_canonical_frame_v1.sh F67
+F67	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F67	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F67
+F67	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F67 3 gen lazy=0 cons=40 storecost
+F67	2026-12-13T01:15	step4	boundary_constants_from_regions_v0_first_pass.wls F67 6 gen lazy=0 cons=40 storecost 
+F67	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F67
+F67	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F67 _sl {1/3} 96 240 40 tag=v240
+F67	2026-12-17T06:37	step5	transport_quark_channels_v1.wls F67 _sl '{1/1000}' 96 240 40 tag=y1000 
+F67	2026-12-17T06:37	step5	transport_quark_channels_v1.wls F67 _sl '{1/30}' 96 240 40 tag=y30 
+F67	2026-12-17T06:52	step5	transport_vs_frobenius_series_check.wls F67 _sl F67_sl_tr200.m.y1000
+F67	2026-12-17T07:30	step5	transport_quark_channels.wls F67 _sl '{1/1000}' 96 240 40 tag=y1000x && transport_vs_frobenius_series_check.wls F67 _sl F67_sl_tr200.m.y1000x > logs_x01/x343b_F67_y1000x.log 2>&1
+F67	2026-12-17T07:30	step5	transport_quark_channels.wls F67 _sl '{1/3}' 96 240 40 tag=v240x
+F67	2026-12-17T08:26	step5	transport_from_stored_class_matrices.wls F67 _sl '{1/3}' 96 240 40 tag=col from=F67_sl_tr200.m.v240 && x350_colexp.wls logs_x01/x269b_tmp/x350_test.txt logs_x01/x350 > logs_x01/x350/test.log 2>&1
+F68	2026-12-07T04:58	step3	eps_form_per_block.wls F68 _sl
+F68	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F68	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F68
+F68	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F68 3 gen lazy=0 cons=40 storecost
+F68	2026-12-12T22:35	step3	run_numerator_basis.sh F68
+F68	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F68
+F68	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F68
+F68	2026-12-13T01:26	step4	boundary_constants_from_regions_v0_first_pass.wls F68 7 gen lazy=0 cons=40 storecost 
+F68	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F68
+F68	2026-12-14T18:58	step5	./run_threshold_residues.sh 1 F68
+F68	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F68 _slnb {1/3} 96 240 40 tag=v240
+F68	2026-12-17T07:37	step5	transport_quark_channels.wls F68 _slnb '{1/3}' 96 240 40 tag=v240x 
+F68	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F68 _slnb '{1/3}' 96 240 40 tag=col from=F68_slnb_tr200.m.v240 
+F69	2026-12-08T10:26	step4	master_list_for_regions.wls F3 F47 F69 
+F69	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F69
+F69	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F69 3 gen lazy=0 cons=40 storecost
+F69	2026-12-12T22:35	step3	run_numerator_basis.sh F69
+F69	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F69
+F69	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F69
+F69	2026-12-13T02:18	step4	boundary_constants_from_regions_v0_first_pass.wls F69 8 gen lazy=0 cons=40 storecost 
+F69	2026-12-13T02:18	step4	carry_constants_to_numerator_basis.wls F69
+F69	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F69
+F69	2026-12-14T18:09	step5	./run_threshold_residues.sh 1 F69
+F69	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F69 _slnb {1/3} 96 240 40 tag=v240
+F69	2026-12-17T07:37	step5	transport_quark_channels.wls F69 _slnb '{1/3}' 96 240 40 tag=v240x 
+F69	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F69 _slnb '{1/3}' 96 240 40 tag=col from=F69_slnb_tr200.m.v240 
+F70	2026-12-10T13:44	step3	run_canonical_frame_v1.sh F70
+F70	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F70	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F70
+F70	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F70 3 gen lazy=0 cons=40 storecost
+F70	2026-12-12T22:35	step3	run_numerator_basis.sh F70
+F70	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F70
+F70	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F70
+F70	2026-12-13T01:37	step4	boundary_constants_from_regions_v0_first_pass.wls F70 7 gen lazy=0 cons=40 storecost 
+F70	2026-12-13T01:37	step4	carry_constants_to_numerator_basis.wls F70
+F70	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F70
+F70	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F70 _slnb {1/3} 96 240 40 tag=v240
+F70	2026-12-17T07:37	step5	transport_quark_channels.wls F70 _slnb '{1/3}' 96 240 40 tag=v240x 
+F70	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F70 _slnb '{1/3}' 96 240 40 tag=col from=F70_slnb_tr200.m.v240 
+F71	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F71	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F71
+F71	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F71
+F71	2026-12-14T18:46	step5	./run_threshold_residues.sh 1 F71
+F71	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F71 _sl {1/3} 96 240 40 tag=v240
+F71	2026-12-17T07:37	step5	transport_quark_channels.wls F71 _sl '{1/3}' 96 240 40 tag=v240x 
+F71	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F71 _sl '{1/3}' 96 240 40 tag=col from=F71_sl_tr200.m.v240 
+F71	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F71 _sl '{1/10}' 96 240 40 tag=y10 
+F72	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F72	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F72
+F72	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F72
+F72	2026-12-14T18:46	step5	./run_threshold_residues.sh 1 F72
+F72	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F72 _sl {1/3} 96 240 40 tag=v240
+F72	2026-12-17T07:37	step5	transport_quark_channels.wls F72 _sl '{1/3}' 96 240 40 tag=v240x 
+F72	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F72 _sl '{1/3}' 96 240 40 tag=col from=F72_sl_tr200.m.v240 
+F72	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F72 _sl '{1/10}' 96 240 40 tag=y10 
+F76	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F76	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F76
+F76	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F76 3 gen lazy=0 cons=40 storecost
+F76	2026-12-12T22:35	step3	run_numerator_basis.sh F76
+F76	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F76
+F76	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F76
+F76	2026-12-13T01:47	step4	boundary_constants_from_regions_v0_first_pass.wls F76 7 gen lazy=0 cons=40 storecost 
+F76	2026-12-13T01:47	step4	carry_constants_to_numerator_basis.wls F76
+F76	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F76
+F76	2026-12-14T18:58	step5	./run_threshold_residues.sh 1 F76
+F76	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F76 _slnb {1/3} 96 240 40 tag=v240
+F76	2026-12-17T07:37	step5	transport_quark_channels.wls F76 _slnb '{1/3}' 96 240 40 tag=v240x 
+F76	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F76 _slnb '{1/3}' 96 240 40 tag=col from=F76_slnb_tr200.m.v240 
+F77	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F77	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F77
+F77	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F77
+F77	2026-12-14T13:33	step3	remove_apparent_singularities_gauge.wls F77
+F77	2026-12-14T13:53	step5	./run_threshold_residues.sh 1 F77
+F77	2026-12-14T18:58	step4	boundary_constants_from_regions_deeper_orders.wls F77 0 gen lazy=0 cons=40 storecost
+F77	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F77 _sl {1/3} 96 240 40 tag=v240
+F77	2026-12-17T07:59	step5	transport_quark_channels.wls F77 _sl '{1/3}' 96 240 40 tag=g264x g264
+F77	2026-12-17T09:07	step5	transport_from_stored_class_matrices.wls F77 _sl '{1/3}' 96 240 40 tag=col from=F77_sl_tr200.m.g264x g264
+F83	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F83	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F83
+F83	2026-12-13T20:19	step5	transport_exact_order.wls F83 _sl "{1/3}" 96 80 40
+F83	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F83
+F83	2026-12-14T18:58	step5	./run_threshold_residues.sh 1 F83
+F83	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F83 _sl {1/3} 96 240 40 tag=v240
+F83	2026-12-17T07:37	step5	transport_quark_channels.wls F83 _sl '{1/3}' 96 240 40 tag=v240x 
+F83	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F83 _sl '{1/3}' 96 240 40 tag=col from=F83_sl_tr200.m.v240 
+F84	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F84	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F84
+F84	2026-12-14T02:34	step4	run_expensive_rows.sh F84 4 59:-1 gen lazy=0 cons=40 storecost nob1
+F84	2026-12-14T02:34	step4	run_expensive_rows.sh F84 4 84:-1 gen lazy=0 cons=40 storecost nob1
+F84	2026-12-14T06:31	step5	./run_threshold_residues.sh 1 F84
+F84	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F84 _sl {1/3} 96 240 40 tag=v240
+F84	2026-12-17T07:37	step5	transport_quark_channels.wls F84 _sl '{1/3}' 96 240 40 tag=v240x 
+F84	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F84 _sl '{1/3}' 96 240 40 tag=col from=F84_sl_tr200.m.v240 
+F85	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F85	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F85
+F85	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F85 3 gen lazy=0 cons=40 storecost
+F85	2026-12-12T22:35	step3	run_numerator_basis.sh F85
+F85	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F85
+F85	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F85
+F85	2026-12-13T18:37	step4	boundary_constants_from_regions_deeper_orders.wls F85 4 gen lazy=0 cons=40 storecost
+F85	2026-12-13T18:37	step4	carry_constants_to_numerator_basis.wls F85
+F85	2026-12-13T18:37	step5	transport_exact_order.wls F85 _slnb "{1/3}" 96 80 40
+F85	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F85
+F85	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F85 _slnb {1/3} 96 240 40 tag=v240
+F85	2026-12-17T07:37	step5	transport_quark_channels.wls F85 _slnb '{1/3}' 96 240 40 tag=v240x 
+F85	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F85 _slnb '{1/3}' 96 240 40 tag=col from=F85_slnb_tr200.m.v240 
+F86	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F86	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F86
+F86	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F86 3 gen lazy=0 cons=40 storecost
+F86	2026-12-13T18:38	step5	transport_exact_order.wls F86 _sl "{1/3}" 96 80 40
+F86	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F86
+F86	2026-12-14T18:59	step5	./run_threshold_residues.sh 1 F86
+F86	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F86 _sl {1/3} 96 240 40 tag=v240
+F86	2026-12-17T07:37	step5	transport_quark_channels.wls F86 _sl '{1/3}' 96 240 40 tag=v240x 
+F86	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F86 _sl '{1/3}' 96 240 40 tag=col from=F86_sl_tr200.m.v240 
+F87	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F87	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F87
+F87	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F87
+F87	2026-12-14T18:59	step5	./run_threshold_residues.sh 1 F87
+F87	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F87 _sl {1/3} 96 240 40 tag=v240
+F87	2026-12-17T07:37	step5	transport_quark_channels.wls F87 _sl '{1/3}' 96 240 40 tag=v240x 
+F87	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F87 _sl '{1/3}' 96 240 40 tag=col from=F87_sl_tr200.m.v240 
+F88	2026-12-08T03:44	step4	rm -f allch_e/masters_g.txt; master_list_for_regions.wls F60 F88 F89
+F88	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F88
+F88	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F88 3 gen sh softr lazy=2 cons=40 storecost
+F88	2026-12-13T10:32	step4	boundary_constants_from_regions_v0_first_pass.wls F88 5 gen sh softr lazy=2 cons=40 storecost
+F88	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F88
+F88	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F88 _sl {1/3} 96 240 40 tag=v240
+F88	2026-12-17T07:37	step5	transport_quark_channels.wls F88 _sl '{1/3}' 96 240 40 tag=v240x 
+F88	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F88 _sl '{1/3}' 96 240 40 tag=col from=F88_sl_tr200.m.v240 
+F89	2026-12-08T03:44	step4	rm -f allch_e/masters_g.txt; master_list_for_regions.wls F60 F88 F89
+F89	2026-12-10T16:57	step3	run_threshold_data_per_family.sh F89
+F89	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F89 3 gen sh softr lazy=2 cons=40 storecost
+F89	2026-12-13T09:32	step4	boundary_constants_from_regions_v0_first_pass.wls F89 5 gen sh softr lazy=2 cons=40 storecost
+F89	2026-12-13T18:49	step5	transport_exact_order.wls F89 _sl "{1/3}" 96 80 40
+F89	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F89
+F89	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F89 _sl {1/3} 96 240 40 tag=v240
+F89	2026-12-17T07:37	step5	transport_quark_channels.wls F89 _sl '{1/3}' 96 240 40 tag=v240x 
+F89	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F89 _sl '{1/3}' 96 240 40 tag=col from=F89_sl_tr200.m.v240 
+F90	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F90	2026-12-10T16:57	step3	run_threshold_data_per_family.sh F90
+F90	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F90
+F90	2026-12-14T18:59	step5	./run_threshold_residues.sh 1 F90
+F90	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F90 _sl {1/3} 96 240 40 tag=v240
+F90	2026-12-17T07:37	step5	transport_quark_channels.wls F90 _sl '{1/3}' 96 240 40 tag=v240x 
+F90	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F90 _sl '{1/3}' 96 240 40 tag=col from=F90_sl_tr200.m.v240 
+F91	2026-12-08T07:15	step4	master_list_for_regions.wls F10 F14 F16 F18 F2 F20 F5 F91 F92 
+F91	2026-12-10T16:57	step3	run_threshold_data_per_family.sh F91
+F91	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F91 3 gen sh softr lazy=2 cons=40 storecost
+F91	2026-12-13T00:32	step4	boundary_constants_from_regions_v0_first_pass.wls F91 5 gen sh softr lazy=2 cons=40 storecost
+F91	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F91
+F91	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F91 _sl {1/3} 96 240 40 tag=v240
+F91	2026-12-17T07:37	step5	transport_quark_channels.wls F91 _sl '{1/3}' 96 240 40 tag=v240x 
+F91	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F91 _sl '{1/3}' 96 240 40 tag=col from=F91_sl_tr200.m.v240 
+F92	2026-12-08T07:15	step4	master_list_for_regions.wls F10 F14 F16 F18 F2 F20 F5 F91 F92 
+F92	2026-12-10T16:57	step3	run_threshold_data_per_family.sh F92
+F92	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F92 3 gen sh softr lazy=2 cons=40 storecost
+F92	2026-12-13T18:37	step4	boundary_constants_from_regions_deeper_orders.wls F92 4 gen sh softr lazy=2 cons=40 storecost
+F92	2026-12-13T18:38	step5	transport_exact_order.wls F92 _sl "{1/3}" 96 80 40
+F92	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F92
+F92	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F92 _sl {1/3} 96 240 40 tag=v240
+F92	2026-12-17T07:37	step5	transport_quark_channels.wls F92 _sl '{1/3}' 96 240 40 tag=v240x 
+F92	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F92 _sl '{1/3}' 96 240 40 tag=col from=F92_sl_tr200.m.v240 
+F93	2026-12-16T17:16	step4	master_list_for_regions.wls F27 F30 F31 F32 F33 F35 F66 F93
+F93	2026-12-16T17:51	step3	run_threshold_data_per_family.sh F93
+F93	2026-12-16T17:51	step4	run_fill_region_store_many.sh logs_x01/x269b_tmp/x176d_C5_F93.txt 6
+F93	2026-12-16T20:45	step5	run_gauge_and_transport.sh F93
+F93	2026-12-17T07:37	step5	transport_quark_channels.wls F93 _sl '{1/3}' 96 240 40 tag=g264x g264
+F93	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F93 _sl '{1/3}' 96 240 40 tag=col from=F93_sl_tr200.m g264
+F93	2026-12-19T04:29	step2	run_gluon_reduction_at_point.sh F93 g1 prod _g1P
+F93	2026-12-19T04:29	step2	run_gluon_reduction_at_point.sh F93 g2 prod _g2P
+F93	2026-12-19T06:01	step2	run_gluon_reduction_at_point.sh F93 g1 _g1s _g1s2
+F93	2026-12-19T06:26	step2	rerun_gluon_reduction_larger_seeds.sh F93 g1 245 10 6
+F93	2026-12-19T06:26	step2	rerun_gluon_reduction_larger_seeds.sh F93 g2 245 10 6
+F94	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F94	2026-12-10T16:57	step3	run_threshold_data_per_family.sh F94
+F94	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F94
+F94	2026-12-14T18:59	step5	./run_threshold_residues.sh 1 F94
+F94	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F94 _sl {1/3} 96 240 40 tag=v240
+F94	2026-12-17T07:37	step5	transport_quark_channels.wls F94 _sl '{1/3}' 96 240 40 tag=v240x 
+F94	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F94 _sl '{1/3}' 96 240 40 tag=col from=F94_sl_tr200.m.v240 
+F99	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F99	2026-12-10T16:57	step3	run_threshold_data_per_family.sh F99
+F99	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F99
+F99	2026-12-14T18:59	step5	./run_threshold_residues.sh 1 F99
+F99	2026-12-16T11:04	step5	transport_quark_channels_v1.wls F99 _sl {1/3} 96 240 40 tag=v240
+F99	2026-12-17T07:37	step5	transport_quark_channels.wls F99 _sl '{1/3}' 96 240 40 tag=v240x 
+F99	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F99 _sl '{1/3}' 96 240 40 tag=col from=F99_sl_tr200.m.v240 
+F100	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F100	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F100
+F100	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F100
+F100	2026-12-14T18:59	step5	./run_threshold_residues.sh 1 F100
+F100	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F100 _sl {1/3} 96 240 40 tag=v240
+F100	2026-12-17T07:37	step5	transport_quark_channels.wls F100 _sl '{1/3}' 96 240 40 tag=v240x 
+F100	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F100 _sl '{1/3}' 96 240 40 tag=col from=F100_sl_tr200.m.v240 
+F100	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F100 _sl '{1/10}' 96 240 40 tag=y10 
+F103	2026-12-07T04:58	step3	eps_form_per_block.wls F103 _sl
+F103	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F103	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F103
+F103	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F103 3 gen lazy=0 cons=40 storecost
+F103	2026-12-12T22:35	step3	run_numerator_basis.sh F103
+F103	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F103
+F103	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F103
+F103	2026-12-13T01:27	step4	boundary_constants_from_regions_v0_first_pass.wls F103 7 gen lazy=0 cons=40 storecost 
+F103	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F103
+F103	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F103 _slnb {1/3} 96 240 40 tag=v240
+F103	2026-12-17T07:37	step5	transport_quark_channels.wls F103 _slnb '{1/3}' 96 240 40 tag=v240x 
+F103	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F103 _slnb '{1/3}' 96 240 40 tag=col from=F103_slnb_tr200.m.v240 
+F103	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F103 _slnb '{1/10}' 96 240 40 tag=y10 
+F104	2026-12-08T09:03	step4	master_list_for_regions.wls F104 F40 F48 
+F104	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F104
+F104	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F104 3 gen lazy=0 cons=40 storecost
+F104	2026-12-12T22:35	step3	run_numerator_basis.sh F104
+F104	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F104
+F104	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F104
+F104	2026-12-13T02:28	step4	boundary_constants_from_regions_v0_first_pass.wls F104 8 gen lazy=0 cons=40 storecost 
+F104	2026-12-13T02:28	step4	carry_constants_to_numerator_basis.wls F104
+F104	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F104
+F104	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F104 _slnb {1/3} 96 240 40 tag=v240
+F104	2026-12-17T07:37	step5	transport_quark_channels.wls F104 _slnb '{1/3}' 96 240 40 tag=v240x 
+F104	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F104 _slnb '{1/3}' 96 240 40 tag=col from=F104_slnb_tr200.m.v240 
+F104	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F104 _slnb '{1/10}' 96 240 40 tag=y10 
+F106	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F106	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F106
+F106	2026-12-13T23:19	step5	./run_threshold_residues_v1.sh 1 F106
+F106	2026-12-14T13:33	step3	remove_apparent_singularities_gauge.wls F106
+F106	2026-12-14T13:53	step5	./run_threshold_residues.sh 1 F106
+F106	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F106 _sl {1/3} 96 240 40 tag=v240
+F106	2026-12-17T07:59	step5	transport_quark_channels.wls F106 _sl '{1/3}' 96 240 40 tag=g264x g264
+F106	2026-12-17T09:07	step5	transport_from_stored_class_matrices.wls F106 _sl '{1/3}' 96 240 40 tag=col from=F106_sl_tr200.m.g264x g264
+F106	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F106 _sl '{1/10}' 96 240 40 tag=y10 g264
+F107	2026-12-07T04:58	step3	eps_form_per_block.wls F107 _sl
+F107	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F107	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F107
+F107	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F107 3 gen lazy=0 cons=40 storecost
+F107	2026-12-12T22:35	step3	run_numerator_basis.sh F107
+F107	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F107
+F107	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F107
+F107	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F107
+F107	2026-12-14T18:59	step5	./run_threshold_residues.sh 1 F107
+F107	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F107 _slnb {1/3} 96 240 40 tag=v240
+F107	2026-12-17T07:37	step5	transport_quark_channels.wls F107 _slnb '{1/3}' 96 240 40 tag=v240x 
+F107	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F107 _slnb '{1/3}' 96 240 40 tag=col from=F107_slnb_tr200.m.v240 
+F107	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F107 _slnb '{1/10}' 96 240 40 tag=y10 
+F108	2026-12-08T08:30	step4	master_list_for_regions.wls F108 F121 F124 F127 
+F108	2026-12-10T13:23	step3	run_derivative_matrices.sh F108
+F108	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F108
+F108	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F108 3 gen lazy=0 cons=40 storecost
+F108	2026-12-12T22:35	step3	run_numerator_basis.sh F108
+F108	2026-12-12T22:52	step3	run_numerator_basis_blocks.sh F108
+F108	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F108
+F108	2026-12-13T03:29	step4	boundary_constants_from_regions_v0_first_pass.wls F108 8 gen lazy=0 cons=40 storecost 
+F108	2026-12-13T03:29	step4	carry_constants_to_numerator_basis.wls F108
+F108	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F108
+F108	2026-12-14T19:00	step5	./run_threshold_residues.sh 1 F108
+F108	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F108 _slnb {1/3} 96 240 40 tag=v240
+F108	2026-12-17T07:37	step5	transport_quark_channels.wls F108 _slnb '{1/3}' 96 240 40 tag=v240x 
+F108	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F108 _slnb '{1/3}' 96 240 40 tag=col from=F108_slnb_tr200.m.v240 
+F108	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F108 _slnb '{1/10}' 96 240 40 tag=y10 
+F111	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F111	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F111
+F111	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F111
+F111	2026-12-14T19:00	step5	./run_threshold_residues.sh 1 F111
+F111	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F111 _sl {1/3} 96 240 40 tag=v240
+F111	2026-12-17T07:37	step5	transport_quark_channels.wls F111 _sl '{1/3}' 96 240 40 tag=v240x 
+F111	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F111 _sl '{1/3}' 96 240 40 tag=col from=F111_sl_tr200.m.v240 
+F111	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F111 _sl '{1/10}' 96 240 40 tag=y10 
+F112	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F112	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F112
+F112	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F112
+F112	2026-12-14T19:00	step5	./run_threshold_residues.sh 1 F112
+F112	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F112 _sl {1/3} 96 240 40 tag=v240
+F112	2026-12-17T07:37	step5	transport_quark_channels.wls F112 _sl '{1/3}' 96 240 40 tag=v240x 
+F112	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F112 _sl '{1/3}' 96 240 40 tag=col from=F112_sl_tr200.m.v240 
+F112	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F112 _sl '{1/10}' 96 240 40 tag=y10 
+F113	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F113	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F113
+F113	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F113
+F113	2026-12-14T19:00	step5	./run_threshold_residues.sh 1 F113
+F113	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F113 _sl {1/3} 96 240 40 tag=v240
+F113	2026-12-17T07:37	step5	transport_quark_channels.wls F113 _sl '{1/3}' 96 240 40 tag=v240x 
+F113	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F113 _sl '{1/3}' 96 240 40 tag=col from=F113_sl_tr200.m.v240 
+F113	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F113 _sl '{1/10}' 96 240 40 tag=y10 
+F114	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F114	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F114
+F114	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F114 3 gen lazy=0 cons=40 storecost
+F114	2026-12-12T22:35	step3	run_numerator_basis.sh F114
+F114	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F114
+F114	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F114
+F114	2026-12-13T04:15	step4	boundary_constants_from_regions_v0_first_pass.wls F114 6 gen lazy=0 cons=40 storecost
+F114	2026-12-13T04:15	step4	carry_constants_to_numerator_basis.wls F114
+F114	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F114
+F114	2026-12-14T19:00	step5	./run_threshold_residues.sh 1 F114
+F114	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F114 _slnb {1/3} 96 240 40 tag=v240
+F114	2026-12-17T07:37	step5	transport_quark_channels.wls F114 _slnb '{1/3}' 96 240 40 tag=v240x 
+F114	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F114 _slnb '{1/3}' 96 240 40 tag=col from=F114_slnb_tr200.m.v240 
+F114	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F114 _slnb '{1/10}' 96 240 40 tag=y10 
+F115	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F115	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F115
+F115	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F115 _sl {1/3} 96 240 40 tag=v240
+F115	2026-12-17T07:37	step5	transport_quark_channels.wls F115 _sl '{1/3}' 96 240 40 tag=v240x 
+F115	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F115 _sl '{1/3}' 96 240 40 tag=col from=F115_sl_tr200.m.v240 
+F115	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F115 _sl '{1/10}' 96 240 40 tag=y10 
+F116	2026-12-07T04:58	step3	eps_form_per_block.wls F116 _sl
+F116	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F116	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F116
+F116	2026-12-12T16:48	step4	boundary_constants_from_regions_v0_first_pass.wls F116 3 gen lazy=0 cons=40 storecost
+F116	2026-12-12T22:35	step3	run_numerator_basis.sh F116
+F116	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F116
+F116	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F116
+F116	2026-12-13T18:37	step4	boundary_constants_from_regions_deeper_orders.wls F116 4 gen lazy=0 cons=40 storecost
+F116	2026-12-13T18:37	step4	carry_constants_to_numerator_basis.wls F116
+F116	2026-12-13T18:37	step5	transport_exact_order.wls F116 _slnb "{1/3}" 96 80 40
+F116	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F116
+F116	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F116 _slnb {1/3} 96 240 40 tag=v240
+F116	2026-12-17T07:37	step5	transport_quark_channels.wls F116 _slnb '{1/3}' 96 240 40 tag=v240x 
+F116	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F116 _slnb '{1/3}' 96 240 40 tag=col from=F116_slnb_tr200.m.v240 
+F116	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F116 _slnb '{1/10}' 96 240 40 tag=y10 
+F120	2026-12-07T04:58	step3	eps_form_per_block.wls F120 _sl
+F120	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F120	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F120
+F120	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F120 3 gen lazy=0 cons=40 storecost
+F120	2026-12-12T22:35	step3	run_numerator_basis.sh F120
+F120	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F120
+F120	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F120
+F120	2026-12-13T01:27	step4	boundary_constants_from_regions_v0_first_pass.wls F120 8 gen lazy=0 cons=40 storecost 
+F120	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F120
+F120	2026-12-14T19:01	step5	./run_threshold_residues.sh 1 F120
+F120	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F120 _slnb {1/3} 96 240 40 tag=v240
+F120	2026-12-17T07:37	step5	transport_quark_channels.wls F120 _slnb '{1/3}' 96 240 40 tag=v240x 
+F120	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F120 _slnb '{1/3}' 96 240 40 tag=col from=F120_slnb_tr200.m.v240 
+F120	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F120 _slnb '{1/10}' 96 240 40 tag=y10 
+F121	2026-12-08T08:30	step4	master_list_for_regions.wls F108 F121 F124 F127 
+F121	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F121
+F121	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F121 3 gen lazy=0 cons=40 storecost
+F121	2026-12-12T22:35	step3	run_numerator_basis.sh F121
+F121	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F121
+F121	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F121
+F121	2026-12-13T04:00	step4	boundary_constants_from_regions_v0_first_pass.wls F121 8 gen lazy=0 cons=40 storecost 
+F121	2026-12-13T04:00	step4	carry_constants_to_numerator_basis.wls F121
+F121	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F121
+F121	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F121 _slnb {1/3} 96 240 40 tag=v240
+F121	2026-12-17T07:37	step5	transport_quark_channels.wls F121 _slnb '{1/3}' 96 240 40 tag=v240x 
+F121	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F121 _slnb '{1/3}' 96 240 40 tag=col from=F121_slnb_tr200.m.v240 
+F121	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F121 _slnb '{1/10}' 96 240 40 tag=y10 
+F124	2026-12-08T08:30	step4	master_list_for_regions.wls F108 F121 F124 F127 
+F124	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F124
+F124	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F124 3 gen lazy=0 cons=40 storecost
+F124	2026-12-12T22:35	step3	run_numerator_basis.sh F124
+F124	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F124
+F124	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F124
+F124	2026-12-13T03:50	step4	boundary_constants_from_regions_v0_first_pass.wls F124 8 gen lazy=0 cons=40 storecost 
+F124	2026-12-13T03:50	step4	carry_constants_to_numerator_basis.wls F124
+F124	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F124
+F124	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F124 _slnb {1/3} 96 240 40 tag=v240
+F124	2026-12-17T07:37	step5	transport_quark_channels.wls F124 _slnb '{1/3}' 96 240 40 tag=v240x 
+F124	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F124 _slnb '{1/3}' 96 240 40 tag=col from=F124_slnb_tr200.m.v240 
+F124	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F124 _slnb '{1/10}' 96 240 40 tag=y10 
+F127	2026-12-08T08:30	step4	master_list_for_regions.wls F108 F121 F124 F127 
+F127	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F127
+F127	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F127 3 gen lazy=0 cons=40 storecost
+F127	2026-12-12T22:35	step3	run_numerator_basis.sh F127
+F127	2026-12-12T22:41	step3	run_numerator_basis_blocks.sh F127
+F127	2026-12-13T01:10	step3	run_numerator_basis_frame.sh F127
+F127	2026-12-13T02:28	step4	boundary_constants_from_regions_v0_first_pass.wls F127 7 gen lazy=0 cons=40 storecost 
+F127	2026-12-13T02:28	step4	carry_constants_to_numerator_basis.wls F127
+F127	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F127
+F127	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F127 _slnb {1/3} 96 240 40 tag=v240
+F127	2026-12-17T07:37	step5	transport_quark_channels.wls F127 _slnb '{1/3}' 96 240 40 tag=v240x 
+F127	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F127 _slnb '{1/3}' 96 240 40 tag=col from=F127_slnb_tr200.m.v240 
+F127	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F127 _slnb '{1/10}' 96 240 40 tag=y10 
+F128	2026-12-07T04:53	step3	eps_form_per_block.wls F128 _sl
+F128	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F128	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F128
+F128	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F128
+F128	2026-12-14T19:01	step5	./run_threshold_residues.sh 1 F128
+F128	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F128 _sl {1/3} 96 240 40 tag=v240
+F128	2026-12-17T07:37	step5	transport_quark_channels.wls F128 _sl '{1/3}' 96 240 40 tag=v240x 
+F128	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F128 _sl '{1/3}' 96 240 40 tag=col from=F128_sl_tr200.m.v240 
+F128	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F128 _sl '{1/10}' 96 240 40 tag=y10 
+F135	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F135	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F135
+F135	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F135
+F135	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F135 _sl {1/3} 96 240 40 tag=v240
+F135	2026-12-17T07:37	step5	transport_quark_channels.wls F135 _sl '{1/3}' 96 240 40 tag=v240x 
+F135	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F135 _sl '{1/3}' 96 240 40 tag=col from=F135_sl_tr200.m.v240 
+F135	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F135 _sl '{1/10}' 96 240 40 tag=y10 
+F136	2026-12-10T13:44	step3	run_canonical_frame_v1.sh F136
+F136	2026-12-10T14:34	step4	master_list_for_regions.wls  F100 F106 F111 F112 F113 F11 F128 F12 F135 F136 F13 F17 F19 F1 F21 F23 F24 F26 F28 F34 F37 F38 F39 F41 F43 F44 F45 F46 F4 F50 F51 F52 F53 F54 F55 F56 F57 F58 F59 F61 F62 F63 F64 F65 F67 F6 F70 F71 F72 F77 F7 F83 F87 F90 F94 F99 F9
+F136	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F136
+F136	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F136 3 gen lazy=0 cons=40 storecost
+F136	2026-12-13T00:32	step4	boundary_constants_from_regions_v0_first_pass.wls F136 6 gen lazy=0 cons=40 storecost
+F136	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F136
+F136	2026-12-14T19:01	step5	./run_threshold_residues.sh 1 F136
+F136	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F136 _sl {1/3} 96 240 40 tag=v240
+F136	2026-12-17T07:37	step5	transport_quark_channels.wls F136 _sl '{1/3}' 96 240 40 tag=v240x 
+F136	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F136 _sl '{1/3}' 96 240 40 tag=col from=F136_sl_tr200.m.v240 
+F136	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F136 _sl '{1/10}' 96 240 40 tag=y10 
+F145	2026-12-07T04:53	step3	eps_form_per_block.wls F145 _sl
+F145	2026-12-08T07:53	step4	master_list_for_regions.wls F103 F107 F114 F115 F116 F120 F145 F15 F22 F42 F49 F68 F76 F84 F85 F86 
+F145	2026-12-10T16:56	step3	run_threshold_data_per_family.sh F145
+F145	2026-12-12T17:02	step4	boundary_constants_from_regions_v0_first_pass.wls F145 3 gen lazy=0 cons=40 storecost
+F145	2026-12-13T01:15	step4	boundary_constants_from_regions_v0_first_pass.wls F145 5 gen lazy=0 cons=40 storecost 
+F145	2026-12-13T23:20	step5	./run_threshold_residues_v1.sh 1 F145
+F145	2026-12-16T11:03	step5	transport_quark_channels_v1.wls F145 _sl {1/3} 96 240 40 tag=v240
+F145	2026-12-17T07:37	step5	transport_quark_channels.wls F145 _sl '{1/3}' 96 240 40 tag=v240x 
+F145	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls F145 _sl '{1/3}' 96 240 40 tag=col from=F145_sl_tr200.m.v240 
+F145	2026-12-17T09:36	step5	transport_from_stored_class_matrices.wls F145 _sl '{1/10}' 96 240 40 tag=y10 
+F149	2026-12-19T04:17	step7	for F in F97 F101 F105 F109 F122 F123 F126 F133 F148 F149 F150 F151 F154 F155; do gluon_amplitude_coefficients.wls $F _g1,_g2; done
+F149	2026-12-19T06:37	step2	run_family_reduction_gluon_only_families.sh F149
+F149	2026-12-19T06:42	step3	run_census_gluon_only_families.sh F149 F150 F151
+F150	2026-12-19T04:17	step7	for F in F97 F101 F105 F109 F122 F123 F126 F133 F148 F149 F150 F151 F154 F155; do gluon_amplitude_coefficients.wls $F _g1,_g2; done
+F150	2026-12-19T05:31	step5	transport_gluon_channels.wls P1 _sl {1/3} 96 240 40 from=P1_sl_tr200.m kfile=Kfam_g/P1_fromF150_sl.m tag=gch_F150 g264
+F150	2026-12-19T06:37	step2	run_family_reduction_gluon_only_families.sh F150
+F150	2026-12-19T06:42	step3	run_census_gluon_only_families.sh F149 F150 F151
+F151	2026-12-19T04:17	step7	for F in F97 F101 F105 F109 F122 F123 F126 F133 F148 F149 F150 F151 F154 F155; do gluon_amplitude_coefficients.wls $F _g1,_g2; done
+F151	2026-12-19T06:01	step5	transport_gluon_channels.wls F21 _sl {1/3} 96 240 40 from=F21_sl_tr200.m.g264x kfile=Kfam_g/F21_fromF151_sl.m tag=gch_F151 g264
+F151	2026-12-19T06:37	step2	run_family_reduction_gluon_only_families.sh F151
+F151	2026-12-19T06:42	step3	run_census_gluon_only_families.sh F149 F150 F151
+P1	2026-12-15T11:18	step4	master_list_for_regions.wls P1 P2 P3
+P1	2026-12-15T11:39	step3	run_threshold_data_per_family.sh P1
+P1	2026-12-16T11:05	step5	transport_quark_channels_v1.wls P1 _sl {1/3} 96 240 40 tag=v240
+P1	2026-12-16T16:24	step3	remove_apparent_singularities_gauge.wls P1
+P1	2026-12-16T16:24	step5	transport_quark_channels_v1.wls P1 _sl {1/3} 96 240 40 tag=g264 g264
+P1	2026-12-17T07:37	step5	transport_quark_channels.wls P1 _sl '{1/3}' 96 240 40 tag=g264x g264
+P1	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls P1 _sl '{1/3}' 96 240 40 tag=col from=P1_sl_tr200.m g264
+P1	2026-12-19T05:31	step5	transport_gluon_channels.wls P1 _sl {1/3} 96 240 40 from=P1_sl_tr200.m kfile=Kfam_g/P1_fromF150_sl.m tag=gch_F150 g264
+P2	2026-12-15T11:18	step4	master_list_for_regions.wls P1 P2 P3
+P2	2026-12-15T11:39	step3	run_threshold_data_per_family.sh P2
+P2	2026-12-16T11:05	step5	transport_quark_channels_v1.wls P2 _sl {1/3} 96 240 40 tag=v240
+P2	2026-12-17T07:37	step5	transport_quark_channels.wls P2 _sl '{1/3}' 96 240 40 tag=v240x 
+P2	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls P2 _sl '{1/3}' 96 240 40 tag=col from=P2_sl_tr200.m.v240 
+P3	2026-12-15T11:18	step4	master_list_for_regions.wls P1 P2 P3
+P3	2026-12-15T11:39	step3	run_threshold_data_per_family.sh P3
+P3	2026-12-16T11:35	step5	transport_quark_channels_v1.wls P3 _sl {1/3} 96 240 40 tag=v240
+P3	2026-12-17T07:37	step5	transport_quark_channels.wls P3 _sl '{1/3}' 96 240 40 tag=v240x 
+P3	2026-12-17T08:31	step5	transport_from_stored_class_matrices.wls P3 _sl '{1/3}' 96 240 40 tag=col from=P3_sl_tr200.m.v240 

@@ -74,7 +74,6 @@ The scripts load the integrals at the base point from files with the tag `hz100`
 | `wkenv.sh` | wkenv.sh (2026-12-23): source this in the shell that calls sbatch.  The exported function goes into the job environment and makes every |
 | `x107_masters.wls` | x107_masters: the masters of the eps-form subsystem of each family, one line "fam i a1,..,a9" (input of x107_regions.py) |
 | `x107_regions.py` | x107_regions (2026-12-06, items 165, 167(h)): eps-parts of the threshold regions of the sector of EVERY master of the eps-form |
-| `x107b_regions.py` | x107b_regions = x107_regions with paths: usage python -I x107b_regions.py <ncpu> <masters file> <regions file>. |
 | `x109_regionLP.m` | x109_regionLP (2026-12-06, items 60, 68, 74(b), 165): leading threshold coefficients of masters from momentum regions, automatic. |
 | `x109b_regionLP.m` | x109_regionLP (2026-12-06, items 60, 68, 74(b), 165): leading threshold coefficients of masters from momentum regions, automatic. |
 | `x110_bdry_reg.wls` | x110_bdry_reg (2026-12-06; step 4 production, notes items 57, 74(b), 165, 167(h,i)): threshold constants c of the discontinuity |
@@ -103,7 +102,6 @@ The scripts load the integrals at the base point from files with the tag `hz100`
 | `x111b_eikrec.py` | x111b_eikrec (2026-12-07, notes item 171): recipes of the eikonal threshold regions (lambda = -3, -4), general routing. |
 | `x111d_eikrec.py` | x111d_eikrec = x111c + lambda = -4 type N2 (notes item 175): three soft quadratics m1, m2, m3 = q1 m1 + q2 m2 (a two-loop theta), |
 | `x111h_eikrec.py` | x111h_eikrec (2026-12-08, notes item 200) = x111g + lambda = -4 type N4 (soft kite): soft momenta l1, l2, K = l1 + l2; quadratic on K |
-| `x111i_eikrec.py` | x111i_eikrec (2026-12-14, notes item 241) = x111h + lambda = -4 type N5 (soft kite with side content): soft u, K (both quadratic, unit), |
 | `x112_kite.m` | x112_kite.m (2026-12-07; notes item 176): F42 m43, class -2 region with both loops collinear to X: the massless kite |
 | `x124_tri3.m` | x124_tri3.m (2026-12-08; notes item 187): class -1 regions whose hard part is the massless triangle with three off-shell legs of type |
 | `x126_box2mh.m` | x126_box2mh.m (2026-12-08; notes item 188): class -1 regions whose hard part is the massless box with two adjacent light-like legs |
@@ -114,8 +112,6 @@ The scripts load the integrals at the base point from files with the tag `hz100`
 | `x141_nestdot.m` | x141_nestdot.m (2026-12-08, notes item 191(c)): nested three-particle cut with general indices of the cut lines (dots) and of the collinear line. |
 | `x146_hbox.m` | x146_hbox.m (2026-12-08, notes item 192): the massless two-mass-hard box at ONE point, all orders in eps, from its canonical DE. |
 | `x148_ombox.m` | x147_ombox.m (2026-12-08, notes item 192): massless ONE-mass box at one point, all orders in eps.  Hard part of the soft x hard region |
-| `x149_kitetrees.py` | x149_kitetrees (notes item 193): kite masters (allch_e_local/kites_g.txt, \|Z\| = 5): orientation a, b with a, a - X \| b, b - X \| a - b the five |
-| `x149_trips.py` | x149_trips (2026-12-08, notes item 193): from allch_e_local/kites_g.txt (x149_kitecensus): per master with >= 2 three-particle X-cuts, |
 | `x150_kite.m` | x150_kite.m (2026-12-08, notes item 193): one kite row per kite family.  The kite master whose trees are c1 (1 - z) on one leg and |
 | `x158_fastrhs.m` | x158_fastrhs.m (2026-12-08): specRhsF of x110q with the eps-series assembled order by order.  Same result, same term types. |
 | `x163_b2fix.m` | x163_b2fix.m (2026-12-08, notes item 197): the bubble words and endpoint jets of x126 used b2cL[c]^k/k! with k = 0; for a mass equal to 1 |

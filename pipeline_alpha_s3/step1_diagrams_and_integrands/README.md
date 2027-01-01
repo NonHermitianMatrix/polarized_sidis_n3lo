@@ -4,6 +4,8 @@ This folder contains the scripts that generate all Feynman diagrams and turn the
 
 | File | What it does |
 |---|---|
+| `collect_propagator_sets.wls` | Collects the sets of propagators of all diagrams of the given channels. |
+| `build_integral_families.wls` | Completes these sets to integral families with nine propagators (`allch_e/families.m`). |
 | `classify_two_loop_diagrams.wls` | Sorts the two-loop diagrams by topology and colour structure. |
 | `generate_one_loop_diagrams.wls` | The same at one loop (needed for the counterterms). |
 | `generate_two_loop_diagrams.wls` | Generates all two-loop forward diagrams (photon + parton -> same) for every channel and writes their amplitudes. |

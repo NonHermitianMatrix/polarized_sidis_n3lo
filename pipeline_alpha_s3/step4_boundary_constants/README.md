@@ -1,6 +1,8 @@
 # Step 4: boundary constants at the threshold
 
-This folder contains the scripts that compute the boundary constants of the master integrals at the threshold s23 = 0. They come from the method of regions: every region gives an integral that is evaluated in closed form, order by order in eps. The folder `libraries/` contains the closed-form region integrals that these scripts load.
+This folder contains the scripts that compute the boundary constants of the master integrals at the threshold s23 = 0. They come from the method of regions: every region gives an integral that is evaluated in closed form, order by order in eps. The folder `region_census/` contains the programs that find the regions at s23 = 0 (its own README lists them).
+
+`libraries/` contains the closed-form region integrals that these scripts load.
 
 | File | What it does |
 |---|---|

@@ -97,7 +97,7 @@ The calculation does not compute the master integrals one by one. It solves thei
 | [FORM](https://github.com/form-dev/form) | 5.0.1 | traces |
 | [Kira](https://gitlab.com/kira-pyred/kira) with [Fermat](https://home.bway.net/lewis/) | 3.1 | integration-by-parts equations |
 | [Ratracer](https://github.com/magv/ratracer) | commit 88646ca | solution of these equations |
-| Python 3 with mpmath, sympy | | checks and small tools |
+| Python 3 with numpy, scipy, sympy, mpmath | | regions at s23 = 0, checks and small tools |
 | Slurm | | the scripts are written as Slurm jobs |
 
 The reductions and the starting values need many core-hours and up to 180 GB of memory per job.
@@ -110,22 +110,17 @@ The reductions and the starting values need many core-hours and up to 180 GB of 
 
 `TOOLS_DIR` must contain `bin/kira`, `Ferl7/fer64` and Ratracer. `tools/README.md` explains all settings. The scripts load Mathematica with `module load mathematica/15.0`; change this line if your cluster has another name for it.
 
-**2. Run the steps in order**, from `/your/workdir/detector_test/nnlo/`. Each step folder has
-
-- a `README.md` with one line for every script,
-- a `run_commands.txt` with the exact commands that were used.
+**2. Run the steps in order**, from `/your/workdir/detector_test/nnlo/`. The section *From nothing to the result* in [`pipeline_alpha_s3/README.md`](pipeline_alpha_s3/README.md) gives the commands from the first diagram to F1 and F2. In short:
 
 | Step | Start with | Main output (in `nnlo/`) |
 |---|---|---|
-| 1 | `generate_two_loop_diagrams.wls`, then the integrand and mapping scripts | integrand of each family |
-| 2 | `run_family_reduction_array.sh` | `kf/<family>/`: coefficients of the master integrals, equations |
-| 3 | `discontinuity_subsystem.wls`, `canonical_frame_per_family.wls` | `Kfam/<family>_*`: equation in s23 |
-| 4 | `boundary_constants_from_regions.wls` | `Kfam/<family>_*_c166q.m`: constants at s23 = 0 |
-| 5 | `transport_quark_channels.wls`, `transport_gluon_channels.wls` | `Kfam/<family>_*_tr200.m`: integrals at the base point |
-| 6 | the `ct_input_` and `counterterm_` scripts, then `run_quark_sum_poles_hats.sh` | F1, F2 of qq, q qbar |
-| 7 | `run_gluon_transport.sh`, `sum_families_gluon_channels.wls`, `gluon_counterterms_and_hats.wls` | F1, F2 of qg, gq, gg |
-| 8 | `final_hats_all_channels.wls` | `hats_as3_all_clean.m` = `results/alpha_s3/final_hats_alpha_s3_all_channels.m` |
+| 1 | `generate_two_loop_diagrams.wls`, `run_two_loop_integrands.sh`, `run_map_diagrams_to_families.sh`, `sum_integrands_per_family_*.wls` | integrand of each family, `allch_e/fs_*/` |
+| 2 to 5 | `run_one_family.sh <family>` for each of the 113 families | `Kfam/<family>_*_tr200.m`: integrals at the base point |
+| 6, 7 | the counterterm scripts, and the reduction and transport of the gluon channels | counterterms, `Kfam/*_tr200.m.gch` |
+| 6 to 8 | `run_sums_and_hats.sh` | `hats_as3_all_clean.m` = `results/alpha_s3/final_hats_alpha_s3_all_channels.m` |
 | 9 | `fhat.sh s t s23` | the result at any other point |
+
+Each step folder has a `README.md` with one line for every script and a `run_commands.txt` with the exact commands that were used. `pipeline_alpha_s3/commands_per_family.tsv` lists the commands for each family, because some families needed special options.
 
 `archive/all_commands.tsv.gz` lists every command of the whole project in order of time, from the first diagram to the last table, with the original script names. Use it when you want to know what was run before or after a given command.
 
@@ -133,9 +128,18 @@ The reductions and the starting values need many core-hours and up to 180 GB of 
 
 **4. A quick test without a cluster.** `final_hats_all_channels.wls` (step 8) needs only files of this repo. The programs in `results/` and most programs in `checks/` also run directly.
 
-The O(alpha_s^2) scripts (`pipeline_alpha_s2/`) start from integrands of an earlier, unpublished O(alpha_s^2) calculation (`REFERENCE_DIR`), which are not part of this repo. Their result is, in closed form, in `results/alpha_s2/`. The O(alpha_s^3) scripts do not read them.
+**The lower order.** The O(alpha_s^3) scripts do not need any earlier calculation: they make the one-loop and O(alpha_s^2) functions they use themselves (step 6). Only the separate folder `pipeline_alpha_s2/` starts from integrands of an earlier, unpublished O(alpha_s^2) calculation (`REFERENCE_DIR`), which are not part of this repo. It was used for the closed forms in `results/alpha_s2/`.
 
-**What was tested from this copy.** The setup script, the programs in `results/`, and the Python checks were run from this copy. The full chain (steps 1 to 9) was run only once, on the original cluster, with the scripts under their original names. It was not repeated from this copy, so small changes of paths may be needed.
+**What was tested from this copy.** Each test started from a new clone and a new working folder.
+
+| Test | Result |
+|---|---|
+| `tools/setup_workdir.sh` | all files in place, no placeholder left in the scripts |
+| Programs in `results/` and the Python checks | run without errors |
+| Region census, all families: powers of s23 of every diagonal block | identical to the stored table (2152 lines) |
+| Steps 6 to 8 for the quark channels, from the integrals of step 5 | poles cancel to 3e-18 (relative); F1 and F2 computed |
+
+The whole chain for all 113 families was run once, on the original cluster, with the scripts under their original names. It was not repeated from this copy, so small changes of paths or job options may be needed.
 
 ## Checks
 
