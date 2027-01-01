@@ -2,7 +2,7 @@
 # z1_prep.sh <out> <raw1 tag> .. (2026-12-28): point-independent one-loop part of the z chain: completeness of the raw sets (number of diagrams as raw1_<ch>_UU),
 # z1_map.wls -> int1fc_<out>.m, k1fc_<out>/C*/, then Kira per family on node-local disk, four families at a time.
 module load mathematica/15.0
-T=/path/to/home/polarized_sidis_n3lo/.tools; export FERMATPATH=$T/Ferl7/fer64 T
+T=/path/to/tools; export FERMATPATH=$T/Ferl7/fer64 T
 export W=/path/to/workdir/detector_test/nnlo; cd $W; export OUT=$1; shift; SECONDS=0
 for t in "$@"; do a=$(ls raw1_$t | grep -c '^d.*\.m$'); b=$(ls raw1_${t%%_*}_UU | grep -c '^d.*\.m$'); [ $a = $b ] || { echo "$t: $a of $b diagrams"; exit 1; }; done
 WolframKernel -noprompt -script z1_map.wls $OUT "$@" > logs_x01/z/map1_$OUT.log 2>&1 || { echo "map failed"; tail -3 logs_x01/z/map1_$OUT.log; exit 1; }

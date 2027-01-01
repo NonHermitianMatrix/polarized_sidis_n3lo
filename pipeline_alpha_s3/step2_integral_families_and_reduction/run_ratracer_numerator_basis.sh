@@ -1,8 +1,8 @@
 #!/bin/bash
 # run_ratracer_numerator_basis.sh <fam> (notes item 236): run_ratracer_amplitude_reduction_quark.sh for kf/<fam>/nb.eqns (candidate numerator masters, nbgen2.py) on the slice
 #   RAT_SET="set s 3 set t -1/2" -> kf/<fam>/K_nb_sl.txt, rat_done_nb_sl.txt
-T=/u/home/r/rushil/polarized_sidis_n3lo/.tools; export LD_LIBRARY_PATH=$T/slurm_lib
-F=$1; EQ=nb.eqns; TAG=nb_sl; SRC=/u/scratch/r/rushil/detector_test/nnlo/kf/$F
+T=/path/to/tools; export LD_LIBRARY_PATH=$T/slurm_lib
+F=$1; EQ=nb.eqns; TAG=nb_sl; SRC=/path/to/workdir/detector_test/nnlo/kf/$F
 rm -f $SRC/K_$TAG.txt $SRC/rat_done_$TAG.txt
 LOC=${TMPDIR:-/tmp/$USER/$SLURM_JOB_ID}/kf_${F}_$TAG; mkdir -p $LOC && cd $LOC || exit 1
 export TMPDIR=$LOC

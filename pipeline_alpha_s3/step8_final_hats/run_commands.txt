@@ -3,4 +3,4 @@ Commands used on the Hoffman2 cluster to run the scripts of this folder
 changed to the new names; date = first use of that exact command).
 
 == final_hats_all_channels.wls (1 distinct commands) ==
-2026-12-20  sbatch --parsable -A pi_saltzber -J hats -c1 --mem=16G -t 0:30:00 -o logs_x01/x459b.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script final_hats_all_channels.wls
+2026-12-20  sbatch --parsable -A YOUR_ACCOUNT -J hats -c1 --mem=16G -t 0:30:00 -o logs_x01/x459b.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script final_hats_all_channels.wls

@@ -5,10 +5,10 @@
    size, sector, s23 factors, eps in a denominator (Laporta basis artefact, item 103), Poincare rank at s23 = 0, and the
    factored characteristic polynomial of the residue at s23 = 0 when it is Fuchsian there.
    usage: diagonal_blocks_per_family.wls <fam> [suf] *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]];
 suf = If[Length[args] >= 2, args[[2]], "_sl"];
-Get["/u/home/r/rushil/polarized_sidis_n3lo/.tools/libra_dl/rnlee-libra-54df72bcba84/Source/Libra.m"];
+Get["/path/to/tools/libra_dl/rnlee-libra-54df72bcba84/Source/Libra.m"];
 dat = Get[odir <> "Kfam/" <> fam <> suf <> "_B.m"]; B = dat["B"]; ms = dat["Masters"]; n = Length[B];
 t0 = AbsoluteTime[];
 blocks = EntangledBlocksIndices[B];

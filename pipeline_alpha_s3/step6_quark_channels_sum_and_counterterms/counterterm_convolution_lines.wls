@@ -22,7 +22,7 @@
    at the upper end; the plus prescription subtracts A F(1)/(1-v) in the variable of each group (zero in y, explicit in xi).
    delta part: -Re Res_{y=0} [w e(v) ker(v) 9 e^(gamma eps) Sum_j K_j A_j], A_j the masters analytic at s23 = 0 (plain normalization).
    output nnlo/ctl/<line>_<kernel>_<channel>_<projection>.m: <|"cut" -> eps^-3..1, "delta" -> eps^-3..1, "F1" -> .., "num" -> ..|> *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/"; $MaxExtraPrecision = 4000;
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/"; $MaxExtraPrecision = 4000;
 t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 {ln, kern, ch, prj} = Take[$CommandLine, -4];
 Get[odir <> "splitting_kernels.m"]; Get[odir <> "multiple_polylog_library.m"];

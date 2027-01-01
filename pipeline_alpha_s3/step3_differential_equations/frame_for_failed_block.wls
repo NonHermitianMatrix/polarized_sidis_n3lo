@@ -9,7 +9,7 @@
    usage: frame_for_failed_block.wls <fam> <suf> "i1,i2,..." *)
 $HistoryLength = 0; t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; suf = args[[2]]; ii = ToExpression["{" <> args[[3]] <> "}"];
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 A = Together[Get[odir <> "Kfam/" <> fam <> suf <> "_b0.m"]["Bs"][[ii, ii]]]; n = Length[ii];
 pord[x_] := If[x === 0, -Infinity, With[{t = Factor[x]}, Exponent[Denominator[t], s23, Min] - Exponent[Numerator[t], s23, Min]]];
 gauge[M_, T_] := Together[Inverse[T] . (M . T - D[T, s23])];

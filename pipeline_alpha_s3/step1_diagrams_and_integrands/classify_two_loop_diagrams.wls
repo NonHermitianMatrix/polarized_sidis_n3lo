@@ -13,7 +13,7 @@
    - rank: degree of the numerator in the loop momenta (upper bound, no cancellations);
    - dots: repeated loop propagators after the forward identification.                                  *)
 $HistoryLength = 0;
-PrependTo[$Path, "/u/home/r/rushil/.Mathematica/Applications"];
+PrependTo[$Path, "/path/to/MathematicaApplications"];
 $FeynCalcStartupMessages = False; $LoadFeynArts = True;
 Needs["FeynCalc`"];
 here = DirectoryName[$InputFileName];

@@ -8,7 +8,7 @@
    Omega from Kfam/sum206.m (x206b_sum), CT/9 from ctfc.m.  Prints the exactness of every key, the largest relative pole residual, and the
    leading-colour check: the SUNN^3 coefficient of qq must equal item 153 (F1 = -0.8235616257, F2 = -0.4618715272 in alphaS^3 eq^2 N^3).
    Output nnlo/hat_fc_as3_point.m.  usage: x238_hat.wls *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; sfile = If[Length[args] >= 1, args[[1]], "sum206.m"];   (* x238c *)
 om = Get[odir <> "Kfam/" <> sfile]; ct = Get[odir <> "ctfc.m"]; Print["x238c: sum file ", sfile];
 Print["families without a transport: ", om["missing"]];

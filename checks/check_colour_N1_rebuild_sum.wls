@@ -1,6 +1,6 @@
 (* c02e (2026-12-20): rebuild the gg keys of sumg.m with the code of x431 (sum + 1/X conversion) from the current files; compare per key with
    the stored sumg.m (eps^-1, eps^0) and give the N = 1 residual of both. *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/Kfam/"; ye = 1/3;
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/Kfam/"; ye = 1/3;
 files = Join[FileNames["*_tr200.m.gch", odir], FileNames["*_tr200.m.gch_*", odir]];
 tot = <||>;
 Do[With[{om = Get[f]["res"][ye]["omega"]},

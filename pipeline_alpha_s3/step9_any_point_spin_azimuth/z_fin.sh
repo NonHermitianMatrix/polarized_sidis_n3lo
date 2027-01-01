@@ -3,7 +3,7 @@
 # the row jobs of the set and its counterterm job (logs_x01/z/jobs.txt), then scale dependence and scheme term (z_mu.wls); after all of them structure functions (z_sfall.wls -> hatsf_<pt>.m).
 # SETS="<set>:<row tags, comma list> .." restricts the sets.
 D=/path/to/workdir/detector_test/nnlo; cd $D; S1=$1; T1=$2; Y1=$3; TG=$4; RW=$5; G=logs_x01/z; PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g'); mkdir -p $G/fin
-ZT=$TG; [ $TG = none ] && ZT=; SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"; ML="module load mathematica/15.0; cd $D"
+ZT=$TG; [ $TG = none ] && ZT=; SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"; ML="module load mathematica/15.0; cd $D"
 live() { squeue -j $1 -h -o %T 2> /dev/null | grep -q .; }
 AL=
 # rows: z1 qq, qqbar | z2 gq, qg (without qg EI) | z2b qg EI | z3 gg | z7 classes | z9 classes HH | z5 HM | z6 gg HH | z5l, z6l linear gluons | z4 transversity | z8s vector-axial loops, z8hs the set WH (z8, z8h: wrong orientation sign, not used)

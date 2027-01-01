@@ -9,7 +9,7 @@
 # variables are left free one by one and set by the reader (x517, x518).
 D=/path/to/workdir/detector_test/nnlo; cd $D; module load mathematica/15.0
 X=$(sed -n "${SLURM_ARRAY_TASK_ID}p" $1); MODE=$2; S1=$3; T1=$4; Y1=$5; PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g')
-T=/path/to/home/polarized_sidis_n3lo/.tools; export LD_LIBRARY_PATH=$T/slurm_lib
+T=/path/to/tools; export LD_LIBRARY_PATH=$T/slurm_lib
 SRC=$D/kf/$X
 # rec <trace> <output> <done file> <try 1> <try 2> ...: first successful reconstruction wins
 rec() {

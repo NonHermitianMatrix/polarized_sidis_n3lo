@@ -12,7 +12,7 @@ for f in x213_kernels.m x213g_kernels.m x217_mpl2.m x221_int.m y33_kernH.m sigH.
   [ -L $P/$f ] || ln -s $D/$f $P/$f; [ -n "$DEP" ] || [ $STAGE = k ] || [ -e $P/$f ] || { echo "missing input $f"; exit 1; }; done
 [ -L $P/K1fc_gg_pt.m ] || ln -s $D/pt_$PT/K1fc_gg_pt.m $P/K1fc_gg_pt.m; [ -e $P/K1fc_gg_pt.m ] || { echo "missing UU input pt_$PT/K1fc_gg_pt.m"; exit 1; }
 ENV="export CTDIR=$P/ CTOUT=$O/ CTPT='$S1,$T1,$Y1' X220_SGG=1 CTDIG=$CD"
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"; ML="module load mathematica/15.0"; W="$ML; $ENV; cd $P; WolframKernel -noprompt -script $D"
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"; ML="module load mathematica/15.0"; W="$ML; $ENV; cd $P; WolframKernel -noprompt -script $D"
 if [ $STAGE = k ]; then
   j1=$($SB -J cHk -c8 --mem=48G -t 4:00:00 ${DEP:+-d afterok:$DEP} -o $P/logs/K1gg.log --wrap "$W/y35_K1gg.wls && WolframKernel -noprompt -script $D/y35_w2gg.wls > $P/logs/w2gg.log 2>&1" 2> /dev/null)
   echo "$(date '+%F %T') helicity HH, point ($S1, $T1, $Y1): gg coefficients + validation $j1 -> pt_${PT}_HH/logs/w2gg.log" | tee -a logs_x01/y20/jobs.txt; exit 0; fi

@@ -7,7 +7,7 @@
    w1 = 9 Res_{s23=0} K0 (born_fc.m), the same operator as w2 = 9 e^(gamma eps) Disc K1/(2 pi i).
    Line convolutions with w1 ~ delta(s23) as in m25b (InE, OutE, mixE), kernels with the colour outside all integrals.
    output nnlo/ct1.m = <|ch -> <|p -> <|"Pw1" -> eps^0..2, "P2w1" -> eps^0..2, "P1w1" -> eps^0..1, "CT1" -> eps^-2..0|>|>|> *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/"; wp = 40;
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/"; wp = 40;
 t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 Get[odir <> "splitting_kernels.m"];
 {sv, tv, mv} = {3, -1/2, 1/3}; xs = -tv/(mv - tv); zs = (sv - mv)/sv;

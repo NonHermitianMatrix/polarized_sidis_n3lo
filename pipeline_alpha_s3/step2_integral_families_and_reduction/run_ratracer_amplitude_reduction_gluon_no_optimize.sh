@@ -4,9 +4,9 @@
 #   with "der": + DER equations (x90, d/ds23 of the masters) -> kf/<fam>/K_der.txt (item 161)
 #   slice (item 74(b)): RAT_SET="set s 3 set t -1/2" RAT_SUF=_sl -> s, t fixed before the equations are traced; FireFly then
 #   reconstructs in s23 and d only; outputs K_<tag>_sl.txt etc.
-T=/u/home/r/rushil/polarized_sidis_n3lo/.tools; export LD_LIBRARY_PATH=$T/slurm_lib
+T=/path/to/tools; export LD_LIBRARY_PATH=$T/slurm_lib
 [ -n "$GF_TAG" ] || { echo "GF_TAG not set"; exit 2; }
-F=$1; SRC=/u/scratch/r/rushil/detector_test/nnlo/kf/$F$GF_TAG   # run_ratFg (2026-12-18, item 245): directory with the tag, family name without
+F=$1; SRC=/path/to/workdir/detector_test/nnlo/kf/$F$GF_TAG   # run_ratFg (2026-12-18, item 245): directory with the tag, family name without
 if [ "$2" = der ]; then EQ=der.eqns; FAM=DER; TAG=der; else EQ=extra.eqns; FAM=AMP; TAG=amp; fi
 NIDX=$(head -c 400 $SRC/$EQ | grep -o "^$FAM\[[0-9,]*\]" | head -1 | tr -cd , | wc -c); NIDX=$((NIDX+1))   # AMP[i] or AMP[h,t,u]
 SUF=${RAT_SUF:-}; TAG=$TAG$SUF

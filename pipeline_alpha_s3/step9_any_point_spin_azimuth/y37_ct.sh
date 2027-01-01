@@ -14,7 +14,7 @@ need() { for f in "$@"; do [ -L $P/$f ] || [ -e $P/$f ] || ln -s $D/$f $P/$f; [ 
 need x213_kernels.m x213g_kernels.m x217_mpl2.m x221_int.m y33_kernH.m born_fc.m K1fc4.m
 [ -L $P/K1fc_gg_pt.m ] || ln -s $D/pt_$PT/K1fc_gg_pt.m $P/K1fc_gg_pt.m; [ -e $P/K1fc_gg_pt.m ] || { echo "missing UU input pt_$PT/K1fc_gg_pt.m"; exit 1; }
 ENV="export CTDIR=$P/ CTOUT=$O/ CTPT='$S1,$T1,$Y1' X220_SGG=1 CTDIG=$CD"
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"; ML="module load mathematica/15.0"; W="$ML; $ENV; cd $P; WolframKernel -noprompt -script $D"
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"; ML="module load mathematica/15.0"; W="$ML; $ENV; cd $P; WolframKernel -noprompt -script $D"
 if [ $STAGE = v ]; then
   need int1fc_HH4.m k1fc_HH4 int1fc_HMc.m k1fc_HMc
   [ -L $P/born_fc_HH.m ] || ln -s $D/born_fc_HH.m $P/born_fc_HH.m

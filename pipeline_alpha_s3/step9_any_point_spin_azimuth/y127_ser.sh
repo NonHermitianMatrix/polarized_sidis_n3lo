@@ -10,7 +10,7 @@
 # Test (F121_g1 at (59/20, -17/25, 19/20)): 864 rows identical to the rows reconstructed with s free, 9 s instead of 137 s.
 D=/path/to/workdir/detector_test/nnlo; cd $D
 X=$(sed -n "${SLURM_ARRAY_TASK_ID}p" $1); S1=$2; T1=$3; Y1=$4; PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g')
-T=/path/to/home/polarized_sidis_n3lo/.tools; export LD_LIBRARY_PATH=$T/slurm_lib
+T=/path/to/tools; export LD_LIBRARY_PATH=$T/slurm_lib
 SRC=$D/kf/$X; OUT=$SRC/K_ampE_$PT.txt; DONE=$SRC/rat_done_ampE_$PT.txt; LGP=$SRC/rat_ser_K_ampE_$PT
 grep -q "reconstruct: exit 0" $DONE 2>/dev/null && [ -s $OUT ] && { echo "$X $PT: exists"; exit 0; }
 [ -s $SRC/E_amp.trace.gz ] || { echo "$X: no trace E_amp.trace.gz"; exit 1; }

@@ -1,0 +1,2 @@
+normalisation: F_T at order as, ours/published 1.0
+F_T gq       x=0.1 z=0.6  all          ours -13.6860121183     published -13.6860121183     ratio-1 -5.98e-14 1327 s

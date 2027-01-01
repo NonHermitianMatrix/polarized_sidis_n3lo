@@ -1,7 +1,7 @@
 (* n09d: the fragmentation-measure term: receipt vs 2 ln z * N * Prefactor * (FF route convolutions at D = 4), route by route *)
 $HistoryLength = 0;
-PrependTo[$Path, "/u/home/r/rushil/.Mathematica/Applications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
-base = "/u/scratch/r/rushil/sidis_full/polarized_SIDIS/Hqq/";
+PrependTo[$Path, "/path/to/MathematicaApplications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
+base = "/path/to/polarized_SIDIS/Hqq/";
 W = {{0, 1/2, 1/2}, {2 Q^2/(Q^2 + s), Q^2/(Q^2 + s), Q^2/(Q^2 + s)}}; norm = eq^2 (4 Pi alphaS)^2/(16 Pi^4);
 s11 = Get[base <> "s11_result/s11_result.wl"]; pref = s11["Prefactor"]; rc = s11["RouteConvolutionsD"];
 rec = Get[base <> "s17_ff_measure_result/s17_result_F1.wl"];

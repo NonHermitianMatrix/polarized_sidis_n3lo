@@ -6,7 +6,7 @@
    Per key {ch, proj, {a, b, c, d}} (monomial N^a Nf^b cm1^c cm2^d): Omega' = Re(Omega/i)/(-4 X(eps)) as a series (exact through the same
    order), written under the key {ch, proj, {a - 1, b, c, d}} as I Omega', so that x231c and x238c (Re(./I) + CT/9) read it unchanged.
    usage: convert_sum_to_counterterm_units.wls in.m out.m   (in Kfam/) *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/Kfam/";
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/Kfam/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1];
 om = Get[odir <> args[[1]]];
 nY = 16; Xe = (1 - 2 eps) (1 - 3 eps) (1 - 3 eps/2) Gamma[1 - 2 eps] Gamma[1 - 3 eps]/(Exp[2 EulerGamma eps] Gamma[1 - eps]^3);

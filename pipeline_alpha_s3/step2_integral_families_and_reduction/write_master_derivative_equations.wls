@@ -6,7 +6,7 @@
    Q2 = 1.  Integrals of trivial sectors dropped (scaleless).  Check: O on G reproduces dG/ds23; the derivative of a product of
    propagators at a random point equals the finite difference of the O-flow (not needed: O is linear and exact by construction).
    usage: write_master_derivative_equations.wls <fam>  -> kf/<fam>/der.eqns, der_map.m *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; k = odir <> "kf/" <> fam <> "/";
 fl = Get[odir <> "allch_e/families.m"][fam];
 masters = List @@@ Get[odir <> "Kfam/" <> fam <> (Environment["RAT_SUF"] /. $Failed -> "") <> ".m"]["Masters"];

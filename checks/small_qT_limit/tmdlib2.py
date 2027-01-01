@@ -5,7 +5,7 @@
 import re
 from mpmath import mp, mpf, log, pi, zeta, gamma, euler, exp, taylor
 mp.dps = 60
-ANC = '/path/to/project/literature/lyzz_2012.03256/src/anc/'
+ANC = __import__('os').environ.get('PUBLISHED_DIR', '/path/to/published')+'/lyzz_2012.03256/src/anc/'
 NT = 260
 class HPL:                       # H[w; x] as sum_j ln^j(x) sum_n a[j][n] x^n, x < 1
     def __init__(s, x): s.x = mpf(x); s.c = {}; s.v = {}

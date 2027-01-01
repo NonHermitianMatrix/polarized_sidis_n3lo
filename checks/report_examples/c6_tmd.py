@@ -1,5 +1,5 @@
 # c6_tmd.py: one-loop TMD functions and the order as^2 small-q_T formula in explicit form
-import sys; sys.path.insert(0,'../detector_test/nnlo/tmdcheck')
+import sys; sys.path.insert(0,'../small_qT_limit')
 import tmdlib as T
 from mpmath import *
 mp.dps=40; T.NT=200

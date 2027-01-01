@@ -3,35 +3,35 @@ Commands used on the Hoffman2 cluster to run the scripts of this folder
 changed to the new names; date = first use of that exact command).
 
 == gluon_amplitude_coefficients.wls (1 distinct commands) ==
-2026-12-19  sbatch --parsable -A pi_saltzber -J gK14 -c1 --mem=16G -t 1:00:00 -o logs_x01/gom/gK14.log --wrap module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; for F in F97 F101 F105 F109 F122 F123 F126 F133 F148 F149 F150 F151 F154 F155; do WolframKernel -noprompt -script gluon_amplitude_coefficients.wls $F _g1,_g2; done
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gK14 -c1 --mem=16G -t 1:00:00 -o logs_x01/gom/gK14.log --wrap module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo; for F in F97 F101 F105 F109 F122 F123 F126 F133 F148 F149 F150 F151 F154 F155; do WolframKernel -noprompt -script gluon_amplitude_coefficients.wls $F _g1,_g2; done
 
 == gluon_counterterms_and_hats.wls (3 distinct commands) ==
-2026-12-19  sbatch --parsable -A pi_saltzber -J gfinal -c2 --mem=64G -t 4:00:00 -o logs_x01/x432b_final.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script x431_gsum.wls sumg.m > logs_x01/x431_final.log 2>&1; WolframKernel -noprompt -script gluon_counterterms_and_hats.wls sumg.m 1
-2026-12-19  sbatch --parsable -A pi_saltzber -J gpre2 -c2 --mem=64G -t 4:00:00 -o logs_x01/x432bpre2.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script x431_gsum.wls sumg_pre2.m > logs_x01/x431pre2.log 2>&1; WolframKernel -noprompt -script gluon_counterterms_and_hats.wls sumg_pre2.m 1
-2026-12-19  sbatch --parsable -A pi_saltzber -J gpreb -c2 --mem=64G -t 6:00:00 -o logs_x01/x432bpre.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script gluon_counterterms_and_hats.wls sumg_pre.m 1
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gfinal -c2 --mem=64G -t 4:00:00 -o logs_x01/x432b_final.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script x431_gsum.wls sumg.m > logs_x01/x431_final.log 2>&1; WolframKernel -noprompt -script gluon_counterterms_and_hats.wls sumg.m 1
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gpre2 -c2 --mem=64G -t 4:00:00 -o logs_x01/x432bpre2.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script x431_gsum.wls sumg_pre2.m > logs_x01/x431pre2.log 2>&1; WolframKernel -noprompt -script gluon_counterterms_and_hats.wls sumg_pre2.m 1
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gpreb -c2 --mem=64G -t 6:00:00 -o logs_x01/x432bpre.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script gluon_counterterms_and_hats.wls sumg_pre.m 1
 
 == rerun_gluon_transport_F16.sh (1 distinct commands) ==
-2026-12-19  sbatch --parsable -A pi_saltzber -J f16g -c4 --mem=32G -t 3:00:00 -o logs_x01/x430.log rerun_gluon_transport_F16.sh
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J f16g -c4 --mem=32G -t 3:00:00 -o logs_x01/x430.log rerun_gluon_transport_F16.sh
 
 == rerun_gluon_transport_F93.sh (1 distinct commands) ==
-2026-12-19  sbatch --parsable -A pi_saltzber -J f93g -c4 --mem=48G -t 4:00:00 --dependency=afterok:5710332 -o logs_x01/x435.log rerun_gluon_transport_F93.sh
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J f93g -c4 --mem=48G -t 4:00:00 --dependency=afterok:5710332 -o logs_x01/x435.log rerun_gluon_transport_F93.sh
 
 == run_gluon_transport.sh (5 distinct commands) ==
-2026-12-19  sbatch --parsable -A pi_saltzber -J gom19 -c4 --mem=64G -t 6:00:00 --array=1 -o logs_x01/gom/gom_F19.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_F19.txt _g1,_g2s
-2026-12-19  sbatch --parsable -A pi_saltzber -J gom6 -c4 --mem=64G -t 6:00:00 --array=1 -o logs_x01/gom/gom_F6.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_F6.txt _g1,_g2s
-2026-12-19  sbatch --parsable -A pi_saltzber -J gomfix -c1 --mem=32G -t 4:00:00 --array=1-9 -o logs_x01/gom/gomfix_%a.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_fix.txt _g1,_g2
-2026-12-19  sbatch --parsable -A pi_saltzber -J gomfix -c1 --mem=32G -t 4:00:00 --array=10-14 -o logs_x01/gom/gomfix_%a.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_fix.txt _g1,_g2
-2026-12-19  sbatch --parsable -A pi_saltzber -J gomfix -c1 --mem=32G -t 4:00:00 --array=2 -o logs_x01/gom/gomfix_%a.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_fix.txt _g1,_g2
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gom19 -c4 --mem=64G -t 6:00:00 --array=1 -o logs_x01/gom/gom_F19.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_F19.txt _g1,_g2s
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gom6 -c4 --mem=64G -t 6:00:00 --array=1 -o logs_x01/gom/gom_F6.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_F6.txt _g1,_g2s
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gomfix -c1 --mem=32G -t 4:00:00 --array=1-9 -o logs_x01/gom/gomfix_%a.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_fix.txt _g1,_g2
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gomfix -c1 --mem=32G -t 4:00:00 --array=10-14 -o logs_x01/gom/gomfix_%a.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_fix.txt _g1,_g2
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gomfix -c1 --mem=32G -t 4:00:00 --array=2 -o logs_x01/gom/gomfix_%a.log run_gluon_transport.sh logs_x01/x269b_tmp/gomega_fix.txt _g1,_g2
 
 == run_gluon_transport_production_masters.sh (1 distinct commands) ==
-2026-12-19  sbatch --parsable -A pi_saltzber -J gomd -c1 --mem=32G -t 4:00:00 --array=1-7 -o logs_x01/gom/gomd_%a.log run_gluon_transport_production_masters.sh logs_x01/x269b_tmp/gomega_d.txt
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gomd -c1 --mem=32G -t 4:00:00 --array=1-7 -o logs_x01/gom/gomd_%a.log run_gluon_transport_production_masters.sh logs_x01/x269b_tmp/gomega_d.txt
 
 == run_gluon_transport_v1.sh (2 distinct commands) ==
-2026-12-17  sbatch --parsable -A pi_saltzber -J gomt -c 1 --mem=64G -t 4:00:00 --array=1 -o logs_x01/x246_gomega_test_%a.log run_gluon_transport_v1.sh logs_x01/x269b_tmp/gomega_test.txt _g1
-2026-12-19  sbatch --parsable -A pi_saltzber -J gom -c1 --mem=32G -t 4:00:00 --array=1-110%40 -o logs_x01/gom/gom_%a.log run_gluon_transport_v1.sh logs_x01/x269b_tmp/gomega_all.txt _g1,_g2
+2026-12-17  sbatch --parsable -A YOUR_ACCOUNT -J gomt -c 1 --mem=64G -t 4:00:00 --array=1 -o logs_x01/x246_gomega_test_%a.log run_gluon_transport_v1.sh logs_x01/x269b_tmp/gomega_test.txt _g1
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gom -c1 --mem=32G -t 4:00:00 --array=1-110%40 -o logs_x01/gom/gom_%a.log run_gluon_transport_v1.sh logs_x01/x269b_tmp/gomega_all.txt _g1,_g2
 
 == run_move_gluon_coefficients.sh (1 distinct commands) ==
-2026-12-19  sbatch --parsable -A pi_saltzber -J gplug -c1 --mem=32G -t 6:00:00 --array=1-9 -o logs_x01/gom/gplug_%a.log run_move_gluon_coefficients.sh logs_x01/x269b_tmp/x419_map_all.txt
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gplug -c1 --mem=32G -t 6:00:00 --array=1-9 -o logs_x01/gom/gplug_%a.log run_move_gluon_coefficients.sh logs_x01/x269b_tmp/x419_map_all.txt
 
 == sum_families_gluon_channels.wls (1 distinct commands) ==
-2026-12-20  sbatch --parsable -A pi_saltzber -J gfin2 -c2 --mem=64G -t 4:00:00 -o logs_x01/x432b_fin2.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script sum_families_gluon_channels.wls sumg2.m > logs_x01/x431b_fin2.log 2>&1 && WolframKernel -noprompt -script gluon_counterterms_and_hats.wls sumg2.m 1 && WolframKernel -noprompt -script final_hats_all_channels.wls > logs_x01/x459b_fin2.log 2>&1
+2026-12-20  sbatch --parsable -A YOUR_ACCOUNT -J gfin2 -c2 --mem=64G -t 4:00:00 -o logs_x01/x432b_fin2.log --wrap module load mathematica/15.0; WolframKernel -noprompt -script sum_families_gluon_channels.wls sumg2.m > logs_x01/x431b_fin2.log 2>&1 && WolframKernel -noprompt -script gluon_counterterms_and_hats.wls sumg2.m 1 && WolframKernel -noprompt -script final_hats_all_channels.wls > logs_x01/x459b_fin2.log 2>&1

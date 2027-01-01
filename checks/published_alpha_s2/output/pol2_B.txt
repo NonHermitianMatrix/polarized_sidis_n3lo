@@ -1,0 +1,11 @@
+order as, ours/published: F_T 1.0  G1 1.0
+quadrature test, F_T qqbar  ours 0.16920165821    published 0.16911331924    ratio-1 0.000522
+quadrature test, F_T gg     ours 2.0925964451     published 2.0925940499     ratio-1 1.14e-6
+G1 qqbar          ours 2.15964654869      published 2.15964771606      ratio-1 -5.41e-7
+G1 gg             ours 0.906988126834     published 0.906989072394     ratio-1 -1.04e-6
+G1 q->q' eq^2     ours -0.492365181918    published -0.492365281046    ratio-1 -2.01e-7
+G1 q->q' eq'^2    ours 2.58998140309      published 2.58998207462      ratio-1 -2.59e-7
+G1 q->q' eq eq'   ours -0.348322168085    published -0.348322803404    ratio-1 -1.82e-6
+G1 q->qb' eq'^2   ours 2.58998140309      published 2.58998207462      ratio-1 -2.59e-7
+G1 q->qb' eq^2    ours -0.492365181918    published -0.492365281046    ratio-1 -2.01e-7
+G1 q->qb' eq eq'  ours 0.348322168085     published 0.348322803404     ratio-1 -1.82e-6

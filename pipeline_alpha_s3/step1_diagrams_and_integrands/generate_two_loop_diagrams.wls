@@ -5,7 +5,7 @@
      e40_amps.m = {<|"Index" -> generic index, "Cuts" -> {{size, cut momenta after the forward identification}..},
                      "Rank", "Dots", "Amp" -> converted amplitude|> ..}                                         *)
 $HistoryLength = 0;
-PrependTo[$Path, "/u/home/r/rushil/.Mathematica/Applications"];
+PrependTo[$Path, "/path/to/MathematicaApplications"];
 $FeynCalcStartupMessages = False; $LoadFeynArts = True;
 Needs["FeynCalc`"];
 here = DirectoryName[$InputFileName];

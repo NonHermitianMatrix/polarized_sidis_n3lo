@@ -1,7 +1,7 @@
 # c9_threshold.py: the explicit coefficients of L_0..L_3 at order alpha_s^3 (report, Sec. on the NNLO threshold terms) against hat_as3_dist.m
 import re, sympy as sp
 N,Nf,LB=sp.symbols('N Nf LB',positive=True); lmt,ls,lu,lmu=sp.symbols('lmt ls lu lmu'); z2,z3=sp.symbols('z2 z3')
-txt=re.sub(r'\s+',' ',open('../detector_test/nnlo/hat_as3_dist.m').read().replace('\\\n',''))
+txt=re.sub(r'\s+',' ',open('../../results/alpha_s3/threshold_distributions.m').read().replace('\\\n',''))
 def grab(ch,key):
     i=txt.index('"%s" -> <|'%ch); i=txt.index('"%s" -> {'%key,i)+len('"%s" -> {'%key); d=0; j=i; out=[]; st=i
     while True:

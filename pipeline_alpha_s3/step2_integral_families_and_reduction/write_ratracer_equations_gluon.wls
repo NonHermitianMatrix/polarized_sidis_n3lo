@@ -6,7 +6,7 @@
    elimination.  Integrals of trivial sectors (Kira: not in nonTrivialSector) are dropped (scaleless).  Q2 = 1, D -> d.
    usage: write_ratracer_equations_quark.wls <fam>  -> kf/<fam>/{extra.eqns, amp_map.m}
    Labels AMP[h,t,u] = decimal digits of i (Ratracer rejects family indices >= 100: "integer out of range"). *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; gtag = Environment["GF_TAG"]; If[! StringQ[gtag] || gtag === "", Print["GF_TAG not set"]; Exit[2]]; k = odir <> "kf/" <> fam <> gtag <> "/";
 nts = ToExpression[First[StringSplit[#]]] & /@ Select[StringSplit[Import[k <> "sectormappings/" <> fam <> "/nonTrivialSector", "Text"], "\n"], StringLength[StringTrim[#]] > 0 &];
 Print[fam, ": non-trivial sectors ", Length[nts]];

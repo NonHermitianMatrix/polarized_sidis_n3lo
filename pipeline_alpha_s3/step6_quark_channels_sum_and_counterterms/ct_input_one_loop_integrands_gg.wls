@@ -10,7 +10,7 @@
        (l^2, l.p, l.q, l.k) are linear in the four D_i of the family, so numerators become negative indices.
    input nnlo/raw1_<ch>_UU/d####.m (x83_raw1); output nnlo/int1fc.m = <|ch -> <|lab -> <|{F, idx} -> coefficient|>|>|> and the
    Kira directories nnlo/k1fc/C<F>/ (one per family; propagators k1 - X with p1 = p, p2 = q, p3 = k as in m23). *)
-$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/path/to/workdir/detector_test/nnlo/";
 stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 chs = Select[{"gg"}, DirectoryQ[odir <> "raw1_" <> # <> "_UU"] &];
 labs = {"G", "PP"};

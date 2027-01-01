@@ -9,6 +9,6 @@ D=/path/to/workdir/detector_test/nnlo; cd $D; S1=$1; T1=$2; Y1=$3; BT=${4:-none}
 CTA=none
 PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g'); LG=logs_x01/pt3/$PT; mkdir -p $LG; SX=; [ $BT = none ] || SX=.$BT
 [ -e ctst/$PT.TO/ct9.m ] && CTA=ctst/$PT.TO
-j=$(sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24 -J aTO -c8 --mem=64G -t 6:00:00 ${DEP:+-d afterany:$DEP} -o $LG/assemble_TO$SX.log \
+j=$(sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J aTO -c8 --mem=64G -t 6:00:00 ${DEP:+-d afterany:$DEP} -o $LG/assemble_TO$SX.log \
   --wrap "module load mathematica/15.0; cd $D; WolframKernel -noprompt -script y54_assemble.wls $S1 $T1 $Y1 fams_all.txt logs_x01/x269b_tmp/x419_map_all.txt $CTA 1 $BT" 2> /dev/null)
 echo "$(date '+%F %T') assembly T-odd at ($S1, $T1, $Y1) boundary $BT: $j${DEP:+ after $DEP} -> hat518TO_$PT$SX.m" | tee -a logs_x01/y20/jobs.txt

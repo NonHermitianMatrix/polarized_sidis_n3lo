@@ -15,7 +15,7 @@
    Engine checks: gEval vs GeneralizedPolyLog (weight 2); massless triangle vs -(1-2eps)/(2 eps a); one massive triangle and one box
    vs the eps-coefficients of the one-line integrals.
    output nnlo/w2G.m = <|"w2" -> <|{ch, p} -> {eps^(-1-kp) .. eps^1, exact}|>, "kappa" -> .., "cuts" -> <|key -> exact series|>|> *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/"; prec = 30;
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/"; prec = 30;
 t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 Get[odir <> "splitting_kernels.m"]; Get[odir <> "multiple_polylog_library.m"];
 {sv, tv, mv} = {3, -1/2, 1/3}; kin0 = {sv, tv, mv}; xs = -tv/(mv - tv); zs = (sv - mv)/sv;

@@ -5,10 +5,10 @@
    (three variables), all s23- and eps-dependence sits in small universal factors u, G built from the tables.
    Usage: WolframKernel -script step4_closed_form_real_emission_v1.wls <channel> <sector> <hat> <j> <i> *)
 $HistoryLength = 0;
-Get["/u/scratch/r/rushil/detector_test/nlo2/library_real_emission_evaluation.wl"];
+Get["/path/to/workdir/detector_test/nlo2/library_real_emission_evaluation.wl"];
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1];
 {ch, sec} = args[[1 ;; 2]]; hat = ToExpression[args[[3]]]; pr = ToExpression /@ args[[4 ;; 5]];
-mydir = "/u/scratch/r/rushil/detector_test/nlo2/";
+mydir = "/path/to/workdir/detector_test/nlo2/";
 tag[{j_, i_}] := If[j == i, ToString[j], ToString[j] <> "_" <> ToString[i]];
 name = ch <> "_" <> sec <> "_F" <> ToString[hat] <> "_" <> tag[pr];
 out = mydir <> "real_s/"; If[! DirectoryQ[out], CreateDirectory[out]];
@@ -91,7 +91,7 @@ tkeys = Join[
    Flatten[Table[{"OrdFin", 0, fk, col}, {fk, fkeys}, {col, cols}], 1],
    Flatten[Table[{X, n, {phi, 0}, col}, {X, {"Vh", "Vs"}}, {n, -1, 1}, {phi, Union @@ Table[phis[{X, n - l}], {l, Max[0, n - 1], Min[2, n + 1]}]}, {col, cols}], 3]];
 stamp["tasks ", Length[tkeys], "; leaves of KK ", LeafCount[KK], ", of the universal factors ", LeafCount[mt]];
-tools = "/u/home/r/rushil/polarized_sidis_n3lo/.tools/";
+tools = "/path/to/tools/";
 tdir = FileNameJoin[{With[{x = Environment["TMPDIR"]}, If[StringQ[x], x, "/tmp"]], "n10d_" <> name}]; If[! DirectoryQ[tdir], CreateDirectory[tdir, CreateIntermediateDirectories -> True]];
 sclN[e_, la_] := e /. {Q -> N[la 3/7, 200], s -> N[la^2 5/11, 200], t -> -N[la^2 2/13, 200], s23 -> N[la^2/17, 200]};
 cstr[c_] := StringReplace[ToString[c /. Q -> 1, InputForm, PageWidth -> Infinity], {" " -> "", "\n" -> ""}];

@@ -106,7 +106,7 @@
    h_g(y) = Sum_j U_j (y-y_b)^j |y-y_b|^(eps J) c,  j U_j - eps (Rb U_j - U_j J) = eps Sum_(i<j) A_i U_(j-1-i);  M = Ty g.
    Region row:  [Sum_i T_i[m] U_(k-i)]_lam c_lam = R_m(eps) |s'|^(lam eps) s'^k,  R_m = sin(pi a_m) K_m/(sin(2 pi eps) K_sun).
    usage: x110b_bdry_reg.wls <fam> <K> [pinch] [chk]   -> Kfam/<fam>_sl_c110.m *)
-$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/path/to/workdir/detector_test/nnlo/";
 stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; K = ToExpression[args[[2]]];
 usePinch = MemberQ[args, "pinch"]; doChk = MemberQ[args, "chk"];

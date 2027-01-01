@@ -5,10 +5,10 @@
    Output hats_new/<ch>_hat.m, then a numerical comparison with the reference hats at one point per branch.
    Usage: WolframKernel -script step5_assemble_hats.wls <channel> *)
 $HistoryLength = 0;
-PrependTo[$Path, "/u/home/r/rushil/.Mathematica/Applications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
-Get["/u/scratch/r/rushil/detector_test/nlo2/library_angular_integrals.wl"]; Get["/u/scratch/r/rushil/detector_test/nlo2/library_endpoint_s23_to_0.wl"];
+PrependTo[$Path, "/path/to/MathematicaApplications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
+Get["/path/to/workdir/detector_test/nlo2/library_angular_integrals.wl"]; Get["/path/to/workdir/detector_test/nlo2/library_endpoint_s23_to_0.wl"];
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; ch = args[[1]];
-base = "/u/scratch/r/rushil/sidis_full/polarized_SIDIS/" <> ch <> "/"; mydir = "/u/scratch/r/rushil/detector_test/nlo2/";
+base = "/path/to/polarized_SIDIS/" <> ch <> "/"; mydir = "/path/to/workdir/detector_test/nlo2/";
 core = MemberQ[{"Hqq", "Hqg", "Hgq"}, ch];
 (* accepted final records (channel READMEs): with an external gluon the subtraction is the native dimensional operator with the
    CDR MS completion (s11_msbar_result; Hgg: s11_native_result), and the scheme record / finite assembly are the matching ones *)

@@ -6,7 +6,7 @@
 # finalize alone drops every instruction no output needs.  Setup files (extra.eqns, keep_E.txt) of kf/<dir>; the stored E_amp.trace.gz is not touched.
 D=/path/to/workdir/detector_test/nnlo; cd $D
 F=$1; DIR=$2; E=$3; S1=$4; T1=$5; Y1=$6; PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g')
-T=/path/to/home/polarized_sidis_n3lo/.tools; export LD_LIBRARY_PATH=$T/slurm_lib
+T=/path/to/tools; export LD_LIBRARY_PATH=$T/slurm_lib
 SRC=$D/kf/$DIR; OUT=$SRC/K_ampE_$PT.txt; LG=$SRC/rat_ptrace_$PT.out
 [ -s $SRC/extra.eqns ] && [ -s $SRC/keep_E.txt ] || { echo "$DIR: no setup"; exit 1; }
 ls kf/$E/input_kira/$F/*.kira.gz > /dev/null || exit 1

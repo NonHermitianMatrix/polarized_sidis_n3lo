@@ -9,7 +9,7 @@ Gy=8*(s*t*(s**2+t**2+2*Q2*v-2*(s+t+2*Q2)*y+2*y**2)+Q2*y*(s**2+t**2))/(s**2*t**2)
 print('off-shell G',z(R['qq','G'].subs(D,4)-Gy),' PP',z(R['qq','PP'].subs(D,4)-4*(t-y)**2*(v-y)/t**2))
 from mpmath import *
 mp.dps=30
-sys.path.insert(0,'../detector_test/nnlo/tmdcheck'); import as2test
+sys.path.insert(0,'../small_qT_limit'); import as2test
 CF=mpf(4)/3; P=lambda a:2*CF*(1+a*a)/(1-a); a=1/(4*pi); S,T=mpf(61)/20,-mpf(13)/25; e2g=2/mpf(1)
 for de in ('1e-2','1e-3','1e-5','1e-7'):
     de=mpf(de); Y=-S*T-de; x=1/(1+S); zz=(S+1+T-Y)/(S+1); q2=de/(zz*(S+1)); L=log(1/q2)

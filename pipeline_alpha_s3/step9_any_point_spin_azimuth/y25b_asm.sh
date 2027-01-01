@@ -8,6 +8,6 @@
 D=/path/to/workdir/detector_test/nnlo; cd $D; source wkenv.sh; SET=$1; S1=$2; T1=$3; Y1=$4; BT=${5:-none}; DEP=${6:-}
 PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g'); LG=logs_x01/pt3/$PT; mkdir -p $LG; SX=; [ $BT = none ] || SX=.$BT
 if [ $SET = LL ]; then SCR=y28_assemble.wls; CT=ctst/$PT; else SCR=y25_assemble.wls; CT=ctst/$PT.$SET; fi
-j=$(sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24 -J aL${SET} -c4 --mem=64G -t 3:00:00 ${DEP:+-d afterany:$DEP} -o $LG/assemble_L$SET$SX.log \
+j=$(sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J aL${SET} -c4 --mem=64G -t 3:00:00 ${DEP:+-d afterany:$DEP} -o $LG/assemble_L$SET$SX.log \
   --wrap "module load mathematica/15.0; cd $D; export Y25_SET=$SET; WolframKernel -noprompt -script $SCR $S1 $T1 $Y1 fams_all.txt logs_x01/x269b_tmp/x419_map_all.txt $CT 1 $BT" 2> /dev/null)
 echo "$(date '+%F %T') assembly L$SET at ($S1, $T1, $Y1) boundary $BT: $j${DEP:+ after $DEP} -> hat518L${SET}_$PT$SX.m" | tee -a logs_x01/y20/jobs.txt

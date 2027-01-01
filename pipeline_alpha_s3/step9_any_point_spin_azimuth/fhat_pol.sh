@@ -13,14 +13,14 @@
 D=/path/to/workdir/detector_test/nnlo; cd $D
 if [ "$1" = show ]; then PT=$(echo "${2}_${3}_${4}" | sed 's|/|o|g; s|-|m|g'); DG=${5:-20}
   for b in xx xb LLI LLO LL HH TOd; do f=hat518${b}_$PT.m; [ -s $f ] || { echo "== $b: no result yet"; continue; }; echo "== $b"
-    srun -A YOUR_ACCOUNT -p pi_shared -q pi_shared24 -c1 --mem=8G -t 00:10:00 bash -c "module load mathematica/15.0; cd $D; WolframKernel -noprompt -script y17b_show.wls $f $DG" 2> /dev/null | tr -d '"'; done; exit 0; fi
+    srun -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c1 --mem=8G -t 00:10:00 bash -c "module load mathematica/15.0; cd $D; WolframKernel -noprompt -script y17b_show.wls $f $DG" 2> /dev/null | tr -d '"'; done; exit 0; fi
 [ $# -ge 3 ] || { sed -n 2,5p $0; exit 2; }
 source $D/wkenv.sh
 S1=$1; T1=$2; Y1=$3; CD=${4:-38}; PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g'); LG=logs_x01/pt3/$PT; mkdir -p $LG
 for f in hat518_$PT.m pt_$PT/K1fc_gg_pt.m pt_$PT/K1fc_gg_in.m pt_$PT/K1fc_gg_out.m; do
   [ -s $f ] || { echo "missing $f: run  bash fhat.sh $S1 $T1 $Y1  first and wait for it"; exit 1; }; done
 [ -s Kfam/F12_y1top_base.m ] || { echo "missing Kfam/F12_y1top_base.m (base value of the F12 top integral: y112b_node.sh array, then y115_run.sh; once)"; exit 1; }
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"; ML="module load mathematica/15.0"; WK="WolframKernel -noprompt -script $D"
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"; ML="module load mathematica/15.0"; WK="WolframKernel -noprompt -script $D"
 NF=$(wc -l < fams_all.txt); MAP=logs_x01/x269b_tmp/x419_map_all.txt
 pdir() { # <point dir> <files of nnlo/ to link> : point directory with the corrected cut library under the name the scripts read
   local P=$1 f; shift; mkdir -p $P/logs; ln -sfn $D/x217_mpl3.m $P/x217_mpl2.m

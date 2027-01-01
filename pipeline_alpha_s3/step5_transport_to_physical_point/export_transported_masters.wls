@@ -2,7 +2,7 @@
    the same integrals (x341_cross.py).  Per family the transport file is picked as in x206g_sum (tag v240, F21 and F37 forced _sl); one
    line per frame master: family | suffix | file | position | index vector | order:Re f ... (orders up to eps^1) | max |Im f| | lowest precision.
    usage: export_transported_masters.wls k n   (families number k, k+n, k+2n, ... of the sorted list) *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/"; $MaxExtraPrecision = 4000;
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/"; $MaxExtraPrecision = 4000;
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; k0 = ToExpression[args[[1]]]; nch = ToExpression[args[[2]]];
 fams = SortBy[StringReplace[FileNameTake /@ Join[FileNames["F*_sl_disc.m", odir <> "Kfam"], FileNames["P*_sl_disc.m", odir <> "Kfam"]], "_sl_disc.m" -> ""], {StringTake[#, 1], ToExpression[StringDrop[#, 1]]} &];
 slF = {"F21", "F37"}; tag = "v240";

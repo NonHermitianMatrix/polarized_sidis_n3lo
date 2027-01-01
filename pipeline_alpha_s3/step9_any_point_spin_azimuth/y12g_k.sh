@@ -8,7 +8,7 @@
 # K_ampE_<pt>.txt (with the line fallback xln).
 D=/path/to/workdir/detector_test/nnlo; cd $D
 F=$(sed -n "${SLURM_ARRAY_TASK_ID}p" $1); TAG=$2; SUF=$3; S1=$4; T1=$5; Y1=$6; PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g')
-T=/path/to/home/polarized_sidis_n3lo/.tools; export LD_LIBRARY_PATH=$T/slurm_lib
+T=/path/to/tools; export LD_LIBRARY_PATH=$T/slurm_lib
 SRC0=$D/kf/${F}_$SUF; DIR=${F}_${SUF}u; SRC=$D/kf/$DIR; OUT=$SRC/K_ampE_$PT.txt; DONE=$SRC/rat_done_ampE_$PT.txt
 [ -s $SRC0/extra.eqns ] && [ -s $SRC0/keep_E.txt ] && ls $SRC0/input_kira/$F/*.kira.gz > /dev/null 2>&1 || { echo "$DIR: no finished setup in kf/${F}_$SUF"; exit 1; }
 ls $D/kf/$F/input_kira/$F/*.kira.gz > /dev/null 2>&1 || { echo "$DIR: no UU export in kf/$F"; exit 1; }

@@ -5,12 +5,12 @@
    then a numerical comparison with the S12 record at two points.
    Usage: WolframKernel -script n08_real.wls <channel> <sector> *)
 $HistoryLength = 0;
-PrependTo[$Path, "/u/home/r/rushil/.Mathematica/Applications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
-Get["/u/scratch/r/rushil/detector_test/nlo2/library_angular_integrals.wl"]; Get["/u/scratch/r/rushil/detector_test/nlo2/library_endpoint_s23_to_0.wl"];
+PrependTo[$Path, "/path/to/MathematicaApplications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
+Get["/path/to/workdir/detector_test/nlo2/library_angular_integrals.wl"]; Get["/path/to/workdir/detector_test/nlo2/library_endpoint_s23_to_0.wl"];
 {ch, sec} = Take[$CommandLine, -2];
-base = "/u/scratch/r/rushil/sidis_full/polarized_SIDIS/" <> ch <> "/";
-dec = "/u/scratch/r/rushil/detector_test/nlo2/dec/" <> ch <> "_" <> sec <> "/";
-out = "/u/scratch/r/rushil/detector_test/nlo2/real_d/"; If[! DirectoryQ[out], CreateDirectory[out]];
+base = "/path/to/polarized_SIDIS/" <> ch <> "/";
+dec = "/path/to/workdir/detector_test/nlo2/dec/" <> ch <> "_" <> sec <> "/";
+out = "/path/to/workdir/detector_test/nlo2/real_d/"; If[! DirectoryQ[out], CreateDirectory[out]];
 s05 = Get[base <> "s05_result/s05_result.wl"]; trs = s05["TransverseSubstitution"]; Clear[s05];
 kT2 = Together[(transverseK /. trs)^2];                                                 (* transverseK^2 *)
 Print["transverseK^2 = ", InputForm[kT2]];
@@ -23,7 +23,7 @@ targets = Flatten[Table[{hat, pr}, {hat, 2}, {pr, pairs}], 1];
 Print["spin pairs with an integrand: ", pairs];
 (* second-level decomposition: every coefficient c_m = Sum (function of Q, s, t) x monomial in the remaining symbols, so that the
    expansions in eps and in s23 are done once per monomial and never on a large expression *)
-dec2 = "/u/scratch/r/rushil/detector_test/nlo2/dec2/" <> ch <> "_" <> sec <> "/"; If[! DirectoryQ[dec2], CreateDirectory[dec2, CreateIntermediateDirectories -> True]];
+dec2 = "/path/to/workdir/detector_test/nlo2/dec2/" <> ch <> "_" <> sec <> "/"; If[! DirectoryQ[dec2], CreateDirectory[dec2, CreateIntermediateDirectories -> True]];
 file2[a_, {j_, i_}] := dec2 <> "e_" <> ToString[a] <> "_" <> ToString[j] <> "_" <> ToString[i] <> ".m";
 v2 = {s23, is23, isig, idel, D, id3, id1, transverseK, itk, SUNN, isun, chargeRatio, eq, eqp};
 neg = _Integer?Negative;
@@ -60,8 +60,8 @@ monos = If[FileExistsQ[dec <> "monomials.m"], Get[dec <> "monomials.m"],
 reds = AssociationMap[monoRed, monos];
 jmin = Min[Cases[Values[reds], ms[_, p_, _, _] :> -p, Infinity], 0]; buildIBP[jmin];
 LaunchKernels[4];
-With[{jm = jmin}, ParallelEvaluate[$HistoryLength = 0; PrependTo[$Path, "/u/home/r/rushil/.Mathematica/Applications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
-   Get["/u/scratch/r/rushil/detector_test/nlo2/library_angular_integrals.wl"]; Get["/u/scratch/r/rushil/detector_test/nlo2/library_endpoint_s23_to_0.wl"]; buildIBP[jm];]];
+With[{jm = jmin}, ParallelEvaluate[$HistoryLength = 0; PrependTo[$Path, "/path/to/MathematicaApplications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
+   Get["/path/to/workdir/detector_test/nlo2/library_angular_integrals.wl"]; Get["/path/to/workdir/detector_test/nlo2/library_endpoint_s23_to_0.wl"]; buildIBP[jm];]];
 If[Factor[kT2 + (Q^2 + s - s23 + t) (Q^2 s23 + s t)/(Q^2 + s)^2] =!= 0, Print["unexpected transverse momentum"]; Abort[]];
 DistributeDefinitions[file, file2, dec, dec2, v2, neg, rep2, varQ2, decTwo, back2, chk, makeTwo];
 Print["second-level decomposition {a, j, terms}: ", ParallelMap[makeTwo, Flatten[Table[{a, pr}, {a, 3}, {pr, pairs}], 1], Method -> "FinestGrained"]];

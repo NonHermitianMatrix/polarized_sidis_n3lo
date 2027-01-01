@@ -10,7 +10,7 @@
    (3) per family the QP keys with monomial {p, 0, 0, 0}, p = -2, 0, 2;
    (4) families not summed, and the families with a cut and no stored transport that have QP coefficients on masters with a cut.
    usage: x251_wisum.wls <list> <cut table> <all cut families file> <out in Kfam_g> *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/"; ye = 1/3;
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/"; ye = 1/3;
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1];
 rows = StringSplit[#, "|", All] & /@ Select[StringSplit[Import[odir <> args[[1]], "Text"], "\n"], StringLength[#] > 0 &];
 cutT = Association[(First[#] -> If[Length[#] > 3, (ToExpression /@ Characters[#]) & /@ Drop[#, 3], {}]) & /@ Select[StringSplit /@ StringSplit[Import[odir <> args[[2]], "Text"], "\n"], Length[#] >= 1 &]];

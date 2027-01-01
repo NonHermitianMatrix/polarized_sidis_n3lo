@@ -2,7 +2,7 @@
 # y185_run.sh (2026-12-27): whole chain for q -> q', q -> qbar' at O(alphaS^3) at the points of $PTS; login node, submits only.  Rows are
 # made by y184_k.sh, masters are those of the UU runs, counterterm = 4 new lines per projection plus the stored lines in_g_u_gq, out_u_g_qg.
 set -e; D=/path/to/workdir/detector_test/nnlo; cd $D; source wkenv.sh
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"; L=logs_x01/y185; mkdir -p $L; M="module load mathematica/15.0; cd $D"
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"; L=logs_x01/y185; mkdir -p $L; M="module load mathematica/15.0; cd $D"
 PTS=("3 -1/2 1/3" "61/20 -13/25 3/10" "61/20 -13/25 317/200" "61/20 -13/25 158599/100000")
 j0=$($SB -J qo_tag -c1 --mem=24G -t 1:00:00 -o $L/tag.log --wrap "$M; WolframKernel -noprompt -script y180_tag2.wls")
 m1=$($SB -J qo_map -c1 --mem=10G -t 3:00:00 --array=1-80 -d afterok:$j0 -o $L/map_%a.log map84b.sh raw_qp_UU 4000 80)

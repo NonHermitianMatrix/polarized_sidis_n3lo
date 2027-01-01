@@ -2,7 +2,7 @@
 # y189_run.sh (2026-12-27): whole chain for the helicity block of q -> q', q -> qbar' at (61/20, -13/25, 3/10); login node, submits only.
 # Raw diagrams: the type pp subset (links as raw_qp_UU, raw_qpb_UU) of raw_qq_HH, raw_qqbar_HH; masters and the lines in_g_u_gq, out_u_g_qg stored.
 set -e; D=/path/to/workdir/detector_test/nnlo; cd $D; source wkenv.sh
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"; L=logs_x01/y189; mkdir -p $L; M="module load mathematica/15.0; cd $D"
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"; L=logs_x01/y189; mkdir -p $L; M="module load mathematica/15.0; cd $D"
 for c in "qp qq" "qpb qqbar"; do set -- $c; mkdir -p raw_$1_HH; for f in $(ls raw_$1_UU); do [ -e raw_$1_HH/$f ] || ln -s $D/raw_$2_HH/$f raw_$1_HH/$f; done; echo "raw_$1_HH: $(ls raw_$1_HH | wc -l)"; done
 PT=61o20_m13o25_3o10; A=$D/pt_${PT}_HH; O=$D/ctst/$PT.HHqo; mkdir -p $O/ctl
 for f in in_g_u_gq out_u_g_qg; do for p in G PP; do [ -s ctst/$PT.HH/ctl/${f}_$p.m ]; [ -e $O/ctl/${f}_$p.m ] || ln -s $D/ctst/$PT.HH/ctl/${f}_$p.m $O/ctl/${f}_$p.m; done; done

@@ -5,7 +5,7 @@
    Output: pre[key] (before adding the Hermitian conjugate, S13 convention incl. mu), Laurent series to eps^0.
    Usage: WolframKernel -script n07_virtual.wls <channel> *)
 $HistoryLength = 0;
-ch = Last[$CommandLine]; base = "/u/scratch/r/rushil/sidis_full/polarized_SIDIS/" <> ch <> "/";
+ch = Last[$CommandLine]; base = "/path/to/polarized_SIDIS/" <> ch <> "/";
 s07 = Get[base <> "s07_result/s07_result.wl"]; s13 = Get[base <> "s13_result/s13_result.wl"]; trs = s07["TransverseSubstitution"];
 Gext = {{0, (Q^2 + s)/2, (Q^2 + s + t)/2}, {(Q^2 + s)/2, -Q^2, (-Q^2 - t)/2}, {(Q^2 + s + t)/2, (-Q^2 - t)/2, 0}};      (* p, q, k1 *)
 dot[u_, w_] := u.Gext.w; bas = IdentityMatrix[3]; lin = {loopP, loopQ, loopK};
@@ -103,7 +103,7 @@ DistributeDefinitions[dser, dcoef];
 pre = ParallelMap[Function[x, Module[{cf = Collect[x, _scal]},
      Normal[Total[(dcoef[Coefficient[cf, #]] sv[#] + O[eps]) & /@ Select[scals, ! FreeQ[cf, #] &]]]]], tot, Method -> "FinestGrained"];
 Print["series done at ", Round[AbsoluteTime[] - t0], " s; leaf counts ", LeafCount /@ pre];
-out = "/u/scratch/r/rushil/detector_test/nlo2/virt_" <> ch <> ".m";
+out = "/path/to/workdir/detector_test/nlo2/virt_" <> ch <> ".m";
 Put[AssociationThread[keys, pre], out <> ".tmp"]; RenameFile[out <> ".tmp", out, OverwriteTarget -> True];
 (* comparison with S13 (stored before the reference's own S16 correction of the V07 box branch, applied here) *)
 v07 = PolyLog[2, a_] /; Simplify[a == (Q^2 + s)/Q^2] :> PolyLog[2, a] + 2 Pi I Log[a];

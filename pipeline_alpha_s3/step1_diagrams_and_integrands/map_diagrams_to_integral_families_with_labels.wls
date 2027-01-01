@@ -8,7 +8,7 @@
        allch_e/families.m (list of nine lines {direction, point}); z = scalar products of l are affine in z' and z' is affine
        in the nine family propagators: numerator -> polynomial in the propagators -> index vectors.
    usage: map_diagrams_to_integral_families.wls <rawdir> [first last  (diagram numbers)]  -> pf_<rawdir>/d####.m = <|fam -> <|lab -> {{index vector, coeff}..}|>|>  *)
-$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; rdir = args[[1]];
 ext = {pi, qi, ki};
 gram = {{0, (Q2 + s)/2, (Q2 + s - s23 + t)/2}, {(Q2 + s)/2, -Q2, -(Q2 + t)/2}, {(Q2 + s - s23 + t)/2, -(Q2 + t)/2, 0}};

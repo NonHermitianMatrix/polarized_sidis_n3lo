@@ -14,8 +14,8 @@ direct=A*(quad(lambda u:(C(c*(1-u))-C(c))/u,[0,0.5,1])-C(c)*log(S/c))+Bd*C(c)
 J=lambda m:sum(binomial(m,j)*l**(m-j)*(-1)**j*factorial(j)*zeta(j+1) for j in range(1,m+1))
 print('cumulant',direct/(A*sum(k*J(m) for m,k in enumerate(co))-(A*(log(S)-log(B)-l)-Bd)*C(c)))
 # threshold slope of the as^2 hats against the Born functions of c1/c3
-sys.path.insert(0,'../detector_test/nnlo/tmdcheck')
-src=open('../detector_test/nnlo/tmdcheck/as2test.py').read(); i=src.find("if __name__"); src=src if i<0 else src[:i]
+sys.path.insert(0,'../small_qT_limit')
+src=open('../small_qT_limit/as2test.py').read(); i=src.find("if __name__"); src=src if i<0 else src[:i]
 ns={'__name__':'x'}; exec(compile(src,'x','exec'),ns); hat=ns['hat']
 f=pickle.load(open('lo.pkl','rb')); s,t,y,Q2=sp.symbols('s t y Q2')
 CF=mpf(4)/3; col={'qq':CF,'qg':CF,'gq':mpf(1)/2}

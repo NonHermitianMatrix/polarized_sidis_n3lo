@@ -4,7 +4,7 @@
    The closure is a closed subsystem (a row outside cannot depend on a row inside, by construction of the closure).
    Output: Kfam/<fam><suf>_disc.m = <|"Idx" -> master positions, "Masters", "B" -> restricted matrix, "Pop" -> populated blocks|>.
    usage: discontinuity_subsystem.wls <fam> <suf> <populated block numbers of x92, comma separated> *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; suf = args[[2]];
 pop = ToExpression /@ StringSplit[args[[3]], ","];
 dat = Get[odir <> "Kfam/" <> fam <> suf <> "_B.m"]; B = dat["B"]; ms = dat["Masters"]; n = Length[B];

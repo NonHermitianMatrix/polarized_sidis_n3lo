@@ -1,0 +1,2 @@
+normalisation: F_T at order as, ours/published 1.0
+F_T qq       x=0.1 z=0.6  eq^2 NS+PS   ours -26.2220001234     published -26.2220001234     ratio-1 -1.88e-14 2023 s

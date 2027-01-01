@@ -1,6 +1,6 @@
 # c3_lo_nf.py: LO hats and the fermion-bubble terms against the stored results
 import sympy as sp, pickle, sys, re
-sys.path.insert(0,'../detector_test/nnlo/tmdcheck')
+sys.path.insert(0,'../small_qT_limit')
 from sympy import Rational as Ra
 D,s,t,y,Q2=sp.symbols('D s t y Q2'); R=pickle.load(open('tree.pkl','rb')); x=Q2/(Q2+s)
 f={}
@@ -16,7 +16,7 @@ print('x form', sp.simplify(f['qq',1].subs(y,0)-(-2)*num/(s*t*(Q2+s)**2)))
 pickle.dump(f,open('lo.pkl','wb'))
 import as2test
 from mpmath import mp,mpf,pi,log,nstr
-src=open('../detector_test/nnlo/tmdcheck/as2test.py').read()
+src=open('../small_qT_limit/as2test.py').read()
 ns={}; exec(compile(src.replace("'Nf': mpf(0)","'Nf': mpf(NF)").replace("if __name__","NF=0\nif __name__").replace("__main__","never"),'x','exec'),ns)
 def hat(ch,a,nf): ns['NF']=nf; return ns['hat'](ch,*a)
 val=lambda e,a: mpf(sp.Rational(e.subs({s:a[0],t:a[1],y:a[2],Q2:1})).p)/sp.Rational(e.subs({s:a[0],t:a[1],y:a[2],Q2:1})).q

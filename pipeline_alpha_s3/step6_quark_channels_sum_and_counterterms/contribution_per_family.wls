@@ -2,7 +2,7 @@
    units (x206h: Re(omega/i)/(-4 X(eps)), key N^a -> N^(a-1)).  Files picked as in x206g_sum (pick0/pick copied unchanged; tag v240,
    families slF read from _sl).  Keys: no cm, given Nf power; orders eps^-4 .. eps^-1.  At the leading order of each family the value is
    tested for rationality (denominator <= 10^6 within 10^-25).  usage: contribution_per_family.wls [nf = 0] [slF = F21,F37] *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; nfP = If[Length[args] >= 1, ToExpression[args[[1]]], 0];
 slF = If[Length[args] >= 2, StringSplit[args[[2]], ","], {"F21", "F37"}]; ovr = {}; tag = "v240"; ye = 1/3;
 fams = SortBy[StringReplace[FileNameTake /@ Join[FileNames["F*_sl_disc.m", odir <> "Kfam"], FileNames["P*_sl_disc.m", odir <> "Kfam"]], "_sl_disc.m" -> ""], {StringTake[#, 1], ToExpression[StringDrop[#, 1]]} &];

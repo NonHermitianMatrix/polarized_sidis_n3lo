@@ -1,5 +1,5 @@
 # c11_newchannels.py: rows of the report tables for q -> q', q -> qbar' (N = 3) from hatqo_<pt>.m (argument HH_<pt>: helicity, hatqoHH_<pt>.m); labels cm1 = r, cm2 = r^2, r = e_q'/e_q
-import sys, os; sys.path.insert(0, '.'); T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../detector_test/nnlo/tmdcheck/'); os.chdir(T); pts = sys.argv[1:]; sys.argv = sys.argv[:1]
+import sys, os; sys.path.insert(0, '.'); T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../small_qT_limit/'); os.chdir(T); pts = sys.argv[1:]; sys.argv = sys.argv[:1]
 exec(open('compareqo.py').read()); s = lambda x: ('%s' % nstr(x, 12, strip_zeros=False))
 def term(x, lab): v = s(x); return (v if v[0] == '-' else '+'+v)+(r'\,'+lab if lab else '')
 for pt in pts:

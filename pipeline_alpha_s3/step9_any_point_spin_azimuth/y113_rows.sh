@@ -5,7 +5,7 @@
 #   (2) on the segment (3, -1/2, 1/3) + lam (s1 - 3, t1 + 1/2, y1 - 1/3)   -> kf/F12_hd/K_ampE_L<pt>.txt  (variables lam, d)
 D=/path/to/workdir/detector_test/nnlo; cd $D
 S1=$1; T1=$2; Y1=$3; PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g'); SRC=$D/kf/F12_hd
-T=/path/to/home/polarized_sidis_n3lo/.tools; export LD_LIBRARY_PATH=$T/slurm_lib
+T=/path/to/tools; export LD_LIBRARY_PATH=$T/slurm_lib
 [ -s $SRC/E_amp.trace.gz ] || { echo "no trace"; exit 1; }
 DS=$(python3 -I -c "from fractions import Fraction as Fr; print(Fr('$S1')-3)"); DT=$(python3 -I -c "from fractions import Fraction as Fr; print(Fr('$T1')+Fr(1,2))")
 DY=$(python3 -I -c "from fractions import Fraction as Fr; print(Fr('$Y1')-Fr(1,3))")

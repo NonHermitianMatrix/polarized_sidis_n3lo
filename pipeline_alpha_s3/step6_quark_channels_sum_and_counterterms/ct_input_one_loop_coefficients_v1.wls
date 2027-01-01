@@ -4,7 +4,7 @@
    any other master keeps {"X", F, idx}.  Census per master: corners, the six squared distances, channels, order of the pole of
    its coefficient at s23 = 0, whether it has the s23 cut (corners 0 and P).  output nnlo/K1fc.m = <|"K" -> <|ch -> <|lab ->
    <|key -> coeff(eps, s, t, s23, SUNN, Nf, cm1, cm2)|>|>|>, "census" -> ..|>, Q2 = 1. *)
-$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/path/to/workdir/detector_test/nnlo/";
 stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 tot = Get[odir <> "int1fc4.m"];
 gram = {{0, (Q2 + s)/2, (Q2 + s - s23 + t)/2}, {(Q2 + s)/2, -Q2, -(Q2 + t)/2}, {(Q2 + s - s23 + t)/2, -(Q2 + t)/2, 0}};

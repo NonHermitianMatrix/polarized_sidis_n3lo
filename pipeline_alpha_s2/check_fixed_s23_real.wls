@@ -2,11 +2,11 @@
    Ordinary = prefE Sum_m c_m(D = 4 - 2 eps) <M_m>, pole and finite part, against S12 at rational points.
    Usage: WolframKernel -script check_fixed_s23_real.wls <channel> <sector> *)
 $HistoryLength = 0;
-PrependTo[$Path, "/u/home/r/rushil/.Mathematica/Applications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
-Get["/u/scratch/r/rushil/detector_test/nlo2/library_angular_integrals.wl"];
+PrependTo[$Path, "/path/to/MathematicaApplications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
+Get["/path/to/workdir/detector_test/nlo2/library_angular_integrals.wl"];
 {ch, sec} = Take[$CommandLine, -2];
-base = "/u/scratch/r/rushil/sidis_full/polarized_SIDIS/" <> ch <> "/";
-dec = "/u/scratch/r/rushil/detector_test/nlo2/dec/" <> ch <> "_" <> sec <> "/";
+base = "/path/to/polarized_SIDIS/" <> ch <> "/";
+dec = "/path/to/workdir/detector_test/nlo2/dec/" <> ch <> "_" <> sec <> "/";
 s05 = Get[base <> "s05_result/s05_result.wl"]; trs = s05["TransverseSubstitution"]; Clear[s05];
 s12 = Get[base <> "s12_result/s12_result.wl"];
 comps = Select[s12["Components"], #["Sector"] === sec && #["Kind"] === "ExtendedResponse" &]; Clear[s12];

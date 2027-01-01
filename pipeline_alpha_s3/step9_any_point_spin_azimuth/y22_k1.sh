@@ -3,7 +3,7 @@
 # y22_map1 (cube families of raw1_<tag>), Kira per family in k1fc_<out>/C*/ on node-local disk (Q2 renamed to qq, item 158(c)),
 # y22_K1 (K1fc4_<set>.m = block combined with UU), y22_born (born_fc_<set>.m).
 module load mathematica/15.0
-T=/path/to/home/polarized_sidis_n3lo/.tools; export FERMATPATH=$T/Ferl7/fer64
+T=/path/to/tools; export FERMATPATH=$T/Ferl7/fer64
 W=/path/to/workdir/detector_test/nnlo; cd $W; OUT=$1; SET=$2; shift 2
 WolframKernel -noprompt -script y22_map1.wls $OUT "$@" > logs_x01/y20/map1_$OUT.log 2>&1 || { echo "map failed"; tail -3 logs_x01/y20/map1_$OUT.log; exit 1; }
 for d in k1fc_$OUT/C*/; do nm=$(basename $d); SRC=$W/k1fc_$OUT/$nm; LOC=${TMPDIR:-/tmp/$USER/$SLURM_JOB_ID}/k1fc_$OUT/$nm

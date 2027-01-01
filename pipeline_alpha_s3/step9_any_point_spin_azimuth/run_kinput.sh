@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -o kinput_%j.log
-T=/path/to/home/polarized_sidis_n3lo/.tools
+T=/path/to/tools
 export FERMATPATH=$T/Ferl7/fer64
 SRC=/path/to/workdir/detector_test/nnlo/$1
 LOC=${TMPDIR:-/tmp/$USER/$SLURM_JOB_ID}/$1; mkdir -p $LOC && cp -r $SRC/config $SRC/job.yaml $LOC/ && cd $LOC || exit 1

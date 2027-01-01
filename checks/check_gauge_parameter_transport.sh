@@ -1,7 +1,7 @@
 #!/bin/bash
 # check_gauge_parameter_transport.sh om <list> (2026-12-19, notes item 244(av)) = the om stage of x253_wiy.sh for the gauge-parameter records (tag _xi):
 # x246y_gK maps K (Kfam_g/<fam>_xi_sl.m) onto the production masters at s23 = 1/3 and certifies; then x200gch_transport tag=xi.
-R=/u/scratch/r/rushil/detector_test/nnlo; T=logs_x01/x269b_tmp
+R=/path/to/workdir/detector_test/nnlo; T=logs_x01/x269b_tmp
 module load mathematica/15.0; cd $R || exit 1
 i=${SLURM_ARRAY_TASK_ID:-0}
 IFS='|' read F SUF TF G264 DIG < <(sed -n "${i}p" $2)

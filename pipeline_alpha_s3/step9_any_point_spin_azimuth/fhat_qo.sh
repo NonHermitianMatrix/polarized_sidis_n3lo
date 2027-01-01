@@ -8,14 +8,14 @@ D=/path/to/workdir/detector_test/nnlo; cd $D
 [ "$1" = show ] && { SHOW=1; shift; }; [ $# = 3 ] || { sed -n 2,6p $0; exit 2; }
 S=$1; T=$2; Y=$3; PT=$(echo "${S}_${T}_${Y}" | sed 's|/|o|g; s|-|m|g')
 if [ -n "$SHOW" ]; then for f in hatqo_$PT.m hatqoHH_$PT.m; do [ -s $f ] || { echo "== $f: no result yet"; continue; }; echo "== $f"
-  srun -A YOUR_ACCOUNT -p pi_shared -q pi_shared24 -c1 --mem=8G -t 00:10:00 bash -c "module load mathematica/15.0; cd $D; WolframKernel -noprompt -script y17b_show.wls $f 20" 2> /dev/null | tr -d '"'; done; exit 0; fi
+  srun -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c1 --mem=8G -t 00:10:00 bash -c "module load mathematica/15.0; cd $D; WolframKernel -noprompt -script y17b_show.wls $f 20" 2> /dev/null | tr -d '"'; done; exit 0; fi
 source $D/wkenv.sh; A=$D/pt_$PT; O=$D/ctst/$PT; L=$D/logs_x01/pt3/$PT/qo; mkdir -p $L
 [ "$(ls Kfam/*_ev517_$PT.m 2> /dev/null | wc -l)" = "$(wc -l < fams_all.txt)" ] || { echo "masters missing at the point: run  bash fhat.sh $S $T $Y  first and wait for it"; exit 1; }
 [ "$(basename "$(readlink $A/x217_mpl2.m)")" = x217_mpl3.m ] || { echo "$A does not link the corrected cut library x217_mpl3.m"; exit 1; }
 for f in in_g_u_gq out_u_g_qg; do for p in G PP; do [ -s $O/ctl/${f}_$p.m ] || { echo "missing counterterm line ${f}_$p of fhat.sh"; exit 1; }; done; done
 for f in K1fc_qo.m x213g_kernels.m x213_kernels.m x221_int.m; do [ -e $A/$f ] || ln -s $D/$f $A/$f; done
 for t in qo qoh; do [ -s y192_dirs_$t.txt ] || for F in $(cat fams_all.txt); do [ -s kf/${F}_$t/outs_ampE.txt ] && echo ${F}_$t; done > y192_dirs_$t.txt; done
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"; ML="module load mathematica/15.0"; WK="WolframKernel -noprompt -script $D"; MAP=logs_x01/x269b_tmp/x419_map_all.txt
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"; ML="module load mathematica/15.0"; WK="WolframKernel -noprompt -script $D"; MAP=logs_x01/x269b_tmp/x419_map_all.txt
 sub() { local j; j=$("$@" 2>> $L/sbatch.err < /dev/null); [ -n "$j" ] || { echo "not submitted: ${*:1:12} ..." >&2; exit 1; }; echo $j; }
 E="$ML; export CTDIR=$A/ CTOUT=$O/ CTPT='$S,$T,$Y'"
 k=$(sub $SB -J fq_k -c4 --mem=100G -t 4:00:00 --array=1-$(wc -l < y192_dirs_qo.txt) -o $L/k_%a.log y192_rows.sh qo $S $T $Y) || exit 1

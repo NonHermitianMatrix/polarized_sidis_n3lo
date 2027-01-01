@@ -3,7 +3,7 @@
 # run_gluon_family_reduction_v1.sh <fam> | (array) run_gluon_family_reduction_v1.sh list=<file>  (2026-12-18, notes item 245): the amplitude reduction of one family for the
 # gluon channels on the slice: seeds and Kira export (x87g, run_kira_export_ibp_system.sh), AMP equations (x88g), Ratracer (run_ratracer_amplitude_reduction_gluon.sh), K (x89g).
 # Environment: GF_TAG (directory tag), GF_FS (family-sum directories), RAT_SET, RAT_SUF as in famred.  Nothing of kf/<fam>/, Kfam/ is written.
-module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo
+module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo
 F=$1; case $F in list=*) F=$(sed -n "${SLURM_ARRAY_TASK_ID}p" ${F#list=});; esac
 [ -n "$F" ] && [ -n "$GF_TAG" ] && [ -n "$GF_FS" ] || { echo "family, GF_TAG or GF_FS missing"; exit 2; }
 D=kf/$F$GF_TAG; mkdir -p $D

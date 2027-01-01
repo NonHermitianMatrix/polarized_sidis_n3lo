@@ -1,6 +1,6 @@
 (* c02d (2026-12-20): x431 adds ser entries with equal order (s[j] = s[j] + v); c02c took the last.  Per file and gg key: duplicated orders;
    and the N = 1 residual at eps^0 computed the x431 way (sum of duplicates), {Nf,cm1,cm2} = {0,0,0}, G and PP. *)
-$HistoryLength = 0; od = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; od = "/path/to/workdir/detector_test/nnlo/";
 sp[x_] := SetPrecision[x, 60];
 files = Join[FileNames["*_tr200.m.gch", od <> "Kfam/"], FileNames["*_tr200.m.gch_*", od <> "Kfam/"]];
 tot = <|"G" -> 0, "PP" -> 0|>;

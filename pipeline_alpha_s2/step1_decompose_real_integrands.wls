@@ -4,13 +4,13 @@
    i5 = 1/(Q^2+s+u3-a12) (-(q-k3)^2), i6 = 1/(a12+Q^2+t-u3) (-(q-k2)^2).
    Usage: WolframKernel -script step1_decompose_real_integrands.wls <channel> <sector> *)
 $HistoryLength = 0;
-PrependTo[$Path, "/u/home/r/rushil/.Mathematica/Applications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
+PrependTo[$Path, "/path/to/MathematicaApplications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1];
 {ch, sec} = args[[1 ;; 2]]; sel = If[Length[args] >= 4, ToExpression /@ args[[3 ;;]], None];   (* optional: one entry, {a, j} (i = j) or {a, j, i} *)
-base = "/u/scratch/r/rushil/sidis_full/polarized_SIDIS/" <> ch <> "/";
+base = "/path/to/polarized_SIDIS/" <> ch <> "/";
 s05 = Get[base <> "s05_result/s05_result.wl"];
 resp = s05["Sectors"][sec]["Response"];
-outdir = "/u/scratch/r/rushil/detector_test/nlo2/dec/" <> ch <> "_" <> sec <> "/";
+outdir = "/path/to/workdir/detector_test/nlo2/dec/" <> ch <> "_" <> sec <> "/";
 If[! DirectoryQ[outdir], CreateDirectory[outdir, CreateIntermediateDirectories -> True]];
 vars = {a12, u3, i1, i2, i3, i4, i5, i6};
 neg = _Integer?Negative;

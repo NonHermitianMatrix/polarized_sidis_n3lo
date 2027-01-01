@@ -5,10 +5,10 @@
    (three variables), all s23- and eps-dependence sits in small universal factors u, G built from the tables.
    Usage: WolframKernel -script step4_closed_form_real_emission_v1.wls <channel> <sector> <hat> <j> <i> *)
 $HistoryLength = 0;
-Get["/u/scratch/r/rushil/detector_test/nlo2/library_real_emission_evaluation.wl"];
+Get["/path/to/workdir/detector_test/nlo2/library_real_emission_evaluation.wl"];
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1];
 {ch, sec} = args[[1 ;; 2]]; hat = ToExpression[args[[3]]]; pr = ToExpression /@ args[[4 ;; 5]];
-mydir = "/u/scratch/r/rushil/detector_test/nlo2/";
+mydir = "/path/to/workdir/detector_test/nlo2/";
 tag[{j_, i_}] := If[j == i, ToString[j], ToString[j] <> "_" <> ToString[i]];
 name = ch <> "_" <> sec <> "_F" <> ToString[hat] <> "_" <> tag[pr];
 out = mydir <> "real_s/"; If[! DirectoryQ[out], CreateDirectory[out]];

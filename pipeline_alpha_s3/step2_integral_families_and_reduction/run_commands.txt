@@ -3,52 +3,52 @@ Commands used on the Hoffman2 cluster to run the scripts of this folder
 changed to the new names; date = first use of that exact command).
 
 == rerun_gluon_reduction_larger_seeds.sh (2 distinct commands) ==
-2026-12-19  sbatch --parsable -A pi_saltzber -J gs3_93g1 -c16 --mem=180G -t 23:00:00 -o logs_x01/gom/gseed3_F93_g1.log rerun_gluon_reduction_larger_seeds.sh F93 g1 245 10 6
-2026-12-19  sbatch --parsable -A pi_saltzber -J gs3_93g2 -c16 --mem=180G -t 23:00:00 -o logs_x01/gom/gseed3_F93_g2.log rerun_gluon_reduction_larger_seeds.sh F93 g2 245 10 6
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gs3_93g1 -c16 --mem=180G -t 23:00:00 -o logs_x01/gom/gseed3_F93_g1.log rerun_gluon_reduction_larger_seeds.sh F93 g1 245 10 6
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gs3_93g2 -c16 --mem=180G -t 23:00:00 -o logs_x01/gom/gseed3_F93_g2.log rerun_gluon_reduction_larger_seeds.sh F93 g2 245 10 6
 
 == run_family_reduction_array.sh (4 distinct commands) ==
-2026-12-06  sbatch -A pi_saltzber -p campus -J frL -c 8 --mem=48G -t 12:00:00 --array=1-51 -o logs_x01/frL_%a.log --export=ALL run_family_reduction_array.sh famred_left.txt
-2026-12-06  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J fr_all -c2 --mem=8G -t 01:50:00 --array=1-150%100 -o /dev/null --export=ALL,RAT_SET=set s 3 set t -1/2,RAT_SUF=_sl run_family_reduction_array.sh famlist_qq.txt
-2026-12-06  sbatch -A pi_zkang -p pi_zkang -J fr_allz -c2 --mem=8G -t 01:50:00 --array=141-150 -o /dev/null --export=ALL,RAT_SET=set s 3 set t -1/2,RAT_SUF=_sl run_family_reduction_array.sh famlist_qq.txt
-2026-12-08  sbatch -A pi_saltzber -J fr8 -c 8 --mem=128G -t 24:00:00 --array=1-8 -o logs_x01/fr8_%a.log --export=ALL,RAT_SET=set s 3 set t -1/2,RAT_SUF=_sl run_family_reduction_array.sh fr8_list.txt
+2026-12-06  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -J frL -c 8 --mem=48G -t 12:00:00 --array=1-51 -o logs_x01/frL_%a.log --export=ALL run_family_reduction_array.sh famred_left.txt
+2026-12-06  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J fr_all -c2 --mem=8G -t 01:50:00 --array=1-150%100 -o /dev/null --export=ALL,RAT_SET=set s 3 set t -1/2,RAT_SUF=_sl run_family_reduction_array.sh famlist_qq.txt
+2026-12-06  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -J fr_allz -c2 --mem=8G -t 01:50:00 --array=141-150 -o /dev/null --export=ALL,RAT_SET=set s 3 set t -1/2,RAT_SUF=_sl run_family_reduction_array.sh famlist_qq.txt
+2026-12-08  sbatch -A YOUR_ACCOUNT -J fr8 -c 8 --mem=128G -t 24:00:00 --array=1-8 -o logs_x01/fr8_%a.log --export=ALL,RAT_SET=set s 3 set t -1/2,RAT_SUF=_sl run_family_reduction_array.sh fr8_list.txt
 
 == run_family_reduction_gluon_only_families.sh (3 distinct commands) ==
-2026-12-19  sbatch --parsable -A pi_saltzber -J gfr_F149 -c16 --mem=120G -t 20:00:00 -o logs_x01/gfamred_F149.log run_family_reduction_gluon_only_families.sh F149
-2026-12-19  sbatch --parsable -A pi_saltzber -J gfr_F150 -c16 --mem=120G -t 20:00:00 -o logs_x01/gfamred_F150.log run_family_reduction_gluon_only_families.sh F150
-2026-12-19  sbatch --parsable -A pi_saltzber -J gfr_F151 -c16 --mem=120G -t 20:00:00 -o logs_x01/gfamred_F151.log run_family_reduction_gluon_only_families.sh F151
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gfr_F149 -c16 --mem=120G -t 20:00:00 -o logs_x01/gfamred_F149.log run_family_reduction_gluon_only_families.sh F149
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gfr_F150 -c16 --mem=120G -t 20:00:00 -o logs_x01/gfamred_F150.log run_family_reduction_gluon_only_families.sh F150
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gfr_F151 -c16 --mem=120G -t 20:00:00 -o logs_x01/gfamred_F151.log run_family_reduction_gluon_only_families.sh F151
 
 == run_family_reduction_stages.sh (11 distinct commands) ==
-2026-12-05  sbatch --parsable -A pi_zkang -p pi_shared -q pi_shared24 -o logs_x01/job_%x_%j.log -J xd95 -c1 --mem=32G -t 01:50:00 run_family_reduction_stages.sh d95
-2026-12-05  sbatch --parsable -A pi_zkang -p pi_shared -q pi_shared24 -o logs_x01/job_%x_%j.log -J xkeys -c1 --mem=32G -t 01:00:00 --array=1,3,4,5,6 run_family_reduction_stages.sh keys
-2026-12-05  sbatch --parsable -A pi_zkang -p pi_shared -q pi_shared24 -o logs_x01/job_%x_%j.log -J xkeys -c1 --mem=64G -t 01:00:00 --array=1,3,5,6 run_family_reduction_stages.sh keys
-2026-12-05  sbatch --parsable -A pi_zkang -p pi_shared -q pi_shared24 -o logs_x01/job_%x_%j.log -J xtwo -c8 --mem=40G -t 01:50:00 run_family_reduction_stages.sh two
-2026-12-06  sbatch --parsable -A pi_saltzber -c8 --mem=32G -t 04:00:00 -J fr_F9 -o logs_x01/famred_F9.log --export=ALL,RAT_SET=set s 3 set t -1/2,RAT_SUF=_sl run_family_reduction_stages.sh famred F9
-2026-12-06  sbatch --parsable -A pi_saltzber -c8 --mem=48G -t 04:00:00 -J xdist4 -o logs_x01/xdist4.log run_family_reduction_stages.sh dist
-2026-12-06  sbatch --parsable -A pi_saltzber -o logs_x01/job_%x_%j.log -J xrex -c8 --mem=48G -t 02:30:00 run_family_reduction_stages.sh rex
-2026-12-06  sbatch --parsable -A pi_zkang -p pi_shared -q pi_shared24 -c8 --mem=48G -t 04:00:00 -J xdist -o logs_x01/xdist.log --dependency=afterany:4313171 run_family_reduction_stages.sh dist
-2026-12-06  sbatch --parsable -A pi_zkang -p pi_shared -q pi_shared24 -o logs_x01/job_%x_%j.log -J xfam -c12 --mem=40G -t 01:50:00 --dependency=afterok:4298591 run_family_reduction_stages.sh fam
-2026-12-06  sbatch --parsable -A pi_zkang -p pi_shared -q pi_shared24 -o logs_x01/job_%x_%j.log -J xhat -c4 --mem=32G -t 01:00:00 --dependency=afterok:4297707:4297708 run_family_reduction_stages.sh hat
-2026-12-06  sbatch --parsable -A pi_zkang -p pi_shared -q pi_shared24 -o logs_x01/job_%x_%j.log -J xone -c2 --mem=24G -t 01:50:00 run_family_reduction_stages.sh one
+2026-12-05  sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -o logs_x01/job_%x_%j.log -J xd95 -c1 --mem=32G -t 01:50:00 run_family_reduction_stages.sh d95
+2026-12-05  sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -o logs_x01/job_%x_%j.log -J xkeys -c1 --mem=32G -t 01:00:00 --array=1,3,4,5,6 run_family_reduction_stages.sh keys
+2026-12-05  sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -o logs_x01/job_%x_%j.log -J xkeys -c1 --mem=64G -t 01:00:00 --array=1,3,5,6 run_family_reduction_stages.sh keys
+2026-12-05  sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -o logs_x01/job_%x_%j.log -J xtwo -c8 --mem=40G -t 01:50:00 run_family_reduction_stages.sh two
+2026-12-06  sbatch --parsable -A YOUR_ACCOUNT -c8 --mem=32G -t 04:00:00 -J fr_F9 -o logs_x01/famred_F9.log --export=ALL,RAT_SET=set s 3 set t -1/2,RAT_SUF=_sl run_family_reduction_stages.sh famred F9
+2026-12-06  sbatch --parsable -A YOUR_ACCOUNT -c8 --mem=48G -t 04:00:00 -J xdist4 -o logs_x01/xdist4.log run_family_reduction_stages.sh dist
+2026-12-06  sbatch --parsable -A YOUR_ACCOUNT -o logs_x01/job_%x_%j.log -J xrex -c8 --mem=48G -t 02:30:00 run_family_reduction_stages.sh rex
+2026-12-06  sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c8 --mem=48G -t 04:00:00 -J xdist -o logs_x01/xdist.log --dependency=afterany:4313171 run_family_reduction_stages.sh dist
+2026-12-06  sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -o logs_x01/job_%x_%j.log -J xfam -c12 --mem=40G -t 01:50:00 --dependency=afterok:4298591 run_family_reduction_stages.sh fam
+2026-12-06  sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -o logs_x01/job_%x_%j.log -J xhat -c4 --mem=32G -t 01:00:00 --dependency=afterok:4297707:4297708 run_family_reduction_stages.sh hat
+2026-12-06  sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -o logs_x01/job_%x_%j.log -J xone -c2 --mem=24G -t 01:50:00 run_family_reduction_stages.sh one
 
 == run_gluon_reduction_at_point.sh (5 distinct commands) ==
-2026-12-19  sbatch --parsable -A pi_saltzber -J gpt19 -c16 --mem=128G -t 20:00:00 -o logs_x01/gom/gpt_F19_g2.log run_gluon_reduction_at_point.sh F19 g2 _g2 _g2s
-2026-12-19  sbatch --parsable -A pi_saltzber -J gpt6 -c16 --mem=128G -t 20:00:00 -o logs_x01/gom/gpt_F6_g2.log run_gluon_reduction_at_point.sh F6 g2 _g2 _g2s
-2026-12-19  sbatch --parsable -A pi_saltzber -J gpt93g1 -c8 --mem=64G -t 12:00:00 -o logs_x01/gom/gpt_F93_g1.log run_gluon_reduction_at_point.sh F93 g1 prod _g1P
-2026-12-19  sbatch --parsable -A pi_saltzber -J gpt93g2 -c8 --mem=64G -t 12:00:00 -o logs_x01/gom/gpt_F93_g2.log run_gluon_reduction_at_point.sh F93 g2 prod _g2P
-2026-12-19  sbatch --parsable -A pi_saltzber -J gpt93s1 -c8 --mem=64G -t 6:00:00 -o logs_x01/gom/gpt_F93_g1s2.log run_gluon_reduction_at_point.sh F93 g1 _g1s _g1s2
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gpt19 -c16 --mem=128G -t 20:00:00 -o logs_x01/gom/gpt_F19_g2.log run_gluon_reduction_at_point.sh F19 g2 _g2 _g2s
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gpt6 -c16 --mem=128G -t 20:00:00 -o logs_x01/gom/gpt_F6_g2.log run_gluon_reduction_at_point.sh F6 g2 _g2 _g2s
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gpt93g1 -c8 --mem=64G -t 12:00:00 -o logs_x01/gom/gpt_F93_g1.log run_gluon_reduction_at_point.sh F93 g1 prod _g1P
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gpt93g2 -c8 --mem=64G -t 12:00:00 -o logs_x01/gom/gpt_F93_g2.log run_gluon_reduction_at_point.sh F93 g2 prod _g2P
+2026-12-19  sbatch --parsable -A YOUR_ACCOUNT -J gpt93s1 -c8 --mem=64G -t 6:00:00 -o logs_x01/gom/gpt_F93_g1s2.log run_gluon_reduction_at_point.sh F93 g1 _g1s _g1s2
 
 == run_gluon_reduction_gg.sh (1 distinct commands) ==
-2026-12-17  sbatch --parsable -A pi_saltzber -J gfam2 -c 8 --mem=128G -t 24:00:00 --array=1-163 --dependency=afterok:5464760 -o logs_x01/x245_gfam_g2_%a.log run_gluon_reduction_gg.sh
+2026-12-17  sbatch --parsable -A YOUR_ACCOUNT -J gfam2 -c 8 --mem=128G -t 24:00:00 --array=1-163 --dependency=afterok:5464760 -o logs_x01/x245_gfam_g2_%a.log run_gluon_reduction_gg.sh
 
 == run_gluon_reduction_qg_gq.sh (1 distinct commands) ==
-2026-12-17  sbatch --parsable -A pi_saltzber -J gfam1 -c 8 --mem=128G -t 24:00:00 --array=1-163 --dependency=afterok:5463394:5463396 -o logs_x01/x245_gfam_g1_%a.log run_gluon_reduction_qg_gq.sh
+2026-12-17  sbatch --parsable -A YOUR_ACCOUNT -J gfam1 -c 8 --mem=128G -t 24:00:00 --array=1-163 --dependency=afterok:5463394:5463396 -o logs_x01/x245_gfam_g1_%a.log run_gluon_reduction_qg_gq.sh
 
 == run_kira_export_ibp_system.sh (2 distinct commands) ==
-2026-12-05  sbatch -A pi_saltzber -t 0:20:00 -c 2 --mem=8G -J kt1 run_kira_export_ibp_system.sh kt1
-2026-12-05  sbatch -A pi_saltzber -t 4:00:00 -c 8 --mem=48G -J k02in run_kira_export_ibp_system.sh k02
+2026-12-05  sbatch -A YOUR_ACCOUNT -t 0:20:00 -c 2 --mem=8G -J kt1 run_kira_export_ibp_system.sh kt1
+2026-12-05  sbatch -A YOUR_ACCOUNT -t 4:00:00 -c 8 --mem=48G -J k02in run_kira_export_ibp_system.sh k02
 
 == run_kira_reduction.sh (1 distinct commands) ==
-2026-12-05  sbatch -A pi_saltzber -c 8 --mem=48G -t 20:00:00 -J k01s run_kira_reduction.sh k01s
+2026-12-05  sbatch -A YOUR_ACCOUNT -c 8 --mem=48G -t 20:00:00 -J k01s run_kira_reduction.sh k01s
 
 == run_ratracer_amplitude_reduction_quark.sh (1 distinct commands) ==
-2026-12-06  sbatch --parsable -A pi_saltzber -c8 --mem=32G -t 04:00:00 -J frs_F9 -o logs_x01/frs_F9.log --wrap cd /u/scratch/r/rushil/detector_test/nnlo; RAT_SET="set s 3 set t -1/2" RAT_SUF=_sl bash run_ratracer_amplitude_reduction_quark.sh F9
+2026-12-06  sbatch --parsable -A YOUR_ACCOUNT -c8 --mem=32G -t 04:00:00 -J frs_F9 -o logs_x01/frs_F9.log --wrap cd /path/to/workdir/detector_test/nnlo; RAT_SET="set s 3 set t -1/2" RAT_SUF=_sl bash run_ratracer_amplitude_reduction_quark.sh F9

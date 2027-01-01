@@ -4,7 +4,7 @@
    endpoint y is small (relative error of the series y^3).  Prints the frame components whose values differ.
    usage: transport_vs_frobenius_series_check.wls F suf tfile   (Bal must be the identity; one class) *)
 $HistoryLength = 0; $MaxExtraPrecision = 4000; t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; suf = args[[2]];
 kf[x_] := odir <> "Kfam/" <> fam <> suf <> x;
 gfr = Get[kf["_gframe.m"]]; M = gfr["M"]; n = Length[M];

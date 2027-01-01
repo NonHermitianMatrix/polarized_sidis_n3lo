@@ -1,7 +1,7 @@
 #!/bin/bash
 # run_canonical_frame.sh <fam> <suf> (2026-12-14, notes item 242(u)): run_canonical_frame_v1.sh / run_numerator_basis_frame.sh with x152g_gframe (reduced fractions, valuations):
 # raw-block step-4 frames (x152b) for failed blocks without a flag frame, then the family frame; no step 4 submitted here.
-module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; F=$1; suf=$2; L=logs_x01/x152g_${F}${suf}.log
+module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo; F=$1; suf=$2; L=logs_x01/x152g_${F}${suf}.log
 for it in 1 2; do
   WolframKernel -noprompt -script canonical_frame_per_family.wls $F $suf > $L 2>&1; rc=$?
   ml=$(tr -d '"' < $L | grep "flag frames missing" | sed 's/.*failed blocks //')

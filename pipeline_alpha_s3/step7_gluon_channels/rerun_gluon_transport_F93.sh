@@ -1,7 +1,7 @@
 #!/bin/bash
 # rerun_gluon_transport_F93.sh (2026-12-19, notes 245(h)): F93 gluon omega after the r 10, s 6 reseeds (x424b: Kfam_g/F93_g1s3_sl.m, F93_g2s3_sl.m):
 # x246_gK on both tags (pseudo-master gone; the other non-production masters must be cut-free), then x200gch as in gomega_d.txt.
-module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo
+module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo
 [ -s Kfam_g/F93_g1s3_sl.m ] && [ -s Kfam_g/F93_g2s3_sl.m ] || { echo "F93: reseed files missing"; exit 2; }
 cp Kfam_g/F93_sl.m Kfam_g/F93_sl.m.pre_s3
 WolframKernel -noprompt -script gluon_amplitude_coefficients.wls F93 _g1s3,_g2s3 | tee logs_x01/x269b_tmp/x246_gK_F93_s3.out

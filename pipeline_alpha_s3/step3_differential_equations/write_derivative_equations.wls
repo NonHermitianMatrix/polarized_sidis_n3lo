@@ -1,7 +1,7 @@
 (* x168_der_var (2026-12-09, notes item 206) = x90_der_family with the variable of differentiation as second argument (s23, t or s):
    d/dvar of every master of Kfam/<fam>_sl.m as DER equations for Ratracer -> kf/<fam>/der_<var>.eqns, der_map.m unchanged in content.
    Operator: X^T G + G X = dG/dvar (x90).  usage: write_derivative_equations.wls <fam> <var> *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; dvar = ToExpression[args[[2]]]; k = odir <> "kf/" <> fam <> "/";
 fl = Get[odir <> "allch_e/families.m"][fam];
 masters = List @@@ Get[odir <> "Kfam/" <> fam <> "_sl" <> ".m"]["Masters"];

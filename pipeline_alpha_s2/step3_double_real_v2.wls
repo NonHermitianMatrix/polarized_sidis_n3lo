@@ -5,12 +5,12 @@
    then a numerical comparison with the S12 record at two points.
    Usage: WolframKernel -script n08_real.wls <channel> <sector> *)
 $HistoryLength = 0;
-PrependTo[$Path, "/u/home/r/rushil/.Mathematica/Applications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
-Get["/u/scratch/r/rushil/detector_test/nlo2/library_angular_integrals.wl"]; Get["/u/scratch/r/rushil/detector_test/nlo2/library_endpoint_s23_to_0.wl"]; Get["/u/scratch/r/rushil/detector_test/nlo2/library_real_emission_evaluation.wl"];
+PrependTo[$Path, "/path/to/MathematicaApplications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
+Get["/path/to/workdir/detector_test/nlo2/library_angular_integrals.wl"]; Get["/path/to/workdir/detector_test/nlo2/library_endpoint_s23_to_0.wl"]; Get["/path/to/workdir/detector_test/nlo2/library_real_emission_evaluation.wl"];
 {ch, sec} = Take[$CommandLine, -2];
-base = "/u/scratch/r/rushil/sidis_full/polarized_SIDIS/" <> ch <> "/";
-dec = "/u/scratch/r/rushil/detector_test/nlo2/dec/" <> ch <> "_" <> sec <> "/";
-out = "/u/scratch/r/rushil/detector_test/nlo2/real_e/"; If[! DirectoryQ[out], CreateDirectory[out]];
+base = "/path/to/polarized_SIDIS/" <> ch <> "/";
+dec = "/path/to/workdir/detector_test/nlo2/dec/" <> ch <> "_" <> sec <> "/";
+out = "/path/to/workdir/detector_test/nlo2/real_e/"; If[! DirectoryQ[out], CreateDirectory[out]];
 s05 = Get[base <> "s05_result/s05_result.wl"]; trs = s05["TransverseSubstitution"]; Clear[s05];
 kT2 = Together[(transverseK /. trs)^2];                                                 (* transverseK^2 *)
 Print["transverseK^2 = ", InputForm[kT2]];
@@ -23,7 +23,7 @@ targets = Flatten[Table[{hat, pr}, {hat, 2}, {pr, pairs}], 1];
 Print["spin pairs with an integrand: ", pairs];
 (* second-level decomposition: every coefficient c_m = Sum (function of Q, s, t) x monomial in the remaining symbols, so that the
    expansions in eps and in s23 are done once per monomial and never on a large expression *)
-dec2 = "/u/scratch/r/rushil/detector_test/nlo2/dec2/" <> ch <> "_" <> sec <> "/"; If[! DirectoryQ[dec2], CreateDirectory[dec2, CreateIntermediateDirectories -> True]];
+dec2 = "/path/to/workdir/detector_test/nlo2/dec2/" <> ch <> "_" <> sec <> "/"; If[! DirectoryQ[dec2], CreateDirectory[dec2, CreateIntermediateDirectories -> True]];
 file2[a_, {j_, i_}] := dec2 <> "e_" <> ToString[a] <> "_" <> ToString[j] <> "_" <> ToString[i] <> ".m";
 (* ieo: inverse of EO = Q^4 + Q^2 s - 2 Q^2 s23 + Q^2 t - s t, the denominator of the outgoing-gluon linear polarisation vector *)
 EO = Q^4 + Q^2 s - 2 Q^2 s23 + Q^2 t - s t;
@@ -69,8 +69,8 @@ jmax = Max[Cases[Values[reds], ms[_, p_, _, _] :> -p, Infinity], 2]; kmax = Max[
 Print["single-massive index range: U power ", {jmin, jmax}, ", massive power up to ", kmax];
 buildIBP[jmin, jmax, kmax];
 LaunchKernels[4];
-With[{jm = jmin, jx = jmax, kx = kmax}, ParallelEvaluate[$HistoryLength = 0; PrependTo[$Path, "/u/home/r/rushil/.Mathematica/Applications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
-   Get["/u/scratch/r/rushil/detector_test/nlo2/library_angular_integrals.wl"]; Get["/u/scratch/r/rushil/detector_test/nlo2/library_endpoint_s23_to_0.wl"]; Get["/u/scratch/r/rushil/detector_test/nlo2/library_real_emission_evaluation.wl"]; buildIBP[jm, jx, kx];]];
+With[{jm = jmin, jx = jmax, kx = kmax}, ParallelEvaluate[$HistoryLength = 0; PrependTo[$Path, "/path/to/MathematicaApplications"]; $FeynCalcStartupMessages = False; Get["FeynCalc`"];
+   Get["/path/to/workdir/detector_test/nlo2/library_angular_integrals.wl"]; Get["/path/to/workdir/detector_test/nlo2/library_endpoint_s23_to_0.wl"]; Get["/path/to/workdir/detector_test/nlo2/library_real_emission_evaluation.wl"]; buildIBP[jm, jx, kx];]];
 If[Factor[kT2 + (Q^2 + s - s23 + t) (Q^2 s23 + s t)/(Q^2 + s)^2] =!= 0, Print["unexpected transverse momentum"]; Abort[]];
 DistributeDefinitions[file, file2, dec, dec2, v2, EO, neg, rep2, varQ2, decTwo, back2, chk, makeTwo];
 Print["second-level decomposition {a, j, terms}: ", ParallelMap[makeTwo, Flatten[Table[{a, pr}, {a, 3}, {pr, pairs}], 1], Method -> "FinestGrained"]];

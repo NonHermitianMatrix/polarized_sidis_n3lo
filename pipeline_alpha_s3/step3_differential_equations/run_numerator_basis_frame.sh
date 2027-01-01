@@ -1,7 +1,7 @@
 #!/bin/bash
 # run_numerator_basis_frame.sh <fam>: frame of the numerator basis (notes item 239): x152e on _slnb; failed blocks without an eps-form or flag frame
 # get the raw-block step-4 frame of x152b (shear + balance; only Fuchsian at 0 with nilpotent eps^0 residue is needed for steps 4-5).
-module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; F=$1; L=logs_x01/x152e_${F}_slnb.log
+module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo; F=$1; L=logs_x01/x152e_${F}_slnb.log
 for it in 1 2; do
   WolframKernel -noprompt -script canonical_frame_per_family_v1.wls $F _slnb > $L 2>&1; rc=$?
   ml=$(tr -d '"' < $L | grep "flag frames missing" | sed 's/.*failed blocks //')

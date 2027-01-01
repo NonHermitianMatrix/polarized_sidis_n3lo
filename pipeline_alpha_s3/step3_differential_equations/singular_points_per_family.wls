@@ -4,7 +4,7 @@
    the slice iff some block has an eps-dependent residue there; integer, eps-free residues are removable by the
    normalization of the block (artefacts of the reduction basis).  Also the point at infinity.
    usage: singular_points_per_family.wls <fam> [suf] *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]];
 suf = If[Length[args] >= 2, args[[2]], "_sl"];
 dat = Get[odir <> "Kfam/" <> fam <> suf <> "_B.m"]; B = dat["B"];

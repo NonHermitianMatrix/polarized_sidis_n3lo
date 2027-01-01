@@ -2,7 +2,7 @@
    (quark channels) and hat_gluon_as3_point.m (qg, gq, gg); per channel and F1, F2: polynomial coefficients of D(N) F in {SUNN, Nf, cm1, cm2}
    with D = SUNN^3 (SUNN^2 - 1), and the value at SUNN = 3 as coefficients in {Nf, cm1, cm2}; 12 digits (measured error about 1e-11 relative,
    notes 245(i); the significance tags are not used).  Writes hats_as3_all_clean.m. *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 hq = Get[odir <> "hat_fc_as3_point_sum206_v10_lc.m"]["hats"]; hg = Get[odir <> "hat_gluon_as3_point.m"]["hats"];
 all = Join[hq, hg]; Print["channels ", Keys[all]];
 cl[x_] := Chop[N[SetPrecision[x, 60], 12], 10^-11];

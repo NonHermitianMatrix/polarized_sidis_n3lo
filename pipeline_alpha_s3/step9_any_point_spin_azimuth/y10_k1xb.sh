@@ -3,7 +3,7 @@
 # Kira per family in k1fc_xb/C*/ on node-local disk (invariant Q2 renamed to qq, item 158(c)), y10_K1xb (K1fc_xb.m), then the check
 # y10_w2xb (O(alphaS^2) qqbar XX/UU against the reference file).
 module load mathematica/15.0
-T=/path/to/home/polarized_sidis_n3lo/.tools; export FERMATPATH=$T/Ferl7/fer64
+T=/path/to/tools; export FERMATPATH=$T/Ferl7/fer64
 W=/path/to/workdir/detector_test/nnlo; cd $W
 WolframKernel -noprompt -script y10_map1xb.wls > logs_x01/y10_map1xb.log 2>&1 || { echo "map failed"; exit 1; }
 for d in k1fc_xb/C*/; do nm=$(basename $d); SRC=$W/k1fc_xb/$nm; LOC=${TMPDIR:-/tmp/$USER/$SLURM_JOB_ID}/k1fc_xb/$nm

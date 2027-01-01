@@ -2,7 +2,7 @@
 # y200b_ctasm.sh [only the k-th node] (2026-12-31): counterterms (block of x519j_fhat.sh, 12 digits) and assembly at the 16 nodes of the line of y200b_submit.sh.
 set -e
 D=/path/to/workdir/detector_test/nnlo; cd $D; source wkenv.sh; S1=61/20; BT=hz100; SX=.hz100; CX=; CL=x520_ctline.wls; CC=x521_ct.wls; CE=
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"; NF=113; K=0
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"; NF=113; K=0
 while read T1 Y1 je jk; do K=$((K+1)); [ -z "$1" ] || [ "$1" = $K ] || continue
   cd $D; PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g'); LG=logs_x01/pt3/$PT; mkdir -p $LG
   # counterterm (copy of x522_ctpt.sh with the third coordinate)

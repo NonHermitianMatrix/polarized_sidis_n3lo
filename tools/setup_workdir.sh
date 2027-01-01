@@ -1,41 +1,44 @@
 #!/bin/bash
 # setup_workdir.sh <work directory>
 #
-# The scripts were written for one working directory on the Hoffman2 cluster
-# (/u/scratch/r/rushil/detector_test, with sub-folders nnlo, as3_step0, nlo2).
-# This script rebuilds that layout in <work directory>: every file of this repo
-# that is listed in file_map.tsv is copied to <work directory>/detector_test/<original folder>/
-# (scripts keep their new names, data files get back their original names), and the absolute paths inside the scripts are
-# changed to point to <work directory> and to your own installs of the tools.
+# The scripts were written for one working directory with the sub-folders nnlo, as3_step0 and nlo2.
+# This script rebuilds that layout in <work directory>/detector_test:
+#   1. all original scripts of archive/original_scripts.tar.gz, under their original names;
+#   2. every file of this repo that is listed in file_map.tsv (renamed scripts keep their new names,
+#      data files get back their original names);
+#   3. the placeholders /path/to/... and YOUR_... inside the scripts are replaced by your values.
 #
-# Set these before running (the defaults are the paths used on the cluster):
-#   TOOLS_DIR         folder with Kira, Fermat (Ferl7/fer64) and Ratracer
+# Set these before running; a value that is not set stays a placeholder:
+#   TOOLS_DIR         folder with Kira (bin/kira), Fermat (Ferl7/fer64) and Ratracer
 #   MATHEMATICA_APPS  folder that contains FeynCalc (Mathematica Applications)
 #   FORM_BIN          the FORM executable
-#   REFERENCE_DIR     polarized_SIDIS/ folder of the O(alpha_s^2) reference repo
-#                     (only needed for pipeline_alpha_s2)
+#   REFERENCE_DIR     polarized_SIDIS/ folder of the O(alpha_s^2) reference calculation (only needed for pipeline_alpha_s2)
+#   SLURM_ACCOUNT_NAME, SLURM_PARTITION_NAME, SLURM_QOS_NAME
+#                     if one of them is not set, the option is removed from all sbatch lines
 set -e
 [ -n "$1" ] || { echo "usage: $0 <work directory>"; exit 1; }
 REPO=$(cd "$(dirname "$0")/.." && pwd)
-mkdir -p "$1"; W=$(cd "$1" && pwd)/detector_test
-TOOLS_DIR=${TOOLS_DIR:-/u/home/r/rushil/polarized_sidis_n3lo/.tools}
-MATHEMATICA_APPS=${MATHEMATICA_APPS:-/u/home/r/rushil/.Mathematica/Applications}
-FORM_BIN=${FORM_BIN:-/u/home/r/rushil/feynfacet/local/tools/form-5.0.1-x86_64-linux/form}
-REFERENCE_DIR=${REFERENCE_DIR:-/u/scratch/r/rushil/sidis_full/polarized_SIDIS}
+mkdir -p "$1"; TOP=$(cd "$1" && pwd); W=$TOP/detector_test
+[ -e "$W" ] && { echo "$W exists already; choose another folder"; exit 1; }
+mkdir -p "$W"; tar xzf "$REPO/archive/original_scripts.tar.gz" -C "$W"
 
 grep -v '^#' "$REPO/file_map.tsv" | while IFS=$'\t' read -r orig new old kind; do
-  # scripts keep their new names (they call each other by the new names);
-  # data files get back their original names (the scripts read them under those names)
   if [ "$kind" = code ]; then dest="$W/$(dirname "$orig")/$(basename "$new")"; else dest="$W/$orig"; fi
-  mkdir -p "$(dirname "$dest")"
-  cp "$REPO/$new" "$dest"
-  case "$dest" in
-    *.wls|*.wl|*.sh|*.py|*.m)
-      sed -i -e "s#/u/scratch/r/rushil/detector_test#$W#g" \
-             -e "s#/u/home/r/rushil/polarized_sidis_n3lo/.tools#$TOOLS_DIR#g" \
-             -e "s#/u/home/r/rushil/.Mathematica/Applications#$MATHEMATICA_APPS#g" \
-             -e "s#/u/home/r/rushil/feynfacet/local/tools/form-5.0.1-x86_64-linux/form#$FORM_BIN#g" \
-             -e "s#/u/scratch/r/rushil/sidis_full/polarized_SIDIS#$REFERENCE_DIR#g" "$dest" ;;
-  esac
+  mkdir -p "$(dirname "$dest")"; rm -f "$dest"; cp "$REPO/$new" "$dest"
 done
-echo "work directory ready: $W"
+
+ED=(-e "s#/path/to/workdir#$TOP#g" -e "s#/path/to/project#$TOP#g")
+[ -n "$TOOLS_DIR" ] && ED+=(-e "s#/path/to/tools#$TOOLS_DIR#g")
+[ -n "$MATHEMATICA_APPS" ] && ED+=(-e "s#/path/to/MathematicaApplications#$MATHEMATICA_APPS#g")
+[ -n "$FORM_BIN" ] && ED+=(-e "s#/path/to/form\b#$FORM_BIN#g")
+[ -n "$REFERENCE_DIR" ] && ED+=(-e "s#/path/to/polarized_SIDIS#$REFERENCE_DIR#g")
+opt() {  # option letter, long name, placeholder, value
+  if [ -n "$4" ]; then ED+=(-e "s/$3/$4/g")
+  else ED+=(-e "/^#SBATCH  *\(-$1\|--$2\)[ =]*$3 *$/d" -e "s/\(-$1\|--$2\)[ =]*$3//g"); fi
+}
+opt A account YOUR_ACCOUNT "$SLURM_ACCOUNT_NAME"
+opt p partition YOUR_PARTITION "$SLURM_PARTITION_NAME"
+opt q qos YOUR_QOS "$SLURM_QOS_NAME"
+find "$W" -type f \( -name '*.wls' -o -name '*.wl' -o -name '*.sh' -o -name '*.py' -o -name '*.m' -o -name '*.c' \) -size -2M -print0 |
+  xargs -0 grep -lZ '/path/to/\|YOUR_' | xargs -0 sed -i "${ED[@]}"
+echo "work directory ready: $W ($(find "$W" -type f | wc -l) files)"

@@ -8,7 +8,7 @@ def lo(ch, s, t):       # f1, f2 of the lowest order hat (report eq. LO), qq onl
     v = 1+s+t; xh = 1/(1+s); f1 = -2*(s*s+t*t+2*v)/(s*t)+4*v/(1+s)**2; f2 = -4*xh*(s*s+t*t+2*v)/(s*t)+24*xh**3*v; return f1, f2
 f1, f2 = lo('qq', s, t0); CF = mpf(4)/3; hatLO = CF/(2*pi**2)*(f2/x-2*f1)          # coefficient of alphaS delta(s23)
 K = (4*CF*x*z/(2*pi))/hatLO                                                       # as/(2 pi) C1 = K * int ds23 hat
-f = Form('/path/to/project/literature/arxiv_2401.16281/x/anc/ancillary.inc', x, z)
+f = Form(__import__('os').environ.get('PUBLISHED_DIR', '/path/to/published')+'/arxiv_2401.16281/x/anc/ancillary.inc', x, z)
 def pub(n): v, R = f.get(n); assert not f.bad, n; return v+sum(R.values())
 def FL(r, k): return r['F2'][k]/x-2*r['F1'][k]
 def integ(H, **kw):

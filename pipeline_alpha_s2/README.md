@@ -30,3 +30,5 @@ The scripts read the integrands of the reference calculation (the `polarized_SID
 `run_commands.txt` contains the exact commands that were used on the cluster to run these scripts (taken from the Slurm job records).
 
 To run these scripts, first build the working folder with `tools/setup_workdir.sh` (see the main README). The scripts expect to sit in that folder, not in this one.
+
+The job scripts load the cluster's module system with `. /u/local/Modules/default/init/modules.sh`; change this line to the one of your cluster, or delete it if `WolframKernel` is already in your path.

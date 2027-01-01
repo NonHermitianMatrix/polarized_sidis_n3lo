@@ -3,7 +3,7 @@
 # two-fold engine (G vanishing at an endpoint; the store entries are renamed *.2fe_wrong beforehand): step 4 again with x166y22 (inverted
 # four-corner form), the original options; if every row is consistent the constants are installed (old files kept as *.pre_b1inv), then
 # the carry to the numerator basis (nb: x202b) and the 240-digit transport with tag v240 (old file kept as .v240_pre_b1inv).
-module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo; F=$1; mode=$2; shift 2
+module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo; F=$1; mode=$2; shift 2
 touch logs_x01/x335_$F.start
 WolframKernel -noprompt -script boundary_constants_from_regions.wls $F "$@" > logs_x01/x166y22_$F.log 2>&1
 c=$(tr -d '"' < logs_x01/x166y22_$F.log | grep -a -o "consistency of all [0-9]* rows, per order (max |residual|): {[^}]*}" | tail -1)

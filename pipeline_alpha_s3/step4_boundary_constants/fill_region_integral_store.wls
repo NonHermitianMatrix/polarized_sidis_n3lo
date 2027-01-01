@@ -9,7 +9,7 @@
    Output keyval/v/<fam>_<idx>_<j>.m (skipped when present: restartable).  Cheap specs first.
    Term series (multiFoldSeries, twoFoldSeries, eulerSeries, t3Series with keys u, v) are functions of their arguments alone: disk cache
    keyval/t/<md5>.m shared by all jobs, written when a call took more than 5 s.  Box keys (b2.., me2..) are session ids: not cached. *)
-$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/path/to/workdir/detector_test/nnlo/";
 stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; K = ToExpression[args[[1]]]; fam = args[[2]];
 ci = ToExpression[args[[3]]]; cn = ToExpression[args[[4]]]; tlim = ToExpression[args[[5]]];

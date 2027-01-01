@@ -11,7 +11,7 @@
 # l1, l2, l4 (linear gluons), h1, h2 (helicity), t1, t2 (T-odd).  Output kf/<dir>/K_ampE_<pt>.txt.
 D=/path/to/workdir/detector_test/nnlo; cd $D
 F=$(sed -n "${SLURM_ARRAY_TASK_ID}p" $1); S1=$2; T1=$3; Y1=$4; PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g')
-T=/path/to/home/polarized_sidis_n3lo/.tools; export LD_LIBRARY_PATH=$T/slurm_lib
+T=/path/to/tools; export LD_LIBRARY_PATH=$T/slurm_lib
 DIRS=
 for b in xs bt; do for x in v u ""; do [ -s kf/${F}_$b$x/E_amp.trace.gz ] && { DIRS="$DIRS ${F}_$b$x"; break; }; done; done
 for x in l1 l2 l4 h1 h2 v1 v2 w1 w2 hz cm; do [ -s kf/${F}_$x/E_amp.trace.gz ] && DIRS="$DIRS ${F}_$x"; done

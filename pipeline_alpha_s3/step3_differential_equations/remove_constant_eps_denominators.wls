@@ -3,7 +3,7 @@
    triangular order (c_i fixed by the entries B[[i, j]] with j < i already scaled).  Then: is B = B0 + eps B1?  Diagonal blocks
    of B0 (leading singularities) and the strictly block-triangular part of B0.
    usage: remove_constant_eps_denominators.wls <fam> <suf> *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; suf = args[[2]];
 d = Get[odir <> "Kfam/" <> fam <> suf <> "_disc.m"]; Bd = Together[d["B"]]; set = d["Idx"]; ms = d["Masters"]; n = Length[Bd];
 blocks = Get[odir <> "Kfam/" <> fam <> suf <> "_blocks.m"]["Blocks"];

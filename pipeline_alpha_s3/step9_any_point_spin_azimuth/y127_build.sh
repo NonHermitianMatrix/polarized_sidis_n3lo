@@ -4,7 +4,7 @@
 # to 465 multiplications.  For the expansion around a point where a stored pivot vanishes only (pole depth + 1) terms are needed.
 # Same compiler line as build_ratracer.log; only the line "#define STERMS 30" is made overridable.  Output: tools_y127/ratracer_s<N>.
 module load gcc/12.5.0
-R=/path/to/home/polarized_sidis_n3lo/.tools/ratracer; B=/path/to/workdir/detector_test/nnlo/tools_y127; mkdir -p $B/src; cd $B/src || exit 1
+R=/path/to/tools/ratracer; B=/path/to/workdir/detector_test/nnlo/tools_y127; mkdir -p $B/src; cd $B/src || exit 1
 cp $R/ratracer.cpp $R/*.h . || exit 1
 [ "$(grep -c '^#define STERMS 30$' ratbox.h)" = 1 ] || { echo "STERMS line not found exactly once"; exit 1; }
 sed -i 's/^#define STERMS 30$/#ifndef STERMS\n#define STERMS 30\n#endif/' ratbox.h

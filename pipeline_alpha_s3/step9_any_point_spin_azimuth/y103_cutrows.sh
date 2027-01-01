@@ -35,7 +35,7 @@ if ! ls kf/$KD/input_kira/$F/*.kira.gz > /dev/null 2>&1; then
   ls kf/$KD/input_kira/$F/*.kira.gz > /dev/null 2>&1 || { echo "$KD: Kira export failed: $(head -1 kf/$KD/done.txt); $(sed 's/\x1b\[[0-9;]*m//g' kf/$KD/kira.out | tail -3 | tr '\n' ' ')"; rmdir kf/$KD/input_kira/$F kf/$KD/input_kira 2> /dev/null; exit 1; }
 fi
 echo "$KD: $(head -1 kf/$KD/done.txt); $(sed 's/\x1b\[[0-9;]*m//g' kf/$KD/kira.out | grep -i 'length of mandatory\|Number of selected equations to reduce: [1-9]\|cut' | head -6 | tr '\n' ';') export $(cat kf/$KD/input_kira/$F/*.kira.gz | wc -c) bytes"
-T=/path/to/home/polarized_sidis_n3lo/.tools; export LD_LIBRARY_PATH=$T/slurm_lib
+T=/path/to/tools; export LD_LIBRARY_PATH=$T/slurm_lib
 OUT=$SRC/K_ampE_$PT.txt; DONE=$SRC/rat_done_ampE_$PT.txt
 NIDX=$(head -c 400 $SRC/extra.eqns | grep -o "^AMP\[[0-9,]*\]" | head -1 | tr -cd , | wc -c); NIDX=$((NIDX+1))
 LOC=${TMPDIR:-/tmp/$USER/$SLURM_JOB_ID}/kf_${DIR}_cut; mkdir -p $LOC

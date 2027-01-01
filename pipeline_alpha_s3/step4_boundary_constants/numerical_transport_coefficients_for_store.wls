@@ -1,7 +1,7 @@
 (* numerical_transport_coefficients_for_store.wls (2026-12-13, notes item 226): numerical values of all transport coefficients that the compact store keyval/vc uses.
    usage: numerical_transport_coefficients_for_store.wls <i> <n> [holo file]   (definitions number i mod n of keyval/hj/*.def.m; output keyval/hj/<hid>.num.m:
    Association {s, component, order} -> value, 20 digits; poles and orders = the union over the store, extra poles are added on rerun). *)
-$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/path/to/workdir/detector_test/nnlo/";
 stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; ci = ToExpression[args[[1]]]; cn = ToExpression[args[[2]]];
 fam = "F29"; K = 3;

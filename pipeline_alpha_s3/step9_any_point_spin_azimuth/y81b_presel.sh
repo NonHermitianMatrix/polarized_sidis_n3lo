@@ -49,7 +49,7 @@ if ! ls kf/$KD/input_kira/$F/*.kira.gz > /dev/null 2>&1; then
   fi
   EXPS=" $(tr '\n' ' ' < kf/$SD/exports.txt)"; ls kf/$SD/input_kira/$F/*.kira.gz > /dev/null 2>&1 && EXPS="$EXPS $SD"
   # (2) selection: old exports and supplement read by Kira as a user-defined system, targets = block integrals and keep list
-  T=/path/to/home/polarized_sidis_n3lo/.tools; export FERMATPATH=$T/Ferl7/fer64
+  T=/path/to/tools; export FERMATPATH=$T/Ferl7/fer64
   LOC=${TMPDIR:-/tmp/$USER/$SLURM_JOB_ID}/ksel_$DIR; mkdir -p $LOC/run
   ( cd $LOC/run || exit 1
     for e in $EXPS; do for f in $D/kf/$e/input_kira/$F/*.kira.gz; do zcat $f; echo; done; done |

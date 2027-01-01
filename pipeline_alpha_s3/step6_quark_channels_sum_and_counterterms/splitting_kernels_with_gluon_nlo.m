@@ -4,7 +4,7 @@
      P1T_gq (q -> g, final g): Almasy-Moch-Vogt 1107.2263 eq. (2.10) (AMV1.tex, eq:PTgq1);
      P1T_gg = P1S_gg + delta P_gg, Moch-Vogt 0709.3899 eq. (14) (MV2.tex, eq:dPgg1).
    Labels "final<-initial"; per flavour: P1S["u<-g"] = P1S_qg/(2 nf), P1["ps"] = pure singlet q -> q' (q' != q, qbar) per flavour. *)
-Get["/u/scratch/r/rushil/detector_test/nnlo/splitting_kernels.m"];
+Get["/path/to/workdir/detector_test/nnlo/splitting_kernels.m"];
 P1Sqg[x_] := Module[{h = hp[x], z2 = Zeta[2]},
    4 kCA knf (20/(9 x) - 2 + 25 x - 2 pqgF[-x] h["m10"] - 2 pqgF[x] h["11"] + x^2 (44/3 h["0"] - 218/9)
       + 4 (1 - x) (h["00"] - 2 h["0"] + x h["1"]) - 4 z2 x - 6 h["00"] + 9 h["0"])

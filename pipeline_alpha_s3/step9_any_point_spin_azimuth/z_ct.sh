@@ -6,7 +6,7 @@ D=/path/to/workdir/detector_test/nnlo; cd $D; S1=$1; T1=$2; Y1=$3; OUT=$4; DEP=$
 PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g'); P=$D/pt_${PT}_z; mkdir -p $P/logs
 ln -sfn $D/x217_mpl3.m $P/x217_mpl2.m; for f in x213_kernels.m x213g_kernels.m x221_int.m y33_kernH.m y23_kernL.m zblk.m int1fc_$OUT.m k1fc_$OUT; do [ -L $P/$f ] || ln -s $D/$f $P/$f; done
 [ "$DEP" = none ] && DP= || DP="-d afterok:$DEP"
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"; ML="module load mathematica/15.0"
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"; ML="module load mathematica/15.0"
 for S in "$@"; do
   O=$D/ctst/$PT.$S; mkdir -p $O/ctl $O/logs; [ -L $P/bornz_$S.m ] || ln -s $D/bornz_$S.m $P/bornz_$S.m
   ENV="export ZSET=$S CTDIR=$P/ CTOUT=$O/ CTPT='$S1,$T1,$Y1' X220_SGG=1 CTDIG=$CD"; W="$ML; $ENV; cd $P; WolframKernel -noprompt -script $D"

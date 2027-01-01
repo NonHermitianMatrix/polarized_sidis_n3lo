@@ -10,7 +10,7 @@
    v1: 436 s reading, ~10^4 s serial loop.  v2: ParallelMap over subkernels stalled: the 472k keys (12 GB) must be serialised
    through MathLink before any subkernel starts (16 idle subkernels after 25 min).  v3: no data transfer at all; part w keeps
    only the keys with CRC32(key) mod nw = w-1, reads the files itself, sums and splits them; one merge writes the families. *)
-$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; ch = args[[1]]; sp = args[[2]];
 mode = Which[Length[args] < 4, "all", args[[3]] === "merge", "merge", True, "part"];
 nw = If[mode === "all", 1, ToExpression[args[[4]]]]; w = If[mode === "part", ToExpression[args[[3]]], 1];

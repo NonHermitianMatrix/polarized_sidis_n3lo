@@ -7,7 +7,7 @@
    "newK" -> <|key -> {{master, coefficient}..}|> (masters outside the production list WITH a cut: they need their own values),
    "dropped" -> masters outside the production list without a cut|>.
    usage: gluon_amplitude_coefficients.wls <fam> <tag1,tag2,..> *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; tags = StringSplit[args[[2]], ","];
 cl = SelectFirst[StringSplit /@ StringSplit[Import[odir <> "logs_x01/x269b_tmp/gcuts.txt", "Text"], "\n"], Length[#] >= 1 && First[#] === fam &, None];
 If[cl === None, Print["FAIL: family not in the cut table"]; Exit[1]];

@@ -4,7 +4,7 @@
    (Q2 = 1, D = 4 - 2 eps).  The Born omega_1 is proportional to c delta(s23) with the convention of K1 (fixed by the eps^-1 pole
    of omega_2 at s23 > 0).  Comparison with the leading-colour born.m (m20, no colour): the ratio must be a constant.
    output nnlo/born_fc.m = <|ch -> <|lab -> c|>|> *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/";
 res = Association[Table[ch -> Module[{fs = FileNames["d*.m", odir <> "raw0_" <> ch <> "_UU"], k0},
       k0 = Association[Table[lab -> Together[Total[Function[f, With[{r = Get[f]},
               r["tree"] Total[#[[2]] & /@ Lookup[r["num"], lab, {}]]]] /@ fs]], {lab, {"G", "PP"}}]];

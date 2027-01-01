@@ -7,7 +7,7 @@
    nPi = number of photon vertices on the chain through pi (0, 1, 2).
    output nnlo/tag1.m = <|ch -> <|Index -> {type, nPi}|>|>  *)
 $HistoryLength = 0;
-PrependTo[$Path, "/path/to/home/.Mathematica/Applications"]; $FeynCalcStartupMessages = False; Needs["FeynCalc`"];
+PrependTo[$Path, "/path/to/MathematicaApplications"]; $FeynCalcStartupMessages = False; Needs["FeynCalc`"];
 here = "/path/to/workdir/detector_test/as3_step0/"; odir = "/path/to/workdir/detector_test/nnlo/";
 momOf[sp_] := First[Cases[{First[sp]}, Momentum[v_Symbol, ___] :> v, Infinity]];
 photonIndex[amp_, ep_] := Cases[amp, Pair[LorentzIndex[mu_, ___], Momentum[ep, ___]] :> mu, Infinity];

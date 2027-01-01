@@ -4,7 +4,7 @@
    (N::meprec); in the transport their uncertainty is multiplied by the large column entries.  An identity on exact numbers; the old
    file is kept as <F>_sl_c166q.m.pre_logcanon.  usage: canonical_logarithms_in_constants.wls F *)
 $HistoryLength = 0; t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
-odir = "/u/scratch/r/rushil/detector_test/nnlo/"; $MaxExtraPrecision = 4000;
+odir = "/path/to/workdir/detector_test/nnlo/"; $MaxExtraPrecision = 4000;
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; F = args[[1]];
 file = odir <> "Kfam/" <> F <> "_sl_c166q.m"; bak = file <> ".pre_logcanon";
 If[FileExistsQ[bak], Print["backup exists: ", bak]; Exit[2]];

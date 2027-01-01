@@ -9,7 +9,7 @@
    fewest near factors (eps = 0 root in [0, 1/2)) in the whole matrix, then fewest mixed factors.  Output Kfam/<fam>_sl_nb.m.
    usage: choose_numerator_basis.wls <fam> *)
 $HistoryLength = 0; t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; k = odir <> "kf/" <> fam <> "/";
 dd = Get[odir <> "Kfam/" <> fam <> "_sl_disc.m"]; B = Together[dd["B"]]; ms = dd["Masters"]; n = Length[ms];
 pos = Association[Thread[(List @@@ ms) -> Range[n]]];

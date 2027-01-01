@@ -6,8 +6,8 @@ changed to the new names; date = first use of that exact command).
 2026-12-04  sbatch run_w.sh check_angular_library.wls
 
 == check_endpoint_coefficients.wls (2 distinct commands) ==
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 --mem=32G -J n06 run_w.sh check_endpoint_coefficients.wls Hqq RealDistinct
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 --mem=32G -J n06 run_w.sh check_endpoint_coefficients.wls Hqq RealQGG
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS --mem=32G -J n06 run_w.sh check_endpoint_coefficients.wls Hqq RealDistinct
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS --mem=32G -J n06 run_w.sh check_endpoint_coefficients.wls Hqq RealQGG
 
 == check_fixed_s23_real.wls (3 distinct commands) ==
 2026-12-04  sbatch --mem=32G -J n04 run_w.sh check_fixed_s23_real.wls Hqq RealDistinct
@@ -15,162 +15,162 @@ changed to the new names; date = first use of that exact command).
 2026-12-04  sbatch --mem=32G -J n04 run_w.sh check_fixed_s23_real.wls Hqq RealSame
 
 == run_step1_decompose.sh (5 distinct commands) ==
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J n02Hqqbar run_step1_decompose.sh Hqqbar Real
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J n02Hqqprime run_step1_decompose.sh Hqqprime Real
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J n02Hqqbar run_step1_decompose.sh Hqqbar Real
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J n02Hqqprime run_step1_decompose.sh Hqqprime Real
 2026-12-04  sbatch run_step1_decompose.sh Hqq RealDistinct
 2026-12-04  sbatch run_step1_decompose.sh Hqq RealQGG
 2026-12-04  sbatch run_step1_decompose.sh Hqq RealSame
 
 == run_step1_decompose_large_memory.sh (45 distinct commands) ==
-2026-12-04  sbatch -A pi_saltzber -J eHgg11 run_step1_decompose_large_memory.sh Hgg Real 1 1
-2026-12-04  sbatch -A pi_saltzber -J eHgg12 run_step1_decompose_large_memory.sh Hgg Real 1 2
-2026-12-04  sbatch -A pi_saltzber -J eHgg13 run_step1_decompose_large_memory.sh Hgg Real 1 3
-2026-12-04  sbatch -A pi_saltzber -J eHgg14 run_step1_decompose_large_memory.sh Hgg Real 1 4
-2026-12-04  sbatch -A pi_saltzber -J eHgg21 run_step1_decompose_large_memory.sh Hgg Real 2 1
-2026-12-04  sbatch -A pi_saltzber -J eHgg22 run_step1_decompose_large_memory.sh Hgg Real 2 2
-2026-12-04  sbatch -A pi_saltzber -J eHgg23 run_step1_decompose_large_memory.sh Hgg Real 2 3
-2026-12-04  sbatch -A pi_saltzber -J eHgg24 run_step1_decompose_large_memory.sh Hgg Real 2 4
-2026-12-04  sbatch -A pi_saltzber -J eHgg31 run_step1_decompose_large_memory.sh Hgg Real 3 1
-2026-12-04  sbatch -A pi_saltzber -J eHgg32 run_step1_decompose_large_memory.sh Hgg Real 3 2
-2026-12-04  sbatch -A pi_saltzber -J eHgg33 run_step1_decompose_large_memory.sh Hgg Real 3 3
-2026-12-04  sbatch -A pi_saltzber -J eHgg34 run_step1_decompose_large_memory.sh Hgg Real 3 4
-2026-12-04  sbatch -A pi_saltzber -J eHgq11 run_step1_decompose_large_memory.sh Hgq Real 1 1
-2026-12-04  sbatch -A pi_saltzber -J eHgq112 run_step1_decompose_large_memory.sh Hgq Real 1 1 2
-2026-12-04  sbatch -A pi_saltzber -J eHgq12 run_step1_decompose_large_memory.sh Hgq Real 1 2
-2026-12-04  sbatch -A pi_saltzber -J eHgq14 run_step1_decompose_large_memory.sh Hgq Real 1 4
-2026-12-04  sbatch -A pi_saltzber -J eHgq21 run_step1_decompose_large_memory.sh Hgq Real 2 1
-2026-12-04  sbatch -A pi_saltzber -J eHgq212 run_step1_decompose_large_memory.sh Hgq Real 2 1 2
-2026-12-04  sbatch -A pi_saltzber -J eHgq22 run_step1_decompose_large_memory.sh Hgq Real 2 2
-2026-12-04  sbatch -A pi_saltzber -J eHgq24 run_step1_decompose_large_memory.sh Hgq Real 2 4
-2026-12-04  sbatch -A pi_saltzber -J eHgq31 run_step1_decompose_large_memory.sh Hgq Real 3 1
-2026-12-04  sbatch -A pi_saltzber -J eHgq312 run_step1_decompose_large_memory.sh Hgq Real 3 1 2
-2026-12-04  sbatch -A pi_saltzber -J eHgq32 run_step1_decompose_large_memory.sh Hgq Real 3 2
-2026-12-04  sbatch -A pi_saltzber -J eHgq34 run_step1_decompose_large_memory.sh Hgq Real 3 4
-2026-12-04  sbatch -A pi_saltzber -J eHqg12 run_step1_decompose_large_memory.sh Hqg Real 1 2
-2026-12-04  sbatch -A pi_saltzber -J eHqg121 run_step1_decompose_large_memory.sh Hqg Real 1 2 1
-2026-12-04  sbatch -A pi_saltzber -J eHqg14 run_step1_decompose_large_memory.sh Hqg Real 1 4
-2026-12-04  sbatch -A pi_saltzber -J eHqg22 run_step1_decompose_large_memory.sh Hqg Real 2 2
-2026-12-04  sbatch -A pi_saltzber -J eHqg221 run_step1_decompose_large_memory.sh Hqg Real 2 2 1
-2026-12-04  sbatch -A pi_saltzber -J eHqg24 run_step1_decompose_large_memory.sh Hqg Real 2 4
-2026-12-04  sbatch -A pi_saltzber -J eHqg32 run_step1_decompose_large_memory.sh Hqg Real 3 2
-2026-12-04  sbatch -A pi_saltzber -J eHqg321 run_step1_decompose_large_memory.sh Hqg Real 3 2 1
-2026-12-04  sbatch -A pi_saltzber -J eHqg34 run_step1_decompose_large_memory.sh Hqg Real 3 4
-2026-12-04  sbatch -A pi_saltzber -t 4:00:00 -J eHgg121 run_step1_decompose_large_memory.sh Hgg Real 1 2 1
-2026-12-04  sbatch -A pi_saltzber -t 4:00:00 -J eHgg221 run_step1_decompose_large_memory.sh Hgg Real 2 2 1
-2026-12-04  sbatch -A pi_saltzber -t 4:00:00 -J eHgg321 run_step1_decompose_large_memory.sh Hgg Real 3 2 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J eHqg11 run_step1_decompose_large_memory.sh Hqg Real 1 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J eHqg13 run_step1_decompose_large_memory.sh Hqg Real 1 3
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J eHqg21 run_step1_decompose_large_memory.sh Hqg Real 2 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J eHqg23 run_step1_decompose_large_memory.sh Hqg Real 2 3
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J eHqg31 run_step1_decompose_large_memory.sh Hqg Real 3 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J eHqg33 run_step1_decompose_large_memory.sh Hqg Real 3 3
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -t 4:00:00 -J eHgg112 run_step1_decompose_large_memory.sh Hgg Real 1 1 2
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -t 4:00:00 -J eHgg212 run_step1_decompose_large_memory.sh Hgg Real 2 1 2
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -t 4:00:00 -J eHgg312 run_step1_decompose_large_memory.sh Hgg Real 3 1 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgg11 run_step1_decompose_large_memory.sh Hgg Real 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgg12 run_step1_decompose_large_memory.sh Hgg Real 1 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgg13 run_step1_decompose_large_memory.sh Hgg Real 1 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgg14 run_step1_decompose_large_memory.sh Hgg Real 1 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgg21 run_step1_decompose_large_memory.sh Hgg Real 2 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgg22 run_step1_decompose_large_memory.sh Hgg Real 2 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgg23 run_step1_decompose_large_memory.sh Hgg Real 2 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgg24 run_step1_decompose_large_memory.sh Hgg Real 2 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgg31 run_step1_decompose_large_memory.sh Hgg Real 3 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgg32 run_step1_decompose_large_memory.sh Hgg Real 3 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgg33 run_step1_decompose_large_memory.sh Hgg Real 3 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgg34 run_step1_decompose_large_memory.sh Hgg Real 3 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgq11 run_step1_decompose_large_memory.sh Hgq Real 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgq112 run_step1_decompose_large_memory.sh Hgq Real 1 1 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgq12 run_step1_decompose_large_memory.sh Hgq Real 1 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgq14 run_step1_decompose_large_memory.sh Hgq Real 1 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgq21 run_step1_decompose_large_memory.sh Hgq Real 2 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgq212 run_step1_decompose_large_memory.sh Hgq Real 2 1 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgq22 run_step1_decompose_large_memory.sh Hgq Real 2 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgq24 run_step1_decompose_large_memory.sh Hgq Real 2 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgq31 run_step1_decompose_large_memory.sh Hgq Real 3 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgq312 run_step1_decompose_large_memory.sh Hgq Real 3 1 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgq32 run_step1_decompose_large_memory.sh Hgq Real 3 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHgq34 run_step1_decompose_large_memory.sh Hgq Real 3 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHqg12 run_step1_decompose_large_memory.sh Hqg Real 1 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHqg121 run_step1_decompose_large_memory.sh Hqg Real 1 2 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHqg14 run_step1_decompose_large_memory.sh Hqg Real 1 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHqg22 run_step1_decompose_large_memory.sh Hqg Real 2 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHqg221 run_step1_decompose_large_memory.sh Hqg Real 2 2 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHqg24 run_step1_decompose_large_memory.sh Hqg Real 2 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHqg32 run_step1_decompose_large_memory.sh Hqg Real 3 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHqg321 run_step1_decompose_large_memory.sh Hqg Real 3 2 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -J eHqg34 run_step1_decompose_large_memory.sh Hqg Real 3 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -t 4:00:00 -J eHgg121 run_step1_decompose_large_memory.sh Hgg Real 1 2 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -t 4:00:00 -J eHgg221 run_step1_decompose_large_memory.sh Hgg Real 2 2 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -t 4:00:00 -J eHgg321 run_step1_decompose_large_memory.sh Hgg Real 3 2 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J eHqg11 run_step1_decompose_large_memory.sh Hqg Real 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J eHqg13 run_step1_decompose_large_memory.sh Hqg Real 1 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J eHqg21 run_step1_decompose_large_memory.sh Hqg Real 2 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J eHqg23 run_step1_decompose_large_memory.sh Hqg Real 2 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J eHqg31 run_step1_decompose_large_memory.sh Hqg Real 3 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J eHqg33 run_step1_decompose_large_memory.sh Hqg Real 3 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -t 4:00:00 -J eHgg112 run_step1_decompose_large_memory.sh Hgg Real 1 1 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -t 4:00:00 -J eHgg212 run_step1_decompose_large_memory.sh Hgg Real 2 1 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -t 4:00:00 -J eHgg312 run_step1_decompose_large_memory.sh Hgg Real 3 1 2
 
 == run_step4_closed_form.sh (11 distinct commands) ==
-2026-12-05  sbatch -A pi_saltzber run_step4_closed_form.sh Hgg Real 1 1 1
-2026-12-05  sbatch -A pi_saltzber run_step4_closed_form.sh Hgg Real 1 1 2
-2026-12-05  sbatch -A pi_saltzber run_step4_closed_form.sh Hgg Real 1 2 1
-2026-12-05  sbatch -A pi_saltzber run_step4_closed_form.sh Hgg Real 1 2 2
-2026-12-05  sbatch -A pi_saltzber run_step4_closed_form.sh Hgg Real 1 3 3
-2026-12-05  sbatch -A pi_saltzber run_step4_closed_form.sh Hgg Real 2 1 1
-2026-12-05  sbatch -A pi_saltzber run_step4_closed_form.sh Hgg Real 2 1 2
-2026-12-05  sbatch -A pi_saltzber run_step4_closed_form.sh Hgg Real 2 2 1
-2026-12-05  sbatch -A pi_saltzber run_step4_closed_form.sh Hgg Real 2 2 2
-2026-12-05  sbatch -A pi_saltzber run_step4_closed_form.sh Hgg Real 2 3 3
-2026-12-05  sbatch -A pi_saltzber run_step4_closed_form.sh Hgg Real 2 4 4
+2026-12-05  sbatch -A YOUR_ACCOUNT run_step4_closed_form.sh Hgg Real 1 1 1
+2026-12-05  sbatch -A YOUR_ACCOUNT run_step4_closed_form.sh Hgg Real 1 1 2
+2026-12-05  sbatch -A YOUR_ACCOUNT run_step4_closed_form.sh Hgg Real 1 2 1
+2026-12-05  sbatch -A YOUR_ACCOUNT run_step4_closed_form.sh Hgg Real 1 2 2
+2026-12-05  sbatch -A YOUR_ACCOUNT run_step4_closed_form.sh Hgg Real 1 3 3
+2026-12-05  sbatch -A YOUR_ACCOUNT run_step4_closed_form.sh Hgg Real 2 1 1
+2026-12-05  sbatch -A YOUR_ACCOUNT run_step4_closed_form.sh Hgg Real 2 1 2
+2026-12-05  sbatch -A YOUR_ACCOUNT run_step4_closed_form.sh Hgg Real 2 2 1
+2026-12-05  sbatch -A YOUR_ACCOUNT run_step4_closed_form.sh Hgg Real 2 2 2
+2026-12-05  sbatch -A YOUR_ACCOUNT run_step4_closed_form.sh Hgg Real 2 3 3
+2026-12-05  sbatch -A YOUR_ACCOUNT run_step4_closed_form.sh Hgg Real 2 4 4
 
 == run_step4_closed_form_v1.sh (49 distinct commands) ==
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hgq run_step4_closed_form_v1.sh Hgq Real 1 1 2
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hgq run_step4_closed_form_v1.sh Hgq Real 2 1 1
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hgq run_step4_closed_form_v1.sh Hgq Real 2 4 4
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqg run_step4_closed_form_v1.sh Hqg Real 1 2 1
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqg run_step4_closed_form_v1.sh Hqg Real 2 4 4
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 2 1 1
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 1 3 3
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 2 1 1
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 2 3 3
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 1 2 2
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 1 4 4
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 2 2 2
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 2 4 4
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 1 3 3
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 2 1 1
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 2 3 3
-2026-12-04  sbatch -A pi_saltzber -c 4 --mem=24G -t 1:00:00 run_step4_closed_form_v1.sh Hqq RealSame 1 1 1
-2026-12-04  sbatch -A pi_saltzber -c 8 --mem=48G -t 2:00:00 -J n10qp run_step4_closed_form_v1.sh Hqqprime Real 1 4 4
-2026-12-04  sbatch -A pi_saltzber -c 8 --mem=48G -t 2:00:00 -J n10qp run_step4_closed_form_v1.sh Hqqprime Real 2 4 4
-2026-12-04  sbatch -A pi_saltzber -c 8 --mem=64G -t 3:00:00 -J n10Hgg run_step4_closed_form_v1.sh Hgg Real 1 4 4
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 1 2 2
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 1 4 4
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 2 2 2
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 2 4 4
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hgq run_step4_closed_form_v1.sh Hgq Real 1 1 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hgq run_step4_closed_form_v1.sh Hgq Real 1 4 4
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hgq run_step4_closed_form_v1.sh Hgq Real 2 1 2
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqg run_step4_closed_form_v1.sh Hqg Real 1 1 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqg run_step4_closed_form_v1.sh Hqg Real 1 4 4
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqg run_step4_closed_form_v1.sh Hqg Real 2 2 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 1 3 3
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 2 3 3
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 1 2 2
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 1 4 4
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 2 2 2
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 2 4 4
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 1 3 3
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 2 1 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 2 3 3
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 1 2 2
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 1 4 4
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 2 2 2
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 2 4 4
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 run_step4_closed_form_v1.sh Hqq RealQGG 1 1 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 4 --mem=24G -t 1:00:00 run_step4_closed_form_v1.sh Hqqbar Real 1 1 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 8 --mem=48G -t 2:00:00 -J n10qp run_step4_closed_form_v1.sh Hqqprime Real 1 1 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 8 --mem=48G -t 2:00:00 -J n10qp run_step4_closed_form_v1.sh Hqqprime Real 2 1 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 run_step4_closed_form_v1.sh Hqq RealDistinct 1 1 1
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 run_step4_closed_form_v1.sh Hqq RealQGG 1 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hgq run_step4_closed_form_v1.sh Hgq Real 1 1 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hgq run_step4_closed_form_v1.sh Hgq Real 2 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hgq run_step4_closed_form_v1.sh Hgq Real 2 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqg run_step4_closed_form_v1.sh Hqg Real 1 2 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqg run_step4_closed_form_v1.sh Hqg Real 2 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 2 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 1 3 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 2 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 2 3 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 1 2 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 1 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 2 2 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 2 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 1 3 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 2 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 2 3 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 4 --mem=24G -t 1:00:00 run_step4_closed_form_v1.sh Hqq RealSame 1 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 8 --mem=48G -t 2:00:00 -J n10qp run_step4_closed_form_v1.sh Hqqprime Real 1 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 8 --mem=48G -t 2:00:00 -J n10qp run_step4_closed_form_v1.sh Hqqprime Real 2 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 8 --mem=64G -t 3:00:00 -J n10Hgg run_step4_closed_form_v1.sh Hgg Real 1 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 1 2 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 1 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 2 2 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 2 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hgq run_step4_closed_form_v1.sh Hgq Real 1 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hgq run_step4_closed_form_v1.sh Hgq Real 1 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hgq run_step4_closed_form_v1.sh Hgq Real 2 1 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqg run_step4_closed_form_v1.sh Hqg Real 1 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqg run_step4_closed_form_v1.sh Hqg Real 1 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqg run_step4_closed_form_v1.sh Hqg Real 2 2 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 1 3 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealDistinct 2 3 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 1 2 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 1 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 2 2 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealQGG 2 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 1 3 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 2 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqq run_step4_closed_form_v1.sh Hqq RealSame 2 3 3
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 1 2 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 1 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 2 2 2
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 -J n10Hqqbar run_step4_closed_form_v1.sh Hqqbar Real 2 4 4
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 run_step4_closed_form_v1.sh Hqq RealQGG 1 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 4 --mem=24G -t 1:00:00 run_step4_closed_form_v1.sh Hqqbar Real 1 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 8 --mem=48G -t 2:00:00 -J n10qp run_step4_closed_form_v1.sh Hqqprime Real 1 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 8 --mem=48G -t 2:00:00 -J n10qp run_step4_closed_form_v1.sh Hqqprime Real 2 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS run_step4_closed_form_v1.sh Hqq RealDistinct 1 1 1
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS run_step4_closed_form_v1.sh Hqq RealQGG 1 1 1
 
 == step2_one_loop_virtual.wls (2 distinct commands) ==
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -J n07b run_w8.sh step2_one_loop_virtual.wls Hqq
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 8 --mem=64G -t 3:00:00 -J n07bHqg run_w8.sh step2_one_loop_virtual.wls Hqg
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -J n07b run_w8.sh step2_one_loop_virtual.wls Hqq
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 8 --mem=64G -t 3:00:00 -J n07bHqg run_w8.sh step2_one_loop_virtual.wls Hqg
 
 == step3_double_real.wls (4 distinct commands) ==
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 --mem=64G -J n08d run_w8.sh step3_double_real.wls Hqq RealDistinct
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 --mem=64G -J n08d run_w8.sh step3_double_real.wls Hqq RealQGG
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 --mem=64G -J n08d run_w8.sh step3_double_real.wls Hqq RealSame
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 --mem=64G -J n08d run_w8.sh step3_double_real.wls Hqqbar Real
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS --mem=64G -J n08d run_w8.sh step3_double_real.wls Hqq RealDistinct
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS --mem=64G -J n08d run_w8.sh step3_double_real.wls Hqq RealQGG
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS --mem=64G -J n08d run_w8.sh step3_double_real.wls Hqq RealSame
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS --mem=64G -J n08d run_w8.sh step3_double_real.wls Hqqbar Real
 
 == step3_double_real_v2.wls (8 distinct commands) ==
-2026-12-04  sbatch -A pi_saltzber -c 8 --mem=32G -t 1:30:00 -J n08eHqg run_w8.sh step3_double_real_v2.wls Hqg Real
-2026-12-04  sbatch -A pi_saltzber -c 8 --mem=64G -t 2:00:00 -J n08eHgg run_w8.sh step3_double_real_v2.wls Hgg Real
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 --mem=64G -J n08e run_w8.sh step3_double_real_v2.wls Hqq RealDistinct
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 --mem=64G -J n08e run_w8.sh step3_double_real_v2.wls Hqq RealQGG
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 --mem=64G -J n08e run_w8.sh step3_double_real_v2.wls Hqq RealSame
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 --mem=64G -J n08e run_w8.sh step3_double_real_v2.wls Hqqbar Real
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 --mem=64G -J n08eqp run_w8.sh step3_double_real_v2.wls Hqqprime Real
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 8 --mem=32G -t 1:30:00 -J n08eHqg run_w8.sh step3_double_real_v2.wls Hqg Real
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 8 --mem=32G -t 1:30:00 -J n08eHqg run_w8.sh step3_double_real_v2.wls Hqg Real
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 8 --mem=64G -t 2:00:00 -J n08eHgg run_w8.sh step3_double_real_v2.wls Hgg Real
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS --mem=64G -J n08e run_w8.sh step3_double_real_v2.wls Hqq RealDistinct
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS --mem=64G -J n08e run_w8.sh step3_double_real_v2.wls Hqq RealQGG
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS --mem=64G -J n08e run_w8.sh step3_double_real_v2.wls Hqq RealSame
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS --mem=64G -J n08e run_w8.sh step3_double_real_v2.wls Hqqbar Real
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS --mem=64G -J n08eqp run_w8.sh step3_double_real_v2.wls Hqqprime Real
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 8 --mem=32G -t 1:30:00 -J n08eHqg run_w8.sh step3_double_real_v2.wls Hqg Real
 
 == step5_assemble_hats.wls (7 distinct commands) ==
-2026-12-04  sbatch -A pi_saltzber -t 1:00:00 --mem=24G -J n11Hqqbar run_w.sh step5_assemble_hats.wls Hqqbar
-2026-12-04  sbatch -A pi_saltzber -t 1:00:00 --mem=24G -J n11Hqqprime run_w.sh step5_assemble_hats.wls Hqqprime
-2026-12-04  sbatch -A pi_saltzber -t 2:00:00 --mem=64G -J n11Hqg run_w.sh step5_assemble_hats.wls Hqg
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -t 1:00:00 --mem=24G -J n11Hqq run_w.sh step5_assemble_hats.wls Hqq
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -t 1:00:00 --mem=24G -J n11Hqqbar run_w.sh step5_assemble_hats.wls Hqqbar
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -t 1:00:00 --mem=32G -J n11Hgq run_w.sh step5_assemble_hats.wls Hgq
-2026-12-05  sbatch -A pi_saltzber -t 1:00:00 --mem=32G -J n11Hgg run_w.sh step5_assemble_hats.wls Hgg
+2026-12-04  sbatch -A YOUR_ACCOUNT -t 1:00:00 --mem=24G -J n11Hqqbar run_w.sh step5_assemble_hats.wls Hqqbar
+2026-12-04  sbatch -A YOUR_ACCOUNT -t 1:00:00 --mem=24G -J n11Hqqprime run_w.sh step5_assemble_hats.wls Hqqprime
+2026-12-04  sbatch -A YOUR_ACCOUNT -t 2:00:00 --mem=64G -J n11Hqg run_w.sh step5_assemble_hats.wls Hqg
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -t 1:00:00 --mem=24G -J n11Hqq run_w.sh step5_assemble_hats.wls Hqq
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -t 1:00:00 --mem=24G -J n11Hqqbar run_w.sh step5_assemble_hats.wls Hqqbar
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -t 1:00:00 --mem=32G -J n11Hgq run_w.sh step5_assemble_hats.wls Hgq
+2026-12-05  sbatch -A YOUR_ACCOUNT -t 1:00:00 --mem=32G -J n11Hgg run_w.sh step5_assemble_hats.wls Hgg
 
 == step5_fragmentation_measure_term.wls (1 distinct commands) ==
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 --mem=16G -J n09d run_w.sh step5_fragmentation_measure_term.wls
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS --mem=16G -J n09d run_w.sh step5_fragmentation_measure_term.wls
 
 == step6_compact_final_form.wls (9 distinct commands) ==
-2026-12-04  sbatch -A pi_saltzber -c 8 --mem=48G -t 1:00:00 -J n12Hgq run_w8.sh step6_compact_final_form.wls Hgq
-2026-12-04  sbatch -A pi_saltzber -c 8 --mem=48G -t 2:00:00 -J n12Hqq run_w8.sh step6_compact_final_form.wls Hqq
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 8 --mem=120G -t 4:00:00 -J n12Hqg run_w8.sh step6_compact_final_form.wls Hqg
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 8 --mem=32G -t 1:00:00 -J n12Hqqprime run_w8.sh step6_compact_final_form.wls Hqqprime
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 8 --mem=48G -t 1:00:00 -J n12Hqq run_w8.sh step6_compact_final_form.wls Hqq
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 8 --mem=48G -t 1:00:00 -J n12Hqqbar run_w8.sh step6_compact_final_form.wls Hqqbar
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 8 --mem=48G -t 2:00:00 -J n12Hgq run_w8.sh step6_compact_final_form.wls Hgq
-2026-12-04  sbatch -A pi_zkang -p pi_shared -q pi_shared24 -c 8 --mem=48G -t 2:00:00 -J n12Hqqbar run_w8.sh step6_compact_final_form.wls Hqqbar
-2026-12-05  sbatch -A pi_saltzber -t 1:00:00 -J n12Hgg run_w8.sh step6_compact_final_form.wls Hgg
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 8 --mem=48G -t 1:00:00 -J n12Hgq run_w8.sh step6_compact_final_form.wls Hgq
+2026-12-04  sbatch -A YOUR_ACCOUNT -c 8 --mem=48G -t 2:00:00 -J n12Hqq run_w8.sh step6_compact_final_form.wls Hqq
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 8 --mem=120G -t 4:00:00 -J n12Hqg run_w8.sh step6_compact_final_form.wls Hqg
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 8 --mem=32G -t 1:00:00 -J n12Hqqprime run_w8.sh step6_compact_final_form.wls Hqqprime
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 8 --mem=48G -t 1:00:00 -J n12Hqq run_w8.sh step6_compact_final_form.wls Hqq
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 8 --mem=48G -t 1:00:00 -J n12Hqqbar run_w8.sh step6_compact_final_form.wls Hqqbar
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 8 --mem=48G -t 2:00:00 -J n12Hgq run_w8.sh step6_compact_final_form.wls Hgq
+2026-12-04  sbatch -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c 8 --mem=48G -t 2:00:00 -J n12Hqqbar run_w8.sh step6_compact_final_form.wls Hqqbar
+2026-12-05  sbatch -A YOUR_ACCOUNT -t 1:00:00 -J n12Hgg run_w8.sh step6_compact_final_form.wls Hgg

@@ -5,7 +5,7 @@
      CT = (2 b0/eps) omega_2 - (1/eps) [(P_in + P_out) (x) omega_2] + CT_1.
    Prints CT/9 per {SUNN, Nf, cm1, cm2} monomial (exponents as in Kfam/sum206.m) and, where Omega is exact, Omega + CT/9 (item 240(c): must vanish
    at the pole orders).  Output nnlo/ctfc.m = <|{ch_UU, p, mono} -> {{order, CT/9}..}|> *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/";
 $MaxExtraPrecision = 4000;   (* x223b: the exact G3 coefficients contain nested algebraic numbers that cancel to ~70 digits; at the default 50 N loses all digits *)
 Get[odir <> "splitting_kernels.m"]; Get[odir <> "multiple_polylog_library.m"]; Get[odir <> "word_integrator.m"];
 (* x223b/x222b: the exact coefficients of different words cancel by ~110 digits; evaluate the words at 300 digits *)

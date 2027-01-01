@@ -1,0 +1,1 @@
+qg       x=0.6 z=0.25  all          ours -58.8104013109     published -58.8104013109     ratio-1 4.0e-31 879 s

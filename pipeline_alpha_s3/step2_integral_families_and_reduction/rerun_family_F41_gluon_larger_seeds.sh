@@ -3,7 +3,7 @@
 # 471 raised from (r 8, s 5) to (r 8, s 7): the four seed-boundary pseudo-masters of x445 (numerator power 6 in these sectors) need s >= 6.
 # Kira export kf/F41_p6 (production took 184 s), Ratracer at s23 = 1/3 (x423_gpt base _p6, tag _g2q), x246c with tags _g1,_g2q (must give
 # no coefficients on other masters), then the four placement files gch_F41 (F1, F13, F28, F44) set aside.
-cd /u/scratch/r/rushil/detector_test/nnlo; D=kf/F41_p6
+cd /path/to/workdir/detector_test/nnlo; D=kf/F41_p6
 rm -rf $D; mkdir -p $D; cp -r kf/F41/config kf/F41/job.yaml kf/F41/targets $D/; [ -f kf/F41/preferred ] && cp kf/F41/preferred $D/
 sed -i 's/\(sectors: \[487\], r: 8, s: \)5/\17/; s/\(sectors: \[471\], r: 8, s: \)5/\17/' $D/job.yaml; grep "sectors: \[487\]\|sectors: \[471\]" $D/job.yaml
 bash run_kira_export_ibp_system.sh $D; head -1 $D/done.txt; grep -q "^exit 0" $D/done.txt || { echo "F41_p6: Kira failed"; exit 1; }

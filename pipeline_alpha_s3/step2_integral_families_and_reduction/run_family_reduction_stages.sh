@@ -1,6 +1,6 @@
 #!/bin/bash
-# run_family_reduction_stages.sh STAGE : the XX chain stages as their own pi_shared jobs (overlap steps die with their host job, 2026-12-05 22:58)
-module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo
+# run_family_reduction_stages.sh STAGE : the XX chain stages as their own YOUR_PARTITION jobs (overlap steps die with their host job, 2026-12-05 22:58)
+module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo
 run() { echo "$(date +%T) $*" >> chain_$STAGE.log; WolframKernel -noprompt -script "$@" > ${1%.wls}.out 2>&1; local e=$?; echo "$(date +%T) exit $e $1" >> chain_$STAGE.log; return $e; }
 rat() { echo "$(date +%T) ratracer $1" >> chain_$STAGE.log; bash run_rat.sh $1; cat $1/rat_done.txt >> chain_$STAGE.log; [ -s $1/K_amp.txt ]; }
 STAGE=$1

@@ -4,7 +4,7 @@
    Output per target B: Kfam_g/<B>_from<A>_sl.m = <|"Masters" -> production list of B, "K" -> <|key -> coefficients|>|>, the kfile format of
    x200gch_transport.  Prints the newK masters of A that have no image (they need their own values).
    usage: move_gluon_coefficients_to_shared_masters.wls <A> <map file> *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; famA = args[[1]];
 mp = Select[StringSplit[#, "|"] & /@ StringSplit[Import[odir <> args[[2]], "Text"], "\n"], Length[#] == 5 && #[[1]] === famA &];
 toM[f_, s_] := ToExpression[f <> "[" <> s <> "]"];

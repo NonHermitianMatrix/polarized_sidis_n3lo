@@ -5,7 +5,7 @@
 #   dir: kf/<dir>/E_amp.trace.gz            -> kf/<dir>/K_ampE_st4.txt                             (K)
 # done files kf/<..>/rat_done_<output name>.txt ("reconstruct: exit 0 ...").  Finished outputs are skipped.
 D=/path/to/workdir/detector_test/nnlo; cd $D
-X=$(sed -n "${SLURM_ARRAY_TASK_ID}p" $1); [ -n "$X" ] || exit 0; T=/path/to/home/polarized_sidis_n3lo/.tools; export LD_LIBRARY_PATH=$T/slurm_lib
+X=$(sed -n "${SLURM_ARRAY_TASK_ID}p" $1); [ -n "$X" ] || exit 0; T=/path/to/tools; export LD_LIBRARY_PATH=$T/slurm_lib
 SRC=$D/kf/$X; R=0
 for TR in $( [ "$2" = fam ] && echo "E_dt E_ds E_ds23" || echo "E_amp" ); do
   N=$(echo $TR | sed 's/E_ds23/K_dyE_st4/; s/E_dt/K_dtE_st4/; s/E_ds/K_dsE_st4/; s/E_amp/K_ampE_st4/'); OUT=$SRC/$N.txt; DONE=$SRC/rat_done_$N.txt

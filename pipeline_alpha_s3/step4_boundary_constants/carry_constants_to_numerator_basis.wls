@@ -11,7 +11,7 @@
    "kmaxc" = the highest c order for which eps^-sh W is exact, Bal -> 1.  The transport (x200c) then runs on the new frame.
    usage: x202_carry.wls <fam> *)
 $HistoryLength = 0; t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]];
 kf[x_] := odir <> "Kfam/" <> fam <> x;
 gfo = Get[kf["_sl_gframe.m"]]; gfn = Get[kf["_slnb_gframe.m"]]; b0o = Get[kf["_sl_b0.m"]]; b0n = Get[kf["_slnb_b0.m"]];

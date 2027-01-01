@@ -3,7 +3,7 @@
 # x420_gplug (coefficients onto the identical masters of the targets), then for every target B omega from B's stored class matrices
 # (x200gch_transport from=<B transport> kfile=Kfam_g/<B>_from<A>_sl.m tag=gch_<A>).  Transport file, digits, gauge flag of B as in
 # logs_x01/x269b_tmp/gomega_fix.txt, else gomega_all.txt with 240 digits.
-module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo
+module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo
 SRC=(F149 F150 F151 F23 F41 F47 F55 F59 F8); A=${SRC[$((SLURM_ARRAY_TASK_ID-1))]}; MAP=$1
 WolframKernel -noprompt -script move_gluon_coefficients_to_shared_masters.wls $A $MAP | tee logs_x01/gom/x420_$A.out
 grep -q FAIL logs_x01/gom/x420_$A.out && exit 1

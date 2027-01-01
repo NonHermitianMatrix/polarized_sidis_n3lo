@@ -2,7 +2,7 @@
 import re
 from mpmath import mp, mpf, log, pi, zeta, polylog, nstr
 mp.dps=25
-txt=re.sub(r'\s+',' ',open('../detector_test/nnlo/hat_as3_dist.m').read().replace('\\\n',''))
+txt=re.sub(r'\s+',' ',open('../../results/alpha_s3/threshold_distributions.m').read().replace('\\\n',''))
 def arg(i):   # text from i to the matching end (',' or closing bracket at depth 0)
     d=0; j=i
     while True:

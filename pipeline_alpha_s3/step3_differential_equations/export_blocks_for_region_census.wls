@@ -5,7 +5,7 @@
      EXP <fam> <block> <lines of the sector, comma separated> <eps-dependent exponents>   -- one per exponent block
      SQRT <fam> <block> <size> <factor> <a values>                                       -- blocks with a half-integer residue
    usage: x95b_export.wls [suf]  -> allch_e/export_step3<suf>.txt *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; suf = "_sl"; ctag = args[[1]]; fams = Drop[args, 1];
 done = Select[fams, FileExistsQ[odir <> "Kfam/" <> # <> suf <> "_blocks.m"] && FileExistsQ[odir <> "Kfam/" <> # <> suf <> "_letters.m"] &];
 abOf[pr_] := {(pr[[2]] - pr[[1]])/4, (11 pr[[1]] - 7 pr[[2]])/4};

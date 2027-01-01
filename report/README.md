@@ -1,3 +1,3 @@
-# Report
+# The paper
 
-`report.pdf` explains the calculation from the beginning, for a reader who has had a first course in quantum field theory: the physics, two examples that can be followed by hand, the method, what is special at O(alpha_s^3), all results, the checks, and a comparison with other calculations. `report.tex` is the source.
+`report.pdf` is written as a research paper: the process and its variables, the lowest order by hand, the method, renormalization and mass factorization, polarization and azimuthal angles, all results, and the tests against independent calculations. Every variable is defined before it is used, and every fact is derived or cited. `report.tex` is the source; it compiles by itself (class revtex4-2, figures with pgfplots), for example with `tectonic report.tex`.

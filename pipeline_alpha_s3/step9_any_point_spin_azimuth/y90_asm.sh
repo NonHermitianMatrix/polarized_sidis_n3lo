@@ -12,7 +12,7 @@ case $KIND in
   TO) W=y90_y54_assemble.wls; SET=-; CT=none; [ -e ctst/$PT.TO/ct9.m ] && CT=ctst/$PT.TO; NAME=TO;;
   *) echo "usage: y90_asm.sh <LI|LO|HH|LL|TO> <s> <t> <s23> [btag|none] [deps]"; exit 2;;
 esac
-PD=asm_parts/${NAME}_$PT${SX}_$(date +%H%M%S); mkdir -p $PD; P='-A YOUR_ACCOUNT -p pi_shared -q pi_shared24'
+PD=asm_parts/${NAME}_$PT${SX}_$(date +%H%M%S); mkdir -p $PD; P='-A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS'
 A="$S1 $T1 $Y1 fams_all.txt logs_x01/x269b_tmp/x419_map_all.txt $CT 1 $BT"
 p=$(sbatch --parsable $P -J p$NAME -c1 --mem=24G -t 2:00:00 --array=1-$NT ${DEP:+-d afterany:$DEP} -o /dev/null y90_job.sh part $NT $PD $SET $W $A 2>/dev/null); [ -n "$p" ] || { echo "$NAME: submission failed"; exit 1; }
 f=$(sbatch --parsable $P -J a$NAME -c1 --mem=32G -t 1:00:00 -d afterok:$p -o $LG/assemble_$NAME$SX.y90.log y90_job.sh final $NT $PD $SET $W $A 2>/dev/null)

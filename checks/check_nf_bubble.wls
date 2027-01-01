@@ -6,8 +6,8 @@
    (2) cm2 Nf term: both photons on the q' loop; the only gluon has momentum p - k1, k^2 = s23 - Q^2 - s - t = -19/6:
        F[cm2 Nf, as3] = F[oCM2, as2] (Log[19/6] - 5/3)/(3 Pi).
    (3) Furry: no otherChargeMoment[1] in Hqq at as2, no cm1 Nf at as3.  (4) B independence of the as2 full function. *)
-ref = Get["/u/scratch/r/rushil/detector_test/nlo2/hats_final/Hqq_hat.m"];
-ours = Get["/u/scratch/r/rushil/detector_test/nnlo/hats_as3_all_clean.m"];
+ref = Get["/path/to/workdir/detector_test/nlo2/hats_final/Hqq_hat.m"];
+ours = Get["/path/to/workdir/detector_test/nnlo/hats_as3_all_clean.m"];
 pt = {Q -> 1, mu -> 1, s -> 3, t -> -1/2, s23 -> 1/3, alphaS -> 1, eq -> 1};
 rep = {LG -> Log, LI -> PolyLog, cPi -> Pi, cE -> EulerGamma, cL2 -> Log[2], cZ3 -> Zeta[3]};
 slot[F_, sl_] := Total[KeyValueMap[#1[[1]] Lam^#1[[2]] #2 &, ref[F][sl][{1, 1}]]];

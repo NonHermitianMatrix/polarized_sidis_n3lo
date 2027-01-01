@@ -1,9 +1,9 @@
 # pol2.py <tag A|B> <x> <z> (2026-12-30): O(as^2) function G1 (polarized lepton, polarized incoming parton) from the one-loop blocks of the set EI at 24 values of s23 (z22_pt2.wls -> pt2/<tag>_<n>.m)
 # against arXiv:2510.00100.  Same normalisation constant K as fl2.py / ft2.py.  Quadrature test: the same 24 nodes for the unpolarized F_T of qqbar and gg against arXiv:2401.16281.
-import sys, re, json, os; sys.path.insert(0, '../tmdcheck'); tag, X, Z = sys.argv[1:4]
+import sys, re, json, os; sys.path.insert(0, '../small_qT_limit'); tag, X, Z = sys.argv[1:4]
 sys.argv = ['x', 'none', X, Z, '30']; exec(open('fl2.py').read().split('tm = time.time()')[0]); import tmdlib2 as T; from predictLL import hel; mp.dps = 30
 from fractions import Fraction as Q; nd = json.load(open('z22_%s.json' % tag)); num = lambda q: mpf(Q(q).numerator)/Q(q).denominator
-g = Form('/path/to/project/literature/arxiv_2510.00100/x/anc/ancillary_pol_EW.inc', x, z)
+g = Form(__import__('os').environ.get('PUBLISHED_DIR', '/path/to/published')+'/arxiv_2510.00100/x/anc/ancillary_pol_EW.inc', x, z)
 def pubG(n): v, R = g.get(n); assert not g.bad; return v+sum(R.values())
 r = x*z/((1-x)*(1-z)); ratio = (2*(x+z)+(x*x+z*z)/(x*z)*r)/((1-x)*(1-z)+(1+x*x*z*z)/(x*z)*r)          # F_LL/F_T at order as (0803.0227), equal to ours (z_bchk)
 print('order as, ours/published: F_T', mp.nstr(K*CF/(2*pi**2)*2*f1/(f.get('C1TQ2Q')[0]/(2*pi)), 12), ' G1', mp.nstr(K*CF/(2*pi**2)*2*f1*ratio/(pubG('G1C1q2qM')/(2*pi)), 12))

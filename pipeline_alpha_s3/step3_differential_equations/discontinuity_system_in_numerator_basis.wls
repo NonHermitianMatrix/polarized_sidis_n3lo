@@ -2,7 +2,7 @@
    step-3 chain (x98_b0, block eps-forms, frame) runs on it unchanged:  Kfam/<fam>_slnb_disc.m = <|Idx, Masters (replaced masters by
    their numerator integrals), B -> B' of x195, Pop|>,  Kfam/<fam>_slnb_blocks.m = Kfam/<fam>_sl_blocks.m (same sectors, same blocks).
    usage: discontinuity_system_in_numerator_basis.wls <fam> *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]];
 dd = Get[odir <> "Kfam/" <> fam <> "_sl_disc.m"]; nb = Get[odir <> "Kfam/" <> fam <> "_sl_nb.m"];
 ms = dd["Masters"]; hd = Head[First[ms]];

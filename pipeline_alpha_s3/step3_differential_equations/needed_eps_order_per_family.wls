@@ -2,7 +2,7 @@
    K = pT + pK, pT = eps pole order of diag(1/c_b0) T(y_e), pK = largest eps pole order of the amplitude coefficients at y_e (balance: none
    assumed; if the driver balances, the transport reports a lower exact order and x203 raises K).  Prints "K = <n>".
    usage: needed_eps_order_per_family.wls <fam> <suf> [ye = 1/3] *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; suf = args[[2]];
 ye = If[Length[args] >= 3, ToExpression[args[[3]]], 1/3];
 g = Get[odir <> "Kfam/" <> fam <> suf <> "_gframe.m"]; b0 = Get[odir <> "Kfam/" <> fam <> suf <> "_b0.m"]; dsc = Get[odir <> "Kfam/" <> fam <> suf <> "_disc.m"];

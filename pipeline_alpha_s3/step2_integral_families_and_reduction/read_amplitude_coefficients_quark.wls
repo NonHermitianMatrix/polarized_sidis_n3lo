@@ -2,7 +2,7 @@
    exponents {N, Nf, cm1, cm2}} -> {coefficients of the masters}|>|>, d -> 4 - 2 eps, Q2 = 1, normalisation of x86 (norm.m).
    With second argument "der" (item 161): kf/<fam>/K_der.txt (x90 + run_ratracer_amplitude_reduction_quark.sh der) -> Kfam/<fam>_B.m = <|"Masters", "B"|>,
    d/ds23 M = B M; FAIL if a derivative needs an integral outside the masters of Kfam/<fam>.m (seeds too small, item 159(b)). *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; k = odir <> "kf/" <> fam <> "/";
 der = Length[args] >= 2 && args[[2]] === "der";
 suf = Environment["RAT_SUF"] /. $Failed -> "";   (* slice runs (item 163): K_amp_sl.txt -> Kfam/<fam>_sl.m etc. *)

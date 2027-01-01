@@ -4,7 +4,7 @@
 # gq_HM, qg_HM (y56b_map1.wls -> int1fc_TMc.m, k1fc_TMc/) and Kira per family on node-local disk (as y27c_k1p.sh); (2) per point: the
 # coefficients at the point and on the two lines (y37_K1pt.wls TMc -> pt_<pt>_TO/Kraw_TMc_*.m), then y56c_ctT.wls -> ctst/<pt>.TO/ct9.m.
 module load mathematica/15.0
-T=/path/to/home/polarized_sidis_n3lo/.tools; export FERMATPATH=$T/Ferl7/fer64
+T=/path/to/tools; export FERMATPATH=$T/Ferl7/fer64
 W=/path/to/workdir/detector_test/nnlo; cd $W; S1=$1; T1=$2; Y1=$3; CD=${4:-38}; ETA=${5:-1}; OUT=TMc
 PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g'); P=$W/pt_${PT}_TO; O=$W/ctst/$PT.TO; mkdir -p $P/logs $O orient
 if [ ! -e k1fc_$OUT/.done ]; then

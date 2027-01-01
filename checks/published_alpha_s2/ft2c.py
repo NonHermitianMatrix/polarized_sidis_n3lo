@@ -1,9 +1,9 @@
 # ft2.py (2026-12-30) <channel> <x> <z>: transverse O(as^2) coefficient function at x, z < 1 from our closed hats: q_T integral with the leading small-q_T term subtracted for q_T^2 < q0^2 and
 # added back as the cumulant of the published TMD functions (L^n -> (-ln q0^2)^n for n <= 2); against C2T of arXiv:2401.16281.  F_T = 2 F1.
-import sys; sys.path.insert(0, '../tmdcheck'); CH = sys.argv[1]; dp = int(sys.argv[4]) if len(sys.argv) > 4 else 20
+import sys; sys.path.insert(0, '../small_qT_limit'); CH = sys.argv[1]; dp = int(sys.argv[4]) if len(sys.argv) > 4 else 20
 src = open('fl2.py').read().split('tm = time.time()')[0]; exec(src); mp.dps = dp
 import tmdlib2 as T; mp.dps = dp
-C1 = f.get('C1TQ2Q')[0]; f1, f2 = lo('qq', s, t0); print('normalisation: F_T at order as, ours/published', mp.nstr(K*CF/(2*pi**2)*2*f1/(C1/(2*pi)), 12)); f = Form('/path/to/project/literature/arxiv_2401.16281/x/anc/ancillary.inc', x, z)
+C1 = f.get('C1TQ2Q')[0]; f1, f2 = lo('qq', s, t0); print('normalisation: F_T at order as, ours/published', mp.nstr(K*CF/(2*pi**2)*2*f1/(C1/(2*pi)), 12)); f = Form(__import__('os').environ.get('PUBLISHED_DIR', '/path/to/published')+'/arxiv_2401.16281/x/anc/ancillary.inc', x, z)
 pdf = {k: T.split(v) for k, v in T.load('TMDPDF.m', 'TMDpdf', 'x', x, 5, 3).items()}; ff = {k: T.split(v) for k, v in T.load('TMDFF.m', 'TMDFF', 'z', z, 5, 3).items()}
 pairs = {'qq': [('qq', 'qq')], 'qqbar': [], 'qg': [('qq', 'gq')], 'gq': [('qg', 'qq')], 'gg': [('qg', 'gq'), ('qg', 'gq')], 'qqprime': []}[CH]
 poly = {}

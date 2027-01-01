@@ -2,9 +2,9 @@
    in D dimensions, in the photon projections of the stored integrands (eps1^mu eps2^nu -> g^{mu nu}, p p, k k, (p k + k p)/2, q p),
    spin and polarization sums, without colour, charge, coupling and average factors (one global constant, fixed at the assembly).
    Trace with FeynCalc (two diagrams).  Output nnlo/born.m = <|"G", "PP", "KK", "PK", "QP"|>(s, t, Q2, D) at s23 = 0. *)
-PrependTo[$Path, "/u/home/r/rushil/.Mathematica/Applications"];
+PrependTo[$Path, "/path/to/MathematicaApplications"];
 $FeynCalcStartupMessages = False; Needs["FeynCalc`"];
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 ScalarProduct[p, p] = 0; ScalarProduct[k, k] = 0; ScalarProduct[q, q] = -Q2;
 ScalarProduct[p, q] = (Q2 + s)/2; ScalarProduct[p, k] = (Q2 + s + t)/2; ScalarProduct[q, k] = -(Q2 + t)/2;
 (* amplitude side: ubar(k) Gam[mu, al] u(p);  conjugate side reversed *)

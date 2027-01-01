@@ -14,7 +14,7 @@
 # K_ampE_<pt>.txt (with the line fallback xln).
 D=/path/to/workdir/detector_test/nnlo; cd $D
 F=$1; S1=$4; T1=$5; Y1=$6; EXPS="${@:7}"; PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g')
-T=/path/to/home/polarized_sidis_n3lo/.tools; export LD_LIBRARY_PATH=$T/slurm_lib
+T=/path/to/tools; export LD_LIBRARY_PATH=$T/slurm_lib
 SRC0=$D/kf/$2; DIR=$3; SRC=$D/kf/$DIR; OUT=$SRC/K_ampE_$PT.txt; DONE=$SRC/rat_done_ampE_$PT.txt
 [ -s $SRC0/extra.eqns ] && [ -s $SRC0/keep_E.txt ] && [ -s $SRC0/amp_map.m ] || { echo "$DIR: no setup in kf/$2"; exit 1; }
 for e in $EXPS; do ls $D/kf/$e/input_kira/$F/*.kira.gz > /dev/null 2>&1 || { echo "$DIR: no export in kf/$e"; exit 1; }; done

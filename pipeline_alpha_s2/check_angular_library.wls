@@ -1,5 +1,5 @@
 (* n03_test (2026-12-04): the library formulas against the verified disk-residue integration (d04v) on single monomials, one point. *)
-$HistoryLength = 0; Get["/u/scratch/r/rushil/detector_test/nlo2/library_angular_integrals.wl"];
+$HistoryLength = 0; Get["/path/to/workdir/detector_test/nlo2/library_angular_integrals.wl"];
 pt = {Q -> 1, s -> 7/3, s23 -> 1/9, t -> -5/3};
 tests = {1, a12^2 u3^3, i1, i1^2 u3^2, i4^2 a12^3, i1 i4, i1^2 i4^2, i2 i3 a12 u3^2, i1 i3, i2^2 i4 u3^3, i1 i2 i3 i4, i1^2 i2 i3^2 i4^2 a12 u3,
    i5, i5^2 a12^2 u3, i6 u3^3, i5 i6 a12, i2 i5, i2^2 i5 u3, i4 i6^2 a12^2, i4^2 i5^2, i2 i4 i5, i2 i4 i6 u3 a12, i2^2 i4^2 i5^2 i6^2, i1 i6, i3 i5 a12^2};

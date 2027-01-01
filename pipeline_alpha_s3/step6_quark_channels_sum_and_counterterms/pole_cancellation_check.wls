@@ -3,7 +3,7 @@
 (* x231_polecheck (2026-12-14, notes items 240(c), 242(u)): the pole check Re(Omega/i) + CT/9 = 0, per key {ch_UU, proj, monomial} of the
    counterterm (ctfc.m of x222c), at eps^-4 .. eps^0.  Omega from Kfam/sum206.m (x206b_sum: per key the family sum, the families, the order
    through which the sum is exact).  Orders above that order are marked "n/e".  usage: x231_polecheck.wls *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; sfile = If[Length[args] >= 1, args[[1]], "sum206.m"];   (* x231c *)
 om = Get[odir <> "Kfam/" <> sfile]; ct = Get[odir <> "ctfc.m"]; Print["x231c: sum file ", sfile];
 sec[k_] := Which[! (ListQ[k] && Length[k] >= 3 && ListQ[k[[3]]] && Length[k[[3]]] >= 4), "none", k[[3, 3]] =!= 0, "cm1", k[[3, 4]] =!= 0, "cm2", True, "none"]; worstS = <|"none" -> {0, None}, "cm1" -> {0, None}, "cm2" -> {0, None}|>;

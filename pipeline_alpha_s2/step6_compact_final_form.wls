@@ -13,7 +13,7 @@
    Usage: WolframKernel -script step6_compact_final_form.wls <channel> *)
 $HistoryLength = 0;
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; ch = args[[1]];
-base = "/u/scratch/r/rushil/sidis_full/polarized_SIDIS/" <> ch <> "/"; mydir = "/u/scratch/r/rushil/detector_test/nlo2/";
+base = "/path/to/polarized_SIDIS/" <> ch <> "/"; mydir = "/path/to/workdir/detector_test/nlo2/";
 t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 hatfile = mydir <> "hats_new/" <> ch <> "_hat.m"; outdir = mydir <> "hats_final/"; tmpdir = outdir <> "tmp_" <> ch <> "/";
 If[! DirectoryQ[tmpdir], CreateDirectory[tmpdir, CreateIntermediateDirectories -> True]];

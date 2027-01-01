@@ -5,7 +5,7 @@ import sys, re, json
 from mpmath import mp, mpf, nstr, log, zeta, pi
 import tmdlib2 as T
 from tmdlib2 import HPL, P, load, split, mul, lin, ft
-ANC2 = '/path/to/project/literature/arxiv_2509.01655/x/anc/'
+ANC2 = __import__('os').environ.get('PUBLISHED_DIR', '/path/to/published')+'/arxiv_2509.01655/x/anc/'
 class Any0(P): pass
 def loadh(fn, name, var, x, nf, N=3):
     t = open(ANC2 + fn).read(); H = HPL(x); x = mpf(x); out = {}; CF = (mpf(N)**2-1)/(2*N)

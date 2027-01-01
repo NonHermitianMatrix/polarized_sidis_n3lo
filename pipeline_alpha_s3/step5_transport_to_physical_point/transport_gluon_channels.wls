@@ -91,7 +91,7 @@
    (x166q stores them with PrecisionGoal 20); words G1[{"HJ", ..}] keep the stored numbers.
    usage: x200_transport.wls <fam> <suf> [ys = {1/3}] [nodes = 96] [digits = 60] [pg = 0] *)
 $HistoryLength = 0; $MaxExtraPrecision = 4000; t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; suf = args[[2]];
 ys = If[Length[args] >= 3, ToExpression[args[[3]]], {1/3}]; nN = If[Length[args] >= 4, ToExpression[args[[4]]], 96];
 wp = If[Length[args] >= 5, ToExpression[args[[5]]], 60]; ymax = Max[ys]; pg = If[Length[args] >= 6, ToExpression[args[[6]]], 0];

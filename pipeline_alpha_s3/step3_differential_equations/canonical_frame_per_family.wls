@@ -49,9 +49,9 @@
    Input: Kfam/<fam><suf>_b0.m (Bs), _gblk.m (x113_gblock), _gblk2.m (x114j/x114k, replaces failed blocks).
    Output Kfam/<fam><suf>_geform.m = <|"T", "At", "Rc", "chi", "S", ...|>:  h = T h~,  h~' = (eps At - C) h~,  C = diag(1/2 dlog Rc).
    usage: x113_goff7.wls <fam> <suf> *)
-$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; suf = args[[2]];
-Get["/u/home/r/rushil/polarized_sidis_n3lo/.tools/libra_dl/rnlee-libra-54df72bcba84/Source/Libra.m"];
+Get["/path/to/tools/libra_dl/rnlee-libra-54df72bcba84/Source/Libra.m"];
 stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 monic[f_] := Expand[f/Coefficient[f, s23, Exponent[f, s23]]];
 facsOf[x_] := Union[monic /@ Select[Union[Flatten[FactorList[Denominator[Together[#]]][[All, 1]] & /@ Flatten[{x}]]], ! FreeQ[#, s23] && FreeQ[#, eps] &]];

@@ -9,7 +9,7 @@
 $HistoryLength = 0; t0a = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0a], " s]"];
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; lam = ToExpression[args[[2]]]; e0 = ToExpression[args[[3]]];
 n0 = ToExpression[args[[4]]]; W = ToExpression[args[[5]]]; tl = ToExpression["{" <> args[[6]] <> "}"]; tag = args[[7]];
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 (* x169e: the subsystem is keyed by the masters of _sl_b0.m, located in the master list of the x168 reduction (Idx counts in the list of the slice reduction, which need not be the same list) *)
 set = With[{b0m = Get[odir <> "Kfam/" <> fam <> "_sl_b0.m"]["Masters"], mF = Get[odir <> "Kfam/" <> fam <> "_ds23_s3.m"]["Masters"]},
    With[{pos = Flatten[Position[mF, #, {1}, Heads -> False]] & /@ b0m},

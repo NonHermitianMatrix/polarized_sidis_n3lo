@@ -4,7 +4,7 @@
    colour-free denominator; it is split into monomials so that each reduction has kinematics and d only.
    usage: x86_famsum.wls <ch> <spin>  -> allch_e/fs_<ch>_<spin>/<family>.m = <|lab -> <|monomial -> {{index, coeff}..}|>|>,
    with the normalisation stored in allch_e/fs_<ch>_<spin>/norm.m *)
-$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; ch = args[[1]]; sp = args[[2]];
 nrm = If[MemberQ[{"gq", "gg"}, ch], (SUNN^2 - 1) (D - 2), 2 SUNN];
 (* XX: the spin constants of x81 are rational in the kinematics (x73b, item 154); substituted after the sum *)

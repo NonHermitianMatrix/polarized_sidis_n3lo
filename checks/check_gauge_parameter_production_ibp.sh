@@ -8,7 +8,7 @@
 #   fam   family = line i of <list>: x88g (AMP equations of gch/fs_qqbar_UU_XI) -> Ratracer -> x89g -> Kfam_g/<fam>_xiP_sl.m
 #   om    line i of <list> (fam|suf|transport file|g264|digits): x246y_gK (output _xiPK, certificate at s23 = 1/3) -> x200gch_transport tag=wi
 #   tot   sum over families (sum_ward_identity_over_families.wls)
-R=/u/scratch/r/rushil/detector_test/nnlo; T=logs_x01/x269b_tmp
+R=/path/to/workdir/detector_test/nnlo; T=logs_x01/x269b_tmp
 module load mathematica/15.0; cd $R || exit 1
 i=${SLURM_ARRAY_TASK_ID:-0}
 export GF_TAG=_xiP GF_FS=gch/fs_qqbar_UU_XI RAT_SET="set s 3 set t -1/2 set s23 1/3" RAT_SUF=_sl

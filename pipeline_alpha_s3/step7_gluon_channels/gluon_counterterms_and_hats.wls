@@ -9,7 +9,7 @@
    Pole check per monomial: sigma Re(Omega'/i) + den CT/9 = 0 at eps^-4..-1 (den = N^2 - 1 for gq, gg, x431).
    Hats as x238c: Fhat_r = alphaS^3 eq^2 (-9)/(128 Pi^4) F_r[R],  R = Sum_mono mono (sigma Re(Omega'/i)/den + CT/9) at eps^0,
    F_1 = -1/2 R_G + 2 xh^2 R_PP, F_2 = 12 xh^3 R_PP - xh R_G, xh = 1/4.  usage: x432_gct.wls [sumfile = sumg.m] [sigma_gg = 1] *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/";
 $MaxExtraPrecision = 4000;
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1];
 sfile = If[Length[args] >= 1, args[[1]], "sumg.m"]; sgg = If[Length[args] >= 2, ToExpression[args[[2]]], 1];

@@ -1,7 +1,7 @@
 # ours.py (2026-12-30): closed O(as^2) hats F1, F2 (detector_test/nlo2/hats_final) at (s, t, s23), Q = mu = 1: regular part and coefficients of L0, L1, delta per charge structure.
 import re
 from mpmath import mp, mpf, log, polylog, sqrt, pi, euler, zeta
-D = '/path/to/project/detector_test/nlo2/hats_final/'
+import os; D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../results/alpha_s2/hats_alpha_s2_')
 class K(tuple):                       # monomial key compared by identity: two monomials with the same numerical value (e.g. eq^2 and eq*eqp at eq = eqp = 1) stay two entries
     __hash__ = object.__hash__
     def __eq__(s, o): return s is o
@@ -15,7 +15,7 @@ def distinct(e):                      # wrap the keys '(monomial, power) :' of t
     return ''.join((marks[j]+'(' if marks.get(j) == 'K(' else marks.get(j, c)) for j, c in enumerate(e))
 class Hat:
     def __init__(s, ch):
-        e = open(D + 'H%s_hat.m' % ch).read().replace('\\\n', ''); e = re.sub(r'\s+', ' ', e); e = re.sub(r'"Form" -> "[^"]*",', '', e)
+        e = open(D + '%s.m' % ch).read().replace('\\\n', ''); e = re.sub(r'\s+', ' ', e); e = re.sub(r'"Form" -> "[^"]*",', '', e)
         st = []; e = re.sub(r'"[^"]*"', lambda m: (st.append(m.group(0)), '@%dS' % (len(st)-1))[1], e)
         e = e.replace('<|', '\x01').replace('|>', '\x02').replace('{', '(').replace('}', ')').replace('\x01', '{').replace('\x02', '}').replace('[', '(').replace(']', ')').replace('->', ':').replace('^', '**')
         e = re.sub(r'(?<![\w.@])(\d+)(?![\w.])', r'M(\1)', e); e = re.sub(r'@(\d+)S', lambda m: st[int(m.group(1))], e); s.code = compile(distinct(e.strip()), ch, 'eval')

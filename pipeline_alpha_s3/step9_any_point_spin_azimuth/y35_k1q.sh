@@ -3,7 +3,7 @@
 # y35_mapq (tags qq_HH qqbar_HH qq_UU qqbar_UU -> int1fc_qH.m, k1fc_qH/C*/), Kira per family on node-local disk (as y27c_k1p.sh),
 # then, if sigH.m exists, y35_K1q -> K1fc_q_HH.m.  Argument "K": only the last step.
 module load mathematica/15.0
-T=/path/to/home/polarized_sidis_n3lo/.tools; export FERMATPATH=$T/Ferl7/fer64
+T=/path/to/tools; export FERMATPATH=$T/Ferl7/fer64
 W=/path/to/workdir/detector_test/nnlo; cd $W; OUT=qH
 if [ "$1" != K ]; then
 WolframKernel -noprompt -script y35_mapq.wls $OUT qq_HH qqbar_HH qq_UU qqbar_UU > logs_x01/y30/mapq_$OUT.log 2>&1 || { echo "map failed"; tail -3 logs_x01/y30/mapq_$OUT.log; exit 1; }

@@ -13,7 +13,7 @@ for b in xx xb LLI LLO LL HH TOd; do [ -s hat518${b}_$PT.m ] || { echo "no hat51
   [ -e hat518${b}_$PT.$BT.m ] && { echo "hat518${b}_$PT.$BT.m exists"; exit 1; }; done
 for c in xx xb LI LO HH TO L22 L33; do [ -d ctst/$PT.$c ] || { echo "no counterterm directory ctst/$PT.$c"; exit 1; }; done
 [ -n "$DEP" ] || [ -s hat518_$PT.$BT.m ] || { echo "no hat518_$PT.$BT.m"; exit 1; }
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"; MAP=logs_x01/x269b_tmp/x419_map_all.txt
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"; MAP=logs_x01/x269b_tmp/x419_map_all.txt
 cl() { sed -n 's/.*closing job \([0-9]*\).*/\1/p'; }
 asm() { $SB -J a$1 -c8 --mem=64G -t 3:00:00 ${DEP:+-d afterany:$DEP} -o $LG/assemble_$1.$BT.log --wrap "module load mathematica/15.0; cd $D; export Y11_CH=$2; WolframKernel -noprompt -script $D/y11e_assemble.wls $S1 $T1 $Y1 fams_all.txt $MAP ctst/$PT.$1 1 $BT" 2>/dev/null; }
 axx=$(asm xx qq); axb=$(asm xb qqbar)

@@ -10,8 +10,8 @@
    output nnlo/raw_<ch>_<spin>/d####.m *)
 $HistoryLength = 0; t00 = AbsoluteTime[]; nFall = 0; tF = <|"form" -> 0., "conv" -> 0., "fc" -> 0., "final" -> 0.|>;
 SetAttributes[tAdd, HoldRest]; tAdd[k_, ex_] := Module[{r, tt}, {tt, r} = AbsoluteTiming[ex]; tF[k] += tt; r];
-PrependTo[$Path, "/u/home/r/rushil/.Mathematica/Applications"]; $FeynCalcStartupMessages = False; Needs["FeynCalc`"];
-here = "/u/scratch/r/rushil/detector_test/as3_step0"; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+PrependTo[$Path, "/path/to/MathematicaApplications"]; $FeynCalcStartupMessages = False; Needs["FeynCalc`"];
+here = "/path/to/workdir/detector_test/as3_step0"; odir = "/path/to/workdir/detector_test/nnlo/";
 gate[name_, test_] := (If[!TrueQ[test], Print["FAIL: ", name]; Quit[1]]);
 lm = {l1, l2}; ext = {pi, qi, ki}; labs = {"G", "PP"}; zones = {0, pi, pi + qi, pi + qi - ki};
 DataType[ca, FCVariable] = True; DataType[cb, FCVariable] = True; DataType[cc, FCVariable] = True;
@@ -144,7 +144,7 @@ numF[amp_, lab_] := Module[{a = amp, w = loopWeight[amp], r = proj[lab]},
    scalars -> placeholder symbols, gamma slots -> vectors (p, q, k, l1, l2; linear combinations -> auxiliary vectors substituted
    after the traces) or D-dimensional indices; the result comes back in the z variables.  Anything unexpected -> $Failed, and
    dirac falls back to the FeynCalc path. *)
-formBin = "/u/home/r/rushil/feynfacet/local/tools/form-5.0.1-x86_64-linux/form";   (* direct; buffers set in the file *)
+formBin = "/path/to/form";   (* direct; buffers set in the file *)
 lMax = ToExpression[Environment["X81_LMAX"] /. $Failed -> "14"];      (* longest gamma string traced in FORM ((n-1)!! terms); longer ones (merged XX traces) go to FeynCalc *)
 fdir = FileNameJoin[{Environment["TMPDIR"] /. $Failed -> "/tmp", "x81form_" <> ToString[$ProcessID]}] <> "/"; Quiet[CreateDirectory[fdir]];
 fCount = 0;

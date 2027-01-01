@@ -10,7 +10,7 @@
    Block eps shifts again, from the changed entries only, their eps valuation taken termwise (a lower bound); the others have no
    negative eps power after x152e and enter with 0 (also a lower bound), so the shifted system has none.  Exact final check Bs T - T' = T M at three rational points.
    Output Kfam/<fam><suf>_gframe.m (the x152e frame kept as _gframe_x152e.m).   usage: finish_fuchsian_form_at_threshold.wls <fam> <suf> *)
-$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; suf = args[[2]];
 stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 gF = odir <> "Kfam/" <> fam <> suf <> "_gframe.m"; gOld = odir <> "Kfam/" <> fam <> suf <> "_gframe_x152e.m";

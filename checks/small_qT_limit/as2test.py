@@ -1,9 +1,9 @@
 import re, sys
 from mpmath import mp, mpf, log, polylog, sqrt, pi, euler, zeta, nstr
 from tmdlib import predict
-D = '/path/to/project/detector_test/nlo2/hats_final/'
+import os; D = os.path.join(os.path.dirname(os.path.abspath(globals().get('__file__', 'x'))), '../../results/alpha_s2/hats_alpha_s2_')
 def hat(ch, s, t, y, N=3):
-    e = open(D + 'H%s_hat.m' % ch).read().replace('\\\n', ''); e = re.sub(r'\s+', ' ', e)
+    e = open(D + '%s.m' % ch).read().replace('\\\n', ''); e = re.sub(r'\s+', ' ', e)
     e = re.sub(r'"Form" -> "[^"]*",', '', e)
     strs = []; e = re.sub(r'"[^"]*"', lambda m: (strs.append(m.group(0)), '@%dS' % (len(strs)-1))[1], e)
     e = e.replace('<|', '\x01').replace('|>', '\x02').replace('{', '(').replace('}', ')').replace('\x01', '{').replace('\x02', '}')

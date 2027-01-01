@@ -10,7 +10,7 @@ for f in x213g_kernels.m x217_mpl2.m x221_int.m y23_kernL.m K1fc4_$SET.m born_fc
   [ -e $P/$f ] || ln -s $D/$f $P/$f; [ -e $P/$f ] || { echo "missing input $f"; exit 1; }; done
 for v in pt in out; do f=K1fc_gg_$v.m; [ -e $P/$f ] || ln -s $D/pt_$PT/$f $P/$f; [ -e $P/$f ] || { echo "missing UU input pt_$PT/$f"; exit 1; }; done
 ENV="export CTDIR=$P/ CTOUT=$O/ CTPT='$S1,$T1,$Y1' CTSET=$SET X220_SGG=1 CTDIG=$CD"
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"; W="module load mathematica/15.0; $ENV; cd $P; WolframKernel -noprompt -script $D"
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"; W="module load mathematica/15.0; $ENV; cd $P; WolframKernel -noprompt -script $D"
 j1=$($SB -J cLk$SET -c8 --mem=32G -t 3:00:00 -o $P/logs/K1gg.log --wrap "$W/y23_K1gg.wls" 2> /dev/null)
 j5=$($SB -J cL1$SET -c4 --mem=32G -t 2:00:00 -o $P/logs/ct1L.log --wrap "$W/y23_ct1.wls" 2> /dev/null)
 j6=$($SB -J cLl$SET -c8 --mem=32G -t 3:00:00 --array=1-12 -d afterok:$j1 -o $O/logs/ctl_%a.log \

@@ -10,7 +10,7 @@
    of the eps^0 residue at 0.  Output Kfam/<F>_sl_g264.m: "A" (new frame matrix), "B" (ht = B g), "Binv0" (B^-1 at 0), "log".
    usage: remove_apparent_singularities_gauge.wls F *)
 $HistoryLength = 0; t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; F = args[[1]];
 kf[x_] := odir <> "Kfam/" <> F <> "_sl" <> x;
 M = Get[kf["_gframe.m"]]["M"]; n = Length[M]; cf = Get[kf["_c166q.m"]]; Bal = cf["Bal"] /. y -> s23;

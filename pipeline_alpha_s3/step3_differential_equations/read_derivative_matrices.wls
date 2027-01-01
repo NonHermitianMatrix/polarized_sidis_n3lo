@@ -1,7 +1,7 @@
 (* x168b_Bvar (2026-12-09, notes item 206): kf/<fam>/K_<tag>.txt (run_ratracer_derivative_equations.sh) -> Kfam/<fam>_<tag>.m = <|"Masters", "B", "var"|>,
    d/dvar M = B M with B rational in the variables left symbolic and eps; FAIL if a derivative needs an integral outside the masters.
    usage: read_derivative_matrices.wls <fam> <var> <tag> *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; k = odir <> "kf/" <> fam <> "/";
 masters = Get[odir <> "Kfam/" <> fam <> "_sl.m"]["Masters"];
 ToExpression[Import[k <> "K_" <> args[[3]] <> ".txt", "Text"]];

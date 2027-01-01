@@ -6,7 +6,7 @@
    normalization gives -2 X(eps) for every channel.  qg: Omega' = Re(Omega/i)/(-4 X), key N^a -> N^(a-1) (as x206h).  gq, gg:
    Omega' = Re(Omega/i)/(-4 X (1 - eps)), key unchanged, and the physical value is Sum_a N^a Omega'_a/(N^2 - 1) ("den").
    Stored as I Omega' (x206h convention).  usage: x431_gsum.wls [out = sumg.m] *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/Kfam/";
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/Kfam/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; out = If[Length[args] >= 1, args[[1]], "sumg.m"]; ye = 1/3;
 files = Join[FileNames["*_tr200.m.gch", odir], FileNames["*_tr200.m.gch_*", odir]];
 lab[f_] := StringReplace[FileNameTake[f], {"_tr200.m.gch_" -> "<-", "_tr200.m.gch" -> ""}];

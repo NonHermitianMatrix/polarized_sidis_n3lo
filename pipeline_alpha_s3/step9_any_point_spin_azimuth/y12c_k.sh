@@ -11,7 +11,7 @@
 #   (4) values set at load-trace, one-variable reconstruction -> K_ampE_<pt>.txt (as x516_pt3.sh dir).
 D=/path/to/workdir/detector_test/nnlo; cd $D; module load mathematica/15.0
 F=$(sed -n "${SLURM_ARRAY_TASK_ID}p" $1); TAG=$2; SUF=$3; S1=$4; T1=$5; Y1=$6; PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g')
-T=/path/to/home/polarized_sidis_n3lo/.tools; export LD_LIBRARY_PATH=$T/slurm_lib
+T=/path/to/tools; export LD_LIBRARY_PATH=$T/slurm_lib
 DIR=${F}_$SUF; SRC=$D/kf/$DIR; OUT=$SRC/K_ampE_$PT.txt; DONE=$SRC/rat_done_ampE_$PT.txt
 [ -s allch_e/fs_$TAG/$F.m ] || { echo "$F: no family sum in fs_$TAG"; exit 0; }
 grep -q "reconstruct: exit 0" $DONE 2>/dev/null && [ -s $OUT ] && { echo "$DIR $PT: exists"; exit 0; }

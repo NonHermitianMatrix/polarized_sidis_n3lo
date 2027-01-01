@@ -1,7 +1,7 @@
 (* x89g_Kfam (2026-12-18, notes item 245) = the amplitude part of x89_Kfam for the gluon channels: kf/<fam><GF_TAG>/K_amp<suf>.txt ->
    Kfam_g/<fam><GF_TAG><suf>.m = <|"Masters", "K", "new"|>; "new" = the masters that are not masters of the production file
    Kfam/<fam><suf>.m (all of them if that file does not exist).  d -> 4 - 2 eps, Q2 = 1, normalisation of x86. *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]];
 gtag = Environment["GF_TAG"]; If[! StringQ[gtag] || gtag === "", Print["GF_TAG not set"]; Exit[2]]; k = odir <> "kf/" <> fam <> gtag <> "/";
 suf = Environment["RAT_SUF"] /. $Failed -> "";

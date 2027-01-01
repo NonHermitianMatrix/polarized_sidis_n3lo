@@ -7,9 +7,9 @@
      its +-1 eigenvectors V give the parities chi, and T = T_b V diag(w^chi) is ybar-invariant, i.e. rational in s23.
    Every block is checked exactly: T^-1 (B T - T') + C = eps At with At free of eps.
    Output Kfam/<fam><suf>_gblk.m: list of <|"idx", "type", "R", "chi", "T", "At"|>.   usage: eps_form_per_block.wls <fam> <suf> *)
-$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; t0 = AbsoluteTime[]; odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; suf = args[[2]];
-Get["/u/home/r/rushil/polarized_sidis_n3lo/.tools/libra_dl/rnlee-libra-54df72bcba84/Source/Libra.m"];
+Get["/path/to/tools/libra_dl/rnlee-libra-54df72bcba84/Source/Libra.m"];
 Get[odir <> "eps_form_library.m"];
 stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 d = Get[odir <> "Kfam/" <> fam <> suf <> "_b0.m"]; Bs = d["Bs"]; n = Length[Bs];

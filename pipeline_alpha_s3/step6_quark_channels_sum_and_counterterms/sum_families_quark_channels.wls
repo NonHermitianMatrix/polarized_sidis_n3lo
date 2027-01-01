@@ -15,7 +15,7 @@
    exact through the lowest exact order of the contributing families.  Lists the families with a discontinuity system and no result.
    Output Kfam/sum206.m = <|key -> <|"exactTo", "ser" -> {{o, value}..}, "fams"|>, "missing" -> {..}|>.
    usage: x206_sum.wls [ye = 1/3] *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; ye = If[Length[args] >= 1, ToExpression[args[[1]]], 1/3];
 out = If[Length[args] >= 2, args[[2]], "sum206.m"]; ovr = If[Length[args] >= 3, StringSplit[args[[3]], ","], {}];   (* x206c *)
 fams = SortBy[StringReplace[FileNameTake /@ Join[FileNames["F*_sl_disc.m", odir <> "Kfam"], FileNames["P*_sl_disc.m", odir <> "Kfam"]], "_sl_disc.m" -> ""], {StringTake[#, 1], ToExpression[StringDrop[#, 1]]} &];   (* x206e: P1-P3 included *)

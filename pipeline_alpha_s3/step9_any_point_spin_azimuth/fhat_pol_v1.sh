@@ -17,7 +17,7 @@ S1=$1; T1=$2; Y1=$3; CD=${4:-38}; PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; 
 for f in hat518_$PT.m pt_$PT/K1fc_gg_pt.m pt_$PT/K1fc_gg_in.m pt_$PT/K1fc_gg_out.m; do
   [ -s $f ] || { echo "missing $f: run  bash fhat.sh $S1 $T1 $Y1  first and wait for it"; exit 1; }; done
 [ $(ls Kfam/*_tr200.m.todd 2> /dev/null | wc -l) -ge $(wc -l < fams_dp.txt) ] || { echo "T-odd boundary files missing (y52d_todd.sh, once)"; exit 1; }
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"; ML="module load mathematica/15.0"; WK="WolframKernel -noprompt -script $D"
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"; ML="module load mathematica/15.0"; WK="WolframKernel -noprompt -script $D"
 NF=$(wc -l < fams_all.txt); MAP=logs_x01/x269b_tmp/x419_map_all.txt
 pdir() { # <point dir> <files of nnlo/ to link> : point directory with the corrected cut library under the name the scripts read
   local P=$1 f; shift; mkdir -p $P/logs; ln -sfn $D/x217_mpl3.m $P/x217_mpl2.m

@@ -19,7 +19,7 @@
    Output Kfam/<fam><suf>_thr239.m = <|"lams", "kmin", "kmax", "shift", "res" -> <|key -> <|{lam, p, t} -> <|"exactTo", "ser"|>|>|>|>.
    usage: x239_thr.wls <fam> <suf> *)
 $HistoryLength = 0; $MaxExtraPrecision = 4000; t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]]; suf = args[[2]];
 kf[x_] := odir <> "Kfam/" <> fam <> suf <> x;
 gfr = Get[kf["_gframe.m"]]; If[gfr["pole0"] > 1, Print["frame not Fuchsian at s23 = 0"]; Exit[2]];

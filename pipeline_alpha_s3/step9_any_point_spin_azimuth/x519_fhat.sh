@@ -9,7 +9,7 @@
 set -e
 D=/path/to/workdir/detector_test/nnlo; cd $D; S1=$1; T1=$2; Y1=$3; NN=${4:-64}; DG=${5:-60}
 PT=$(echo "${S1}_${T1}_${Y1}" | sed 's|/|o|g; s|-|m|g'); LG=logs_x01/pt3/$PT; mkdir -p $LG
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"
 NF=$(wc -l < fams_all.txt); ND=$(wc -l < x485_dirs.txt); NK=$(( (ND+2)/3 ))
 je=$($SB -J e3_$PT -c4 --mem=64G -t 12:00:00 --array=1-$NF -o $LG/job_ev_%a.log x517_arr.sh fams_all.txt $S1 $T1 $Y1 $NN $DG)
 jk=$($SB -J k3_$PT -c4 --mem=128G -t 12:00:00 --array=1-$NK -o $LG/amp_%a.log --wrap "cd $D; for i in \$(seq \$(( (SLURM_ARRAY_TASK_ID-1)*3+1 )) \$(( SLURM_ARRAY_TASK_ID*3 ))); do [ \$i -le $ND ] && SLURM_ARRAY_TASK_ID=\$i bash x516_pt3.sh x485_dirs.txt dir $S1 $T1 $Y1; done; true")

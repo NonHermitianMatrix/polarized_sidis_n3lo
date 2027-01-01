@@ -13,13 +13,35 @@ These are the scripts behind the commands that evaluate the result at a chosen p
 
 s, t, s23 are fractions in units of Q^2, for example `fhat.sh 61/20 -13/25 3/10`.
 
-**Before use:** replace `/path/to/workdir`, `/path/to/scratch`, `/path/to/home` and `YOUR_ACCOUNT` by your own values, for example
+**Before use:** run `tools/setup_workdir.sh` (see the main README) and work in the folder `detector_test/nnlo/` that it makes.
 
-    sed -i 's#/path/to/workdir#/your/folder#g; s#YOUR_ACCOUNT#your_account#g' *.sh *.wls *.py *.m
+`run_commands.txt` lists the commands that were used. `FHAT_FILES.txt` is the list of result files and what they contain.
 
-The scripts read the output of steps 1 to 8 (reductions, differential equations, boundary constants). These files are too large for this repo; the scripts of steps 1 to 8 make them. The chain has been run only on the cluster where it was written, not from this copy.
+## How it works
 
-`FHAT_FILES.txt` is the list of result files and what they contain. Files that are named only in comments of other scripts are earlier versions, kept for reference.
+1. The integrals of all families are known at the base point s = 3, t = -1/2, s23 = 1/3 (step 5). The script `y157_bdry.sh` and its predecessors compute them again with 100 digits, see below.
+2. `fhat.sh` solves the differential equations from the base point to (s, t, s23), multiplies with the coefficients of the amplitude at that point, sums over the 113 families, adds the subtraction terms, checks that the poles in eps cancel, and writes F1 and F2.
+3. The other commands use the same integrals with the coefficients of other spin states.
+
+## Starting values with 100 digits
+
+The scripts load the integrals at the base point from files with the tag `hz100`. They were made in five rounds. Each round removed a loss of digits found in the round before. `fams_all.txt` is the list of the 113 families.
+
+| Round | Script | What it does | Tag |
+|---|---|---|---|
+| 1 | `y01_bdry.sh` (`y01b_bdry.sh`, `y01c_bdry_from.sh` for single families) | transport coefficients by series, polylogarithms with 100 digits | `hp100` |
+| 2 | `y124c_bdry.sh`, `y124d_bdry.sh`, `y124e_bdry.sh` (`y124_bdry.sh`, `y124b_bdry.sh`: first attempts) | constants at s23 = 0 evaluated again from their exact expressions, 32 families | `hr100` |
+| 3 | `y141q2_c4patch.wls`, `y142_bdry.sh` | exact constants of the regions with one soft and one hard loop, 5 families | `hx100` |
+| 4 | `y147_j2rows.wls`, `y147_bdry.sh` | exact constants with two soft loops, 4 families | `hy100` |
+| 5 | `y157_bdry.sh` (`y157b_bdry.sh` for F34, F37, F38, F77, F106) | matrices of the solution at full working precision, all families | `hz100` |
+
+`y227_startvals.wls` writes these values as the files in `results/alpha_s3/starting_values/`, and `y228_tables.wls` writes the tables in `results/alpha_s3/tables/`.
+
+## Limits
+
+- The scripts read the output of steps 1 to 8 (traces, reductions, differential equations, starting values). These files are too large for this repo; the scripts of steps 1 to 8 make them.
+- The chain has been run only on the cluster where it was written, not from this copy.
+- Files that are named only in comments of other scripts are earlier versions, kept for reference.
 
 ## All files
 
@@ -421,3 +443,27 @@ The scripts read the output of steps 1 to 8 (reductions, differential equations,
 | `z_sf.m` | z_sf.m (2026-12-28): photon-nucleon structure functions from the projections of the partonic tensor W^(mu nu), Q = 1. |
 | `z_sfall.wls` | z_sfall (2026-12-28): all structure functions of the O(alphaS^3) hats at a point: photon exchange (every spin block, with cos phi, cos 2 phi, polarized lepton) and |
 | `zblk.m` | zblk.m (2026-12-28): the block table of the z chain (azimuthal projections PK, KK; polarized lepton EP, EK); read by z1_K1pt, z_born, z_ct1, z_ctline, |
+| `x257f_hs.wls` | x257f_hs (2026-12-23) = x257e_hs with the gate of definition he0e8w5 as option hgate=<number> (default 10^-40): in P2, P3, F36 some of |
+| `x530_cmp.sh` | x530_cmp.sh <chunks>: closed form (ctline.py) against the stored quadrature values, lines a, a+chunks, .. of the exports -> x530/cmp/log/<a>.log |
+| `x530_list.sh` | list of the lines still to be done in closed form: <set dir suffix or -> <script> <ZSET/CTSET or -> <point dir suffix or -> <line> <kernel> <channel> <projection> |
+| `x530_run.sh` | x530_run.sh <chunks>: array task a exports the lines a, a+chunks, a+2 chunks, .. of x530/list.txt -> ctx/61o20_m13o25_3o10<set>/dump/ |
+| `y01b_bdry.sh` | y01b_bdry.sh (= y01_bdry.sh with x257f_hs.wls: gate of definition he0e8w5 at 10^-15, for P2, P3, F36) |
+| `y01c_bdry_from.sh` | y01c_bdry_from.sh <F> <suf> <boundary file in Kfam> [hp = 100] [pg = 80] (2026-12-24): step (2) of y01_bdry.sh alone (the transport |
+| `y124_bdry.sh` | y124_bdry.sh <famlist> [hp = 100] [pg = 80] [rpg = hp + 40] (2026-12-25): array task i = i-th family.  The boundary at the base point |
+| `y124_transport.wls` | y124_transport (2026-12-25) = x200gch2_transport with option rho=<rpg>: row placeholders of c re-evaluated from keyval/rho (see the block "y124" below). |
+| `y124b_bdry.sh` | y124b_bdry.sh (= y124_bdry.sh with y124b_transport.wls) <famlist> [hp = 100] [pg = 80] [rpg = hp + 40] (2026-12-25): array task i = i-th family.  The boundary at the base point |
+| `y124b_transport.wls` | y124b_transport = y124_transport with the exact constants of the rows numericized one by one (block "y124b"). |
+| `y124c_bdry.sh` | y124b_bdry.sh (= y124_bdry.sh with y124c_transport.wls) <famlist> [hp = 100] [pg = 80] [rpg = hp + 40] (2026-12-25): array task i = i-th family.  The boundary at the base point |
+| `y124c_transport.wls` | y124c_transport = y124b_transport with the word evaluator gEvalV for the row words (block "y124c") and a comparison with an |
+| `y124d_bdry.sh` | y124b_bdry.sh (= y124_bdry.sh with y124d_transport.wls) <famlist> [hp = 100] [pg = 80] [rpg = hp + 40] (2026-12-25): array task i = i-th family.  The boundary at the base point |
+| `y124d_transport.wls` | y124d_transport = y124c_transport with the gate against the stored row values at 10^-10 (block "y124d"). |
+| `y141q2_c4patch.wls` | y141q2_c4patch (2026-12-26) = the first 600 lines of x166q_bdry_reg.wls (rows and their normalization, unchanged except that the soft x hard block is the |
+| `y142_bdry.sh` | y142_bdry.sh <famlist> [c4 = .hbx] [tag = hx100] [pg = 80] (2026-12-26): array task i = i-th family.  The boundary at the base point from the |
+| `y142_transport.wls` | y142_transport (2026-12-26) = x200gch2_transport with the option c4=<suffix>: the step-4 file Kfam/<fam><suf>_c166q.m<suffix> is read |
+| `y147_bdry.sh` | y147_bdry.sh <famlist> [tag = hy100] [rhosuf = .j2x] [hp = 100] [pg = 80] [rpg = hp + 40] (2026-12-26) = y124e_bdry.sh with y147_transport.wls: |
+| `y147_j2rows.wls` | y147_j2rows (2026-12-26): the rows of keyval/rho/<fam>_sl.m that are stored as 40-digit numbers.  They are the right-hand sides of |
+| `y147_transport.wls` | y147_transport (2026-12-26) = y124e_transport with the option rhosuf=<s>: the exact row expressions are read from keyval/rho/<tag><s>.m |
+| `y157_bdry.sh` | y157_bdry.sh <famlist> [tag = hz100] (2026-12-26): array task i = i-th family.  The boundary at the base point with the class matrices |
+| `y157b_bdry.sh` | y157b_bdry.sh = y157_bdry.sh without the option segs= (2026-12-26).  For five families (F106, F34, F37, F38, F77) the stored class |
+| `y227_startvals.wls` | y227_startvals.wls (2027-01-01): starting values for the public copy: discontinuities of the master integrals of all families at s = 3, t = -1/2, s23 = 1/3 |
+| `y228_tables.wls` | y228_tables.wls (2027-01-01): final results as JSON tables for the public copy.  Every value is a sum of terms |

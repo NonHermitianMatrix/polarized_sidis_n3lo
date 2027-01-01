@@ -11,7 +11,7 @@ for f in K1fc4.m K1fc_q.m born_fc.m int1fc_gg.m k1fcg x213_kernels.m x213g_kerne
   [ -e $P/$f ] || ln -s $D/$f $P/$f; [ -e $P/$f ] || { echo "missing input $f"; exit 1; }; done
 [ -s $P/lines.txt ] || cp $D/pt_7o2_m2o5/lines.txt $P/lines.txt
 ENV="export CTDIR=$P/ CTOUT=$O/ CTPT='$S1,$T1,1/3' X220_SGG=1"
-SB="sbatch --parsable -A YOUR_ACCOUNT -p pi_shared -q pi_shared24"
+SB="sbatch --parsable -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS"
 W="module load mathematica/15.0; $ENV; cd $P; WolframKernel -noprompt -script $D"
 dep=""
 if [ ! -s $P/K1fc_gg_in.m ] || [ ! -s $P/K1fc_gg_out.m ]; then j1=$($SB -J ct522k -c8 --mem=32G -t 2:00:00 -o $P/logs/K1gg.log --wrap "$W/x471b_K1gg.wls" 2>/dev/null); dep="-d afterok:$j1"; fi

@@ -12,7 +12,7 @@ D=/path/to/workdir/detector_test/nnlo; cd $D
 if [ "$1" = show ]; then
   PT=$(echo "${2}_${3}_${4}" | sed 's|/|o|g; s|-|m|g'); DG=${5:-20}; n=0
   for f in hat518_$PT.m hat518_$PT.hp100.m hat518_$PT.hr100.m; do [ -s $f ] || continue; n=$((n+1))
-    srun -A YOUR_ACCOUNT -p pi_shared -q pi_shared24 -c1 --mem=8G -t 00:10:00 bash -c "module load mathematica/15.0; cd $D; WolframKernel -noprompt -script y17b_show.wls $f $DG" 2> /dev/null | tr -d '"'; done
+    srun -A YOUR_ACCOUNT -p YOUR_PARTITION -q YOUR_QOS -c1 --mem=8G -t 00:10:00 bash -c "module load mathematica/15.0; cd $D; WolframKernel -noprompt -script y17b_show.wls $f $DG" 2> /dev/null | tr -d '"'; done
   [ $n = 0 ] && echo "no finished result for ($2, $3, $4); jobs: $(grep "point ($2, $3, $4)" logs_x01/x519_jobs.txt | tail -1)"; exit 0
 fi
 [ $# -ge 3 ] || { sed -n 2,4p $0; exit 2; }

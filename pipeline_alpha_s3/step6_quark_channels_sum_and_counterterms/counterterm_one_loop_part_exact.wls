@@ -5,7 +5,7 @@
    Exact pieces: two LO kernels at x0 (rational integrands, Integrate); the mixed in-out term on the curve s23(x, z) = 0 with the
    word integrator (word_integrator.m, as m57 mixC); time-like P1_qq with 2 [ln x P0] (x) P0 in closed form (m57 gpC).
    output nnlo/ct1x.m = <|ch -> <|p -> <|"Pw1" -> eps^0..2, "P2w1" -> eps^0..2, "P1w1" -> eps^0..1, "CT1" -> eps^-2..0, "num" -> ..|>|>|> *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/";
 t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
 Get[odir <> "splitting_kernels.m"]; Get[odir <> "multiple_polylog_library.m"]; Get[odir <> "word_integrator.m"];
 {sv, tv, mv} = {3, -1/2, 1/3}; xs = -tv/(mv - tv); zs = (sv - mv)/sv;

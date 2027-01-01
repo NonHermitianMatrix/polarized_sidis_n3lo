@@ -6,7 +6,7 @@
 # Steps: x246_gK (gluon K on the production master list) -> x200gch_transport from=<transport file> kfile=Kfam_g/<fam>_sl.m tag=gch.
 # Stops (exit 3) when a tag is not reduced yet, and (exit 4) when the gluon amplitude has coefficients on masters outside the
 # production list: those need their own values first.  Uses the step-4 constants Kfam/<fam><suf>_c166q.m as they are at run time.
-module load mathematica/15.0; cd /u/scratch/r/rushil/detector_test/nnlo
+module load mathematica/15.0; cd /path/to/workdir/detector_test/nnlo
 IFS='|' read F SUF TF WP GF < <(sed -n "${SLURM_ARRAY_TASK_ID}p" $1); TAGS=$2
 [ -n "$F" ] && [ -n "$TF" ] && [ -n "$TAGS" ] || { echo "list line or tags missing"; exit 2; }
 for g in ${TAGS//,/ }; do

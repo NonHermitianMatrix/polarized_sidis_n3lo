@@ -6,7 +6,7 @@
    poles: expanded under the integral).  Words at 1 (letters 0, 1, shuffle-regularized) by the word ODE in log variables, 70 digits.
    Checks: series against the direct J2 at eps = -1/20, -1/50; J2 against the three-fold (xi1, xi2, t) integral at eps = -3/10.
    Output allch_e/n4_J2.m <|"NJ" -> NJ, "c" -> {{k, c_k}, ...}|> (J2 = Sum c_k eps^k, k = -2..NJ) and allch_e/n4_J2_words.m. *)
-$HistoryLength = 0; odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; odir = "/path/to/workdir/detector_test/nnlo/";
 Get[odir <> "eps_expansion_one_fold_endpoints.m"];
 NJ = 8; KH = NJ + 1;
 ones[n_] := ConstantArray[1, n]; zeros[n_] := ConstantArray[0, n];

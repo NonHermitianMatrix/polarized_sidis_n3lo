@@ -2,7 +2,7 @@
    factors have definite N parity, so for gg: Omega(N) = Sum_a N^a Omega_a must vanish at N = 1 in every eps order and every (Nf, cm1, cm2)
    monomial (per family, independent of the integral values), and CT must be finite at N = 1.  The final gg (1+cm2) hat violates this at
    1e-3 (x459b).  Here: (a) (N^2-1) CT/9 at N = 1, (b) the summed Omega' (sumg.m) at N = 1, (c) per file (raw omega) at N = 1, gg keys. *)
-$HistoryLength = 0; od = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; od = "/path/to/workdir/detector_test/nnlo/";
 h = Get[od <> "hat_gluon_as3_point.m"];
 Do[With[{c = h["CT9"][{"gg", p}]}, Print["(a) gg ", p, ": (N^2-1) CT/9 at N=1 per eps order, monomials in {Nf, cm1, cm2}:"];
     Do[Print["   eps^", r[[1]], ": ", InputForm[N[CoefficientRules[Expand[Together[(SUNN^2 - 1) r[[2]]] /. SUNN -> 1], {Nf, cm1, cm2}], 6]],

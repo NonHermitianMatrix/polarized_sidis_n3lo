@@ -80,7 +80,7 @@ gEval[targets_List, prec_] := Module[{wp = prec + 20, words, lets, A, has1, xend
    If[AnyTrue[lets, Im[N[#]] == 0 && 0 < N[#] < 1 &] || AnyTrue[words, # =!= {} && Last[#] === 0 &],
     Print["FAIL gEval: letter in (0,1) or trailing zero ", InputForm[lets]]; Abort[]];
    A = N[lets, wp]; has1 = MemberQ[lets, 1];
-   rho = If[has1, Min[Abs[1 - #] & /@ N[DeleteCases[lets, 1], wp]], 0];
+   (* corrected 2026-12-23: rho is capped at 1; before, the matching point 1 - rho/2 was negative when every other letter was farther than 2 from 1 *) rho = If[has1, Min[1, Min[Abs[1 - #] & /@ N[DeleteCases[lets, 1], wp]]], 0];
    xend = If[has1, 1 - rho/2, 1];
    vals = Association[# -> If[# === {}, N[1, wp], N[0, wp]] & /@ words]; c = N[0, wp];
    While[c < xend,

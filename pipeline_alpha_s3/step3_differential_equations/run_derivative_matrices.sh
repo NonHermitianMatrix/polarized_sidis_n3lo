@@ -1,6 +1,6 @@
 #!/bin/bash
 # run_derivative_matrices.sh <fam> (notes items 205, 206): B_t and B_s23 of one family at s = 3 with t and s23 symbolic.
-cd /u/scratch/r/rushil/detector_test/nnlo; F=$1; module load mathematica/15.0
+cd /path/to/workdir/detector_test/nnlo; F=$1; module load mathematica/15.0
 WolframKernel -noprompt -script write_derivative_equations.wls $F t > kf/$F/x168_t.out 2>&1 || { echo "x168 failed"; tail -3 kf/$F/x168_t.out; exit 1; }
 cp kf/$F/der.eqns kf/$F/der_s23.eqns
 for v in t s23; do

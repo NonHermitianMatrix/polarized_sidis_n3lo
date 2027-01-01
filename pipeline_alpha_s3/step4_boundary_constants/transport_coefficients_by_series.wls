@@ -16,7 +16,7 @@
    the closed-form numbers merged into keyval/hj/<hid>.num.m (the cache of hjVals), so later runs do not use hjNum for these keys.
    usage: x257_hjfix.wls <tag> ...   (tag = F12_sl; scan only with option scan) *)
 $HistoryLength = 0; $MaxExtraPrecision = 4000; t0 = AbsoluteTime[]; stamp[x__] := Print[x, "  [", Round[AbsoluteTime[] - t0], " s]"];
-odir = "/u/scratch/r/rushil/detector_test/nnlo/"; args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1];
+odir = "/path/to/workdir/detector_test/nnlo/"; args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1];
 hp = ToExpression[Lookup[Association[Rule @@@ (StringSplit[#, "="] & /@ Select[args, StringContainsQ[#, "="] &])], "hp", "100"]];
 scanOnly = MemberQ[args, "scan"]; tags = Select[DeleteCases[args, "scan"], ! StringContainsQ[#, "="] &];
 (* gEvalC, hjWords, numW copied unchanged from x252_hjw.wls (numW at 45 digits) *)

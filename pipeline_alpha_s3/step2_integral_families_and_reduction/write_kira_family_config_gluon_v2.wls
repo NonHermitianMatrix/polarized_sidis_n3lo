@@ -8,7 +8,7 @@
    spins, projections, colour monomials): Pareto-maximal (dots, numerator power) pairs, as m04.  Then (stage 2, after
    run_kira_export_ibp_system.sh) x88 writes the AMP equations.  Lines {{a,b},c}: momentum a k1 + b k2 - c.(p1,p2,p3), p1 = p, p2 = q, p3 = k.
    usage: write_kira_family_config_quark.wls <fam>   -> kf/<fam>/{config, job.yaml, targets} *)
-odir = "/u/scratch/r/rushil/detector_test/nnlo/";
+odir = "/path/to/workdir/detector_test/nnlo/";
 args = Drop[$CommandLine, First[FirstPosition[$CommandLine, "-script"]] + 1]; fam = args[[1]];
 fl = Get[odir <> "allch_e/families.m"][fam];
 gtag = Environment["GF_TAG"]; If[! StringQ[gtag] || gtag === "", Print["GF_TAG not set"]; Exit[2]];

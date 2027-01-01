@@ -1,6 +1,6 @@
 (* c02c (2026-12-20): absolute N = 1 residual per file at eps^0 (and eps^-1), gg keys, {Nf,cm1,cm2} = {0,0,0}, G and PP, real digits.
    |S_f| is a lower bound of the numerical noise of the family's keys (errors common to all colour keys, e.g. a wrong master, cancel in S_f). *)
-$HistoryLength = 0; od = "/u/scratch/r/rushil/detector_test/nnlo/";
+$HistoryLength = 0; od = "/path/to/workdir/detector_test/nnlo/";
 sp[x_] := SetPrecision[x, 60];
 files = Join[FileNames["*_tr200.m.gch", od <> "Kfam/"], FileNames["*_tr200.m.gch_*", od <> "Kfam/"]];
 rows = {};
