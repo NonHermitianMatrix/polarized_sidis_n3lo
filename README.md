@@ -2,7 +2,7 @@
 
 This github repo contains the scripts and the results of a calculation of the partonic cross sections ("hats") of semi-inclusive deep-inelastic scattering (SIDIS) at large transverse momentum, at third order in the strong coupling, O(alpha_s^3).
 
-**Start with the paper:** [`report/report.pdf`](report/report.pdf). It is written for a reader who has had a first course in quantum field theory. It defines every variable, derives the method, and gives all results and tests.
+**Start with the paper:** [`report/report.pdf`](report/report.pdf). 
 
 ## Use the results
 
